@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The porting toolkit · Porting PC mods to Quest · ATT Modding Handbook</title>
+<meta name="description" content="Nine tools that size a port, scaffold it, check the Quest build without a headset and publish it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="step-by-step.html">A port, step by step</a></li><li><a class="" href="translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="toolkit.html" aria-current="page">The porting toolkit</a></li><li><a class="" href="publishing-a-port.html">Publishing a port</a></li><li><a class="" href="checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="case-studies/synclib.html">SyncLib</a></li><li><a class="" href="case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="case-studies/satchel.html">Satchel</a></li><li><a class="" href="case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Porting PC mods to Quest</a></div>
+    <article class="doc">
+      <h1>The porting toolkit</h1>
+      <p class="lead">Nine tools that size a port, scaffold it, check the Quest build without a headset and publish it.</p>
+      <p>The Quest Port Kit is the set of tools we use on every port, with the paths and private checks taken out so anyone can run them. It is on this site as <a href="../downloads/quest-port-kit.zip">quest-port-kit.zip</a>. Nothing in it starts the game or loads a mod: every tool reads files.</p>
+<p>Why a kit at all: the Quest game is IL2CPP, a Quest mod compiles against wrapper assemblies, and those wrappers contain members the Quest build does not have. A port that compiles cleanly can still exit the game on the headset. The kit is mostly a way to find that out at your desk. The reasoning behind each check is on <a href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a> and <a href="../quest/testing-quest-mods.html">Testing Quest mods</a>.</p>
+<h2 id="what-you-need">What you need<a class="anchor" href="#what-you-need" title="Permanent link">#</a></h2>
+<ul>
+<li>Python 3.9 or newer, with <code>pip install dnfile dncil</code>.</li>
+<li>The .NET 8 SDK.</li>
+<li>The PC game's <code>A Township Tale_Data\Managed</code> folder.</li>
+<li>The <code>net8</code> folder of <a class="mod-link" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>LemonLoader</a> and the <code>Il2CppAssemblies</code> folder generated for the Quest game. Both are in the game's <code>MelonLoader</code> folder on a headset that has started the modded game once. See <a href="../quest/setup.html">Setting up for Quest modding</a>.</li>
+<li>For the two dump checks, the output of <a class="mod-link" href="https://github.com/Perfare/Il2CppDumper" title="Il2CppDumper by Perfare" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Il2CppDumper</a> for the Quest game: <code>dump.cs</code> and the <code>DummyDll</code> folder.</li>
+</ul>
+<h2 id="the-tools-at-a-glance">The tools at a glance<a class="anchor" href="#the-tools-at-a-glance" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>Tool</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before you start</td>
+<td><code>port_check.py</code></td>
+<td>How big is this port, and what will not carry over?</td>
+</tr>
+<tr>
+<td>Starting</td>
+<td><code>new_port.py</code></td>
+<td>What does a port folder look like?</td>
+</tr>
+<tr>
+<td>After each build</td>
+<td><code>quest_lint.py</code></td>
+<td>Did I make one of the mistakes that only show on a headset?</td>
+</tr>
+<tr>
+<td>After each build</td>
+<td><code>tools\membercheck</code></td>
+<td>Does every game and Unity member I call have code in the Quest build?</td>
+</tr>
+<tr>
+<td>After each build</td>
+<td><code>tools\dumpcheck</code></td>
+<td>Does every game type and member I use exist in the Quest metadata, with this signature?</td>
+</tr>
+<tr>
+<td>Library ports</td>
+<td><code>tools\apidiff</code></td>
+<td>Does the Quest library still offer the PC library's public surface?</td>
+</tr>
+<tr>
+<td>Mods with bundles</td>
+<td><code>tools\questbundle</code></td>
+<td>Can this PC bundle be marked for Android unchanged?</td>
+</tr>
+<tr>
+<td>Publishing</td>
+<td><code>publish.py</code></td>
+<td>Is the public copy Quest only, with no local paths and no private words?</td>
+</tr>
+<tr>
+<td>On the headset</td>
+<td><code>deploy.ps1</code></td>
+<td>Push the DLL, pull the log.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sizing-a-port-port_checkpy">Sizing a port: port_check.py<a class="anchor" href="#sizing-a-port-port_checkpy" title="Permanent link">#</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span> <span class="n">port_check</span><span class="p">.</span><span class="n">py</span> <span class="n">MyMod</span><span class="p">.</span><span class="n">dll</span> <span class="p">-</span><span class="n">-managed</span> <span class="s2">&quot;&lt;GAME_DIR&gt;\A Township Tale_Data\Managed&quot;</span> <span class="p">-</span><span class="n">-quest-assemblies</span> <span class="p">&lt;</span><span class="n">Il2CppAssemblies</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<p>It reads the PC DLL's metadata and IL and compares every game type and member the mod touches with the Quest wrappers. Exit code 0 means nothing to do (or the DLL is already a Quest build), 1 means findings, 2 means a file or folder could not be read. Leave out <code>--quest-assemblies</code> and every check that does not need the Quest build still runs.</p>
+<p>The report covers the whole DLL. Code that only runs on a server needs no port: a server keeps running the PC mod, and the tool says so when it sees server-only paths.</p>
+<p>Findings come in four groups.</p>
+<p><strong>Blockers</strong> will not work on Quest as written:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uses a library that is not part of the game</td>
+<td>A Mono DLL cannot load into the IL2CPP process. Each library needs its own Quest build.</td>
+</tr>
+<tr>
+<td>Uses a game assembly the Quest build does not ship</td>
+<td>The assembly was stripped.</td>
+</tr>
+<tr>
+<td>A type or member does not exist in the Quest build</td>
+<td>Stripped by IL2CPP, or PC only.</td>
+</tr>
+<tr>
+<td>A game attribute on mod code, such as the console <code>[Command]</code></td>
+<td>The game builds those registries from its own native metadata. It never sees a managed type.</td>
+</tr>
+<tr>
+<td>A mod class subclasses a game class or implements a game interface</td>
+<td>Native code only knows native classes.</td>
+</tr>
+<tr>
+<td>A transpiler</td>
+<td>It edits IL, and the Quest game has none.</td>
+</tr>
+<tr>
+<td>A Harmony target that does not exist on Quest</td>
+<td>Nothing to patch.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rewrites</strong> port, but the code changes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A game delegate made from a mod method</td>
+<td>An IL2CPP delegate is a native object. Convert with <code>DelegateSupport.ConvertDelegate</code>.</td>
+</tr>
+<tr>
+<td>A game member that passes arrays, <code>object</code>, collections, <code>Action</code>, <code>Func</code>, streams or tasks</td>
+<td>Across the wrapper these are <code>Il2CppSystem</code> types and <code>Il2CppReferenceArray&lt;T&gt;</code> or <code>Il2CppStructArray&lt;T&gt;</code>. Convert at the call.</td>
+</tr>
+<tr>
+<td>A mod Unity component</td>
+<td>Register it with <code>ClassInjector</code> and give it an <code>IntPtr</code> constructor.</td>
+</tr>
+<tr>
+<td>Reflection on a game type by name</td>
+<td>Wrappers expose fields as properties, so look-ups by name come back empty.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Risks</strong> may silently not fire, or cost more: per-frame callbacks (each call into the game crosses into native code), patches on property accessors and on methods of 24 bytes of IL or less (IL2CPP may inline them), patches on generic methods (one native copy per type argument) and on compiler-made state machines (the name can differ).</p>
+<p><strong>Info</strong> lists each game reference with its Quest name, the target framework, server-only paths, anything that could not be read, and every Harmony target found.</p>
+<p>The fix for each rewrite is on the <a href="translation-table.html">translation table</a>.</p>
+<h2 id="starting-a-port-new_portpy">Starting a port: new_port.py<a class="anchor" href="#starting-a-port-new_portpy" title="Permanent link">#</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span> <span class="n">new_port</span><span class="p">.</span><span class="n">py</span> <span class="n">MyMod</span> <span class="p">-</span><span class="n">-out</span> <span class="p">&lt;</span><span class="n">WORKSPACE</span><span class="p">&gt;\</span><span class="n">ports</span><span class="p">\</span><span class="n">MyMod</span> <span class="p">-</span><span class="n">-pc</span> <span class="n">MyMod</span><span class="p">.</span><span class="n">dll</span> <span class="p">-</span><span class="n">-managed</span> <span class="s2">&quot;&lt;GAME_DIR&gt;\A Township Tale_Data\Managed&quot;</span>
+</code></pre></div>
+
+<p>It writes the folder every one of our ports uses:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src\Mod.cs</code></td>
+<td>The mod class. <code>MelonGame</code> is <code>Att_Quest</code> under <code>QUEST</code> and <code>A Township Tale</code> otherwise.</td>
+</tr>
+<tr>
+<td><code>src\Plat.cs</code></td>
+<td>Helpers that differ per build: <code>UserData</code>, <code>Loaded&lt;T&gt;</code>, <code>Same</code>, <code>As&lt;T&gt;</code>, <code>Copy&lt;T&gt;</code>, <code>ToList</code>, <code>ToArray</code>.</td>
+</tr>
+<tr>
+<td><code>quest\MyMod.Quest.csproj</code></td>
+<td><code>net8.0</code>, defines <code>QUEST</code>, references the loader's <code>net8</code> and the wrappers.</td>
+</tr>
+<tr>
+<td><code>quest\QuestNames.cs</code></td>
+<td>Global usings for the <code>Il2Cpp</code> namespaces, and empty stubs of the PC namespaces so <code>using Alta.Inventory;</code> still compiles.</td>
+</tr>
+<tr>
+<td><code>twin\MyMod.Twin.csproj</code></td>
+<td><code>net472</code>, defines <code>TWIN</code>: the same source as a PC mod, so most of the port can be tested on a PC.</td>
+</tr>
+<tr>
+<td><code>build.ps1</code></td>
+<td>Builds both and runs the checks.</td>
+</tr>
+</tbody>
+</table></div>
+<p>With <code>--pc</code> it reads the PC DLL for the name, version and author, the game assemblies the twin must reference, and the game namespaces <code>QuestNames.cs</code> must cover. Add <code>--library</code> when other mods reference yours: the Quest DLL then keeps the PC DLL's name, so those mods resolve it unchanged.</p>
+<p>Move the mod's source into <code>src\</code> and wrap what differs:</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">#if QUEST</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">Il2CppAlta.Inventory</span><span class="p">;</span>
+<span class="cp">#else</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">Alta.Inventory</span><span class="p">;</span>
+<span class="cp">#endif</span>
+</code></pre></div>
+
+<p>Both projects set <code>IncludeSourceRevisionInInformationalVersion</code> to <code>false</code>. Without it the .NET SDK stamps the git commit into the DLL, and a build from your public repository never matches the build you tested byte for byte.</p>
+<h2 id="checking-a-build">Checking a build<a class="anchor" href="#checking-a-build" title="Permanent link">#</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="p">.\</span><span class="n">build</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-LemonNet8</span> <span class="p">&lt;</span><span class="n">net8</span><span class="p">&gt;</span> <span class="n">-LemonProxies</span> <span class="p">&lt;</span><span class="n">Il2CppAssemblies</span><span class="p">&gt;</span> <span class="n">-GamePath</span> <span class="s2">&quot;&lt;GAME_DIR&gt;&quot;</span> <span class="n">-Kit</span> <span class="p">&lt;</span><span class="n">kit</span> <span class="n">folder</span><span class="p">&gt;</span> <span class="n">-DumpCs</span> <span class="p">&lt;</span><span class="n">dump</span><span class="p">.</span><span class="n">cs</span><span class="p">&gt;</span> <span class="n">-DummyDll</span> <span class="p">&lt;</span><span class="n">DummyDll</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<p>Leave out <code>-GamePath</code>, <code>-Kit</code>, <code>-DumpCs</code> or <code>-DummyDll</code> and its step is skipped. Without <code>-Kit</code> no check runs. Without <code>-LemonNet8</code> and <code>-LemonProxies</code> the script uses the port's own <code>lemon\net8</code> and <code>lemon\Il2CppAssemblies</code> folders. The three checks are different questions, and you want all three.</p>
+<h3 id="quest_lintpy">quest_lint.py<a class="anchor" href="#quest_lintpy" title="Permanent link">#</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span> <span class="n">quest_lint</span><span class="p">.</span><span class="n">py</span> <span class="n">build</span><span class="p">\</span><span class="n">quest</span><span class="p">\</span><span class="n">MyModQuest</span><span class="p">.</span><span class="n">dll</span>
+</code></pre></div>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Level</th>
+<th>What it found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>melon-game</code></td>
+<td>error</td>
+<td><code>MelonGame</code> names the PC game. The Quest game calls itself <code>Att_Quest</code>, so the mod is skipped as incompatible.</td>
+</tr>
+<tr>
+<td><code>constructs-game-type</code></td>
+<td>error</td>
+<td><code>new</code> of a game type, or of an <code>Il2CppReferenceArray</code>. Through a wrapper that ends in a native exit. Clone or reuse an instance the game made.</td>
+</tr>
+<tr>
+<td><code>standard-shader</code></td>
+<td>error</td>
+<td><code>Shader.Find("Standard")</code>. The built-in Standard shader draws black on Quest. Use <code>Township Tale/Cheap/SimpleStandard</code>.</td>
+</tr>
+<tr>
+<td><code>injected-override</code></td>
+<td>error or check</td>
+<td>An injected class overrides a virtual method that takes <code>bool</code> or <code>string</code>. The override never binds. It drops to "check" when the DLL writes vtable entries itself.</td>
+</tr>
+<tr>
+<td><code>missing-generic</code></td>
+<td>check</td>
+<td>A generic instance the game may never have used. IL2CPP keeps only the instances the game itself used.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="membercheck">membercheck<a class="anchor" href="#membercheck" title="Permanent link">#</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="n">dotnet</span> <span class="n">run</span> <span class="p">-</span><span class="n">-project</span> <span class="n">tools</span><span class="p">\</span><span class="n">membercheck</span> <span class="n">-c</span> <span class="n">Release</span> <span class="p">--</span> <span class="p">&lt;</span><span class="n">mod</span><span class="p">.</span><span class="n">dll</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">Il2CppAssemblies</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">net8</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">dump</span><span class="p">.</span><span class="n">cs</span><span class="p">&gt;</span> <span class="no">[allow.txt]</span> <span class="p">[-</span><span class="n">-strict</span><span class="p">]</span>
+</code></pre></div>
+
+<p>It loads the mod with real reflection, walks every method body, and asks of each game or Unity member the mod calls: is there native code for it in <code>dump.cs</code>? It fails on a member with no code, on a constructed game type, and on a wrong game name. It lists reflection by name, <code>is</code> and <code>as</code> tests on game types (a wrapper object has its declared type, so use <code>TryCast</code>) and generic calls for you to check by hand. <code>--strict</code> turns the reflection and <code>is</code> and <code>as</code> items into failures, which is what we use for library ports. The generic calls stay a list.</p>
+<p>An allow file has one entry per line: <code>new &lt;full type name&gt;</code> for a construction you have seen work on a headset, <code>standin &lt;Type::Member&gt;</code> for a call the wrapper answers itself. Unity values such as <code>Vector3</code> and <code>Color</code>, and <code>GameObject</code>, <code>Mesh</code>, <code>Texture2D</code>, <code>Material</code>, <code>MaterialPropertyBlock</code> and <code>RenderTexture</code>, are allowed already.</p>
+<p>Put the Quest builds of any libraries your mod references beside it first, or the tool stops and says which one it could not find.</p>
+<h3 id="dumpcheck">dumpcheck<a class="anchor" href="#dumpcheck" title="Permanent link">#</a></h3>
+<div class="codehilite"><pre><span></span><code><span class="n">dotnet</span> <span class="n">run</span> <span class="p">-</span><span class="n">-project</span> <span class="n">tools</span><span class="p">\</span><span class="n">dumpcheck</span> <span class="n">-c</span> <span class="n">Release</span> <span class="p">--</span> <span class="p">&lt;</span><span class="n">mod</span><span class="p">.</span><span class="n">dll</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">DummyDll</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">Il2CppAssemblies</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<p>It checks every type, field and method the mod references in a wrapper assembly against the dummy assemblies, which are the real Quest metadata: the name, the generic arity and the parameter types. A miss prints the overloads that do exist. It ends with a line in the form <code>N members found, M missing, K proxy types referenced</code>.</p>
+<div class="admonition rule">
+<p class="admonition-title">Run both dump checks on every build</p>
+<p><code>membercheck</code> asks whether a member has native code. <code>dumpcheck</code> asks whether it exists with this signature. Each has caught problems the other missed. Neither checks memory layout.</p>
+</div>
+<h2 id="libraries-apidiff">Libraries: apidiff<a class="anchor" href="#libraries-apidiff" title="Permanent link">#</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">dotnet</span> <span class="n">run</span> <span class="p">-</span><span class="n">-project</span> <span class="n">tools</span><span class="p">\</span><span class="n">apidiff</span> <span class="n">-c</span> <span class="n">Release</span> <span class="p">--</span> <span class="p">&lt;</span><span class="n">pc</span> <span class="n">library</span><span class="p">.</span><span class="n">dll</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">quest</span> <span class="n">library</span><span class="p">.</span><span class="n">dll</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<p>A Quest port of a library must keep the PC API, or the mods that use it need changes of their own. <code>apidiff</code> prints the public and protected surface that is missing or extra, with wrapper prefixes mapped back. It downloads <a class="mod-link" href="https://github.com/jbevain/cecil" title="Mono.Cecil by jbevain" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Mono.Cecil</a>. To stay offline add <code>-p:Cecil=&lt;net8&gt;\Mono.Cecil.dll</code>.</p>
+<h2 id="asset-bundles-questbundle">Asset bundles: questbundle<a class="anchor" href="#asset-bundles-questbundle" title="Permanent link">#</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">dotnet</span> <span class="n">run</span> <span class="p">-</span><span class="n">-project</span> <span class="n">tools</span><span class="p">\</span><span class="n">questbundle</span> <span class="n">-c</span> <span class="n">Release</span> <span class="n">-p</span><span class="p">:</span><span class="n">AssetsTools</span><span class="p">=&lt;</span><span class="n">AssetsTools</span><span class="p">.</span><span class="n">NET</span><span class="p">.</span><span class="n">dll</span><span class="p">&gt;</span> <span class="p">--</span> <span class="p">&lt;</span><span class="n">pc</span> <span class="n">bundle</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">android</span> <span class="n">bundle</span><span class="p">&gt;</span>
+<span class="n">dotnet</span> <span class="n">run</span> <span class="p">-</span><span class="n">-project</span> <span class="n">tools</span><span class="p">\</span><span class="n">questbundle</span> <span class="n">-c</span> <span class="n">Release</span> <span class="n">-p</span><span class="p">:</span><span class="n">AssetsTools</span><span class="p">=&lt;</span><span class="n">AssetsTools</span><span class="p">.</span><span class="n">NET</span><span class="p">.</span><span class="n">dll</span><span class="p">&gt;</span> <span class="p">--</span> <span class="p">-</span><span class="n">-embedded</span> <span class="p">&lt;</span><span class="n">mod</span><span class="p">.</span><span class="n">dll</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">resource</span> <span class="n">name</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="n">bundle</span><span class="p">&gt;</span>
+</code></pre></div>
+
+<p>A PC bundle does not load on the headset. When a bundle holds only meshes, scripts and the bundle object itself, <code>questbundle</code> marks a copy for Android and proves every object is byte for byte the same. It refuses bundles with textures, shaders, materials or audio, which are built per platform: rebuild those in Unity for Android. The second form checks that a DLL embeds exactly that bundle. <code>AssetsTools.NET.dll</code> is in the PC game's <code>MelonLoader\net6</code> folder. More on <a href="../quest/assets-on-quest.html">Assets on Quest</a>.</p>
+<h2 id="publishing-publishpy">Publishing: publish.py<a class="anchor" href="#publishing-publishpy" title="Permanent link">#</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span> <span class="n">publish</span><span class="p">.</span><span class="n">py</span> <span class="p">&lt;</span><span class="n">WORKSPACE</span><span class="p">&gt;\</span><span class="n">ports</span><span class="p">\</span><span class="n">MyMod</span> <span class="p">&lt;</span><span class="n">WORKSPACE</span><span class="p">&gt;\</span><span class="n">public</span><span class="p">\</span><span class="n">MyMod</span> <span class="p">-</span><span class="n">-title</span> <span class="s2">&quot;# MyMod for Quest&quot;</span> <span class="p">-</span><span class="n">-words</span> <span class="n">private-words</span><span class="p">.</span><span class="n">txt</span> <span class="p">-</span><span class="n">-strip-comments</span>
+</code></pre></div>
+
+<p>It writes <code>src\</code> and <code>quest\</code> reduced to the Quest branch of every <code>#if</code>, with duplicate usings removed, then <code>README.md</code>, <code>LICENSE</code>, <code>build.ps1</code> and <code>.gitignore</code>. It fails on an absolute path in a project or script, and on any word or pattern in your <code>--words</code> file. It refuses to overwrite a folder whose README does not start with your title, and it keeps the copy's <code>.git</code> folder, so you can run it after every change. <code>--also tools --also res</code> copies more folders as they are. Ask the original author before you publish a port of their mod. The rest of the release routine is on <a href="publishing-a-port.html">Publishing a port</a>.</p>
+<h2 id="on-the-headset-deployps1">On the headset: deploy.ps1<a class="anchor" href="#on-the-headset-deployps1" title="Permanent link">#</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="p">.\</span><span class="n">deploy</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Dll</span> <span class="n">build</span><span class="p">\</span><span class="n">quest</span><span class="p">\</span><span class="n">MyModQuest</span><span class="p">.</span><span class="n">dll</span>
+<span class="p">.\</span><span class="n">deploy</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-PullLog</span>
+</code></pre></div>
+
+<p>It stops the game, checks the <code>Mods</code> folder exists, pushes the DLL, makes it readable to the game and lists it. <code>-StockLoader</code> uses stock <a class="mod-link" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>LemonLoader</a>'s folder under <code>/sdcard/MelonLoader</code>, which the community build never reads; a stock <a class="mod-link again" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener">LemonLoader</a> install of this game does not get through boot, so leave the switch off. <code>-PullLog</code> saves the loader's <code>Latest.log</code>, which can hold account tokens: search it, never share it whole. The commands are the ones on <a href="../quest/headset-operations.html">Headset operations with adb</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Built, not run</p>
+<p><code>deploy.ps1</code> is the one script in the kit that is built, not run. Read it before you use it. The kit's tests run <code>new_port.py</code>, <code>publish.py</code>, <code>quest_lint.py</code>, <code>membercheck</code> and <code>dumpcheck</code>. They only build <code>questbundle</code>, and they run <code>port_check.py</code> and <code>apidiff</code> only on cases you add to the config.</p>
+</div>
+<h2 id="how-the-kit-was-tested">How the kit was tested<a class="anchor" href="#how-the-kit-was-tested" title="Permanent link">#</a></h2>
+<p><code>py -3 tests\run_tests.py</code> runs the tests that need no game files. With <code>--config</code> and your own paths it also builds a fresh scaffold for Quest and as a PC twin, proves the public copy builds to the same bytes as the work folder, then compiles a deliberately wrong mod and requires every checker to catch it. The compiler accepts that mod without a warning.</p>
+<p>Against our own finished ports the kit reproduces the results we already had: 73 of 73 public members for the recipe library port and green member checks on the other finished ports we tried it on. It also found something new on its first run: <code>dumpcheck</code> reported that the repair shop port references <code>UnityEngine.AI.NavMeshAgent</code>, a type the Quest dump does not contain (<code>523 members found, 1 missing</code>), although that DLL had compiled cleanly and passed its member check. That is the kind of miss a clean compile hides. The port's next version took the reference out of the Quest build.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="translation-table.html"><span>Previous</span>Mono to IL2CPP translation table</a><a class="next" href="publishing-a-port.html"><span>Next</span>Publishing a port</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/porting/toolkit.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#the-tools-at-a-glance">The tools at a glance</a></li><li><a href="#sizing-a-port-port_checkpy">Sizing a port: port_check.py</a></li><li><a href="#starting-a-port-new_portpy">Starting a port: new_port.py</a></li><li><a href="#checking-a-build">Checking a build</a><ul><li><a href="#quest_lintpy">quest_lint.py</a></li><li><a href="#membercheck">membercheck</a></li><li><a href="#dumpcheck">dumpcheck</a></li></ul></li><li><a href="#libraries-apidiff">Libraries: apidiff</a></li><li><a href="#asset-bundles-questbundle">Asset bundles: questbundle</a></li><li><a href="#publishing-publishpy">Publishing: publish.py</a></li><li><a href="#on-the-headset-deployps1">On the headset: deploy.ps1</a></li><li><a href="#how-the-kit-was-tested">How the kit was tested</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

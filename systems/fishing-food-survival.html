@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fishing, food and survival · Game systems · ATT Modding Handbook</title>
+<meta name="description" content="How to build a fishing loop, add new foods, add a thirst stat and make any item edible.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Game systems</a></summary><ul><li><a class="" href="custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="registry-injection.html">Registry injection</a></li><li><a class="" href="save-strings.html">Save strings</a></li><li><a class="" href="object-packs.html">Custom items from templates</a></li><li><a class="" href="models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="cooking.html">Cooking internals</a></li><li><a class="" href="cooking-library.html">The cooking library</a></li><li><a class="" href="liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="repair-and-durability.html">Repair and durability</a></li><li><a class="" href="containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="skills-and-progression.html">Skills and progression</a></li><li><a class="" href="worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="fishing-food-survival.html" aria-current="page">Fishing, food and survival</a></li><li><a class="" href="wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="voice-and-audio.html">Voice and audio</a></li><li><a class="" href="proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Game systems</a></div>
+    <article class="doc">
+      <h1>Fishing, food and survival</h1>
+      <p class="lead">How to build a fishing loop, add new foods, add a thirst stat and make any item edible.</p>
+      <p>Four techniques for the game's everyday survival loops: a fishing loop that casts into real water and lands a fish that cooks, new foods cloned from shipped food prefabs that cook, burn, cut and rot like the game's own, a thirst stat the game does not have, fed by the drink path, and making every holdable item edible. The fishing loop and the cloned foods are verified on a local test server; the thirst stat and edible-everything are built, not run.</p>
+<p>Cooking internals in depth are on <a href="cooking.html">cooking internals</a>, stews and liquids as an API on <a href="cooking-library.html">the cooking library</a>, and the drink side on <a href="liquids-and-effects.html">liquids, drinks and buff visuals</a>.</p>
+<h2 id="a-fishing-loop">A fishing loop<a class="anchor" href="#a-fishing-loop" title="Permanent link">#</a></h2>
+<p>The design: a rod, a cast into real rivers and ponds, a bite, a flick to hook, a reel, and a fish that lands as a native item you can cook. It needs a mod on both server and client and one custom message number.</p>
+<h3 id="the-server-can-see-water">The server can see water<a class="anchor" href="#the-server-can-see-water" title="Permanent link">#</a></h3>
+<p>The first question is whether the headless server has any water to hit. It does. The headless server loads a collider-only version of every chunk (<code>StaticChunkContentManager</code> picks <code>LocationChunk.ColliderOnlyPointer</code> when <code>ApplicationManager.IsHeadless</code>). The server chunks, named <code>Chunk X-Y_prefab_collider N(Clone)</code>, carry the same water pieces as the client's <code>Chunk X-Y_prefab N(Clone)</code>: <code>Pond_Chunk_64x64</code>, <code>Pond</code>, <code>river_NN</code> and <code>Collider Parent - Water</code> sphere triggers. These are trigger colliders on layer 4 (Water) with a <code>LocomotionModifier</code>. Casts land identically on both sides (verified on a local test server). Nothing shipped needs water on the server; the only Water-layer query in the game is <code>LocomotionModifier.IsValidTeleportationPosition</code>, on the client.</p>
+<p>Telling water apart:</p>
+<ul>
+<li>No type tells a river from a pond. Piece names do: <code>river_NN</code>, <code>Pond</code>, <code>CaveWater</code>, and <code>River/Collision</code> in the forest scene. Match a list of names against the hit collider's transform and its parents and take the first match.</li>
+<li>A <code>Pond_Chunk_64x64</code> box covers a whole 64 m chunk, land included; land above its top is hit as ground first.</li>
+<li>The surface is a ray down onto the water piece's own colliders. The bounds top is wrong: pieces can be 17 m tall on slopes, and waterfalls can sit 10 m above.</li>
+<li>Depth is the surface minus a solid ray down from there, checked against a minimum depth.</li>
+<li>A river piece is a convex hull, so a steep dry bank inside it might read as deep water. Not seen, but possible.</li>
+</ul>
+<p>The networked water sources that buckets fill from are a different thing from the river surface: <code>Pond Water</code> 23384, <code>Pond Test</code> 58844, <code>Cave Water Mound</code> 57530, <code>Water Well Dynamic</code> 14364 (<code>LiquidContainer</code> with <code>isInfiniteSource</code>).</p>
+<h3 id="there-is-no-buoyancy">There is no buoyancy<a class="anchor" href="#there-is-no-buoyancy" title="Permanent link">#</a></h3>
+<p>The game has no Buoyancy, Float or Submerge type; dropped items sink. So the bobber is not a networked item. It is drawn at the server's landing point, bobbing, and dips on a bite. Its look can be a clone of a custom item's model node.</p>
+<div class="admonition deadend">
+<p class="admonition-title">A physical bobber</p>
+<p>A pickup bobber would sink, would be grabbable and baggable, and would be saved into the chunk. Draw the bobber on each client at the server's landing point instead.</p>
+</div>
+<h3 id="casting-as-a-pure-function">Casting as a pure function<a class="anchor" href="#casting-as-a-pure-function" title="Permanent link">#</a></h3>
+<p>The cast never networks a flying object:</p>
+<ol>
+<li>The client sends Cast (rod entity, tip position, tip velocity).</li>
+<li>The server checks the holder, clamps the speed and flies a closed-form arc in 20 ms steps (gravity plus a little linear air drag), with <code>Physics.RaycastAll</code> between steps against solid layers (triggers ignored) and against Water (triggers hit). It keeps the first hit.</li>
+<li>Every client in range gets Cast (origin, velocity, start time), flies the same arc with the same code, then Landed snaps the bobber to the server's point.</li>
+</ol>
+<p>The arc as a closed form with no Unity types, so the same code runs on both sides and in an offline check (gravity 9.81, drag 0.25, step 0.02 s, at most 6 s):</p>
+<div class="codehilite"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">V3</span><span class="w"> </span><span class="nf">At</span><span class="p">(</span><span class="n">V3</span><span class="w"> </span><span class="n">origin</span><span class="p">,</span><span class="w"> </span><span class="n">V3</span><span class="w"> </span><span class="n">velocity</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">t</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mf">1f</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)</span><span class="n">Math</span><span class="p">.</span><span class="n">Exp</span><span class="p">(</span><span class="o">-</span><span class="n">Drag</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Drag</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Gravity</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Drag</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">V3</span><span class="p">(</span><span class="n">origin</span><span class="p">.</span><span class="n">X</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">velocity</span><span class="p">.</span><span class="n">X</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">origin</span><span class="p">.</span><span class="n">Y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">velocity</span><span class="p">.</span><span class="n">Y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">g</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">origin</span><span class="p">.</span><span class="n">Z</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">velocity</span><span class="p">.</span><span class="n">Z</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">e</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The line is a per-client <code>LineRenderer</code> (shader <code>Unlit/Color</code>) from the rod tip to the bobber. The held rod syncs natively, so its tip is in the right place on every client.</p>
+<div class="admonition deadend">
+<p class="admonition-title">The game's rope for a fishing line</p>
+<p>The game's <code>Rope_Length</code> is a physics rope of linked bodies. It is the wrong tool for a 30 m line. A <code>LineRenderer</code> from tip to bobber does the job.</p>
+</div>
+<p>Audience rule: every event after the cast start goes to the cast's audience list, the players within 150 m when it was cast, and they stay on it wherever they walk. If the end event is range-gated instead, a caster who walks out of range keeps a stranded line. A client drops a line after 15 minutes of silence.</p>
+<h3 id="input-and-the-rod">Input and the rod<a class="anchor" href="#input-and-the-rod" title="Permanent link">#</a></h3>
+<ul>
+<li>Trigger held through the swing and released is a cast, when the tip speed over 0.12 s reaches a threshold (3 works). A cast needs a fresh trigger press, and casts are at least 0.8 s apart. Origin slack is 3 m (not checked against a lagging rod copy).</li>
+<li>An upward flick during a bite hooks (a threshold of 2 works).</li>
+<li>Trigger held reels.</li>
+<li>Grab assist and toggle-hold are off on rods, as for any trigger item (<a href="weapons-and-projectiles.html#there-is-no-use-input-for-a-held-item">weapons and projectiles</a>).</li>
+<li>Haptics: <code>Controller.TriggerHaptic(float strength, float duration, float frequency = 80f)</code> on the rod's hand (there is also an <code>AnimationCurve</code> overload). The flatscreen client has none, harmlessly.</li>
+<li>Sounds: <code>WaterSplash</code> 255 and <code>WaterFell</code> 401. Whether they are audible was never confirmed.</li>
+</ul>
+<p>A 2 m rod cloned from a small prop such as the spoon needs its own colliders: a thin box along the blank plus a box on the reel, weight 1.5, origin on the handle. There is no shipped long tool to copy a tip from, so the tip position is your own data: a point in item space at the far end of the model.</p>
+<div class="admonition trap">
+<p class="admonition-title">A re-held rod points backwards</p>
+<p><strong>Cause.</strong> A Pole grab point is two-way: it lines the hand's forward axis up with the pole in either direction.</p>
+<p><strong>Rule.</strong> Use a Fixed grab point for anything with a front (a rod works with Fixed and rotation <code>[-50, 0, 0]</code>).</p>
+<p><strong>Check.</strong> Let go of the rod and grab it again from the other side.</p>
+</div>
+<h3 id="the-catch">The catch<a class="anchor" href="#the-catch" title="Permanent link">#</a></h3>
+<p>The fish flies out client-side: a clone of the item's model node along an arc from the bobber to a point 0.5 m in front of the caster at chest height. The server waits the flight (0.8 s), then spawns a native, saved item with <code>SpawnHelper.Spawn(NetworkPrefab, SpawnData.Default, null, position, rotation)</code>. There is no server path that puts an item into a client's hand. See <a href="../server/spawning.html">spawning and save strings</a>.</p>
+<p>A catch-table entry can be a custom item or a shipped prefab hash (<code>PrefabManager.GetPrefab(uint)</code>), weighted per water kind. Shipped foods make a stand-in table before any fish exists: Dais Meat 47394, Drumstick 43430 and Babu Leg 2562.</p>
+<h3 id="a-fish-that-cooks">A fish that cooks<a class="anchor" href="#a-fish-that-cooks" title="Permanent link">#</a></h3>
+<p>Cooking swaps the prefab (<code>Cookable.cookedVersion</code> and <code>burntVersion</code>, protected <code>NetworkPrefab</code> fields, server only), so each fish needs its own raw, cooked and burnt items whose <code>Cookable</code> points at the next custom stage. The half meat chain (<code>Dais Meat Half Ripe/Cooked/Burnt</code> 43294, 43502, 43674) looks like the obvious template, since its root has only <code>Pickup</code>, <code>EdibleObject</code>, <code>PickupDecay</code>, <code>NetworkRigidbody</code>. The full meat adds <code>ImpactDetector</code>, <code>ImpactHitTrigger</code> and <code>Spawner</code>, so a knife would cut a fish into Dais halves.</p>
+<p>What works: the full Dais Meat ripe, cooked and burnt templates with the cut link switched off (see <a href="#relinking-a-cloned-food">relinking a cloned food</a>). Raw keeps the model's colours; cooked and burnt are tints of it (a warm brown, then near black). One model per fish serves all stages (head +Z, up +Y, centred), with one box collider per fish and tight grip on the colliders.</p>
+<h3 id="proof-and-edge-cases">Proof and edge cases<a class="anchor" href="#proof-and-edge-cases" title="Permanent link">#</a></h3>
+<p>The whole loop, from cast to a spawned catch, is verified on a local test server. Feel, scale up close and the haptics need a check in VR.</p>
+<p>Edge cases a fishing loop must handle: no bite when no catch table row is loaded, a cast from inside water, a hooked line that times out, refusal logs throttled, and a missing sound cached rather than looked up on every cast.</p>
+<div class="admonition trap">
+<p class="admonition-title">The cast hits the caster</p>
+<p><strong>Cause.</strong> The server ray hit the caster's own head collider.</p>
+<p><strong>Rule.</strong> Skip every collider under a <code>PlayerController</code> belonging to the caster.</p>
+<p><strong>Check.</strong> Cast straight ahead at head height and log the first hit.</p>
+</div>
+<p>Two smaller lessons: log players by <code>UserInfo.Username</code>, not the object name (<code>4555 - Remote Player X</code>); and settle credits and licences of third-party models before a pack is shared, since downloaded model bundles often arrive without a licence file.</p>
+<h2 id="new-foods-from-shipped-templates">New foods from shipped templates<a class="anchor" href="#new-foods-from-shipped-templates" title="Permanent link">#</a></h2>
+<p>Far more food can be added with no new code per item: each new food is a copy of a shipped food prefab, one copy per stage, with its look replaced and its links rewired.</p>
+<h3 id="how-the-games-food-works">How the game's food works<a class="anchor" href="#how-the-games-food-works" title="Permanent link">#</a></h3>
+<p>From the decompile, checked against the 133 shipped food prefabs on a running server:</p>
+<ul>
+<li><strong>Pieces and stages.</strong> Every shipped food is a separate prefab per piece (Full, Half, Piece, Core, Bone) and per stage (Unripe, Ripe, Cooked, Burnt). The stage is an Item component, <code>CookingStage.stage</code>.</li>
+<li><strong>Eating.</strong> One item is eaten in one go. <code>EdibleObject.StartEating</code> (held at the mouth) waits <code>biteEffects.BiteDuration</code> per bite until <code>currentBites == biteEffects.NumberOfBites</code>. Then on the server: <code>consumer.HandleConsumptionEffects(consumptionEffects)</code>, <code>finishedEating.Invoke(this)</code>, the edible journal page, and <code>Entity.SceneDestroy()</code> unless docked. Letting go resets the bites after 0.5 s (<code>ResetBites</code>).</li>
+<li><strong>Leftovers.</strong> Eating never makes a half. What is left comes from <code>finishedEating</code>, an <code>AltaEvent</code> with persistent calls. Apple Full runs <code>Spawner 'Apple Core Spawner'.Spawn</code>, <code>Pickup.ReplaceWith</code>, <code>NetworkEntity.SceneDestroy</code>, so the core lands in your hand. Spriggull and Babu legs do the same with a <code>Bone Spawner</code>. Apple Half, Tomato, Potato and Dais Meat leave nothing.</li>
+<li><strong>Bites.</strong> Apple Full 5 at 0.5 s, Apple Half 2, Tomato 4, Dais Meat Full 10 at 1 s, Babu Leg 30 at 1 s, Chocolate Easter Egg 2, bones 50 to 100.</li>
+<li><strong>Cutting.</strong> Halves come from cutting: <code>ImpactHitTrigger.trigger</code> on the root runs <code>Spawner (root).Spawn</code> then <code>NetworkEntity.SceneDestroy</code>, and the root <code>Spawner.prefab</code> is the half (Apple 4 halves, Tomato 2, Dais Meat 5, a Pumpkin half 4 pieces).</li>
+<li><strong>Cooking.</strong> <code>Alta.Cooking.Cookable</code> sits on the child <code>Cooking</code> (with <code>CookingPoint</code>, <code>HeatPointCollection</code> and a trigger <code>SphereCollider</code>). Heat advances <code>cookedProgress</code> and <code>burntProgress</code> against <code>cookingTemperatures</code> (Apple: weak 80 for 60 s, optimal 180 for 30 s, burning 200 for 10 s, instant burn 220). When done it swaps the prefab: the private <code>SpawnCookedVersion()</code> or <code>SwapToBurntVersion()</code> calls <code>ReplaceWith(prefabHash, effect, spawnPoint)</code> with the protected fields <code>cookedVersion</code> and <code>burntVersion</code>. Ripe goes to Cooked goes to Burnt; Burnt has both null.</li>
+<li><strong>Rot.</strong> <code>PickupDecay : BasicDecay</code> with a <code>PickupDecaySettings</code> asset (Fast Pickup Decay, Slow Pickup Decay, Common Food, Food Waste) and a saved timer (<code>ISavable&lt;BasicDecayData&gt;</code>; an entry in state Past on load means gone). <code>CheckDecay</code> ends in <code>Entity.SceneDestroy()</code>: food rots away, it does not turn into anything. Not while held, docked or crafted. A copied food rots exactly like its template.</li>
+<li><strong>Docks.</strong> Docks accept by <code>PickupDockSettings</code>: <code>includedTags</code> and not <code>excludedTags</code>, or the Item in <code>includedItems</code>. A copy keeps its template Item's tags (Tomato: All, Small, Cookable, Projectile; Dais Meat: Cookable, All, Small; Easter egg: All, Small, Stackable, Projectile), <code>storeScale</code> (Tomato 0.7, Dais Meat 0.2), <code>dockedStackSize</code> (30 and 10), size -1, and weight (Tomato 0.1, Dais Meat 1).</li>
+</ul>
+<h3 id="effects-and-values">Effects and values<a class="anchor" href="#effects-and-values" title="Permanent link">#</a></h3>
+<p><code>EdibleObject.consumptionEffects</code> is an <code>EffectDefinitionApplication[]</code> (<code>effectToModify</code>, <code>strengthMultiplier</code>, <code>durationInSeconds</code>; constructor <code>(EffectDefinition, float, int durationInSeconds = 0)</code>). <code>biteEffects</code> is an <code>EatenStage</code> (<code>numberOfBites</code>, <code>biteDuration</code>, <code>biteEffect</code>). Effects are <code>HashedGeneralValue&lt;EffectDefinition&gt;</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Hash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feed</td>
+<td>3280</td>
+</tr>
+<tr>
+<td>Nourish</td>
+<td>20046</td>
+</tr>
+<tr>
+<td>Heal (<code>StatChangeEffect</code>)</td>
+<td>48456</td>
+</tr>
+<tr>
+<td>Speed Indirect Effect</td>
+<td>6764</td>
+</tr>
+<tr>
+<td>Damage Indirect effect</td>
+<td>654</td>
+</tr>
+<tr>
+<td>Damage Protection Indirect</td>
+<td>64858</td>
+</tr>
+<tr>
+<td>Luminosiy indirect effect (the game's spelling)</td>
+<td>65294</td>
+</tr>
+<tr>
+<td>Poison over Time</td>
+<td>29250</td>
+</tr>
+</tbody>
+</table></div>
+<p>Shipped values: Apple Full Ripe is Heal 0.1 over 10 s, Nourish 0.2, Feed 1; Apple Full Cooked Heal 0.3, Nourish 0.15. Dais Meat Full Ripe is Nourish 0.1, Feed 3, Speed 0.1; Cooked Nourish 0.5, Feed 3, Speed 0.3; Burnt Nourish 0.05, Feed 3. Babu Leg is Feed 5.</p>
+<p>Set bites and effects on a copy after its Item has been copied, or the copy overwrites them.</p>
+<h3 id="template-chains">Template chains<a class="anchor" href="#template-chains" title="Permanent link">#</a></h3>
+<p>Each pair is prefab / Item:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Food</th>
+<th>Ripe</th>
+<th>Cooked</th>
+<th>Burnt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tomato Full</td>
+<td>37454 / 37348</td>
+<td>38098 / 37992</td>
+<td>38742 / 38636</td>
+</tr>
+<tr>
+<td>Tomato Half</td>
+<td>56890 / 56832</td>
+<td>57294 / 57236</td>
+<td>57698 / 57640</td>
+</tr>
+<tr>
+<td>Potato Full</td>
+<td>54692 / 39384</td>
+<td>57840 / 39728</td>
+<td>1574 / 40072</td>
+</tr>
+<tr>
+<td>Potato Half</td>
+<td>48134 / 48048</td>
+<td>50612 / 50526</td>
+<td>59748 / 59662</td>
+</tr>
+<tr>
+<td>Dais Meat Full</td>
+<td>47394 / 47270</td>
+<td>43452 / 47262</td>
+<td>41870 / 47254</td>
+</tr>
+<tr>
+<td>SpriggullDrumstick Full</td>
+<td>43430 / 49918</td>
+<td>33190 / 5268</td>
+<td>20570 / 5284</td>
+</tr>
+</tbody>
+</table></div>
+<p>The drumstick is 5 bites at 0.75 s, cuts into 2 halves and leaves a bone; the Bone (24406 / 32140) is 50 bites at 0.25 s and gives 3 Small Bone Spike. Chocolate Easter Egg (30164 / 64118) has no <code>Cookable</code>, takes 2 bites at 0.5 s and is not a stew ingredient. Potato halves keep their grip colliders under <code>Tight Grip Collision</code>; the rest use <code>Collision</code> plus <code>Tight Grip</code>. When the whole look is replaced, the visual node is the root, physics is <code>Collision</code> and grip is <code>Tight Grip</code>.</p>
+<h3 id="stews">Stews<a class="anchor" href="#stews" title="Permanent link">#</a></h3>
+<p>What a pot takes is the Item component <code>CookableItem</code> (<code>category</code>, <code>effects</code>, <code>chunkVisual</code>). A copy that clones every Item component keeps it, and <code>Item.GetComponent</code> calls <code>IItemComponent.Initialize(item)</code> on first use, so a copied food enters a pot as its template's category with the template's stew effects: a carrot copied from a Tomato is a Tomato to the pot. <a class="mod-link" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CookingLib</a> recipes name slots by item name or category (<code>SlotSpec.Items</code> or <code>Category</code>, resolved once the world is up). Sweets on the Easter egg template stay out of stews.</p>
+<div class="admonition trap">
+<p class="admonition-title">A cooked custom food turns into the shipped food</p>
+<p><strong>Cause.</strong> <code>Cookable.cookedVersion</code> and <code>burntVersion</code>, the cut <code>Spawner.prefab</code> and the remnant <code>Spawner.prefab</code> on a copied prefab still point at the shipped prefabs.</p>
+<p><strong>Rule.</strong> Every custom food needs its own cooked and burnt items, and every link must be relinked per copy. Switch off any link that has no custom target; never fall back to the shipped item.</p>
+<p><strong>Check.</strong> Cook, burn and cut every item on the server and compare the resulting prefab with the expected custom item.</p>
+</div>
+<h3 id="relinking-a-cloned-food">Relinking a cloned food<a class="anchor" href="#relinking-a-cloned-food" title="Permanent link">#</a></h3>
+<p>Relink after every custom item is built, on both sides, so every target exists:</p>
+<ul>
+<li>Set every <code>Cookable</code> that already has a version to the next custom stage.</li>
+<li>Find the cut <code>Spawner</code> through <code>ImpactHitTrigger.trigger</code>'s persistent targets, never by name, and the remnant <code>Spawner</code> through <code>EdibleObject.finishedEating</code>'s persistent targets.</li>
+<li>Each persistent target must be inside the copy. <code>Instantiate</code> remaps targets inside the copied hierarchy; a target outside it still points at the shipped prefab, so switch that link off.</li>
+<li>A link to a custom item that failed to register is switched off too.</li>
+<li>Every link the template has must be given a target or switched off, and a template with no food links takes none.</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">Food vanishes with an exception after it is eaten</p>
+<p><strong>Cause.</strong> <code>finishedEating</code> calls <code>Spawner.Spawn</code> then <code>Pickup.ReplaceWith</code>, and a spawner with no prefab throws inside the event.</p>
+<p><strong>Rule.</strong> Never empty a remnant spawner. Keep the template's remnant or give it a custom item.</p>
+<p><strong>Check.</strong> Eat every food that has a remnant on the server and watch for exceptions.</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">A second <code>Cookable</code> replaces the food with nothing</p>
+<p><strong>Cause.</strong> Some templates (potato halves) carry two <code>Cookable</code>s, one without a version. A version-less <code>Cookable</code> replaces the item with nothing when it finishes.</p>
+<p><strong>Rule.</strong> Set only the <code>Cookable</code>s that already have a version; leave version-less spares as shipped.</p>
+<p><strong>Check.</strong> Cook potato-half-based items to completion.</p>
+</div>
+<p>A Tomato-based food smashes when thrown hard (<code>PickupBreakOnImpact</code>); a Potato-based one does not.</p>
+<h3 id="food-entry-points-on-the-server">Food entry points on the server<a class="anchor" href="#food-entry-points-on-the-server" title="Permanent link">#</a></h3>
+<p>Verified on a local test server for copies of every template above: registration on server and client with identical links, cook, burn and cut each landing on the right custom item, and docks behaving exactly as the shipped stage in all nine bag docks, the wooden bag, both belt pouches and both tool slots. Holding food to the mouth by hand is a check in VR (flatscreen reach is about 0.55 m).</p>
+<p>The game's own server-side entry point for each food action, useful for checking a food without VR:</p>
+<ul>
+<li>eat: <code>EdibleObject.StartEat</code> with the player's own <code>ConsumptionManager</code> and mouth;</li>
+<li>cook and burn: the private <code>SpawnCookedVersion</code> and <code>SwapToBurntVersion</code>;</li>
+<li>cut: the <code>ImpactHitTrigger</code> event;</li>
+<li>docks: <code>PickupDock.CheckAllowed</code> and <code>Pickup.DockInto</code>.</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">A custom number block holds a shipped prefab</p>
+<p><strong>Cause.</strong> Shipped hashes are scattered through the high range: 61364, a blacksmithing tutorial prefab, sits among numbers that look free. Anything that spawns by number in that block spawns the shipped prefab.</p>
+<p><strong>Rule.</strong> Number blocks for custom items must skip shipped hashes, and code that spawns by number should only touch your own registered prefabs.</p>
+<p><strong>Check.</strong> Before claiming a block, check every number in it against the shipped prefab and Item lists.</p>
+</div>
+<h2 id="hunger-and-the-stat-table">Hunger and the stat table<a class="anchor" href="#hunger-and-the-stat-table" title="Permanent link">#</a></h2>
+<p>The live stat table: health 0 to 2, hunger 0 to 2, fullness 0 to 6, all integers. A full player has health 2. The game's starve damage is -0.05 per stat update down to 0.2 (<code>HungerStat.ProcessStarveDamage</code>), and only while hunger is in its lowest band and fullness is below 1. The stat model is on <a href="../server/stats-health-buffs.html">stats, health and buffs</a>.</p>
+<div class="admonition trap">
+<p class="admonition-title">A health floor never triggers</p>
+<p><strong>Cause.</strong> Stats are integers and a full player sits at health 2, so a rule like "skip if base is at most 2" is always true or never useful. A floor of 2 is a no-op.</p>
+<p><strong>Rule.</strong> Build floors and thresholds from the live stat table, not from assumed float ranges.</p>
+<p><strong>Check.</strong> Read the stat table on a live server before writing the rule.</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">A character set to minimum hunger starves</p>
+<p><strong>Cause.</strong> Setting hunger to its minimum, for example so food will be accepted, puts the character in the starve band and the starve damage runs.</p>
+<p><strong>Rule.</strong> Only ever raise hunger on a character you want to keep (<code>player set-stat &lt;player&gt; Hunger 2 Min</code>), never set it to its minimum.</p>
+<p><strong>Check.</strong> Watch the character's health across a long session.</p>
+</div>
+<h2 id="a-thirst-stat">A thirst stat<a class="anchor" href="#a-thirst-stat" title="Permanent link">#</a></h2>
+<p>Thirst is not a game stat, so a mod adds its own. Built, not run. One DLL can hold both halves; <code>/start_server</code> on the command line tells the server half to run.</p>
+<ul>
+<li><strong>Server</strong>: a Harmony prefix on <code>PlayerDrinkingMouth.LiquidAmountChanged</code>. Who drank: <code>mouth.consumer.Player.NetworkPlayer</code>. Units: new amount minus old. Kind: by <code>LiquidVisual</code> asset name (<code>Water</code>, contains <code>Stew</code>, otherwise potion). Gulps: units divided by the mouth's <code>ContainerSize</code>.</li>
+<li><strong>Not a game stat</strong>: a 0 to 100 table keyed by <code>connection.UserInfo.Identifier</code>, saved to a file under <code>UserData</code>. Dehydration damage copies <code>HungerStat.ProcessStarveDamage</code>.</li>
+<li><strong>Wire</strong>: a custom message carries the level to the client. The client says hello after spawn and retries a few times; until a client has said hello the server can leave that player's thirst alone, so vanilla players are never hurt by a bar they cannot see.</li>
+<li><strong>Client</strong>: a wrist bar driven by the server's state. See <a href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a>.</li>
+</ul>
+<p>Message number 40 is used by <a class="mod-link local" href="../mods/hydrate-or-diedrate-quest.html" title="Hydrate or Diedrate Quest by TheRavenSeb">Hydrate or Diedrate Quest</a>. Each connection keeps one handler per message type (a dictionary), and <code>SetHandler</code> overwrites the entry, so of two mods on one number, whichever registers last gets every frame. That is from the code. Claim a free number before you ship; see the <a href="../reference/message-numbers.html">message number registry</a>.</p>
+<div class="admonition trap">
+<p class="admonition-title">A drink hook sees an empty mouth</p>
+<p><strong>Cause.</strong> The <code>LiquidAmountChanged</code> subscription is server-only and empties the whole mouth before effects apply, so a postfix finds <code>ContainedLiquid</code> already gone.</p>
+<p><strong>Rule.</strong> Use a Harmony prefix, and declare the patch parameter as the interface <code>ILiquidContainer</code> (<code>StaticLiquidContainer</code> also implements it).</p>
+<p><strong>Check.</strong> Log the contained liquid in the prefix during a drink.</p>
+</div>
+<h3 id="the-drink-path">The drink path<a class="anchor" href="#the-drink-path" title="Permanent link">#</a></h3>
+<p>Read from the decompile, not checked live. Every container (bowl, bottle, gourd, potion) drinks the same way:</p>
+<ol>
+<li><code>PourableContainer.LateUpdate</code> sets a pour strength from the tilt (0 if <code>!CanRemoveFrom</code> or submerged).</li>
+<li>Particles hit a <code>ContainerLiquidReceiver</code>.</li>
+<li>The most-hit container becomes the <code>LiquidTransition</code> target. With none, the target is <code>GlobalLiquidContainer</code> and the liquid is gone.</li>
+<li>Each finished transition moves 1 unit.</li>
+<li>The target's <code>AddFilter</code> chain runs. For a mouth that is <code>CanConsumeLiquid</code>; a lid refuses while on.</li>
+<li><code>PlayerDrinkingMouth.LiquidAmountChanged</code> fires.</li>
+</ol>
+<p>A liquid's whole effect list applies once per mouth-fill event, not scaled by units. A pour stream moves 1 unit per transition; a dunk fills the mouth's free space in one event (<code>LiquidContainerTrigger.FillOtherContainer</code>). Not drinking: a skin splash (<code>ImpactDetector.HandleParticleAsLiquidCollision</code> applies <code>LiquidData.Apply</code> per particle if <code>IsConsumableThroughSkin</code>) and food <code>EdibleObject</code>. The teleport potion is a <code>ChanceBasedEffectDefinition</code> (it fires when a random number is below strength times <code>chanceMultiplier</code>).</p>
+<p>The mouth's <code>AddFilter</code> refuses a liquid only when its <code>StatChangeEffect</code>s on the monitored stat would overflow. That is why a full player is refused stews and the drink event never fires. Water has no Feed, so it passes unless the prefab sets <code>canConsumeWastefully</code>. To refuse water at full thirst, subscribe to the mouth container's <code>AddFilter</code>, the game's own pattern, with no Harmony needed.</p>
+<h2 id="making-every-item-edible">Making every item edible<a class="anchor" href="#making-every-item-edible" title="Permanent link">#</a></h2>
+<p>The question: can every holdable item be made edible? The research verdict is yes, and it uses the game's own eating code end to end. Food in this game is an item whose prefab carries an <code>EdibleObject</code>, and the player's mouth <code>Eater</code> (on <code>Head/Eating Mouth</code>) eats anything entering its trigger that has one.</p>
+<h3 id="the-eat-path">The eat path<a class="anchor" href="#the-eat-path" title="Permanent link">#</a></h3>
+<p><code>Eater.OnTriggerEnter</code> takes <code>other.attachedRigidbody</code>, its <code>NetworkEntity</code>, then <code>PrefabRoot.GetComponent&lt;EdibleObject&gt;()</code>. <code>ConsumptionManager.CanConsumeEdible</code> refuses in spirit form and when the food's <code>StatChangeEffect</code>s on the monitored stat would overflow (the "you're full" rule). <code>EdibleObject.StartEat</code> runs <code>numberOfBites</code> waits of <code>biteDuration</code>. At the end, server only: <code>HandleConsumptionEffects(consumptionEffects)</code> (the same as drinks), <code>GlobalPagesManager.AddPage(5, item.Hash)</code> (the eaten page record), and <code>Entity.SceneDestroy()</code> if not docked. <code>Eater.FinishEating</code> reports an <code>EatingAmountArgument</code> to <code>GameTaskManager</code>.</p>
+<h3 id="why-injection-is-safe">Why injection is safe<a class="anchor" href="#why-injection-is-safe" title="Permanent link">#</a></h3>
+<p><code>EdibleObject</code> is a <code>NetworkEntityBehaviour</code> with no RPCs and is not <code>INetworkSerialized</code>, so adding it changes nothing in the entity serializer: each side runs it alone. That means a server alone works (vanilla clients eat a log with no crunch and the item vanishes after a couple of seconds), and the same DLL on a client adds crunch, crumbs and haptics. Every authoritative line in the eat path is gated on <code>IsServer</code>, so the client copy is cosmetic. No new hashes, no prefabs, nothing in a save, nothing on the wire; uninstall and it is gone.</p>
+<h3 id="injecting-edibleobject">Injecting <code>EdibleObject</code><a class="anchor" href="#injecting-edibleobject" title="Permanent link">#</a></h3>
+<p>Built, not run. Postfix <code>PrefabManager.PrepareSpawnSetups</code> and add an <code>EdibleObject</code> to every prefab with a root <code>Pickup</code> whose <code>Item</code> is not null. Set the fields by reflection: <code>entity</code> and <code>pickup</code> are baked <code>[GetComponent]</code> fields that stay null after <code>AddComponent</code>, <code>biteEffects</code> can be copied off an apple, and <code>consumptionEffects</code> comes from your own table. The game itself mutates prefabs at runtime at that point (the headless server strips every mesh and material in <code>PrefabManager.PrepareSpawnSetups</code>), so this is very likely fine, but runtime <code>AddComponent</code> on a prefab is unproven until it runs. Prefab mutation as a technique is covered on <a href="registry-injection.html">registry injection</a>.</p>
+<p>Each guard exists because the injection would have a real bug without it:</p>
+<ul>
+<li>Skip prefabs whose <code>Pickup.Item</code> is null. <code>StartEating</code> reads <code>item.Hash</code> before <code>SceneDestroy</code>, so a null item throws after the effects apply: infinite food.</li>
+<li>Refuse items with docked contents (prefix <code>CanConsumeEdible</code>). <code>SceneDestroy</code> takes docked children, so eating a backpack would eat its contents.</li>
+<li>Refuse docked items. Vanilla applies effects first and destroys only when not docked.</li>
+<li>Prefix <code>EdiblePageProvider.GetRandom</code> so it never picks an injected food. A loot page could roll "Wood", and vanilla clients' <code>GeneratePage</code> returns null for it.</li>
+<li>Prefix <code>GlobalPagesManager.AddPage(5, ours)</code>, so no junk lands in the world save (this also counts "eaten").</li>
+<li>Block keys, Talem pouches and orbs.</li>
+<li>If any guard patch fails to apply, inject nothing.</li>
+</ul>
+<p>Effects per item: match rows by name keyword, first hit wins, at most 3 effects per item (more throws when a food's page unlocks), and resolve effects by hash, never by name. Start the server in an announce-only mode, following the rule that destructive features ship with a dry run first (<a href="../server/persistence-and-safety.html">persistence, dry runs and undo</a>).</p>
+<p>If injection fails, the fallback is a server postfix on <code>Eater.OnTriggerEnter</code> and <code>OnTriggerExit</code> with its own bite timer, then <code>HandleConsumptionEffects</code> (internal, by reflection) and <code>SceneDestroy</code>. Decide up front what biting one part of an assembled weapon does: eat the whole weapon, only the part, or refuse.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="vehicles-and-physics.html"><span>Previous</span>Vehicles and networked physics</a><a class="next" href="wave-modes.html"><span>Next</span>Building a wave survival mode</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/systems/fishing-food-survival.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#a-fishing-loop">A fishing loop</a><ul><li><a href="#the-server-can-see-water">The server can see water</a></li><li><a href="#there-is-no-buoyancy">There is no buoyancy</a></li><li><a href="#casting-as-a-pure-function">Casting as a pure function</a></li><li><a href="#input-and-the-rod">Input and the rod</a></li><li><a href="#the-catch">The catch</a></li><li><a href="#a-fish-that-cooks">A fish that cooks</a></li><li><a href="#proof-and-edge-cases">Proof and edge cases</a></li></ul></li><li><a href="#new-foods-from-shipped-templates">New foods from shipped templates</a><ul><li><a href="#how-the-games-food-works">How the game&#x27;s food works</a></li><li><a href="#effects-and-values">Effects and values</a></li><li><a href="#template-chains">Template chains</a></li><li><a href="#stews">Stews</a></li><li><a href="#relinking-a-cloned-food">Relinking a cloned food</a></li><li><a href="#food-entry-points-on-the-server">Food entry points on the server</a></li></ul></li><li><a href="#hunger-and-the-stat-table">Hunger and the stat table</a></li><li><a href="#a-thirst-stat">A thirst stat</a><ul><li><a href="#the-drink-path">The drink path</a></li></ul></li><li><a href="#making-every-item-edible">Making every item edible</a><ul><li><a href="#the-eat-path">The eat path</a></li><li><a href="#why-injection-is-safe">Why injection is safe</a></li><li><a href="#injecting-edibleobject">Injecting EdibleObject</a></li></ul></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

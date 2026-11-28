@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prefab and component data · Reference · ATT Modding Handbook</title>
+<meta name="description" content="Where prefab names, hashes and component ids come from and how to query them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Reference</a></summary><ul><li><a class="" href="runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="ports.html">Network ports</a></li><li><a class="" href="message-numbers.html">Message number registry</a></li><li><a class="" href="hash-ranges.html">Hash registry</a></li><li><a class="" href="prefab-data.html" aria-current="page">Prefab and component data</a></li><li><a class="" href="site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Reference</a></div>
+    <article class="doc">
+      <h1>Prefab and component data</h1>
+      <p class="lead">Where prefab names, hashes and component ids come from and how to query them.</p>
+      <p>Every mod that spawns, finds, filters or writes save strings needs prefab hashes, and anything that edits save strings needs component hashes too. This page says where those numbers come from: the game's own registry at run time, the public catalogues other authors maintain, and the tables that can be derived from them. It gives their counts, how to read the catalogues and query the live registry, a table of hashes checked against a live dump, and the vanilla liquid hashes. For how prefabs and entities behave in code see <a href="../server/entities-and-prefabs.html">entities, prefabs and hashes</a>; for the save-string format see <a href="../systems/save-strings.html">save strings</a>; for numbers mods have claimed see the <a href="hash-ranges.html">hash registry</a>.</p>
+<h2 id="sources-of-truth">Sources of truth<a class="anchor" href="#sources-of-truth" title="Permanent link">#</a></h2>
+<p>There are three, in order of authority.</p>
+<ol>
+<li><strong>The running game.</strong> <code>Alta.Networking.PrefabManager</code> holds every prefab the build ships. A live dump of <code>PrefabManager.AllPrefabs</code> taken on the PC build listed 1,346 prefabs with <code>name</code>, <code>hash</code> and <code>CanBeSpawnedThroughCommand</code>. That flag is the only real answer to "can the <code>spawn</code> command make this": 1,118 of the 1,346 carry it, far more than the 820 the cloud-era capture marks spawnable.</li>
+<li><strong>Public catalogues by other authors.</strong> <a class="mod-link" href="https://github.com/mdingena/att-string-transcoder" title="att-string-transcoder by mdingena" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>att-string-transcoder</a> (mdingena, MIT) ships <code>src/types/ATTPrefabs.ts</code> (every top-level prefab with its name, hash and embedded entities and savable components) and <code>src/types/ComponentHash.ts</code> (component name to hash). <a class="mod-link" href="https://github.com/edencomputing/attprefabulator" title="attprefabulator by Twidge" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>attprefabulator</a> (Twidge, MIT) ships <code>data/spawnables.db</code>, an NeDB file captured from the cloud-era <code>spawn list</code>. <a class="mod-link local" href="../mods/att-liquids.html" title="att-liquids by mdingena">att-liquids</a> (mdingena, MIT) ships the liquid effect, preset and visual tables.</li>
+<li><strong>Community spreadsheets.</strong> A community item list carries item images keyed by prefab, and a community visual slot reference workbook carries annotated slot maps per prefab. Their licence is unknown, so link to them rather than republish them.</li>
+</ol>
+<p>The transcoder catalogue has 1,334 top-level prefabs against the live dump's 1,346. We have not reconciled the difference row by row; when they disagree, trust the live registry of the build you run.</p>
+<h2 id="deriving-tables-from-the-catalogues">Deriving tables from the catalogues<a class="anchor" href="#deriving-tables-from-the-catalogues" title="Permanent link">#</a></h2>
+<p>The MIT sources convert cleanly to plain JSON tables, so that a tool does not depend on TypeScript at run time. The result is derived data, publishable with attribution to the source projects. What a conversion yields:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Entries</th>
+<th>Built from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prefabs</td>
+<td>1,334 prefabs with name and hash, 820 flagged spawnable</td>
+<td><code>ATTPrefabs.ts</code> plus <code>spawnables.db</code></td>
+</tr>
+<tr>
+<td>Component hashes</td>
+<td>170 savable components, name to hash</td>
+<td><code>ComponentHash.ts</code></td>
+</tr>
+<tr>
+<td>Component carriers</td>
+<td>133 components, each with the prefabs that carry it</td>
+<td><code>ATTPrefabs.ts</code>, walked prefab, embedded entity, savables</td>
+</tr>
+<tr>
+<td>Liquids</td>
+<td>12 effects, 9 presets, 58 visual chunks, 47 visual appearances</td>
+<td><a class="mod-link local" href="../mods/att-liquids.html" title="att-liquids by mdingena">att-liquids</a> <code>src/types/*.ts</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Sample component hashes: <code>PickupDock</code> 2592242915, <code>Pickup</code> 1454441398, <code>DurabilityModule</code> 1871432223.</p>
+<h3 id="reading-the-catalogue-and-checks-worth-keeping">Reading the catalogue, and checks worth keeping<a class="anchor" href="#reading-the-catalogue-and-checks-worth-keeping" title="Permanent link">#</a></h3>
+<p>Read <code>ATTPrefabs.ts</code> with indentation as grammar: 2 spaces is a top-level prefab, 6 an embedded entity, 10 a savable component. That is what makes "which prefabs carry component X" answerable; a flat text search for a component name silently matches the wrong prefab. Build the carrier table once and read the answer from it.</p>
+<p>Make the conversion fail on any surprise. Assert known values (<code>Arrow</code> 56460, <code>Bow</code> 56546, <code>Iron_Ore</code> 61652, <code>Arrow_Shaft_Wooden</code> 29772) and the catalogues' known quirks exactly, so drift is loud:</p>
+<ul>
+<li>two hashes appear under two names each in the transcoder catalogue: 31046 and 56012;</li>
+<li><code>spawnables.db</code> carries two dev test cubes that are not real prefabs, 29058 and 39622, which are excluded;</li>
+<li>15 components carry prefabs in the dump but are absent from <code>ComponentHash.ts</code>: <code>AddUnlockToPlayer</code>, <code>AdditionalOwnedDock</code>, <code>AreaOfInfluenceSender</code>, <code>ClimbingTowerProgressionVisualizer</code>, <code>ClimbingTowerTeleporterNode</code>, <code>FireDissolve</code>, <code>GenericAssemblyStation</code>, <code>GrowerGroup</code>, <code>GymnasiumOnDemandPrefabSpawner</code>, <code>ManualCondition</code>, <code>OneTimeUpgradeInteraction</code>, <code>OrbBasinVfxController</code>, <code>PickupDockPedestalSpawn</code>, <code>RepairableObjectComparisonCondition</code>, <code>WoodcutTree</code>.</li>
+</ul>
+<p>A curated item list can be checked against the same tables. The item codes of <a class="mod-link" href="https://github.com/Nyx12012/att-admin-bot" title="ATT Admin Bot by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>ATT Admin Bot</a> are prefab hashes: its list holds 1145 codes in 2.3.5, among them <code>Player Grave 28202</code> (an embedded prefab, not top-level).</p>
+<div class="admonition deadend">
+<p class="admonition-title">Harvesting liquid effect hashes live</p>
+<p>Capturing liquid effect hashes from a running game is wasted work: <a class="mod-link local again" href="../mods/att-liquids.html" title="att-liquids by mdingena">att-liquids</a> already publishes them. Vendor that instead.</p>
+</div>
+<h2 id="names-hashes-and-what-is-safe-to-key-on">Names, hashes and what is safe to key on<a class="anchor" href="#names-hashes-and-what-is-safe-to-key-on" title="Permanent link">#</a></h2>
+<ul>
+<li><code>name</code> in the tables is the transcoder's underscored spelling (<code>Iron_Ore</code>). Search code should lowercase and strip <code>_</code> and spaces rather than assume word order: <code>Wooden Arrow Shaft</code> is <code>Arrow_Shaft_Wooden</code>.</li>
+<li>There are four item-name vocabularies per hash: two catalogue spellings, the live game name, and the state-aware <code>parsePrefab</code> of <a class="mod-link" href="https://github.com/mdingena/att-voodoo-server" title="att-voodoo-server by mdingena" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>att-voodoo-server</a>. Never key a table on a guessed name; key on the hash. See <a href="../server/item-names.html">item naming</a>.</li>
+<li>The spawnable flag from the cloud-era capture is for UI filtering only. The live authority is <code>CanBeSpawnedThroughCommand</code> on the server.</li>
+<li>A prefab hash is the number in the save string and in <code>spawn</code> verbs. It never changes and is safe to store.</li>
+<li>A component hash is .NET <code>string.GetHashCode</code> (dual-djb2) of the component type name. It was checked against the catalogue eight times, so you can derive it at run time without a table.</li>
+<li><code>PickupDock.dockedTypeHash</code> is a run-time Item registry hash, not the prefab hash, and is in no public catalogue: Flint prefab 39484 docks as type 42570. Learn it per item by capturing a real pouch, or from a run-time dump of the server's Item registry (250 stackable items). A pouch of N items is one child plus <code>quantity</code> on a <code>PickupDock</code> entity, not N children. Verified by rebuilding Flint times 30.</li>
+<li>Entity ids churn on restart; prefab hashes are forever; logic wiring ids (<code>Logic_Context</code>, <code>GlobalLogicManager</code> prefab 967932020) are save data and survive restarts.</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">npm att-string-transcoder 3.2.0-beta.1</p>
+<p><strong>Cause.</strong> The beta tag is older code than 3.1.2, despite the higher number.</p>
+<p><strong>Rule.</strong> Pin <code>att-string-transcoder</code> 3.1.2.</p>
+<p><strong>Check.</strong> <code>npm ls att-string-transcoder</code> shows 3.1.2.</p>
+</div>
+<h2 id="querying-the-live-registry">Querying the live registry<a class="anchor" href="#querying-the-live-registry" title="Permanent link">#</a></h2>
+<p>On the server, the registry API is:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Alta.Networking.PrefabManager (static)</span>
+<span class="n">IEnumerable</span><span class="o">&lt;</span><span class="n">NetworkPrefab</span><span class="o">&gt;</span><span class="w"> </span><span class="n">AllPrefabs</span>
+<span class="n">NetworkPrefab</span><span class="w"> </span><span class="nf">GetPrefab</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">)</span>
+<span class="n">NetworkPrefab</span><span class="w"> </span><span class="nf">GetPrefab</span><span class="p">(</span><span class="kt">uint</span><span class="w"> </span><span class="n">hash</span><span class="p">)</span>
+<span class="k">void</span><span class="w"> </span><span class="nf">PrepareSpawnSetups</span><span class="p">()</span>
+
+<span class="c1">// NetworkPrefab</span>
+<span class="kt">uint</span><span class="w"> </span><span class="n">Hash</span>
+<span class="kt">string</span><span class="w"> </span><span class="n">name</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">CanBeSpawnedThroughCommand</span>
+<span class="n">NetworkEntity</span><span class="w"> </span><span class="n">Entity</span>
+</code></pre></div>
+
+<p>Call <code>PrefabManager.PrepareSpawnSetups()</code> once before the first <code>AllPrefabs</code> walk, as the native <code>spawn list</code> does. Look up by hash, not by name: the native <code>spawn find</code> is a case-insensitive substring match on <code>prefab.name</code>, fine for a search box and wrong for a data table. From the console, <code>spawn list</code> and <code>spawn find &lt;text&gt;</code> answer the same questions without code. The prefab map builds about 4 s before the first chunk on a server, so code that adds to it must run from <code>PrepareSpawnSetups</code> or earlier; see <a href="../systems/registry-injection.html">registry injection</a>.</p>
+<p>To keep the answers, dump the registry once per game build, as text, and diff it against the last dump. The method is on <a href="../setup/runtime-probes.html">runtime probes</a>. A dump of that kind contains the game's own text, so keep it to yourself.</p>
+<h2 id="hashes-checked-against-a-live-dump">Hashes checked against a live dump<a class="anchor" href="#hashes-checked-against-a-live-dump" title="Permanent link">#</a></h2>
+<p>These come from the live <code>PrefabManager.AllPrefabs</code> dump, cross-checked against the community item code list. Names are the registry's own spelling.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prefab</th>
+<th>Hash</th>
+<th>Spawnable by command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Profession Upgrade Shrine</td>
+<td>32200</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Skill Orb</td>
+<td>17270</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Skill Orb Replacer</td>
+<td>23526</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Bought Skill Orb Replacer</td>
+<td>42842</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Torch</td>
+<td>56698</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Lockbox / Lockbox Docks</td>
+<td>6974 / 2226</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Storage Chest</td>
+<td>63826</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Structure Chest</td>
+<td>35280</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Crate</td>
+<td>36180</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Storage Crate Redwood Open / Closed</td>
+<td>32788 / 59594</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Post Box / Send Post / Mail Deposit Box</td>
+<td>9562 / 53190 / 64204</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Pouch / Pouch Training</td>
+<td>38942 / 57348</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Hoarder Bag / Wooden Bag / Ore Bag / Timber Bag / Bag</td>
+<td>54214 / 30060 / 64560 / 25122 / 35324</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Quiver</td>
+<td>64640</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Woodcut Wedge (chopped wood; a catalogue calls it "Wood")</td>
+<td>47118</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Iron Ore</td>
+<td>61652</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Carrot Full Ripe</td>
+<td>58838</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Arrow / Bow</td>
+<td>56460 / 56546</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Cauldron Medium / Cooking Stand</td>
+<td>45082 / 6742</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Spirit Mode Doorway</td>
+<td>19296</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p>More hashes under their registry names, prefab hashes unless marked Item:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prefab</th>
+<th>Hash</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repair_Box</td>
+<td>3458</td>
+<td>native craft-in, build-out station</td>
+</tr>
+<tr>
+<td>Book / Page / Paper</td>
+<td>44174 / 40320 / 37066</td>
+<td>Duplicate_Paper_Variant 11048</td>
+</tr>
+<tr>
+<td>Lectern / Lectern_Flat / Bookshelf</td>
+<td>59986 / 45828 / 64316</td>
+<td></td>
+</tr>
+<tr>
+<td>Smelter</td>
+<td>44646</td>
+<td><code>debugFuelDuration</code> lives here</td>
+</tr>
+<tr>
+<td>Forge</td>
+<td>11872</td>
+<td>a fresh <code>spawnat</code> arrives rotated -90 degrees on X</td>
+</tr>
+<tr>
+<td>ChiselDeck</td>
+<td>37398</td>
+<td>44380 is the hand chisel</td>
+</tr>
+<tr>
+<td>Decrafting Deck</td>
+<td>62244</td>
+<td>splits tool assemblies only</td>
+</tr>
+<tr>
+<td>Gymnasium_Prefab_Spawner / Gymnasium_Teleport_Tablet / Gymnasium_Xp_Display_View</td>
+<td>25312 / 2718 / 57304</td>
+<td>the spawner ships with an empty list</td>
+</tr>
+<tr>
+<td>MicroTutorial Face Orb</td>
+<td>8108</td>
+<td>enters the tutorial Domain</td>
+</tr>
+<tr>
+<td>OneTimeUpgradeInteraction stat station / heart receptacle</td>
+<td>46992 / 9566</td>
+<td></td>
+</tr>
+<tr>
+<td>Discovery Landmark</td>
+<td>37940</td>
+<td>carries a Landmark</td>
+</tr>
+<tr>
+<td>Disk Encounter</td>
+<td>65062</td>
+<td>saved prefab with its own SpawnArea</td>
+</tr>
+<tr>
+<td>Elevator</td>
+<td>44898</td>
+<td></td>
+</tr>
+<tr>
+<td>Lamp Post / Ceiling Lantern Lit</td>
+<td>18244 / 32476</td>
+<td></td>
+</tr>
+<tr>
+<td>Flame Step Effect Proto / MRK Lantern Fire / Wall Torch Holder</td>
+<td>24020 / 29468 / 3786</td>
+<td>real heat sources</td>
+</tr>
+<tr>
+<td>Copper / Gold / Iron Ingot</td>
+<td>32850 / 30092 / 23012</td>
+<td>Item: Copper Ingot 5802, Gold Ingot 17090</td>
+</tr>
+<tr>
+<td>Copper Ore</td>
+<td>2484</td>
+<td>Item 42614</td>
+</tr>
+<tr>
+<td>Turabada</td>
+<td>13804</td>
+<td>Large 41172, Short 63878, Gold 37176, Iron 8298, Silver 45716, Mythril 62968, Copper 39056</td>
+</tr>
+<tr>
+<td>Generic Stone</td>
+<td>24360</td>
+<td>shared by 6 boulders and 14 Turabada</td>
+</tr>
+<tr>
+<td>Potion_Medium / Gourd_Canteen</td>
+<td>23644 / 29032</td>
+<td>vessels, from save-string work rather than the dump; swap the root prefab to change vessel</td>
+</tr>
+</tbody>
+</table></div>
+<p>Progression tree assets under <code>Resources/ProgressionTrees/</code>, from a run-time probe:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>ProgressionPath</code></th>
+<th>Asset</th>
+<th>Enabled</th>
+<th>Slots</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 Forging</td>
+<td>Forging Skill Tree</td>
+<td>yes</td>
+<td>7</td>
+</tr>
+<tr>
+<td>1 Woodcutting</td>
+<td>Woodcutting Skill Tree</td>
+<td>yes</td>
+<td>6</td>
+</tr>
+<tr>
+<td>2 Mining</td>
+<td>Mining Skill Tree</td>
+<td>yes</td>
+<td>9</td>
+</tr>
+<tr>
+<td>3 Chiseling</td>
+<td>Chiselling Skill Tree</td>
+<td>no</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4 Cooking</td>
+<td>Cooking Skill Tree</td>
+<td>no</td>
+<td>0</td>
+</tr>
+<tr>
+<td>5 Melee</td>
+<td>Melee Skill Tree</td>
+<td>yes</td>
+<td>6</td>
+</tr>
+<tr>
+<td>6 Ranged</td>
+<td>Ranged Skill Tree</td>
+<td>yes</td>
+<td>11</td>
+</tr>
+<tr>
+<td>7 DevDebug</td>
+<td>DevDebug Skill Tree</td>
+<td>no</td>
+<td>2 (slots 20080, 60870)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Note the asset spelling "Chiselling" against the enum's "Chiseling": the kind of mismatch that breaks name-keyed lookups.</p>
+<h2 id="liquid-hashes">Liquid hashes<a class="anchor" href="#liquid-hashes" title="Permanent link">#</a></h2>
+<p>From <a class="mod-link local" href="../mods/att-liquids.html" title="att-liquids by mdingena">att-liquids</a>. Effects: Heal 48456, Feed 3280, Nourish 20046, SpeedIndirectEffect 6764, PoisonoverTime 29250, DamageIndirectEffect 654, DamageProtectionIndirectEffect 64858, TeleportToOverworld 27214, BuildupTeleportToOverworld 42574, Inate 22728, LuminosityIndirectEffect 65294, RevealEffect 62720.</p>
+<p>Presets: HealthPotion 15340, Poison 46018, TeleportPotion 27100, Water 44872, DamageBuffPotion 13764, DamageResistPotion 19126, SelfDamagePotion 1180, FeedReductionDebugPotion 63318, NourishReductionDebugPotion 51002.</p>
+<p>A live registry dump names some of the same effect assets differently: <code>Inate</code> 22728, <code>Teleport Home</code> 44252, <code>Teleport Original Respawn</code> 27214 (the catalogue's TeleportToOverworld), <code>BuildupTeleportToOverworld</code> 42574.</p>
+<p>Authoring rules, verified: infinite liquid is <code>contentLevel 99999999</code>; a negative <code>strengthMultiplier</code> makes a debuff; times 0 disables an effect.</p>
+<div class="admonition trap">
+<p class="admonition-title">The potion renders white</p>
+<p><strong>Cause.</strong> Liquid colour channels are Unity floats from 0 to 1. Values on a 0 to 255 scale still spawn but clamp to 1. <a class="mod-link local again" href="../mods/att-liquids.html" title="att-liquids by mdingena">att-liquids</a> and the transcoder write colour raw, so they repeat the bug if you feed them 0 to 255.</p>
+<p><strong>Rule.</strong> Keep colours in 0 to 1. If any channel is above 1, divide all three by 255 together.</p>
+<p><strong>Check.</strong> Decode the string and read <code>r</code>, <code>g</code>, <code>b</code>.</p>
+</div>
+<h2 id="save-strings-and-the-tools-that-read-them">Save strings and the tools that read them<a class="anchor" href="#save-strings-and-the-tools-that-read-them" title="Permanent link">#</a></h2>
+<p>Live strings carry the full 165-entry component-version tail. The transcoder re-encodes minimal and canonical, so a 2,494 character live string becomes 443. Decoding live captures is verified; spawning an authored canonical string had not been tested live when we last checked. <code>spawn string-raw &lt;string&gt;</code> returns the spawned identifier and honours the baked position and rotation; <code>spawn string &lt;player&gt; &lt;string&gt;</code> ignores them and spawns at the player. <code>repeat &lt;count&gt; &lt;interval&gt; &lt;command&gt;</code> is a native console verb.</p>
+<p>Strings are consumed when an entity is born, so there is no in-place edit: the working loop is spawn a replacement at the same transform, then delete the old one (the replacement gets a new id). A save-string editor is the catalogue, slot maps, decode, edit and diff wrapped around that loop.</p>
+<h2 id="what-you-may-redistribute">What you may redistribute<a class="anchor" href="#what-you-may-redistribute" title="Permanent link">#</a></h2>
+<p>Tables derived from the MIT sources can be shared with attribution to <a class="mod-link" href="https://github.com/mdingena/att-string-transcoder" title="att-string-transcoder by mdingena" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>att-string-transcoder</a>, <a class="mod-link" href="https://github.com/edencomputing/attprefabulator" title="attprefabulator by Twidge" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>attprefabulator</a> and <a class="mod-link local" href="../mods/att-liquids.html" title="att-liquids by mdingena">att-liquids</a>. A trimmed <code>name,hash</code> list of the prefabs would be about 40 KB (an estimate). Do not redistribute the community spreadsheet images or slot maps (licence unknown), game UI art, or any text dump of the game itself.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="hash-ranges.html"><span>Previous</span>Hash registry</a><a class="next" href="site-map.html"><span>Next</span>Site map</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/reference/prefab-data.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#sources-of-truth">Sources of truth</a></li><li><a href="#deriving-tables-from-the-catalogues">Deriving tables from the catalogues</a><ul><li><a href="#reading-the-catalogue-and-checks-worth-keeping">Reading the catalogue, and checks worth keeping</a></li></ul></li><li><a href="#names-hashes-and-what-is-safe-to-key-on">Names, hashes and what is safe to key on</a></li><li><a href="#querying-the-live-registry">Querying the live registry</a></li><li><a href="#hashes-checked-against-a-live-dump">Hashes checked against a live dump</a></li><li><a href="#liquid-hashes">Liquid hashes</a></li><li><a href="#save-strings-and-the-tools-that-read-them">Save strings and the tools that read them</a></li><li><a href="#what-you-may-redistribute">What you may redistribute</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

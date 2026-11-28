@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance on Quest · Quest mods · ATT Modding Handbook</title>
+<meta name="description" content="What costs frames on a headset and the fixes that worked.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Quest mods</a></summary><ul><li><a class="" href="the-quest-build.html">The Quest build</a></li><li><a class="" href="setup.html">Setting up for Quest modding</a></li><li><a class="" href="first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="headset-operations.html">Headset operations with adb</a></li><li><a class="" href="pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="performance-on-quest.html" aria-current="page">Performance on Quest</a></li><li><a class="" href="testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Quest mods</a></div>
+    <article class="doc">
+      <h1>Performance on Quest</h1>
+      <p class="lead">What costs frames on a headset and the fixes that worked.</p>
+      <p>A Quest headset gives a mod far less room than a PC: a mobile GPU, a fixed refresh rate it must hold (72 Hz on the runs below, 90 on some), and a game that already uses most of the frame. This page collects what we have actually measured on headsets while porting and building Quest mods, what turned out to cost frames, and the fixes that moved the numbers. Most of it comes from two pieces of work: a lag pass on a mod that draws worn items on players, and the forest rebuild. The rest comes from other ports.</p>
+<p>The short version: in every case we measured, the cost was CPU work done on the main thread at the wrong time (whole-scene searches, one-off decoding and baking on a single frame, chunk streaming), not drawing. Measure before you fix; the obvious suspect was wrong more than once. PC-side graphics levers are on <a href="../client/graphics-and-performance.html">Graphics levers and performance</a>, and server frame time on <a href="../hosting/server-performance.html">Server performance</a>.</p>
+<h2 id="how-to-measure-on-a-headset">How to measure on a headset<a class="anchor" href="#how-to-measure-on-a-headset" title="Permanent link">#</a></h2>
+<p>You need numbers from the headset itself; a PC stand-in shows logic cost, not headset cost.</p>
+<p><strong>Frame rate and frame time.</strong> The headset's runtime writes <code>VrApi</code> lines to logcat: FPS, app time in ms, combined CPU and GPU time in ms, CPU and GPU clock levels, and stale frames (frames the compositor had to reuse because the app was late). Stale frames are the number that matches what a player calls "lag" or "stutter". Capture them to a file while you play, for example with standard adb filtering:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">adb</span> <span class="n">logcat</span> <span class="n">-v</span> <span class="n">time</span> <span class="n">-s</span> <span class="n">VrApi</span><span class="p">:*</span> <span class="p">&gt;</span> <span class="n">vrapi</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+
+<p><strong>Memory.</strong> <code>adb shell dumpsys meminfo com.Alta.ATownshipTale</code> gives PSS. We sampled it every 15 s into a diagnostics folder alongside the VrApi capture. The game sits around 2.35 to 2.6 GB in our runs; Horizon's per-app limit is about 6.5 GB.</p>
+<p><strong>Your own sections.</strong> Add timers to your mod that print one line per 10 s per section (total ms, worst single call, call count), and only when a hidden debug setting such as <code>perf = on</code> is set. Then you can compare sections between builds instead of guessing. The per-section numbers below come from exactly that.</p>
+<p><strong>Always compare against a baseline.</strong> Record the same minute without your mod (or with the old build), in the same place, doing the same thing. Several of our runs had stale frames that followed movement speed, which is chunk streaming and would be there with or without a mod.</p>
+<p><strong>Prove your starting point.</strong> If the source you are about to fix was rebuilt from a decompile, prove the rebuild before you change anything. Build it and compare it with the original: references, target and every embedded resource must match byte for byte, and the decompile diff of the two must be compiler noise, read hunk by hunk. The <a class="mod-link local" href="../mods/quest-member-checker.html" title="Quest member checker by Shadow">Quest member checker</a> and <code>port_check.py</code> must give the same verdict for both. After that, every later diff is your fix and nothing else.</p>
+<div class="admonition trap">
+<p class="admonition-title">Logcat lines are gone when you look for them</p>
+<p><strong>Cause.</strong> Logcat is a ring buffer and rolls over in minutes; a VrApi count taken with the game closed is always 0.</p>
+<p><strong>Rule.</strong> Start the capture to a file before the run and stop it after; never count from the live buffer later.</p>
+<p><strong>Check.</strong> The capture file has VrApi lines spanning the whole run.</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">Today's MelonLoader logs vanish on relaunch</p>
+<p><strong>Cause.</strong> <a class="mod-link" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>LemonLoader</a> deletes logs by a date sort that puts <code>26-11-11</code> before <code>26-11-5</code>, so a relaunch can remove the run you just did.</p>
+<p><strong>Rule.</strong> Pull <code>Latest.log</code> before relaunching the game.</p>
+<p><strong>Check.</strong> The pulled log's first lines show the start time of the run you meant.</p>
+</div>
+<p>The commands for pulling logs and files are on <a href="headset-operations.html">Headset operations with adb</a>; the wider test method is on <a href="testing-quest-mods.html">Testing Quest mods</a>.</p>
+<h2 id="whole-scene-searches-are-the-big-one">Whole-scene searches are the big one<a class="anchor" href="#whole-scene-searches-are-the-big-one" title="Permanent link">#</a></h2>
+<p>A Quest mod that tracks worn items and draws them on players stuttered on headsets. The lag pass on it measured first and fixed by measured cost. Verified on a local test server and live in a headset A/B run.</p>
+<p>On a long-played world with about 567,000 loaded objects, each <code>FindObjectsOfType</code> or <code>Resources.FindObjectsOfTypeAll</code> call costs about 10 to 12 ms, however few objects it finds. The Quest build of the mod made three of them on timers:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Call in the Quest DLL</th>
+<th>How often</th>
+<th>Cost</th>
+<th>Found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FindObjectsOfType&lt;Pickup&gt;</code></td>
+<td>every 2 s</td>
+<td>10.2 ms</td>
+<td>200</td>
+</tr>
+<tr>
+<td><code>Resources.FindObjectsOfTypeAll&lt;QuickAccessMenuController&gt;</code></td>
+<td>every 1 s</td>
+<td>11.5 ms</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>FindObjectsOfType&lt;Player&gt;</code></td>
+<td>every 1 s</td>
+<td>10.2 ms</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>Player.AllPlayers</code> (the game's own list)</td>
+<td></td>
+<td>under 0.001 ms</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The server half did the pickup scan every 0.5 s: 11.8 ms each, 233.5 ms of the 236.9 ms its stats section cost per 10 s, and about 20 frames over 14 ms every 10 s. The scan walked about 200 pickups to find the 16 the mod cared about; refreshing those 16 cost about 0.2 ms. These numbers come from 10 minute soaks with one player wearing a full set of 8 pieces and 16 loose pieces on the ground.</p>
+<p>The fixes replace each search with a hook on creation or a list the game already keeps:</p>
+<ul>
+<li><strong>Pickups:</strong> a postfix on <code>SpawnManager.SpawnLocal</code>, which every spawn goes through (<code>ServerSpawnManager.SpawnInternal</code>, including saved chunk objects through <code>SavedDynamicObject.Spawn</code> and <code>DynamicChunkContentManager</code>, and <code>ClientSpawnManager.SpawnAsClient</code> on clients). One seed scan when the join gate opens, then nothing.</li>
+<li><strong>Wheel controllers:</strong> a postfix on <code>QuickAccessMenuController.InitializeControllerExtension</code>, where the game makes these once per spawn.</li>
+<li><strong>Players:</strong> <code>Player.AllPlayers</code>, filled in <code>Player.Initialize</code> and emptied in <code>OnDestroy</code>. Its <code>HashSet&lt;IPlayer&gt;</code> enumerator has code in the Quest build.</li>
+<li><strong>Per-pickup caches:</strong> renderers, rigidbody and material part cached once per tracked pickup instead of <code>GetComponentsInChildren&lt;Renderer&gt;</code> and <code>GetComponent</code> every pass; a reflection result cached per material instead of <code>GetField</code> plus <code>GetProperty</code> on every call.</li>
+</ul>
+<p>The pickup tracker, as a minimal sketch (<code>IsMine</code> stands for the mod's own test of a prefab hash):</p>
+<div class="codehilite"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">Pickup</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Tracked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">Pickup</span><span class="o">&gt;</span><span class="p">();</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Spawned</span><span class="p">(</span><span class="kt">uint</span><span class="w"> </span><span class="n">prefabHash</span><span class="p">,</span><span class="w"> </span><span class="n">NetworkEntity</span><span class="w"> </span><span class="n">__result</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">__result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">IsMine</span><span class="p">(</span><span class="n">prefabHash</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Pickup</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">__result</span><span class="p">.</span><span class="n">GetComponent</span><span class="o">&lt;</span><span class="n">Pickup</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="n">Tracked</span><span class="p">[</span><span class="n">__result</span><span class="p">.</span><span class="n">GetInstanceID</span><span class="p">()]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>It is installed with <code>harmony.Patch(AccessTools.Method(typeof(SpawnManager), "SpawnLocal"), null, new HarmonyMethod(typeof(Tracker), "Spawned"))</code>. If the method is missing, log a warning and fall back to the scene scan. On Quest the same proxy-safe forms apply: <code>GetComponent(Il2CppType.Of&lt;Pickup&gt;())</code> and <code>TryCast</code>, with identity by <code>Pointer</code>. Saved objects arrive through the hook too: on a local test server the tracker held 57 pieces before a server restart and 57 after, with no new spawns.</p>
+<p>The Quest build gained two self-checks: if the spawn hook has delivered nothing by the end of the join scan, or no wheel controller is known, it falls back to the original scan. Those can only be exercised on a headset.</p>
+<p>Results for the server half on a local test server, same world and settings: frames over 14 ms per 10 s went from 20.7 to 1.3, the median worst frame per window from 30.4 ms to 15.7 ms, and the mod's stats section from 236.9 ms to 1.5 ms per 10 s, with the same work done.</p>
+<p>Results on the headset, A/B with two players wearing full sets, per 10 s:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VrApi mean FPS (of 72)</td>
+<td>69.8</td>
+<td>72.0</td>
+</tr>
+<tr>
+<td>Stale frames</td>
+<td>3.1 a second</td>
+<td>0.6 a second</td>
+</tr>
+<tr>
+<td>Wheel search</td>
+<td>167.0 ms (worst 48.0)</td>
+<td>4.1 ms</td>
+</tr>
+<tr>
+<td>Drawing other players' worn items</td>
+<td>111.2 ms</td>
+<td>0.6 ms</td>
+</tr>
+<tr>
+<td>Stats, of which the search</td>
+<td>70.8 / 56.2 ms</td>
+<td>3.4 / 0.3 ms</td>
+</tr>
+<tr>
+<td>All drawing</td>
+<td>200.1 ms</td>
+<td>89.1 ms</td>
+</tr>
+<tr>
+<td>Hand logic</td>
+<td>114.8 ms</td>
+<td>75.2 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>The player felt both halves of the A/B run as smooth; the numbers show the difference.</p>
+<div class="admonition rule">
+<p class="admonition-title">Never search the scene on a timer</p>
+<p>Hook the place the game creates the thing (a spawn postfix, a controller init postfix) or use a list the game keeps. A search that costs nothing on a test world costs 10 ms or more on a world people have played for months.</p>
+</div>
+<h2 id="debug-builds">Debug builds<a class="anchor" href="#debug-builds" title="Permanent link">#</a></h2>
+<p>A Debug build carries <code>DebuggableAttribute</code> with the value 0x107, which turns off JIT optimisation under .NET 8. One mod's texture code ran 2.5 times faster built Release, measured on PC under .NET 8: 95 to 110 ms Debug against 36 to 43 ms Release for all 16 textures, and one 2048 px texture alone 39 to 51 ms against 13 to 14 ms. The gain on the headset's runtime (see <a href="#garbage-and-threads">Garbage and threads</a>) was not measured separately.</p>
+<div class="admonition trap">
+<p class="admonition-title">A Debug build shipped to headsets</p>
+<p><strong>Cause.</strong> <code>DebuggableAttribute</code> 0x107 disables JIT optimisation.</p>
+<p><strong>Rule.</strong> Build Release for anything that leaves your desk.</p>
+<p><strong>Check.</strong> Inspect the built DLL's assembly attributes; a Release build has no <code>DisableOptimizations</code> flag.</p>
+</div>
+<h2 id="one-off-work-on-a-single-frame">One-off work on a single frame<a class="anchor" href="#one-off-work-on-a-single-frame" title="Permanent link">#</a></h2>
+<p>A cost that happens once still matters if it all lands on one frame.</p>
+<p><strong>Texture decoding.</strong> One Quest mod with a large embedded texture pack decoded DXT textures on the CPU (decode, halve to 512, build mips), on the main thread, at the first sight of each material. The fix decodes at build time: a bake step writes textures the headset can upload directly, every baked texture byte-equal to the headset's own decode, uploaded from pinned memory with <code>LoadRawTextureData(IntPtr, int)</code> and a fallback copy through <code>Il2CppStructArray&lt;byte&gt;</code>. The DLL shrank from 59.7 MB to 45.9 MB and the embedded pack from 44.5 MB to 30.7 MB.</p>
+<p><strong>The join freeze.</strong> That mod froze the headset for about 10.7 s, one frame, when the server announced it ran the mod (10.5 s before the texture fix, 10.8 s after). Baking the textures did not cut it: the freeze is the pack load itself, which still sits on the join frame. The forest had a similar freeze, 16 s at join with the frame rate down to 16, which was the type look-up problem below.</p>
+<p><strong>Runtime baking.</strong> The forest bakes platform content at spawn on the headset (see <a href="forest-and-overworld.html">the forest case study</a>). Unspread, the biggest single-frame bakes were 127 ms (a camp), 55 ms (a tower crossroad) and 33 ms (a chute). The release build bakes any result with more than 24 platform parts holder by holder, deepest first, then its renderers 64 at a time, all within a 3 ms budget a frame. After that the slowest frame in the whole setup was 51 ms (2429 pieces, 3559 platform parts, 8 results spread over frames, 1003 ms in total).</p>
+<p><strong>Type look-ups.</strong> Resolving 78 game types with <code>AccessTools.TypeByName</code> cost about 160 ms each on the headset (it scans every one of about 32,780 proxy types): 16.4 s of build. Asking each loaded assembly for the one name with <code>Assembly.GetType(name, false)</code>, caching per name and skipping assemblies that throw, took 104 ms in total. Do not build a map from <code>GetTypes()</code> instead: it took 8.9 s and then crashed, because two Unity module proxies throw <code>TypeLoadException</code> from it.</p>
+<div class="admonition rule">
+<p class="admonition-title">Spread one-off work across frames</p>
+<p>Give big setup work a per-frame budget (the forest uses 3 ms) and a queue. Decode, bake and convert ahead of time where you can, and never resolve types by scanning.</p>
+</div>
+<h2 id="calls-into-the-game-cost-more-than-they-look">Calls into the game cost more than they look<a class="anchor" href="#calls-into-the-game-cost-more-than-they-look" title="Permanent link">#</a></h2>
+<p>Every call from a Quest mod into a game or Unity member crosses from managed code into native code through <a class="mod-link" href="https://github.com/BepInEx/Il2CppInterop" title="Il2CppInterop by BepInEx" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Il2CppInterop</a>. One call is cheap; thousands per frame are not. <code>port_check.py</code> in the <a href="../porting/toolkit.html">porting toolkit</a> flags every per-frame callback (<code>OnUpdate</code>, <code>OnFixedUpdate</code>, <code>OnLateUpdate</code>, <code>OnGUI</code>, and <code>Update</code>-style methods on injected components) as a risk for this reason.</p>
+<p>What worked:</p>
+<ul>
+<li><strong>Keep hot loops in plain math.</strong> Code that poses many pieces every frame can run the same on PC and Quest if it works over flat arrays, with plain float math instead of Unity calls in its loops.</li>
+<li><strong>Avoid strings in hot paths.</strong> A palette compare that built strings made 33 allocations (2 per slot per wearer every 0.5 s); comparing without strings removed them.</li>
+<li><strong>Gate per-frame ticks.</strong> Do nothing until the thing you track exists, and check <code>== null</code> every tick: chunk streaming destroys and re-spawns entities under you (a portal gate was re-spawned up to 10 times while ready).</li>
+<li><strong>Do the expensive thing only when it is seen.</strong> Distance culling (30 m in the mod measured above), shadows off, per-slot diffing and lazy textures all belong here. The portal view in <a class="mod-link" href="https://github.com/TownshipHarbor/PortalGun" title="Portal Gun Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Portal Gun Quest</a> renders one mono off-axis camera into a 384x576 render texture only when the portal is in front, within 30 m and inside the view frustum, with shadows, MSAA and HDR off during that render.</li>
+<li><strong>Reuse physics buffers.</strong> Overlap queries through <code>Physics.defaultPhysicsScene.OverlapCapsule(a, b, r, buffer, -1, QueryTriggerInteraction.Ignore)</code> take an <code>Il2CppReferenceArray&lt;Collider&gt;</code>; allocate it once and reuse it.</li>
+</ul>
+<p>After the fixes to the mod measured above, its biggest remaining cost was putting pieces on: 81 ms per 10 s, with single frames up to 190 ms while a piece is dressed. That cost is not fixed.</p>
+<h2 id="garbage-and-threads">Garbage and threads<a class="anchor" href="#garbage-and-threads" title="Permanent link">#</a></h2>
+<p><a class="mod-link" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>LemonLoader</a> ships .NET 8 tooling, logs <code>Runtime Type: net8</code>, and mods build for <code>net8.0</code>, but the <code>libcoreclr.so</code> it loads on the headset is Mono (SGen). One rule came out of it, and it is about a crash rather than a slowdown:</p>
+<div class="admonition trap">
+<p class="admonition-title">The game aborts with no managed exception while a mod thread allocates</p>
+<p><strong>Cause.</strong> A Mono garbage collection started from a thread the game's own collector does not stop can land while that collector holds the world, and Mono then aborts the game.</p>
+<p><strong>Rule.</strong> No thread of yours may make Mono garbage while the game plays. <a class="mod-link local" href="../mods/questvoice.html" title="QuestVoice by Shadow">QuestVoice</a> keeps its microphone thread to capture only, encodes in the game's update, decodes on its own thread through the Opus decoder in the game's Wwise library, and polls its relay socket on the main loop instead of using a receive thread.</p>
+<p><strong>Check.</strong> Search your mod for <code>new Thread</code>, <code>Task.Run</code> and socket receive loops, and confirm each allocates nothing per iteration.</p>
+</div>
+<p>On the server side, for comparison, the PC server's heap grows about 7 MB every 10 s and a full collection of 150 to 215 ms comes every 20 to 30 s, with or without a content mod loaded. That is the game, not your mod; do not chase it.</p>
+<h2 id="draw-calls-and-materials">Draw calls and materials<a class="anchor" href="#draw-calls-and-materials" title="Permanent link">#</a></h2>
+<p>Drawing was not the bottleneck in any run we measured, but the rules that keep it that way:</p>
+<ul>
+<li><strong>Merge static parts.</strong> <a class="mod-link" href="https://github.com/TownshipHarbor/RepairShop" title="Repair Shop Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Repair Shop Quest</a> merges static parts per material and layer after install (docks, buttons, anchors and entity subtrees kept separate) and draws the shop in about 20 draw calls (verified on a local test server, not run on a headset). The mod measured above merges rigid pieces per parent and material into one mesh (a cache of 128, originals kept if the merge fails).</li>
+<li><strong>Use the game's cheap shader.</strong> <code>Township Tale/Cheap/SimpleStandard</code> is what Quest content uses. Built-in <code>Standard</code> draws black at the headset's shader LOD 250 (see <a href="pc-content-on-quest.html">PC content on Quest</a>), and custom PC shaders have no Quest programs at all. Converting the cave combat trials' materials to it cost nothing measurable: 72 FPS inside the Wyrm Trial against 72 at spawn, app time 3.1 ms against 3.4 ms.</li>
+<li><strong>Turn off what cannot draw.</strong> Impostor renderers on Quest have 4x4 placeholder textures; the forest disables 634 of them.</li>
+<li><strong>Static batched objects cannot be copied.</strong> Wall boards in the menu are static batched (<code>Combined Mesh (root: scene) N</code>); a copied frame draws nothing. Copy unbatched objects instead. This was seen on the PC menu; the Quest menu is assumed to match, not checked on a headset.</li>
+</ul>
+<p>Skinned meshes: the mod measured above draws worn pieces as skinned meshes on the player's rig (<code>SkinnedMeshRenderer.bones</code> takes an <code>Il2CppReferenceArray&lt;Transform&gt;</code>), and rigid pieces as merged meshes. We have not measured skinned-mesh cost on its own; the drawing numbers above include it, and after the fixes all drawing was 89 ms per 10 s with two players wearing full sets.</p>
+<p>Content that sits hidden costs little. A server whose caves reach layer 60 makes each client build all three combat trials at join (6777 GameObjects on a headset), but <code>StaticCaveChunk.HandleLocalPlayer</code> keeps their renderers off until the local player is inside, and the measured cost inside the Wyrm Trial (the only trial seen on a headset) was nil.</p>
+<h2 id="chunk-streaming">Chunk streaming<a class="anchor" href="#chunk-streaming" title="Permanent link">#</a></h2>
+<p>A headset player streams chunks through a much smaller box than a PC player (20 m to load, 50 m to unload, against 3 chunks out on PC). Stale frames that rise with movement speed are streaming, not your mod. When we widened the box for the forest (up to 100 m and 160 m, forest only), a headset handled up to 9 chunks around it instead of 1 to 4 with no reported stutter. The mechanism is on <a href="forest-and-overworld.html#chunk-loading-per-platform-and-blank-ground">the forest case study</a>.</p>
+<h2 id="forest-measurements-on-a-headset">Forest measurements on a headset<a class="anchor" href="#forest-measurements-on-a-headset" title="Permanent link">#</a></h2>
+<p>Headset measurements of <a class="mod-link" href="https://github.com/Nyx12012/QuestForest" title="QuestForest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>QuestForest</a> builds, all verified live on a headset:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Build</th>
+<th>Refresh</th>
+<th>FPS</th>
+<th>CPU+GPU ms</th>
+<th>Stale frames</th>
+<th>PSS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First build, no forest</td>
+<td>90 Hz</td>
+<td></td>
+<td>4.5 to 6.4</td>
+<td>about 14 a minute</td>
+<td>2.35 GB</td>
+</tr>
+<tr>
+<td>First build, forest</td>
+<td>90 Hz</td>
+<td></td>
+<td>6.1 to 9.0</td>
+<td>about 51 a minute, spikes 112 to 192</td>
+<td>2.39 to 2.53 GB</td>
+</tr>
+<tr>
+<td>Unspread bakes, forest, moving fast</td>
+<td>72 Hz</td>
+<td>72 median</td>
+<td>7.0 to 8.5 (GPU about 5.6)</td>
+<td>97 to 305 a minute</td>
+<td>up to 2.57 GB</td>
+</tr>
+<tr>
+<td>Release, forest</td>
+<td>72 Hz</td>
+<td></td>
+<td>6.0 to 9.9 median</td>
+<td></td>
+<td>2.62 GB</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the first build, app time rose from 2.4 to 3.8 ms to 3.3 to 4.5 ms and the CPU/GPU levels from 4/3 to 4/4. What the player called "laggy" there was the 16 s join freeze plus stale-frame spikes from streaming. With unspread bakes the stale frames followed movement speed, which is streaming again. Bake totals in one such session: 1822 pieces and 4227 platform parts in 1209 ms. The release build fixed both the join freeze and the bake spikes as described above.</p>
+<h2 id="a-checklist-before-you-ship-a-quest-mod">A checklist before you ship a Quest mod<a class="anchor" href="#a-checklist-before-you-ship-a-quest-mod" title="Permanent link">#</a></h2>
+<ol>
+<li>No <code>FindObjectsOfType</code>, <code>FindObjectsOfTypeAll</code> or <code>GameObject.Find</code> on a timer or per frame.</li>
+<li>Release build.</li>
+<li>No type resolution by scanning; cache what you resolve.</li>
+<li>One-off setup spread over frames with a budget; heavy decoding done at build time.</li>
+<li>No allocation on threads you start; sockets polled on the main loop.</li>
+<li>Per-frame ticks do nothing until needed and null-check what they hold.</li>
+<li>Game shaders, merged static parts, impostors and hidden renderers off.</li>
+<li>A VrApi capture and a PSS sample against a no-mod baseline, on a headset.</li>
+</ol>
+<p>Related: <a href="assets-on-quest.html">Assets on Quest</a>, <a href="il2cpp-rules.html">IL2CPP rules for this game</a>, <a href="quest-traps.html">Quest trap list</a>.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="forest-and-overworld.html"><span>Previous</span>Case study: the forest and the overworld on Quest</a><a class="next" href="testing-quest-mods.html"><span>Next</span>Testing Quest mods</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/quest/performance-on-quest.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#how-to-measure-on-a-headset">How to measure on a headset</a></li><li><a href="#whole-scene-searches-are-the-big-one">Whole-scene searches are the big one</a></li><li><a href="#debug-builds">Debug builds</a></li><li><a href="#one-off-work-on-a-single-frame">One-off work on a single frame</a></li><li><a href="#calls-into-the-game-cost-more-than-they-look">Calls into the game cost more than they look</a></li><li><a href="#garbage-and-threads">Garbage and threads</a></li><li><a href="#draw-calls-and-materials">Draw calls and materials</a></li><li><a href="#chunk-streaming">Chunk streaming</a></li><li><a href="#forest-measurements-on-a-headset">Forest measurements on a headset</a></li><li><a href="#a-checklist-before-you-ship-a-quest-mod">A checklist before you ship a Quest mod</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

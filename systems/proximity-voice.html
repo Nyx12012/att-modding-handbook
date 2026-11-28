@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: proximity voice · Game systems · ATT Modding Handbook</title>
+<meta name="description" content="The voice system that works: architecture, ports, codec and launcher integration.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Game systems</a></summary><ul><li><a class="" href="custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="registry-injection.html">Registry injection</a></li><li><a class="" href="save-strings.html">Save strings</a></li><li><a class="" href="object-packs.html">Custom items from templates</a></li><li><a class="" href="models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="cooking.html">Cooking internals</a></li><li><a class="" href="cooking-library.html">The cooking library</a></li><li><a class="" href="liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="repair-and-durability.html">Repair and durability</a></li><li><a class="" href="containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="skills-and-progression.html">Skills and progression</a></li><li><a class="" href="worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="voice-and-audio.html">Voice and audio</a></li><li><a class="" href="proximity-voice.html" aria-current="page">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Game systems</a></div>
+    <article class="doc">
+      <h1>Case study: proximity voice</h1>
+      <p class="lead">The voice system that works: architecture, ports, codec and launcher integration.</p>
+      <p>This is the working proximity voice for community servers: <a class="mod-link" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernVoice</a> 2.0 on PC and <a class="mod-link local" href="../mods/questvoice.html" title="QuestVoice by Shadow">QuestVoice</a> on the headset, both built on the audio pipeline of <a class="mod-link" href="https://github.com/CircuitLord/CircuitsVoiceChat" title="CircuitsVoiceChat by CircuitLord" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CircuitsVoiceChat</a> (CVC) by CircuitLord. It covers the architecture, the relay and its wire, the codec and jitter settings, positional playback, the Quest half, the launcher and server install, and what was hard. Why voice needs a mod at all, and why Unity's own audio API is useless in this game, is on <a href="voice-and-audio.html">Voice and audio</a>. Read that first if you have not.</p>
+<h2 id="what-it-does">What it does<a class="anchor" href="#what-it-does" title="Permanent link">#</a></h2>
+<p>Players within 50 m hear each other in 3D through the game's own audio engine. The server starts a small relay program beside the game server, so voice keeps flowing when the server hitches. Players who cannot reach the relay port still talk through the game connection, with the old lag. On top of that: microphone icons on name boards (speaking, muted, no mic), a customization anchor so a player in the character hut can still be heard where they stood, the native settings mic picker and wrist mute, moderator mute, mouth animation, server console commands, and a bridge so players still running CVC are heard.</p>
+<p>Status: <a class="mod-link" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernVoice</a> 2.0.3 is a public release. It was verified on a local test server and verified live in two sessions with two real players over the internet. Not tested in those sessions: a CVC player and a <a class="mod-link again" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener">TavernVoice</a> player together on real PCs. Field logs from a community server show the bridge working.</p>
+<h2 id="the-earlier-mod-circuitsvoicechat">The earlier mod: CircuitsVoiceChat<a class="anchor" href="#the-earlier-mod-circuitsvoicechat" title="Permanent link">#</a></h2>
+<p>CVC is MIT licensed, including its soundbank, and the same DLL runs on client and server (a headless check picks the half). It needs <a class="mod-link" href="https://github.com/LavaGang/MelonLoader" title="MelonLoader by LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>MelonLoader</a>, <code>CircuitsVoiceChat.dll</code> in <code>Mods</code> and <code>Concentus.dll</code> (a managed Opus codec) in <code>UserLibs</code>. It is still the best on-record picture of a mature voice stack on this game, and most of its pipeline lives on in <a class="mod-link" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernVoice</a>.</p>
+<p><strong>Transport.</strong> The game's own KCP connection, no extra port. On the client, a Harmony postfix on <code>ConnectToServerUtility.SetupConnectionToServer</code> registers a handler for message type 30 and sends on the fastest existing unreliable channel from <code>GlobalSettings&lt;NetworkingSettings&gt;.Instance.Channels</code> (it throws if that channel's interval is over 30 ms). After each send, <code>ChannelFlush</code> reads the private field <code>Connection.packetManagerMap</code> and calls <code>OutgoingPacketManager.SendAll</code>, so channel batching does not hold voice back:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">private</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">AccessTools</span><span class="p">.</span><span class="n">FieldRef</span><span class="o">&lt;</span><span class="n">Connection</span><span class="p">,</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="n">ConnectionChannel</span><span class="p">,</span><span class="w"> </span><span class="n">OutgoingPacketManager</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">ManagerMap</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">AccessTools</span><span class="p">.</span><span class="n">FieldRefAccess</span><span class="o">&lt;</span><span class="n">Connection</span><span class="p">,</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="n">ConnectionChannel</span><span class="p">,</span><span class="w"> </span><span class="n">OutgoingPacketManager</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="s">&quot;packetManagerMap&quot;</span><span class="p">);</span>
+
+<span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Flush</span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">connection</span><span class="p">,</span><span class="w"> </span><span class="n">ConnectionChannel</span><span class="w"> </span><span class="n">channel</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">connection</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">connection</span><span class="p">.</span><span class="n">IsApproved</span><span class="p">)</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ManagerMap</span><span class="p">(</span><span class="n">connection</span><span class="p">).</span><span class="n">TryGetValue</span><span class="p">(</span><span class="n">channel</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">OutgoingPacketManager</span><span class="w"> </span><span class="n">manager</span><span class="p">))</span>
+<span class="w">        </span><span class="n">manager</span><span class="p">.</span><span class="n">SendAll</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>This is <a class="mod-link again" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener">TavernVoice</a>'s copy, which builds with current C#. On a C# 5 build, declare <code>manager</code> before the <code>TryGetValue</code> call.</p>
+<p>On the server, a postfix on <code>ServerHandler.ConnectionCreated</code> starts the in-process relay.</p>
+<p><strong>Wire (type 30).</strong> Client to server: <code>Talkspurt u16, Seq u16, length (0..512), Opus</code>. Server to client prepends a 32-bit <code>SenderId</code>. Packing uses <code>Alta.Serialization</code> (<code>SerializeIntegerBits</code>, <code>SerializeInteger</code>, <code>AlignAndSerializeBytes</code>). There is no position on the wire: the server relay range-filters on its own head positions, hardcoded to 50 m (<code>sqrMagnitude</code> 2500).</p>
+<p><strong>Limits.</strong> Per connection, a token bucket with burst 55 and refill 50 per second (one packet per 20 ms frame), plus talkspurt and sequence checks: a new talkspurt must be newer and start at sequence below 25, and inside a talkspurt the sequence must advance by 1 to 50.</p>
+<p><strong>Trust.</strong> The relay stamps the sender id, and it must take that id from the login, <code>connection.UserInfo.Identifier</code>, never from an identity the player object reports. A server should also run a join guard set to refuse (for example the join guard of <a class="mod-link" href="https://github.com/ModdingTavern/TavernEssentials" title="TavernEssentials by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernEssentials</a>, <code>joinguard_mode=refuse</code>), because stock <a class="mod-link" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernLib</a> does not check that a join's id belongs to its token. See <a href="../server/players-and-identity.html">Players, connections and identity</a> and <a href="../hosting/server-trust.html">Server trust</a>. On <a class="mod-link again" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener">TavernLib</a> servers, ids are real and distinct, so two players never share one.</p>
+<p><strong>Diagnostics.</strong> An F5 settings window (mic, volume, status), per-remote debug lines, and command-line switches <code>/voip_test_sender</code>, <code>/voip_test_receiver</code>, <code>/voip_test_range</code> and <code>/voip_test_expect_sender &lt;id&gt;</code>. In test mode the release DLL sends a tone through the real send path, and a receiver launched with <code>/voip_test_receiver /voip_test_expect_sender &lt;id&gt;</code> logs <code>VOIP_TEST DECODE_OK</code> when it decodes it.</p>
+<h2 id="traps-for-any-voice-mod-on-this-game">Traps for any voice mod on this game<a class="anchor" href="#traps-for-any-voice-mod-on-this-game" title="Permanent link">#</a></h2>
+<p>CVC 1.0.4 to 1.0.8 share one wire and mix freely. The traps below were met in the field, and each applies to any voice mod on this game.</p>
+<div class="admonition trap">
+<p class="admonition-title">A player who restarts the game is silent to everyone who stayed</p>
+<p><strong>Cause.</strong> Per-speaker state was keyed by the permanent <code>UserInfo.Identifier</code>, never removed on leave, and any talkspurt not newer than the stored watermark was dropped. A fresh process restarts its counters at 0, and wrap-safe <code>short</code> arithmetic makes every new packet look old. Later joiners heard the player fine, and a soft relog worked, which hid the cause.</p>
+<p><strong>Rule.</strong> Drop per-speaker state when the player leaves, or accept a backward jump as a restart (sequence below 25 and either a jump back of more than 16 talkspurts or a receive gap over 10 s), on the receiver and on the relay.</p>
+<p><strong>Check.</strong> Feed talkspurt 10000 after a watermark of 40001 and assert it is accepted.</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">Dropped audio and Message Handler VoiceChat errors in the server log</p>
+<p><strong>Cause.</strong> <code>DummyPlayerController.Head</code> throws <code>NotImplementedException</code> and <code>CharacterDummyController.Head</code> is null. The <code>?.</code> operator does not catch a destroyed Unity object. One exception aborted the <code>foreach</code> over recipients, robbing everyone after it in the list. The game's dispatcher catches handler exceptions per message, so the symptom is packet loss, never a crash.</p>
+<p><strong>Rule.</strong> Null-check heads, wrap each recipient in its own try/catch, and use <code>TryGetValue</code> for per-player state.</p>
+<p><strong>Check.</strong> Join with a dummy or mid-transition player present and confirm no handler errors.</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">After a server restart the log fills with unauthenticated KCP lines</p>
+<p><strong>Cause.</strong> A hard server death sends no close. The client's <code>Connection</code> stays approved for minutes and keeps transmitting, and kcp2k's <code>OnError</code> is unset, so every packet logs <code>KCP: received unreliable message while not authenticated. Disconnecting the connection</code> (1,400 to 2,400 lines in about two minutes). Vanilla movement sync produces the same rate.</p>
+<p><strong>Rule.</strong> Gate transmit on liveness. Stamp the last inbound packet from a Harmony hook on <code>Connection.ReceivePacket(int, ArraySegment&lt;byte&gt;)</code> and suspend capture after about 6 s of server silence, discarding captured audio while the capture device keeps running and the talkspurt resets. Never stop the device. A server can also wire kcp2k's <code>OnError</code> to a rate-limited logger.</p>
+<p><strong>Check.</strong> Kill the server mid-session and count lines. This gate is built, not run: the kill test has not been done.</p>
+</div>
+<p>The others: deafness after death, the customizer or a cave teleporter (the listener rebuild, see <a href="voice-and-audio.html#positional-playback-on-pc">Voice and audio</a>); one failed <code>PostAudioInputEvent</code> silencing a speaker for the session; saved mutes that never load (<code>JsonUtility</code> cannot round-trip a bare <code>List&lt;int&gt;</code>, wrap it in a serializable class); and one leaked idle Wwise voice per departed speaker (cosmetic). Setting <code>Application.runInBackground = true</code> and applying a Windows socket fix on the server are deliberate in a voice mod, not bugs.</p>
+<div class="admonition trap">
+<p class="admonition-title">Voice breaks after a launcher update</p>
+<p><strong>Cause.</strong> Older launcher kits applied their <code>Patch\</code> folder wholesale, so a hand-placed <code>CircuitsVoiceChat.dll</code> beside a versioned <code>CircuitsVoiceChat-v1.0.x.dll</code> both loaded and both registered type 30.</p>
+<p><strong>Rule.</strong> One voice DLL in <code>Mods</code>. <a class="mod-link" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernVoice</a> refuses to start when CVC is loaded.</p>
+<p><strong>Check.</strong> List <code>Mods\CircuitsVoiceChat*.dll</code>; there must be at most one, and none beside <a class="mod-link again" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener">TavernVoice</a>.</p>
+</div>
+<p>A distribution lesson: when an installer downloads a mod from one place and the fixed builds are published in another, the fixes reach only the players whose download failed and who fell back to a bundled copy. A fix reaches players only through the channel their installer actually downloads from.</p>
+<h2 id="architecture-of-tavernvoice-20">Architecture of TavernVoice 2.0<a class="anchor" href="#architecture-of-tavernvoice-20" title="Permanent link">#</a></h2>
+<div class="codehilite"><pre><span></span><code>client  --UDP 1759--&gt;  relay (TavernVoiceRelay.exe)  --UDP 1759--&gt;  client
+                          ^  loopback: roster, positions
+                          |
+                    server mod (game server)
+</code></pre></div>
+
+<p>The server mod is the same DLL as the client mod. It spawns the relay beside the game server, hands each joining player a voice token over the game connection (message type 36), tells the relay the roster of tokens, and feeds it head positions four times a second over loopback. The relay never decodes audio: it forwards Opus datagrams to every bound player in range. If the server freezes, positions go stale but voice keeps flowing. A client that cannot reach the relay sends voice through the game connection on type 36 instead, which is CVC's behaviour and stalls with the server.</p>
+<p>Why a separate process: the game reads its network socket and player positions on the main thread, and any thread inside the server still stops for Mono's garbage collector. On a local test server, a 2 s server main-thread block gave a worst gap of 26 ms on the relay path versus 2013 ms on the in-game path. The reasoning is on <a href="voice-and-audio.html#why-in-game-transport-stutters">Voice and audio</a>.</p>
+<h3 id="the-server-half">The server half<a class="anchor" href="#the-server-half" title="Permanent link">#</a></h3>
+<p><strong>Am I the server?</strong> The server half runs only when <code>/start_server</code> is on the command line (<code>ServerVoice.IsServerProcess</code>, from <code>Environment.GetCommandLineArgs()</code>). The mod subscribes to <code>ServerHandler.Initialized</code> (a public static <code>Action&lt;ServerHandler&gt;</code>) and also checks <code>ServerHandler.Current</code>, but neither is enough on its own.</p>
+<div class="admonition trap">
+<p class="admonition-title">A server mod starts its server half on a player's PC</p>
+<p><strong>Cause.</strong> <code>IsDummyLocalServer</code> is false when <code>Initialized</code> fires for the main menu's dummy server and for solo Local Test, and the launcher's "show game" option drops <code>-batchmode</code>, so <code>IsHeadless</code> is false on a real server. A joining client gets no <code>Initialized</code> at all.</p>
+<p><strong>Rule.</strong> Gate the server half on <code>/start_server</code> in the command line. Inside <code>Initialized</code>, read nothing you do not need: <code>ServerHandler.CurrentServerId</code> throws a null reference from its getter there.</p>
+<p><strong>Check.</strong> Start the menu, solo and a "show game" server; the relay must start only in the last.</p>
+</div>
+<p><strong>Starting the relay.</strong> The relay exe is an embedded resource. The mod writes it to <code>UserData/TavernVoice/</code> as <code>TavernVoiceRelay-&lt;hash8&gt;.exe</code>, rewriting it only when the hash differs, because a running exe cannot be overwritten. Paths come from <code>MelonEnvironment.UserDataDirectory</code>, never <code>Application.dataPath</code>. It starts with:</p>
+<div class="codehilite"><pre><span></span><code>--port 1759 --parent &lt;server pid&gt; --key &lt;16 random bytes, hex&gt; --range 50 --tap &lt;loopback control port&gt;
+</code></pre></div>
+
+<p>No shell and no window. A supervisor thread reads stdout into the mod's log with a <code>[relay]</code> prefix (stderr goes in as warnings) until the relay exits, then reads the exit code. Exit code 3 means a newer relay replaced this one (do not respawn); any other exit respawns with backoff 1, 2, 4 and so on up to 60 s, reset to 1 s after a run that lasted over a minute. The relay exe's own <code>--port</code> default is still 1770; the mod always passes the port.</p>
+<p><strong>Sessions.</strong> On <code>ServerHandler.PlayerJoined</code> the server makes a 16-byte token and a 32-bit tag (crypto RNG, tags kept below 2^31) and sends them as a Session message on the fast unreliable channel. A client with no session 2 s after approval sends SessionRequest, then every 2 s. On <code>PlayerLeft</code> the entry is dropped. The full roster goes to the relay on every change and every 5 s. A second connection claiming the same user id gets no session. The identity stamped is the login, <code>connection.UserInfo.Identifier</code>.</p>
+<div class="admonition trap">
+<p class="admonition-title">A handshake sent at join arrives eight seconds late</p>
+<p><strong>Cause.</strong> The reliable channel carries the world download, and a reliable message sent at join waits behind it.</p>
+<p><strong>Rule.</strong> Send join-time handshakes on the fast unreliable channel and have the client retry every 2 s.</p>
+<p><strong>Check.</strong> Log the time from approval to Session; on a local test server it was under 2 s.</p>
+</div>
+<p><strong>Positions.</strong> Every 250 ms (<code>PositionRateHz</code> 4, range 1 to 20), collected on the main thread with CVC's guards: <code>DummyPlayerController.Head</code> throws, <code>CharacterDummyController.Head</code> is null, and one bad player must not stop the loop.</p>
+<p><strong>Customization anchor.</strong> A server prefix on <code>PlayingToCustomizationTransition.TransitionToDestinationState</code> (it runs on the server after the hut's <code>FromPlayingToCustomization</code> request and then destroys the player's controller) stores the head position as that player's voice position until <code>StateManager.CurrentStateType</code> leaves <code>Customization</code>, or for 15 s (<code>AnchorGiveUpSeconds</code>) if the state never reaches <code>Customization</code>. <code>FirstJoinToCustomizationTransition</code> is deliberately left alone, so a first join stays silent. Other clients place that voice at the anchor. The anchored client shifts all its emitters by (own head minus anchor) and may keep sending while its controller is a <code>CustomizationPlayerController</code>.</p>
+<p><strong>Console module.</strong> <code>tavernvoice</code>, declared with <code>[Module("tavernvoice")]</code> and collected with <code>CommandService.CommandCollection.Collect(asm)</code> the way <a class="mod-link" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernLib</a> does it (see <a href="../server/modules-and-commands.html">Modules and console commands</a>). The bare name prints status (<code>[Command(null)]</code> plus <code>[Alias("status")]</code>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tavernvoice</code></td>
+<td>Status: relay, sessions, path per player</td>
+</tr>
+<tr>
+<td><code>tavernvoice range &lt;1..1000&gt;</code></td>
+<td>Hearing range in metres; sent live to the relay as a RANGE datagram</td>
+</tr>
+<tr>
+<td><code>tavernvoice relay on\|off</code></td>
+<td>Off sends QUIT, kills after 2 s and resends Sessions with port 0; on resends the real port. Clients switch without rejoining</td>
+</tr>
+<tr>
+<td><code>tavernvoice fallback on\|off</code></td>
+<td>The in-game type 36 path</td>
+</tr>
+<tr>
+<td><code>tavernvoice cvc on\|off</code></td>
+<td>The bridge for CVC clients</td>
+</tr>
+<tr>
+<td><code>tavernvoice rate &lt;1..20&gt;</code></td>
+<td>Position updates per second</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each command saves to MelonPreferences.</p>
+<p><strong>CVC bridge (2.0.3).</strong> The server also handles type 30. A connection that sends it is treated as a CVC session on the in-game path: its voice goes through the in-game relay, and relay voice for it arrives through the tap and is sent back as type 30 in CVC's server format (no Status). Sending type 36 voice, Mode or State ends that. With the bridge off, type 30 is dropped silently instead of logging "Unsupported message type". The bridge is one way: a <a class="mod-link" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernVoice</a> client on a CVC-only server has no voice.</p>
+<h3 id="the-relay">The relay<a class="anchor" href="#the-relay" title="Permanent link">#</a></h3>
+<p>Written in Go (<code>relay/</code> in the repository), built as a static Windows exe with <code>GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w"</code>, about 2 MB, Go 1.22 or newer. The build is reproducible with <code>-trimpath</code>. It runs natively on Windows and under Wine on Linux (the dedicated server is a Windows program, so a Linux host always means Wine).</p>
+<ul>
+<li>One UDP socket on <code>0.0.0.0:&lt;port&gt;</code>. Control datagrams are accepted only from 127.0.0.1 and only with the 16-byte key from the command line.</li>
+<li>State: token to (sender id, tag), bound endpoint to sender id, sender id to last position. Positions persist through server freezes; a POS datagram updates only the players it lists; a NaN position hears nothing; a sender with no position yet reaches nobody.</li>
+<li>Forwarding: a voice datagram from a bound endpoint with the right tag goes to every other bound endpoint within range of the sender, stamped with the sender id.</li>
+<li>Limits: the token bucket and talkspurt state belong to the session (the token), not the endpoint, with CVC's 55 burst and 50 per second. Payloads over 512 bytes are dropped. A reply is never larger than the datagram it answers, so the relay cannot be used for amplification. UNKNOWN goes to an endpoint at most once per 5 s, with at most 4096 endpoints tracked for 5 s each. Malformed datagrams get no reply. HELLO is not rate limited because its reply is smaller. Logging goes through a 256-line buffer that drops lines rather than block, with repeated lines limited to one per 10 s per kind plus a summary each minute.</li>
+<li>Lifecycle: bind; if the port is taken, send QUIT to loopback and retry the bind every 250 ms for 5 s. It also watches its parent process (waits on it, and polls every 2 s). It never times out on a quiet server, because a quiet server is exactly the hitch case.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Exit code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Parent gone</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Bad arguments, or the socket closed under it</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Port held by some other program</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Replaced by a newer relay (QUIT: no key, loopback only, exactly 2 bytes)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition trap">
+<p class="admonition-title">The relay fails to bind under Wine with winapi error #10045</p>
+<p><strong>Cause.</strong> Go's <code>net</code> package calls <code>WSAIoctl(SIO_UDP_CONNRESET)</code> on Windows UDP sockets, and since Go 1.24 also <code>SIO_UDP_NETRESET</code>, and treats failure as fatal. Wine refuses both.</p>
+<p><strong>Rule.</strong> Use raw Winsock for the relay socket (<code>socket</code>, <code>bind</code>, <code>WSARecvFrom</code>, <code>WSASendTo</code>, <code>SO_RCVTIMEO</code>), try both ioctls and ignore their result. That is <code>relay/sock_windows.go</code>.</p>
+<p><strong>Check.</strong> Bind and answer a HELLO under Wine. Mono's <code>Process.Start</code> with redirected stdout, and <code>OpenProcess</code>, <code>WaitForSingleObject</code> and <code>GetExitCodeProcess</code>, all work under Wine.</p>
+</div>
+<p>The relay has 32 Go tests: wire round trips, range at 49.9 and 50.1 m, the bucket, the talkspurt rules, handover over real sockets, the parent watchdog with a real child, the reply-size rule plus fuzzing, and NAT rebinding. The race detector has not been run.</p>
+<p>The game server itself gets the same Windows socket fix CVC applied: a postfix on kcp2k's <code>KcpServer.Start</code> calls <code>Socket.IOControl(unchecked((int)0x9800000C), new byte[4], null)</code> (<code>SIO_UDP_CONNRESET</code>) on the server socket, Windows only, which stops <code>WSAECONNRESET</code> spam when a client vanishes.</p>
+<h3 id="wire-version-2">Wire version 2<a class="anchor" href="#wire-version-2" title="Permanent link">#</a></h3>
+<p>Relay datagrams are little-endian. Byte 0 is the wire version (2), byte 1 the type, then the body.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Direction</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 HELLO</td>
+<td>client to relay</td>
+<td>token[16]</td>
+</tr>
+<tr>
+<td>2 BOUND</td>
+<td>relay to client</td>
+<td>senderId i32</td>
+</tr>
+<tr>
+<td>3 UNKNOWN</td>
+<td>relay to client</td>
+<td>none</td>
+</tr>
+<tr>
+<td>4 VOICE</td>
+<td>client to relay</td>
+<td>tag u32, talkspurt u16, seq u16, len u16, opus[len, up to 512]</td>
+</tr>
+<tr>
+<td>5 VOICE</td>
+<td>relay to client</td>
+<td>senderId i32, talkspurt u16, seq u16, len u16, opus[len]</td>
+</tr>
+<tr>
+<td>6 BYE</td>
+<td>client to relay</td>
+<td>tag u32</td>
+</tr>
+<tr>
+<td>16 ROSTER</td>
+<td>server mod to relay, loopback</td>
+<td>key[16], count u16, {token[16], tag u32, senderId i32} per entry</td>
+</tr>
+<tr>
+<td>17 POS</td>
+<td>loopback</td>
+<td>key[16], count u16, {senderId i32, x f32, y f32, z f32} per entry</td>
+</tr>
+<tr>
+<td>18 QUIT</td>
+<td>relay to relay, or server mod to relay, loopback</td>
+<td>none</td>
+</tr>
+<tr>
+<td>19 TAPLIST</td>
+<td>loopback</td>
+<td>key[16], count u16, {senderId i32}: who is on the in-game fallback</td>
+</tr>
+<tr>
+<td>20 TAP</td>
+<td>relay to server mod, loopback (<code>--tap &lt;port&gt;</code>)</td>
+<td>key[16], senderId i32, talkspurt u16, seq u16, len u16, opus: a copy for fallback players in range</td>
+</tr>
+<tr>
+<td>21 RANGE</td>
+<td>loopback</td>
+<td>key[16], count u16 = 1, range f32 (positive, finite metres)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Message type 36 on the game connection starts with a subtype byte:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Subtype</th>
+<th>Direction</th>
+<th>Body</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 Session</td>
+<td>server to client</td>
+<td>wire version, relay port u16, token[16], tag u32, senderId i32</td>
+</tr>
+<tr>
+<td>1 SessionRequest</td>
+<td>client to server</td>
+<td>none</td>
+</tr>
+<tr>
+<td>2 VoiceUp</td>
+<td>client to server</td>
+<td>talkspurt, seq, len, opus</td>
+</tr>
+<tr>
+<td>3 VoiceDown</td>
+<td>server to client</td>
+<td>senderId, talkspurt, seq, len, opus</td>
+</tr>
+<tr>
+<td>4 Mode</td>
+<td>client to server</td>
+<td>1 on the in-game fallback, 0 on the relay (feeds TAPLIST)</td>
+</tr>
+<tr>
+<td>5 State</td>
+<td>client to server, reliable</td>
+<td>flags u8: 1 muted, 2 no mic</td>
+</tr>
+<tr>
+<td>6 Status</td>
+<td>server to client, reliable</td>
+<td _4="(4" flags="flags" i32_="i32," senderId="senderId" u8="u8">whole list on every change: count u16,</td>
+</tr>
+</tbody>
+</table></div>
+<p>Type 36 needs <a class="mod-link again" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener">TavernLib</a>'s 8-bit message type patch: the mod's <code>MessageTypes.Wide</code> check confirms the game's <code>MessageProcessor.ProcessSingleMessageFromData</code> and <code>OutgoingPacketManager.StartSerialize</code> are patched. Without it the server hands out no sessions and starts no relay, the client stays off, and one log line on each side says so. See <a href="../server/custom-messages.html">Custom network messages</a> and <a href="../reference/message-numbers.html">Message number registry</a>.</p>
+<p>Voice is plain Opus on the wire. The token stops impersonation and position-based eavesdropping; it does not stop someone sniffing traffic on the path.</p>
+<h3 id="client-connection-states">Client connection states<a class="anchor" href="#client-connection-states" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Idle.</strong> No approved game connection: nothing sent, socket closed.</li>
+<li><strong>Joining.</strong> Session received; HELLO every 1 s. BOUND within 3 s (<code>JoinTimeout</code>) goes to Relay, otherwise Fallback.</li>
+<li><strong>Relay.</strong> HELLO each second doubles as keepalive and keeps the NAT mapping open. No relay traffic for 3 s (<code>SilenceTimeout</code>) goes to Fallback.</li>
+<li><strong>Fallback.</strong> Voice goes in-game over type 36. The relay is probed with HELLO at 1, 2, 4, 8 and 16 s, then every 30 s, each plus or minus 20 % random. Voice is never sent to a relay that has not answered. BOUND switches back and resets the backoff.</li>
+</ul>
+<p>Losing the game connection (<code>Disconnected</code>, <code>GameReload</code>, or 6 s of server silence) goes straight to Idle. UNKNOWN from the relay triggers another HELLO; if it persists for 5 s (<code>UnknownPatience</code>), the client sends SessionRequest at most once per 5 s. NAT rebinding works the same way: a voice packet from an unbound endpoint draws UNKNOWN, and the HELLO that follows rebinds by token. A new talkspurt starts on every path switch and after rebinding, because a stream may only start near sequence 0. Duplicate frames arriving on both paths are dropped in the reorder buffer.</p>
+<h2 id="the-audio-pipeline">The audio pipeline<a class="anchor" href="#the-audio-pipeline" title="Permanent link">#</a></h2>
+<p><strong>Capture (PC).</strong> <code>winmm</code> <code>waveIn</code> at 48 kHz, 16 bit, mono, four 20 ms buffers, an event-driven drain thread (<code>CALLBACK_EVENT</code> <code>0x00050000</code> plus <code>WaitForSingleObject</code>), a one second float ring, and encoding in <code>Update</code>. In 2.0, capture is created on the first server connection rather than behind a headless check, so a "show game" server never opens a microphone.</p>
+<p><strong>Encoder (Concentus).</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application</td>
+<td><code>OPUS_APPLICATION_VOIP</code></td>
+</tr>
+<tr>
+<td>Bitrate</td>
+<td>24000, VBR</td>
+</tr>
+<tr>
+<td>Complexity</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>UseInbandFEC</code></td>
+<td>true</td>
+</tr>
+<tr>
+<td><code>PacketLossPercent</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td>DTX</td>
+<td>off</td>
+</tr>
+<tr>
+<td>Frame</td>
+<td>20 ms, 960 samples at 48 kHz mono</td>
+</tr>
+</tbody>
+</table></div>
+<p>Voice detection has hysteresis: open at RMS 0.012 or more, close below 0.008, hang over for 20 frames (400 ms). A reopen starts a new talkspurt. Gain control targets RMS 0.3 with gain from 1 to 16 and asymmetric smoothing (rise 0.05, fall 0.3 per frame), computed only while RMS is at or above the open threshold. A peak limiter follows, ceiling 0.98, release 0.00026 per sample.</p>
+<p><strong>Receive (<code>RemoteVoice</code>).</strong> A reorder buffer keyed by sequence, capped at 64 packets. An adaptive jitter target starts at 60 ms and is clamped between 40 ms (two frames) and 240 ms: plus 20 ms on a late packet (at most once a second), minus 20 ms after 10 s without one, and drop from the front when the buffer has exceeded target plus 40 ms for 1.5 s. Opus FEC recovers a single loss (expected packet missing but the next present: decode the next one with <code>decode_fec</code>). Loss concealment, <code>decoder.Decode(null)</code>, covers up to three consecutive frames. Sequence maths is wrap-safe, <code>(short)(a - b)</code>. Decoding happens on demand inside the Wwise pull callback. In 2.0, packets from the relay are received on a background thread: each one goes straight into its sender's <code>RemoteVoice</code>, which is created on that thread at the sender's first packet. The Unity emitter is built later, in <code>Update</code>. Sending stays in <code>Update</code>.</p>
+<p><strong>Late packets and gaps.</strong> The relay and the in-game relay keep a 64-frame seen bitmap. A packet up to 12 frames (240 ms, the receiver's largest jitter target) behind the newest passes once; a repeat does not. A forward jump now resyncs instead of being refused: CVC refused an advance over 50 frames, which muted the rest of a sentence after a 1 s network gap. Duplicates and older packets are still refused. The C# <code>SpurtCheck.cs</code> and the Go <code>validate.go</code> implement the same rules. <code>tests/RulesTest</code> checks the C# side with cases taken from the Go test <code>TestSequenceRules</code>. The wrap-safe compare is <code>short back = (short)(spurt - talkspurt);</code> and <code>int advance = (ushort)(seq - sequence);</code>.</p>
+<p><strong>Playback.</strong> Wwise Audio Input, as described on <a href="voice-and-audio.html#positional-playback-on-pc">Voice and audio</a>: the embedded <code>ModAudio.bnk</code>, one <code>AkGameObj</code> emitter per remote speaker placed at their head or anchor on every update, <code>AkAudioInputManager.PostAudioInputEvent("Play_ModVoice", ...)</code>, 48 kHz mono. Gain 0 to 4 via <code>AkSoundEngine.SetGameObjectOutputBusVolume</code>. Gain and mic choice persist in PlayerPrefs under CVC's keys (<code>CircuitsVoiceChat.OutputGain2</code>, <code>CircuitsVoiceChat.MicrophoneDevice</code>), kept so a player's settings carry over. The result is real 3D with HRTF, on the game's own output device.</p>
+<p><strong>Game integration.</strong> <code>InterfaceResolver.SetInstanceOverride&lt;IVoiceChat&gt;(ReplacementVoiceChat)</code> gives the game a voice object with a native per-player mute list and an audible scope (everyone, friends via <code>FriendshipManager.IsFriendsWith</code>, or none). The Vivox and microphone patches are listed on <a href="voice-and-audio.html#the-games-own-voice-path-and-why-it-is-dead">Voice and audio</a>. <code>MouthAnimationPatch</code> prefixes <code>VoiceChatMouthController.LateUpdate</code> to drive the mouth layer weight and shape from decoded RMS. The mute list persistence bug from CVC is fixed. F5 opens the settings window (<code>VoiceSettingsGui</code>).</p>
+<p><strong>Name icons.</strong> A postfix on <code>NameBoard.Setup</code> (the <code>ShowNames</code> board, 20 m, controlled by <code>GameSettings.PlayerNamesToggle</code>). The meshes <code>microphoneToggle_emblem_body</code> and <code>microphoneToggle_emblem_slash</code> come from <code>MicMuteQuickAccessAction</code>'s private <code>prefab</code>. Green and pulsing while speaking (a stream from that player arrived in the last 0.3 s and they are audible to you), white with a red slash when muted, grey with an orange slash when they have no mic (capture failed to start).</p>
+<div class="admonition trap">
+<p class="admonition-title">Name icons come out cyan, or sit in the wrong place</p>
+<p><strong>Cause.</strong> Icons tinted through <code>_Color</code> on the game's "Township Tale/Cheap/SimpleStandard" material came out cyan, so the tint cannot be relied on there. Name board text is fitted (<code>bestFitToWidth</code>), so its unscaled line width is wrong.</p>
+<p><strong>Rule.</strong> Use <code>Shader.Find("Unlit/Color")</code>. Place the icon with <code>CurrentLineWidthScaled</code> and <code>CurrentCenter</code> in the text's local space, never <code>CurrentLineWidth</code>. This was the 2.0.1 fix.</p>
+<p><strong>Check.</strong> Look at a long and a short name in game; the icon should sit just past the end of each.</p>
+</div>
+<h2 id="config-and-port">Config and port<a class="anchor" href="#config-and-port" title="Permanent link">#</a></h2>
+<p>MelonPreferences category <code>TavernVoice</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RelayPort</code></td>
+<td>1759</td>
+<td>A saved 1770 is rewritten to 1759 at load</td>
+</tr>
+<tr>
+<td><code>RelayEnabled</code></td>
+<td>true</td>
+<td></td>
+</tr>
+<tr>
+<td><code>RangeMeters</code></td>
+<td>50</td>
+<td></td>
+</tr>
+<tr>
+<td><code>PositionRateHz</code></td>
+<td>4</td>
+<td>1 to 20</td>
+</tr>
+<tr>
+<td><code>InGameFallback</code></td>
+<td>true</td>
+<td></td>
+</tr>
+<tr>
+<td><code>CvcBridge</code></td>
+<td>true</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ForceInGame</code></td>
+<td>false</td>
+<td>Client, test only</td>
+</tr>
+</tbody>
+</table></div>
+<p>Clients take the relay port from the Session message, so a host who changes the port costs players nothing.</p>
+<p>The port is 1759/udp since 2.0.2 (1770 before). It is free because in the game 1759 appears only as <code>ServerRemoteConsole.ServerLoggingPort</code>, a TCP port reported to Alta's retired API, and the relay is UDP. The neighbours: 1757 game, 1758 the game's TCP console constant, 1760 <a class="mod-link" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernLib</a>'s websocket console (TCP), 1761 and 1762 TCP. The launcher's server guide already forwards TCP and UDP 1757 to 1762, so home hosts need no new rule. A rented server needs one firewall rule (for example <code>ufw allow 1759/udp</code>, plus the container port mapping if the server runs in one). On Windows the firewall prompts once for <code>TavernVoiceRelay.exe</code>, and an unanswered prompt means blocked, in which case clients use the fallback. All ports are listed in <a href="../reference/ports.html">Network ports</a>.</p>
+<h2 id="packaging">Packaging<a class="anchor" href="#packaging" title="Permanent link">#</a></h2>
+<p>Two files:</p>
+<ul>
+<li><code>Mods/TavernVoice.dll</code></li>
+<li><code>UserLibs/Concentus.dll</code>: CVC's exact build (sha256 prefix <code>b536a1e8</code>, 325,120 bytes, NuGet 1.1.7, assembly version 1.1.6.0). Libraries stay out of <code>Mods/</code> so other mods can share them and anyone can see the version.</li>
+</ul>
+<p>The relay exe and <code>ModAudio.bnk</code> are embedded resources. The DLL keeps its earlier file name so it overwrites leftovers; a client on an older wire version gets nothing.</p>
+<p>At startup the mod refuses to run if a melon named "<a class="mod-link" href="https://github.com/CircuitLord/CircuitsVoiceChat" title="CircuitsVoiceChat by CircuitLord" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Circuit&#x27;s Voice Chat</a>" or an assembly <code>CircuitsVoiceChat</code> is loaded. Two voice mods in one process would both register type 30, both kill Vivox, both override <code>IVoiceChat</code> and both post <code>Play_ModVoice</code>.</p>
+<p>A missing Concentus never crashes the game:</p>
+<div class="codehilite"><pre><span></span><code><span class="na">[MethodImpl(MethodImplOptions.NoInlining)]</span>
+<span class="k">private</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">ReadConcentusVersion</span><span class="p">()</span>
+<span class="w">    </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="n">Concentus</span><span class="p">.</span><span class="n">Structs</span><span class="p">.</span><span class="n">OpusDecoder</span><span class="p">).</span><span class="n">Assembly</span><span class="p">.</span><span class="n">GetName</span><span class="p">().</span><span class="n">Version</span><span class="p">.</span><span class="n">ToString</span><span class="p">();</span>
+</code></pre></div>
+
+<p>The caller wraps the call in try/catch for <code>FileNotFoundException</code>, <code>FileLoadException</code> and <code>TypeLoadException</code> and logs one line ("Concentus.dll is missing from UserLibs"), then stays off. The load failure is raised where the <code>NoInlining</code> method is called, not inside it, which is why the type reference must live in its own method.</p>
+<div class="admonition note">
+<p class="admonition-title">Why Concentus is in UserLibs</p>
+<p>Embedding Concentus as a resource and loading it through an <code>AssemblyResolve</code> hook also works and keeps a mod to one file. Shipped in <code>UserLibs</code> instead, so <a class="mod-link" href="https://github.com/LavaGang/MelonLoader" title="MelonLoader by LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>MelonLoader</a> loads it before any mod and other mods can share it. If you do use <code>AssemblyResolve</code>, the method that installs the hook must not itself touch a type from the assembly it resolves: the JIT resolves that type before the hook exists.</p>
+</div>
+<p>The build is an SDK-style project targeting net472 with current C#, not the net35 C# 5 build most server mods here use (see <a href="../setup/pc-environment.html">Build environment for PC mods</a>). <code>build.ps1 [-Zip]</code> runs the Go tests, a style check for the public repository and the build. Zip entries must use forward slashes; PowerShell 5.1's <code>Compress-Archive</code> writes backslashes. See <a href="../setup/packaging-and-release.html">Packaging and releasing a mod</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Built</th>
+<th>Change</th>
+<th>DLL</th>
+<th>Zip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.0.0</td>
+<td>2026-10-31</td>
+<td>First release</td>
+<td><code>d244792d</code></td>
+<td><code>15758d14</code></td>
+</tr>
+<tr>
+<td>2.0.1</td>
+<td>2026-10-31</td>
+<td>Name icon placement fix</td>
+<td><code>9debd8b1</code></td>
+<td><code>e0cb165e</code></td>
+</tr>
+<tr>
+<td>2.0.2</td>
+<td>2026-10-31</td>
+<td>Relay moved to UDP 1759</td>
+<td><code>3f6ff028</code></td>
+<td><code>6eb39637</code></td>
+</tr>
+<tr>
+<td>2.0.3</td>
+<td>2026-11-05</td>
+<td>Server bridge for CVC clients</td>
+<td><code>3222de0c</code></td>
+<td><code>f2f76228</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Dates are build dates; 2.0.0 and 2.0.1 were also published on 2026-10-31. Hashes are sha256 prefixes of the DLL and of the release zip. The relay exe (<code>93f659c5</code>) is byte-identical in 2.0.1 and 2.0.2.</p>
+<h2 id="launcher-and-server-install">Launcher and server install<a class="anchor" href="#launcher-and-server-install" title="Permanent link">#</a></h2>
+<p>The change in <a class="mod-link" href="https://github.com/ModdingTavern/TavernLauncher" title="TavernLauncher by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernLauncher</a> that replaces CVC with <a class="mod-link" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernVoice</a> in the Mods window is merged on the 1.8.6 branch of the public repository and is not yet in a release. It installs <a class="mod-link again" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener">TavernVoice</a> the way it installs <a class="mod-link" href="https://github.com/ModdingTavern/TavernEssentials" title="TavernEssentials by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernEssentials</a>: the latest release, or else the bundled <code>Patch/</code> pair, as two files (<code>TavernVoice.dll</code> to <code>Mods/</code>, <code>Concentus.dll</code> to <code>UserLibs/</code>). Details:</p>
+<ul>
+<li><code>UserLibs/Concentus.dll</code> is overwritten only when it is CVC's copy (sha256 <code>b536a1e8...</code>) or one <a class="mod-link again" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener">TavernVoice</a> installed (the hash is kept in the launcher's mods meta file).</li>
+<li>Installing deletes every <code>Mods/CircuitsVoiceChat*.dll</code>. A leftover CVC shows as a new <code>replace</code> state ("Replaces <a class="mod-link" href="https://github.com/CircuitLord/CircuitsVoiceChat" title="CircuitsVoiceChat by CircuitLord" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CircuitsVoiceChat</a>, which is no longer maintained."). A hand-copied DLL or a missing Concentus shows <code>outdated</code>.</li>
+<li>A locked CVC DLL stops the install before anything is written. A release zip missing either DLL is refused.</li>
+</ul>
+<p>One launcher trap: run from source, the launcher's <code>_app_dir()</code> is <code>tavern_shared\</code>, so bundled fallbacks are looked up in <code>tavern_shared\Patch\</code>. See <a href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a>.</p>
+<p>A scripted server install should do the same: pin the <a class="mod-link again" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener">TavernVoice</a> version and the sha256 of its zip, verify the zip before touching the game folder, install both DLLs, remove every <code>Mods/CircuitsVoiceChat*.dll</code> case-insensitively, and open 1759/udp. A pinned hash that does not match the release asset stops the install, so check the asset hash before pinning. When extracting, pick zip entries by exact name: <code>unzip</code>'s <code>*</code> matching across <code>/</code> differs between builds.</p>
+<p>Who hears whom during a switch: a CVC client on a <a class="mod-link again" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener">TavernVoice</a> 2.0.3 server is heard through the bridge; a <a class="mod-link again" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener">TavernVoice</a> client on a CVC-only server has no voice.</p>
+<h2 id="the-quest-half">The Quest half<a class="anchor" href="#the-quest-half" title="Permanent link">#</a></h2>
+<p><a class="mod-link local" href="../mods/questvoice.html" title="QuestVoice by Shadow">QuestVoice</a> is a catalog mod, not part of the APK, loaded by <a class="mod-link" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>LemonLoader</a> and delivered through the <a href="../quest/mods-board.html">Quest mods board</a>. 0.1.x spoke CVC on type 30; 0.2.0 added <a class="mod-link" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernVoice</a> wire 2 beside it ("dual stack"); 0.2.1 added mouth animation.</p>
+<p><strong>Picking a stack on each join.</strong> SessionRequest at +0.5 s, then every 2 s, at most five times. A Session means <a class="mod-link again" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener">TavernVoice</a>; type 30 voice arriving, or 10 s of silence, means CVC. A late Session still moves it over, and on CVC by silence it asks again every 30 s. It does not transmit while undecided (up to 10 s). On a Quest build that cannot carry type 36, <a class="mod-link local again" href="../mods/questvoice.html" title="QuestVoice by Shadow">QuestVoice</a> stays on CVC.</p>
+<p><strong>Capture and playback.</strong> AAudio capture and Wwise playback, as described on <a href="voice-and-audio.html#microphone-capture-on-quest">Voice and audio</a>. Falloff is full to 2 m and silent at 50 m (<code>Falloff.Full = 2</code>, <code>Range = 50</code>). Jitter constants are CVC's.</p>
+<p><strong>Core.</strong> A part with no game types, so a PC check program runs it: CVC's protocol, Opus settings, voice detection, gain control, limiter and jitter buffer; a clock-seeded <code>TalkspurtCounter</code> (400 ms ticks, so a restarted sender still reads as newer to old 1.0.4 and 1.0.5 listeners); <a class="mod-link again" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener">TavernVoice</a>'s wire and <code>RelayPath</code> rules (<code>JoinTimeout</code> 3, <code>SilenceTimeout</code> 3, <code>UnknownPatience</code> 5, <code>HitchAllowance</code> 0.5, <code>HelloEvery</code> 1, <code>LastProbeEvery</code> 30) with a polled .NET <code>Socket</code> relay path; and an <code>EchoGate</code>. When the player is not on headphones and remote voice is playing, the echo gate returns a factor of 3 (<code>ThresholdFactor</code>) that the encoder multiplies into both the open and the close threshold of the local voice detection, unless the local signal is at least half the remote level (<code>DominanceRatio</code> 0.5); remote voice below <code>RemoteFloor</code> 0.01 is ignored and the remote level decays over <code>HoldSeconds</code> 0.25. This keeps the headset's own speakers from opening the mic.</p>
+<p>Settings live on the main menu Mods board under "Voice chat": on or off, microphone, volume, mic sensitivity, headphones, playback.</p>
+<p><strong>Mouths and icons.</strong> The game's <code>VoiceChatMouthController</code> reads only Vivox's <code>player.Voice</code>. <a class="mod-link local again" href="../mods/questvoice.html" title="QuestVoice by Shadow">QuestVoice</a> finds that controller while a remote player talks, disables it and drives its animator with the PC formula, rather than hooking <code>LateUpdate</code>, so silent players cost nothing. Name icons use a <code>NameBoard.Setup</code> postfix refreshed from the mod's late update (no injected MonoBehaviour), with the shader chain <code>Unlit/Color</code>, <code>Sprites/Default</code>, <code>UI/Default</code> (all in the OBB). <code>ConvertLinearScale</code> differs only in z on Android, and text renders queued there, so icons are placed every frame.</p>
+<h3 id="what-crashed-and-the-rules-it-produced">What crashed, and the rules it produced<a class="anchor" href="#what-crashed-and-the-rules-it-produced" title="Permanent link">#</a></h3>
+<p>These apply to any Quest mod.</p>
+<div class="admonition trap">
+<p class="admonition-title">The game exits on the first voice packet</p>
+<p><strong>Cause.</strong> 0.1.1 created a per-speaker IL2CPP delegate inside the game's type 30 handler, and native <code>exit()</code> followed.</p>
+<p><strong>Rule.</strong> Create one static delegate. Have the network handler only queue.</p>
+<p><strong>Check.</strong> Receive voice from several speakers in a row without a crash.</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">The game dies 13 to 56 seconds after every join</p>
+<p><strong>Cause.</strong> <code>MicMuteQuickAccessAction.get_IsValid</code> compiles to 8 bytes (<code>return true</code>). The Quest loader's inline hook writes 16, so hooking it overwrote the start of the neighbouring <code>get_IsActive</code> and its hook; opening the wrist wheel jumped into data.</p>
+<p><strong>Rule.</strong> Never hook an IL2CPP method shorter than 16 bytes on Quest. Its size is the next method's address minus its own in the dumped <code>script.json</code>. 0.1.3 dropped the <code>IsValid</code> hook.</p>
+<p><strong>Check.</strong> Toggle the wrist mic twice and talk both ways. 0.1.3 passed this, verified live on a headset.</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">Assertion at mono-threads-posix.c:175 a few minutes into voice</p>
+<p><strong>Cause.</strong> On Android, Mono and IL2CPP's Boehm collector both use SIGPWR (30) to stop threads and SIGXCPU (24) to restart them, and the loader installs one dispatcher for both and adds two fields to Mono's <code>MonoThreadInfo</code>. A Mono collection started by a plain Mono thread while Boehm holds the world trips <code>suspend_source == MONO_THREAD_SUSPEND_SOURCE_RUNTIME</code>. 0.1.3 had three threads allocating steadily: Concentus decode (26 KB per frame), encode (111 KB per frame) and the Wwise callback.</p>
+<p><strong>Rule.</strong> No thread of ours makes Mono garbage. 0.1.4 decodes with Wwise's exported libopus 1.2.1 (<code>opus_decode_AK</code>, its own memory via <code>get_size</code> plus <code>init</code>; a self-test decodes 25 Concentus frames and needs 10 dB or better, else decode falls back to the main loop with Concentus). The decode path allocates nothing (a <code>Dictionary</code> instead of a <code>SortedDictionary&lt;ushort, byte[]&gt;</code>, which boxed keys). The mic thread only copies into the ring and the encoder runs in the game's update. Under the Quest loader, a thread attached only to Mono can abort the game.</p>
+<p><strong>Check.</strong> A long session with several speakers and no crash: the 0.2.0 run below.</p>
+</div>
+<p>Also from <a class="mod-link local again" href="../mods/questvoice.html" title="QuestVoice by Shadow">QuestVoice</a> 0.1.0, which never ran: a method that installs an <code>AssemblyResolve</code> hook must not itself touch a type that needs the resolved assembly. See <a href="../quest/il2cpp-rules.html">IL2CPP rules</a>, <a href="../quest/harmony-on-quest.html">Harmony on Quest</a> and the <a href="../quest/quest-traps.html">Quest trap list</a>.</p>
+<h3 id="quest-evidence">Quest evidence<a class="anchor" href="#quest-evidence" title="Permanent link">#</a></h3>
+<ul>
+<li>Off the headset, on PC: the core was checked against the real relay exe and cross-decoded against PC CVC 1.0.8, and its type 36 encoding matched the PC wire code bit for bit on the game's serializer. A PC <a class="mod-link again" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener">TavernVoice</a> 2.0.1 client decoded <a class="mod-link local again" href="../mods/questvoice.html" title="QuestVoice by Shadow">QuestVoice</a>'s Opus (energy 0.36, gaps up to 51 ms) and <a class="mod-link local again" href="../mods/questvoice.html" title="QuestVoice by Shadow">QuestVoice</a> decoded the PC (energy 0.32).</li>
+<li>Verified live on a headset: 0.2.0 passed on a CVC server (18 minutes, 5 of 5 hooks, up to four speakers, 20,054 packets, none bad, no crash). 0.2.1 mouths passed on a CVC server (mouth layer 5, seven shapes).</li>
+<li>Not run on a headset: the <a class="mod-link again" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener">TavernVoice</a> path (Android socket, type 36 on the Quest build, the in-game fallback, mute slashes, the anchor). Verified only for the CVC path.</li>
+</ul>
+<h2 id="how-it-was-proven-on-pc">How it was proven on PC<a class="anchor" href="#how-it-was-proven-on-pc" title="Permanent link">#</a></h2>
+<p>Verified on a local test server:</p>
+<ul>
+<li>A server mod can spawn a Go exe: this worked on a batchmode server, a "show game" server and a Linux container under Wine (after the Winsock fix). <code>Process.Start</code> took 14 to 392 ms, and the relay was gone after a hard server kill.</li>
+<li>Session within 2 s of joining, relay bound 0.03 s later, voice energy 0.32 both ways, worst gap 27 ms. With a 2 s main-thread block, the worst gap was 26 ms on the relay and 2013 ms in-game. A killed relay restarted in 1.7 s and the client rebound. A killed server left the client idle in 2.2 s and the relay exited.</li>
+</ul>
+<p>The release DLL has a test mode for checks without a second person: <code>/tavernvoice_test</code> on the command line replaces the mic with a 440 Hz tone, adds a synthetic player 990001 to the roster and an echo as 990002, and watches for a <code>test-hitch.txt</code> file that blocks the server main thread. Never use it on a real server.</p>
+<p>Verified live: two sessions with two real players on a test server, relay over the internet. The first ran 23 minutes at 2.4k to 3.4k packets a minute; about 2 % of packets were dropped as "over limit or out of order", which was ordinary internet reordering and led to the late-packet rule. The second ran at 1,822 to 2,370 packets a minute with nothing dropped, the anchor worked both ways, and 11 minutes on mixed paths were fine.</p>
+<p>Field logs from a community server running 2.0.3 under Wine showed the relay listening on 1759 but every player on the in-game fallback: UDP 1759 was blocked outside the relay (host firewall, container port mapping or router). They also showed 18 server main-loop stalls of 1 to 3.3 s in 41 minutes (the relay logs <code>positions resumed after Ns</code> when the position feed gap exceeds 1 s), and the CVC bridge working. A client on the fallback can throw <code>WSAENOBUFS</code> (10055) from <code>ChannelFlush.Flush</code> because <code>SendGame</code> has no catch; it is harmless, and no release catches it.</p>
+<h2 id="when-a-player-has-no-voice">When a player has no voice<a class="anchor" href="#when-a-player-has-no-voice" title="Permanent link">#</a></h2>
+<ol>
+<li>Is any <code>Mods\CircuitsVoiceChat*.dll</code> present? Delete it. <a class="mod-link" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernVoice</a> logs that <a class="mod-link" href="https://github.com/CircuitLord/CircuitsVoiceChat" title="CircuitsVoiceChat by CircuitLord" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Circuit&#x27;s Voice Chat</a> is installed too and stays off, and a CVC client on a <a class="mod-link again" href="https://github.com/Nyx12012/TavernVoice" title="TavernVoice by Shadow" target="_blank" rel="noopener">TavernVoice</a> server older than 2.0.3 makes the server log "Unsupported message type: VoiceChat".</li>
+<li>Is <code>UserLibs\Concentus.dll</code> present? The log says "Concentus.dll is missing from UserLibs" if not.</li>
+<li>Open F5: is a microphone chosen, and what does the status line say?</li>
+<li>On the server, run <code>tavernvoice</code>. Check the relay status and which path each player is on, and that UDP 1759 is reachable from outside the host (firewall, router forward, container mapping). A client on the fallback still has voice but suffers every server hitch.</li>
+</ol>
+<p>Installing by hand: put <code>Mods/TavernVoice.dll</code> and <code>UserLibs/Concentus.dll</code> on the server and on every player's PC, remove <code>Mods/CircuitsVoiceChat*.dll</code>, open UDP 1759 on the server, and check with <code>tavernvoice</code>. When updating a live server, never overwrite a DLL the running server has loaded; see <a href="../hosting/deploying-mods.html">Deploying mods to a live server</a>.</p>
+<h2 id="what-a-reader-can-reuse">What a reader can reuse<a class="anchor" href="#what-a-reader-can-reuse" title="Permanent link">#</a></h2>
+<ul>
+<li>A server mod can spawn a helper process that survives Wine: unpack the embedded exe to <code>MelonEnvironment.UserDataDirectory</code> under a hash name, <code>Process.Start</code> with redirected stdout, pass <code>--parent &lt;pid&gt;</code>, have the exe wait on the parent handle and poll, read stdout on a thread, respawn with backoff, and use raw Winsock in Go.</li>
+<li>Gate server halves on <code>/start_server</code>, not on <code>IsDummyLocalServer</code> or <code>IsHeadless</code>.</li>
+<li>Send join-time handshakes on the fast unreliable channel with client retries.</li>
+<li>Rebind Wwise emitters when the listener set dips.</li>
+<li>Resync on a forward sequence jump instead of rejecting it, and keep a seen bitmap for late packets.</li>
+<li>On a relay: bind sessions by server-issued token, take positions only from the server, never reply larger than the request, and rate limit per session.</li>
+<li>Stamp the login identity (<code>connection.UserInfo.Identifier</code>), never one the player object reports.</li>
+</ul>
+<p>More voice traps are in <a href="../traps/measurement-and-voice.html">Measurement, voice and process</a>.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="voice-and-audio.html"><span>Previous</span>Voice and audio</a><a class="next" href="magic/index.html"><span>Next</span>Magic and large systems</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/systems/proximity-voice.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#what-it-does">What it does</a></li><li><a href="#the-earlier-mod-circuitsvoicechat">The earlier mod: CircuitsVoiceChat</a></li><li><a href="#traps-for-any-voice-mod-on-this-game">Traps for any voice mod on this game</a></li><li><a href="#architecture-of-tavernvoice-20">Architecture of TavernVoice 2.0</a><ul><li><a href="#the-server-half">The server half</a></li><li><a href="#the-relay">The relay</a></li><li><a href="#wire-version-2">Wire version 2</a></li><li><a href="#client-connection-states">Client connection states</a></li></ul></li><li><a href="#the-audio-pipeline">The audio pipeline</a></li><li><a href="#config-and-port">Config and port</a></li><li><a href="#packaging">Packaging</a></li><li><a href="#launcher-and-server-install">Launcher and server install</a></li><li><a href="#the-quest-half">The Quest half</a><ul><li><a href="#what-crashed-and-the-rules-it-produced">What crashed, and the rules it produced</a></li><li><a href="#quest-evidence">Quest evidence</a></li></ul></li><li><a href="#how-it-was-proven-on-pc">How it was proven on PC</a></li><li><a href="#when-a-player-has-no-voice">When a player has no voice</a></li><li><a href="#what-a-reader-can-reuse">What a reader can reuse</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lighting, post-processing and recolour · Client mods · ATT Modding Handbook</title>
+<meta name="description" content="Changing how the world looks without shipping assets.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Client mods</a></summary><ul><li><a class="" href="melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="tablet-pages.html">Tablet pages</a></li><li><a class="" href="main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="lighting-post-recolour.html" aria-current="page">Lighting, post-processing and recolour</a></li><li><a class="" href="procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="in-game-editors.html">In-game editors</a></li><li><a class="" href="movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Client mods</a></div>
+    <article class="doc">
+      <h1>Lighting, post-processing and recolour</h1>
+      <p class="lead">Changing how the world looks without shipping assets.</p>
+      <p>A client mod cannot ship new shaders, fonts or meshes to this game (see <a href="../systems/custom-content-limits.html">what a server can and cannot add</a>), but it can change a great deal of how the world looks using what is already loaded: scene lighting, the post-processing stack that turns out to be live, the materials and lights in the world, and the sky and weather data the game drives itself. This page covers each of those, the member shapes that trip reflection code, the restore discipline every one of them needs, and visual rules for client surfaces.</p>
+<p>The recolour channel was proven by a community mod, <a class="mod-link local" href="../mods/redcrystals.html" title="RedCrystals by Tetonis">RedCrystals</a> by Tetonis.</p>
+<p>Everything here is local to the player who runs the mod. Other players see stock visuals.</p>
+<h2 id="lighting">Lighting<a class="anchor" href="#lighting" title="Permanent link">#</a></h2>
+<p>Lighting is the one place where writing every frame is correct, and it is not optional. <code>AtmosphereManager.Update()</code> and <code>DayTimeManager</code> rewrite <code>RenderSettings.ambientLight</code> and the fog values every tick, and each scene's <code>LightSettings.OnEnable</code> stamps them again on load. A one-shot write survives for exactly one frame.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attempt</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full-white ambient plus a 60 m point light</td>
+<td>Whited out the screen and did not brighten caves at all. Cave and terrain shaders barely sample Unity ambient, and the point light blew out anything close. Final dead end</td>
+</tr>
+<tr>
+<td>Two opposed shadowless directional lights plus moderate ambient</td>
+<td>Works: uniform, no distance hotspot. Verified live</td>
+</tr>
+</tbody>
+</table></div>
+<p>A gentler shape raises a floor under the atmosphere's own ambient colour instead of replacing it, so dusk still looks like dusk and simply stops going pitch black. Verified on a local test server; its look in a headset is not checked.</p>
+<p><code>RenderSettings.fog</code> is a plain boolean, but fog is what hides a short far clip. Turning fog off while shortening far clip shows a visible world edge.</p>
+<p>The native fallback, if you want none of this: the game's own <code>LightHands</code> toggle, a <code>ControllerExtension</code> on both hand rigs with modes Off, Strong (white, range 100) and Flickering (candle, range 10). Its wheel action is gated on <code>debug_features</code>, but <code>Toggle()</code> is public, so a client mod can drive it per hand (research only, from the decompile).</p>
+<div class="admonition deadend">
+<p class="admonition-title">Fullbright by ambient and a big point light</p>
+<p>Cave and terrain shaders barely read Unity ambient, so the caves stay dark while everything near the light washes out. Use two opposed shadowless directional lights over a moderate ambient floor.</p>
+</div>
+<h2 id="post-processing-ppv2">Post-processing (PPv2)<a class="anchor" href="#post-processing-ppv2" title="Permanent link">#</a></h2>
+<p>The eye view is the built-in deferred pipeline with a custom deferred shader (<code>"Hidden/Light Bouncing Model Deferred"</code>, set by <code>GraphicsSettingsController</code>), and there is no URP or HDRP volume. That led to a long-held assumption that no post stack existed. Wrong: Unity's Post Processing v2 is present and live. <a class="mod-link local" href="../mods/fasttale.html" title="FastTale by CircuitLord">FastTale</a> toggles Bloom through <code>PostProcessVolume</code> and <code>PostProcessProfile</code>, and a scan of a live world finds 2 volumes (verified live).</p>
+<p><code>Unity.Postprocessing.Runtime.dll</code> is in <code>Managed\</code>, so a direct reference works. Reflection works too, and switching between them buys nothing. The namespace is <code>UnityEngine.Rendering.PostProcessing</code>.</p>
+<p>The game drives these volumes itself. <code>Township.PostProcessing.WindowsPostProcessController</code> spawns them and writes <code>ColorGrading</code>, <code>Vignette</code> and <code>AmbientOcclusion</code> from player settings and gameplay (the injured vignette, frost). A mod that sets absolute values will fight the game.</p>
+<h3 id="member-shapes">Member shapes<a class="anchor" href="#member-shapes" title="Permanent link">#</a></h3>
+<p>Confirmed against the real assembly. Get one wrong and a reflection lookup returns null.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Shape</th>
+<th>Trap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PostProcessProfile.settings</code></td>
+<td>public field</td>
+<td><code>GetProperty("settings")</code> returns null. A feature flag keyed on that lookup silently disables the whole post block for good. Probe as field, then property</td>
+</tr>
+<tr>
+<td><code>PostProcessVolume.sharedProfile</code></td>
+<td>public field, on the volume</td>
+<td>Same trap next door</td>
+</tr>
+<tr>
+<td><code>PostProcessVolume.profile</code></td>
+<td>property</td>
+<td>The opposite shape to <code>sharedProfile</code> on the same type</td>
+</tr>
+<tr>
+<td><code>PostProcessVolume.HasInstantiatedProfile</code></td>
+<td>method, on the volume</td>
+<td>Not a property</td>
+</tr>
+<tr>
+<td><code>PostProcessEffectSettings.active</code></td>
+<td>public field</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ColorGrading.postExposure</code>, <code>.contrast</code>, <code>.saturation</code>, <code>.temperature</code>, <code>.tint</code></td>
+<td>public <code>FloatParameter</code> fields</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ParameterOverride.overrideState</code></td>
+<td>field on the base class</td>
+<td>Setting <code>.value</code> without <code>overrideState = true</code> does nothing</td>
+</tr>
+</tbody>
+</table></div>
+<p>A setter that records the first value it replaces, so a restore can put it back:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">SetParam</span><span class="p">(</span><span class="kt">object</span><span class="w"> </span><span class="n">settings</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">v</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">FieldInfo</span><span class="w"> </span><span class="n">pf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">settings</span><span class="p">.</span><span class="n">GetType</span><span class="p">().</span><span class="n">GetField</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Public</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Instance</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pf</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">object</span><span class="w"> </span><span class="n">param</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pf</span><span class="p">.</span><span class="n">GetValue</span><span class="p">(</span><span class="n">settings</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">param</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">FieldInfo</span><span class="w"> </span><span class="n">vf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">param</span><span class="p">.</span><span class="n">GetType</span><span class="p">().</span><span class="n">GetField</span><span class="p">(</span><span class="s">&quot;value&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Public</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Instance</span><span class="p">);</span>
+<span class="w">    </span><span class="n">FieldInfo</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">param</span><span class="p">.</span><span class="n">GetType</span><span class="p">().</span><span class="n">GetField</span><span class="p">(</span><span class="s">&quot;overrideState&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Public</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Instance</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">vf</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">of</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">object</span><span class="w"> </span><span class="n">oldOverride</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">of</span><span class="p">.</span><span class="n">GetValue</span><span class="p">(</span><span class="n">param</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">oldOverride</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="kt">bool</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="p">(</span><span class="kt">bool</span><span class="p">)</span><span class="n">oldOverride</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Record</span><span class="p">(</span><span class="n">param</span><span class="p">,</span><span class="w"> </span><span class="n">of</span><span class="p">,</span><span class="w"> </span><span class="n">oldOverride</span><span class="p">);</span><span class="w"> </span><span class="n">of</span><span class="p">.</span><span class="n">SetValue</span><span class="p">(</span><span class="n">param</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">object</span><span class="w"> </span><span class="n">oldVal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vf</span><span class="p">.</span><span class="n">GetValue</span><span class="p">(</span><span class="n">param</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">oldVal</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">Mathf</span><span class="p">.</span><span class="n">Abs</span><span class="p">((</span><span class="kt">float</span><span class="p">)</span><span class="n">oldVal</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0001f</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Record</span><span class="p">(</span><span class="n">param</span><span class="p">,</span><span class="w"> </span><span class="n">vf</span><span class="p">,</span><span class="w"> </span><span class="n">oldVal</span><span class="p">);</span>
+<span class="w">    </span><span class="n">vf</span><span class="p">.</span><span class="n">SetValue</span><span class="p">(</span><span class="n">param</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>Record</code> keeps only the first write per (target, field): that is the original, later writes are yours. Restore walks the log backwards. A new knob then costs one line.</p>
+<div class="admonition trap">
+<p class="admonition-title">Every volume changes and stays changed until restart</p>
+<p><strong>Cause.</strong> Writing through <code>sharedProfile</code> edits the authored asset that every volume in the process shares.</p>
+<p><strong>Rule.</strong> Touch <code>volume.profile</code>, never <code>sharedProfile</code>. Reading <code>profile</code> instantiates a per-volume copy, so the asset is never edited.</p>
+<p><strong>Check.</strong> A "release all" action puts every value back, and a scene reload looks stock.</p>
+</div>
+<h3 id="knobs-and-a-starting-grade">Knobs and a starting grade<a class="anchor" href="#knobs-and-a-starting-grade" title="Permanent link">#</a></h3>
+<p>A useful set of knobs: one block switch; Bloom, Vignette, Chromatic Aberration, Motion Blur, Grain and Ambient Occlusion each as leave, off or on; and a colour grade with post exposure (EV), contrast, saturation, temperature and tint, each -100 to 100.</p>
+<p>If every knob defaults to "leave", switching the block on does nothing visible. In a headset that reads as "the toggle is broken", so say plainly in a comment in the config template that this is correct. The comments in a config file are the documentation someone reads with a headset on.</p>
+<p>A starting grade, labelled as taste and not measurement: post exposure 0.25, contrast 8, saturation 10, temperature -5, tint 0. Change one at a time.</p>
+<h3 id="offsets-instead-of-values">Offsets instead of values<a class="anchor" href="#offsets-instead-of-values" title="Permanent link">#</a></h3>
+<p>Because the game writes the same volumes, add an offset to the game's value instead of setting one. Every few seconds (4 s works), re-read, treat a value you did not write as the new base, and on restore put back only values that are still your own. Bounds that keep a look fair: post exposure offsets at or below 0, colour filter multiplier at or below 1, lift, gain, gamma and brightness never touched, a <code>ColorGrading</code> the game switched off stays off, grain capped at 0.15 and chromatic aberration at 0.05. Built, not run.</p>
+<div class="admonition rule">
+<p class="admonition-title">Never make the game easier to read than stock</p>
+<p>A look that brightens caves, lifts night or makes ore and loot glow is a visibility cheat on a shared server. Visual mods may recolour and darken; they never raise exposure, emission, light intensity or light range above the stock value. Log when a rule was held back so the player knows why.</p>
+</div>
+<h2 id="recolour-and-retexture-from-data">Recolour and retexture from data<a class="anchor" href="#recolour-and-retexture-from-data" title="Permanent link">#</a></h2>
+<p>This is the most useful client visual finding on this build. <a class="mod-link local" href="../mods/redcrystals.html" title="RedCrystals by Tetonis">RedCrystals</a> (a red-crystals retexture; its art belongs to its author and none of it is redistributed) shows a complete reskin channel that goes around the Addressables wall which stopped every earlier reskin attempt:</p>
+<ol>
+<li>Match a world material by name, stripping Unity's <code>" (Instance)"</code> suffix. That suffix is why naive name matching works in the editor and stops at runtime.</li>
+<li>Swap <code>_MainTex</code> and <code>_EmissionMap</code> from a PNG on disk with <code>ImageConversion.LoadImage</code>. No asset bundle, no Addressables.</li>
+<li>Enable the emission keywords. Emission is keyword gated: <code>_EMISSION</code> and <code>_UseEmissionMap</code> must be on, or the colour change renders as nothing.</li>
+<li>Recolour <code>Light</code>s by matching their current colour within a per-channel tolerance.</li>
+</ol>
+<p>Real names on this build: materials <code>Crystals Dynamic_Atlas_m</code>, <code>CoalBed_LIT_m</code>, <code>Blue_Crystal_m</code>, shader <code>Township Tale/Cheap/SimpleStandard</code>.</p>
+<p>The channel generalises to data: one rule per line, matching a material by name substring and setting its colour, emission colour and power, main texture and emission map, or matching a light by its current colour within a tolerance and setting a new colour, intensity and range. Load textures from the mod's own folder. Rescan on a cadence, not only on scene load, because chunks stream in continuously and one pass is stale within a minute of walking. For exact hooks on streamed content see <a href="graphics-and-performance.html#catching-streamed-content">catching streamed content</a>.</p>
+<div class="admonition rule">
+<p class="admonition-title">Mutate the shared material on purpose, and keep a restore log</p>
+<p>Recolour is the one place you change a shared material deliberately. A per-renderer clone repaints one rock and breaks batching for the rest. Pay for it with a restore log so the panic path puts every material and light back.</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">A recoloured emission shows nothing</p>
+<p><strong>Cause.</strong> Emission is gated by shader keywords.</p>
+<p><strong>Rule.</strong> Enable <code>_EMISSION</code> and <code>_UseEmissionMap</code> when you set an emission colour or map.</p>
+<p><strong>Check.</strong> Look at the material in a lit scene and in a dark one.</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">A name rule matches nothing at runtime</p>
+<p><strong>Cause.</strong> Unity appends <code>" (Instance)"</code> to cloned material names, chunk object names are derived from material names, and a decompile cannot see asset names at all.</p>
+<p><strong>Rule.</strong> Strip the suffix, and get names from a runtime dump of this build. Never copy names from another mod's target build.</p>
+<p><strong>Check.</strong> The scan logs a match count per rule.</p>
+</div>
+<h3 id="census-fire-and-fair-tints">Census, fire and fair tints<a class="anchor" href="#census-fire-and-fair-tints" title="Permanent link">#</a></h3>
+<p>Write a census from the running game: materials, shader properties, lights and the post stack. That is where real names come from. Hold emission and particle tints to stock brightness, keep a non-glowing material dark, and never make lights brighter or longer reaching. Some fire (<code>Fire_Sprite</code>, <code>candleFlame_m</code>) has no colour on the material, because the colour comes from the particle system; retexture those instead. A texture cannot be checked for "brighter than stock", so texture packs that make ore glow or highlight loot break the rule above. Built, not run.</p>
+<h3 id="recolouring-metals-and-liquids">Recolouring metals and liquids<a class="anchor" href="#recolouring-metals-and-liquids" title="Permanent link">#</a></h3>
+<p>Metals must be recoloured by mutating the shared metal materials in place, with a restore log, for a specific reason: the game's <code>TemperatureToMaterial</code> calls <code>SetPropertyBlock</code> with its own block, which would wipe a <code>MaterialPropertyBlock</code> tint. Rescan on a cadence (15 s works). Liquids can be tinted with a postfix on <code>LiquidData.get_TintedLiquidColor</code> and refreshed live through the protected <code>LiquidSurfaceVisual.SetMaterialsAcordingToLiquid</code>. Built, not run. This is the shape for a colourblind recolour. Liquid visuals in general are covered on <a href="../systems/liquids-and-effects.html">liquids and buff visuals</a>.</p>
+<h2 id="sky-weather-and-seasons">Sky, weather and seasons<a class="anchor" href="#sky-weather-and-seasons" title="Permanent link">#</a></h2>
+<p>Three kinds of client-only visuals can drive data the game already uses. All built, not run.</p>
+<ul>
+<li><strong>Sky.</strong> Reflect on <code>DayTimeManager</code>'s private fields: <code>skyTopcolor</code>, <code>skyMidcolor</code>, <code>skyBotcolor</code>, <code>cloudsColorOverDay</code>, <code>sunColor</code>, <code>sunlightDuringDay</code>, <code>sunAmbience</code>, <code>moonAmbience</code>, <code>fogColorDuringDay</code>, <code>sunInverseSizeOverDay</code>, <code>haloInverseSizeOverDay</code>, <code>fogDensityDuringDay</code>. Sun, sunlight, ambient, moonlight and fog may be recoloured but never made brighter than stock; fog only thickens.</li>
+<li><strong>Weather.</strong> Wind multiplies <code>LocalWindManager</code>'s private <code>windSpeed</code>, <code>windStrength</code> and <code>cloudsSpeedMultiplier</code>; the manager pushes them to foliage shaders as the global <code>_WindParameters</code> and spins the clouds. Stop particle weather under roofs and in caves.</li>
+<li><strong>Seasons.</strong> Switch on the game's own <code>FestiveFeature</code> decorations (reflection on <code>festivity</code>, <code>gameObjects</code>, <code>components</code>, <code>activated</code>, <code>deactivated</code>, <code>changedWhileSpawned</code>, and <code>AltaEvent.triggered</code> and <code>Invoked</code>) plus the unused seasonal leaf colouring. Festival ids match the server's <code>festivities start</code>.</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">Festive objects block players or give items</p>
+<p><strong>Cause.</strong> Decorations carry colliders and networked pickups, and switching them on for one client makes a one-sided world.</p>
+<p><strong>Rule.</strong> Switch on only meshes, lights, particles and sounds. Colliders stay off, and anything touchable or networked is left alone and listed in a report.</p>
+<p><strong>Check.</strong> Read the report after a scene load.</p>
+</div>
+<p>Keep settings for any of these in MelonPreferences, and the <a class="mod-link" href="https://github.com/ModdingTavern/TavernEssentials" title="TavernEssentials by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernEssentials</a> Mods tab (the fifth lever on the main-menu Settings panel, part of the public release) edits them in the headset. See <a href="main-menu-and-boards.html">main menu and boards</a>.</p>
+<h2 id="a-client-visual-language">A client visual language<a class="anchor" href="#a-client-visual-language" title="Permanent link">#</a></h2>
+<p>Client surfaces read best when they share one style that owns the palette and the procedural painters. How such painters work is on <a href="procedural-art-and-vfx.html">procedural art and effects</a>; the rules are here.</p>
+<h3 id="palette-roles">Palette roles<a class="anchor" href="#palette-roles" title="Permanent link">#</a></h3>
+<p>An example palette that works in a headset:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Colour (RGB)</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line</td>
+<td>(0.62, 0.92, 1.00)</td>
+<td>frame and header rule</td>
+</tr>
+<tr>
+<td>Bright</td>
+<td>(0.88, 0.98, 1.00)</td>
+<td>corner brackets, glyphs</td>
+</tr>
+<tr>
+<td>Glow</td>
+<td>(0.30, 0.72, 1.00)</td>
+<td>the bleed, inward and outward</td>
+</tr>
+<tr>
+<td>Back</td>
+<td>(0.015, 0.035, 0.072)</td>
+<td>panel body</td>
+</tr>
+<tr>
+<td>Back lift</td>
+<td>(0.05, 0.10, 0.17)</td>
+<td>header band, top of body</td>
+</tr>
+<tr>
+<td>Header ink</td>
+<td>(0.76, 0.96, 1.00)</td>
+<td>header text</td>
+</tr>
+<tr>
+<td>Body ink</td>
+<td>(0.87, 0.94, 1.00)</td>
+<td>body text</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition rule">
+<p class="admonition-title">Player surfaces and admin surfaces look different</p>
+<p>A player must be able to tell at a glance which wheel they are standing in. Same geometry, different palette: cyan for players, amber for admins. Active and inactive states stay visibly distinct, because an unavailable action must still look unavailable: cyan on (0.36, 0.78, 1) and off (0.10, 0.17, 0.26), amber on (1, 0.70, 0.26) and off (0.22, 0.16, 0.08).</p>
+</div>
+<h3 id="skinning-wheel-bubbles-safely">Skinning wheel bubbles safely<a class="anchor" href="#skinning-wheel-bubbles-safely" title="Permanent link">#</a></h3>
+<p>A wheel re-skinner can colour each bubble by the assembly that defines its action type: actions from an admin mod's assembly paint amber, everything else (yours and the game's) paints cyan. It is safe for one reason: <code>QuickAccessMenuBubble.UpdateActive()</code> assigns <code>bubbleRenderer.sharedMaterial</code> to <code>activeBubbleMaterial</code> or its inactive counterpart, from its own private serialized fields, every time content is set or validity flips. So a postfix always runs after the game's assignment and you never touch the originals. Read whichever material the game just assigned and hang a tinted clone on the renderer, cached by instance id. Uninstall the mod and the next <code>UpdateActive</code> restores the game's own material.</p>
+<p>The bubble's shader is unknown, so colour properties are probed in order: <code>_Color</code>, <code>_BaseColor</code>, <code>_TintColor</code>, <code>_UnlitColor</code>; glow: <code>_EmissionColor</code>, <code>_EmissiveColor</code>, <code>_GlowColor</code>. More on bubbles in <a href="quick-access-bubbles.html">quick access bubbles</a>.</p>
+<h3 id="typography-and-layout">Typography and layout<a class="anchor" href="#typography-and-layout" title="Permanent link">#</a></h3>
+<ul>
+<li>Headers are uppercase and letter spaced, but only up to 9 characters. A longer spaced header runs off the frame.</li>
+<li>Body text is top anchored under the header rule, never centred. A readout is a list that grows downward, and centring leaves short bodies floating mid-frame.</li>
+<li>Owner art always wins: let a drop-in PNG per surface, or per bubble, replace the procedural painter with no rebuild.</li>
+<li>Scanlines are faint and on an odd pitch. A strong, evenly spaced comb beats against the headset panel grid and shimmers on head turns.</li>
+<li>A panel scale knob (0.6 to 2.0) scales frame and text together with no rebuild.</li>
+<li><code>TextMesh</code> world height is about <code>fontSize * characterSize * 0.1</code>.</li>
+</ul>
+<div class="admonition verify">
+<p class="admonition-title">Look at it before the headset</p>
+<p>Port deterministic pixel math to Python with PIL and look at it before any headset time. An offline render of a panel painter catches defects that reading the code does not, such as body text floating mid-frame, a header lost inside its band, and scanline pitch shimmer. Text size in such a render is an estimate; layout, glow, brackets and animation are exact. The method is on <a href="procedural-art-and-vfx.html#step-2-preview-the-art-offline">procedural art and effects</a>.</p>
+</div>
+<h2 id="what-is-proven">What is proven<a class="anchor" href="#what-is-proven" title="Permanent link">#</a></h2>
+<ul>
+<li>Verified live: the directional-pair lighting, PPv2 being present (2 volumes).</li>
+<li>Confirmed against the real assembly: the member shapes in the table.</li>
+<li>Proven by a community mod in use: the <a class="mod-link local" href="../mods/redcrystals.html" title="RedCrystals by Tetonis">RedCrystals</a> recolour channel.</li>
+<li>Verified on a local test server, look not checked in a headset: the ambient floor, post effects and data-driven recolour.</li>
+<li>Built, not run: offset tints, metal and liquid recolour, sky, weather and seasons.</li>
+</ul>
+<p>Related traps are collected in <a href="../traps/client-mods-and-vr.html">client mods and VR traps</a> and <a href="../traps/dead-ends/client.html">client dead ends</a>.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="graphics-and-performance.html"><span>Previous</span>Graphics levers and performance</a><a class="next" href="procedural-art-and-vfx.html"><span>Next</span>Procedural art and effects</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/client/lighting-post-recolour.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#lighting">Lighting</a></li><li><a href="#post-processing-ppv2">Post-processing (PPv2)</a><ul><li><a href="#member-shapes">Member shapes</a></li><li><a href="#knobs-and-a-starting-grade">Knobs and a starting grade</a></li><li><a href="#offsets-instead-of-values">Offsets instead of values</a></li></ul></li><li><a href="#recolour-and-retexture-from-data">Recolour and retexture from data</a><ul><li><a href="#census-fire-and-fair-tints">Census, fire and fair tints</a></li><li><a href="#recolouring-metals-and-liquids">Recolouring metals and liquids</a></li></ul></li><li><a href="#sky-weather-and-seasons">Sky, weather and seasons</a></li><li><a href="#a-client-visual-language">A client visual language</a><ul><li><a href="#palette-roles">Palette roles</a></li><li><a href="#skinning-wheel-bubbles-safely">Skinning wheel bubbles safely</a></li><li><a href="#typography-and-layout">Typography and layout</a></li></ul></li><li><a href="#what-is-proven">What is proven</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

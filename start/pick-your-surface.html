@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick the right surface · Start here · ATT Modding Handbook</title>
+<meta name="description" content="Server mod, client mod, launcher addon, outside program or Quest mod: where a feature belongs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details open><summary><a class="sec" href="index.html">Start here</a></summary><ul><li><a class="" href="how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="pick-your-surface.html" aria-current="page">Pick the right surface</a></li><li><a class="" href="ecosystem.html">The modding ecosystem</a></li><li><a class="" href="first-hour.html">Your first hour</a></li><li><a class="" href="glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Start here</a></div>
+    <article class="doc">
+      <h1>Pick the right surface</h1>
+      <p class="lead">Server mod, client mod, launcher addon, outside program or Quest mod: where a feature belongs.</p>
+      <p>"A mod" for A Township Tale can mean five different things, with different languages, different powers and different deploy stories. Naming which one you are on is the first step of any design, because the game enforces the boundaries between them and it enforces them quietly. A feature built on the wrong surface usually does not crash: it logs one line, or appears to work for the person who built it, and does nothing for anyone else. This page lays out the surfaces, the one law that routes most features, the walls no surface can cross, and a short list of questions that settles where an idea belongs.</p>
+<h2 id="the-surfaces">The surfaces<a class="anchor" href="#the-surfaces" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Server mod</th>
+<th>PC client mod</th>
+<th>Launcher addon</th>
+<th>Outside program</th>
+<th>Quest mod</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs in</td>
+<td>the dedicated server process</td>
+<td>the player's PC game</td>
+<td>the <a class="mod-link" href="https://github.com/ModdingTavern/TavernLauncher" title="TavernLauncher by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernLauncher</a> desktop app</td>
+<td>its own process (bot, panel, script)</td>
+<td>the game on the headset</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>C# <code>MelonMod</code>, net35, C# 5</td>
+<td>C# <code>MelonMod</code>, net35, C# 5</td>
+<td>Python 3 (Tkinter)</td>
+<td>anything that speaks WebSocket</td>
+<td>C# <code>MelonMod</code>, net8.0 on <a class="mod-link" href="https://github.com/BepInEx/Il2CppInterop" title="Il2CppInterop by BepInEx" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Il2CppInterop</a></td>
+</tr>
+<tr>
+<td>Loaded from</td>
+<td>server <code>Mods\*.dll</code></td>
+<td>client <code>Mods\*.dll</code></td>
+<td>launcher <code>addons/&lt;name&gt;/</code></td>
+<td>wherever you run it</td>
+<td>the headset's <a class="mod-link" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>LemonLoader</a> <code>Mods/</code></td>
+</tr>
+<tr>
+<td>Authority</td>
+<td>total: it is the authority</td>
+<td>its own screen and its own body</td>
+<td>none: it speaks the console</td>
+<td>whatever the console token allows</td>
+<td>its own screen and its own body</td>
+</tr>
+<tr>
+<td>Reaches players without your mod</td>
+<td>yes, by construction</td>
+<td>no, only players who install it</td>
+<td>not applicable (admin tool)</td>
+<td>yes, through the server</td>
+<td>no, only headsets that install it</td>
+</tr>
+<tr>
+<td>Deploy</td>
+<td>copy the DLL, restart the server</td>
+<td>copy the DLL, restart the game</td>
+<td>copy the folder, enable it in the app, restart the launcher</td>
+<td>start it</td>
+<td>push or deliver the DLL, restart the game</td>
+</tr>
+<tr>
+<td>Blast radius on error</td>
+<td>the whole server</td>
+<td>one player</td>
+<td>one admin's tool</td>
+<td>what its commands touch</td>
+<td>one headset</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hosting itself (Docker and Wine, firewall, <code>users.json</code>, listing) is a sixth layer that is not a mod at all. It has total power over the process and the credential store; see <a href="../hosting/running-a-server.html">running a community server</a>.</p>
+<h3 id="server-mods">Server mods<a class="anchor" href="#server-mods" title="Permanent link">#</a></h3>
+<p>A <code>MelonMod</code> loaded into the dedicated server. All real power lives here: the server owns spawning, stats, saves, money, inventories, entity iteration, chunk streaming and every change any player can see. Much of it needs no Harmony at all: <code>Alta.Networking.Socket.Current</code> publicly exposes <code>ConnectionCreated</code>, <code>SocketDestroyed</code> and <code>Connections</code>; <code>ImpactTool.OnHitAny</code> is a static event on every melee, mine or forge hit; <code>PlayerCharacter.Health.Killed</code> fires on death; <code>PlayerProgressionManager.GainExperience(IPlayer, ProgressionPath, int)</code> is a public static server-gated grant. The console is a server mod's remote control: a <code>[Module]</code> class with <code>[Command]</code> methods becomes a command beside the stock ones. Every server in this ecosystem runs <a class="mod-link" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernLib</a>, and public server mods target stock <a class="mod-link again" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener">TavernLib</a> only.</p>
+<p>Start at <a href="../server/server-mod-anatomy.html">anatomy of a server mod</a> and <a href="../server/modules-and-commands.html">modules and console commands</a>.</p>
+<h3 id="pc-client-mods">PC client mods<a class="anchor" href="#pc-client-mods" title="Permanent link">#</a></h3>
+<p>A <code>MelonMod</code> in the player's own <code>Mods\</code>. It can do anything local: draw UI, swap materials on its own renderers, read input, move its own player, change graphics settings, and hook the client's own network connection to talk to a server mod. It cannot do anything authoritative, and the game enforces this, not convention:</p>
+<ul>
+<li><strong>Spawning real items is server only.</strong> <code>ClientSpawnManager.SpawnInternal</code> refuses with "Cant spawn as client". <code>SpawnUnchunked</code> on a client is refused too (read in the decompile, not tried live). For a client-only visual, <code>Object.Instantiate</code> a loaded GameObject and strip its networking and gameplay components while it is inactive (verified).</li>
+<li><strong>Operations on other players are server only.</strong> The server validates stream authority; only operations on yourself work from a client.</li>
+<li><strong>Your own movement is client authoritative.</strong> The server only checks that a player owns the body it moves, so any movement rule that must hold is a server-side check.</li>
+<li><strong>Stats are server authoritative.</strong> A value pinned on the client is local, invisible to others, and re-asserted.</li>
+</ul>
+<p>Do not build keybind features: legacy <code>UnityEngine.Input</code> throws on this game, and a VR player has no keyboard anyway. Build an in-game surface. Start at <a href="../client/melonloader-on-att.html">MelonLoader on this game</a> and <a href="../client/ui-surfaces.html">in-game UI surfaces</a>.</p>
+<h3 id="launcher-addons">Launcher addons<a class="anchor" href="#launcher-addons" title="Permanent link">#</a></h3>
+<p><a class="mod-link" href="https://github.com/ModdingTavern/TavernLauncher" title="TavernKeeper by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernKeeper</a> is the admin panel inside <a class="mod-link again" href="https://github.com/ModdingTavern/TavernLauncher" title="TavernLauncher by ModdingTavern team" target="_blank" rel="noopener">TavernLauncher</a>, written in Python and Tkinter and packed into the launcher executable. The launcher is open source, so read its source rather than reverse-engineer the exe. Addons live in <code>addons/&lt;name&gt;/</code> with <code>author.json</code>, <code>__init__.py</code> and <code>client.py</code> or <code>server.py</code>; client and server addons have separate enable files under <code>%APPDATA%\TheModdingTavern</code>, and an addon must also be switched on in the in-app Addons window. An addon has no authority of its own: it orchestrates console commands, which makes it right for bulk admin work, layout building and macros. Its traps are its own (a failed import is invisible except in <code>addon_load_errors.log</code>, <code>time.sleep()</code> freezes the whole app, a fire-and-forget send returns silently when the socket is dead). See <a href="../launcher/writing-addons.html">writing a launcher addon</a> and <a href="../launcher/addon-traps.html">addon traps</a>.</p>
+<h3 id="outside-programs">Outside programs<a class="anchor" href="#outside-programs" title="Permanent link">#</a></h3>
+<p>Bots, web panels and scripts that drive a server through its console. A <a class="mod-link again" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener">TavernLib</a> server opens the game's WebSocket console on port 1760; a client sends the contents of <code>console_token.txt</code> as its first frame, then JSON commands, and can subscribe to 23 events (player joins and leaves, kills, inventory changes, logs and more) with <code>websocket subscribe &lt;EventName&gt;</code>. The public client libraries <a class="mod-link" href="https://github.com/Nyx12012/tavernpy" title="tavernpy by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>tavernpy</a> and <a class="mod-link" href="https://github.com/Nyx12012/tavern-client" title="tavern-client by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>tavern-client</a> handle the awkward parts (silent token refusal, the stall after a server restart, late replies). Power equals the token: the stock console token runs every command, so keep 1760 off the internet. See <a href="../integration/console-transports.html">reaching the console</a>, <a href="../integration/event-feed.html">the event feed</a> and <a href="../integration/client-libraries.html">client libraries</a>.</p>
+<h3 id="quest-mods">Quest mods<a class="anchor" href="#quest-mods" title="Permanent link">#</a></h3>
+<p>A net8.0 <code>MelonMod</code> loaded by <a class="mod-link again" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener">LemonLoader</a> on the community Quest build, compiled against <a class="mod-link again" href="https://github.com/BepInEx/Il2CppInterop" title="Il2CppInterop by BepInEx" target="_blank" rel="noopener">Il2CppInterop</a> proxies of the IL2CPP game. Its powers are those of a PC client mod (local only), but the rules are stricter: never construct a game type with <code>new</code> (clone an instance the game made), stripped Unity methods compile but do not exist on the headset, the built-in <code>Standard</code> shader draws black, and some Harmony patches cannot be made at all. A Quest headset only joins a server on scene index 4. Players get Quest mods through an in-game download board; an outside author cannot publish to that board directly. See <a href="../quest/the-quest-build.html">the Quest build</a>, <a href="../quest/il2cpp-rules.html">IL2CPP rules</a> and <a href="../porting/index.html">porting PC mods to Quest</a>.</p>
+<h2 id="the-authority-law">The authority law<a class="anchor" href="#the-authority-law" title="Permanent link">#</a></h2>
+<blockquote>
+<p>The server counts and decides; the client renders and asks.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature kind</th>
+<th>Surface</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spawning items, loot, prefabs, structures</td>
+<td>server</td>
+<td>a client spawn is refused; use a stripped local clone for visuals only</td>
+</tr>
+<tr>
+<td>Stats, health, money, XP, progression</td>
+<td>server</td>
+<td>stat authority is on the server; client pins are local</td>
+</tr>
+<tr>
+<td>Anything that touches another player</td>
+<td>server</td>
+<td>stream authority rejects client operations on foreign entities</td>
+</tr>
+<tr>
+<td>Inventories, containers, save state</td>
+<td>server</td>
+<td>the server owns the save; the client holds a view</td>
+</tr>
+<tr>
+<td>Anticheat, movement sanity, ownership checks</td>
+<td>server</td>
+<td>self-movement and interaction filters are client side, so a client cannot police itself</td>
+</tr>
+<tr>
+<td>HUD, menus, panels, toasts, nameplates</td>
+<td>client</td>
+<td>purely local rendering</td>
+</tr>
+<tr>
+<td>Graphics, performance levers, freecam</td>
+<td>client</td>
+<td>the consumer is the local renderer</td>
+</tr>
+<tr>
+<td>Custom meshes and textures for players who install your mod</td>
+<td>client</td>
+<td>there is no server to client art channel</td>
+</tr>
+<tr>
+<td>Bulk admin workflows, layouts, macros</td>
+<td>launcher addon or outside program</td>
+<td>orchestration over the console</td>
+</tr>
+<tr>
+<td>Discord presence, web panels, event logging</td>
+<td>outside program</td>
+<td>it talks to the console; it never needs to be in the game</td>
+</tr>
+<tr>
+<td>Identity, auth, backups, listing, firewall</td>
+<td>hosting</td>
+<td>outside the game process entirely</td>
+</tr>
+</tbody>
+</table></div>
+<p>Picking wrong costs days because the failures are quiet. The cheap check is always the same: find the consumer of the value in the decompile and see which process it runs in.</p>
+<div class="admonition trap">
+<p class="admonition-title">A server-side check that a client can walk past</p>
+<p><strong>Cause.</strong> Some checks look server side but are not. Interaction filters on a grab only enforce on the grabber's own client, and some stock server messages are accepted from a client without an ownership or distance check.</p>
+<p><strong>Rule.</strong> A rule that must hold against a modified client is enforced by the server itself, with a server-side check that refuses the request.</p>
+<p><strong>Check.</strong> Read <a href="../hosting/server-trust.html">server trust</a> for what a server must validate.</p>
+</div>
+<h2 id="the-hard-walls">The hard walls<a class="anchor" href="#the-hard-walls" title="Permanent link">#</a></h2>
+<p>Some things no surface can do on a player who has not installed a client mod. State these precisely, because "custom items" is the single most common request.</p>
+<p><strong>There is no server to stock-client art channel.</strong> All art ships as Addressables bundles keyed by GUID. A client without your mod can only render prefab hashes that already ship. Custom item models, custom item names and brand-new prefabs cannot reach it. Everything custom a server can do on its own wears an existing prefab's look and name.</p>
+<p><strong>The one visual exception is liquid tint.</strong> Liquid colour is sent by value as 0..1 floats across RGBA and coloured natively by the game, so a custom potion colour renders on every client, and custom liquid effects ride the same by-value data. Use 0..1: 0 to 255 values spawn but clamp to 1 and the potion renders white (verified). See <a href="../systems/liquids-and-effects.html">liquids, drinks and buff visuals</a>.</p>
+<p><strong>Client side, custom art is cheap.</strong> A client mod can load meshes and PNG textures at runtime, build meshes and materials live and spawn them as props, with no Unity editor and no AssetBundle (binary glTF verified on a local test server; OBJ and FBX with PNG, JPG, TGA or BMP textures research only). Those are client-local props for players with the mod, not real inventory items. AssetBundles stay necessary only where a game type must be authored as a Unity asset (for example a <code>ProfessionSkill</code> ScriptableObject). See <a href="../systems/custom-content-limits.html">what a server can and cannot add</a> and <a href="../history/studies/custom-models-and-textures.html">custom models and textures</a>.</p>
+<p>Other walls and near walls:</p>
+<ul>
+<li><strong>Terrain and world mesh edits</strong> are client data. "My own part of the map" is possible only as new placements of existing prefabs on existing terrain. See <a href="../systems/save-strings.html">save strings</a>.</li>
+<li><strong>Voice commands inside the game process</strong> are dead: the in-process speech route was disproven. A separate sidecar process is the only route. See <a href="../systems/magic/incantation-and-voice.html">speech recognition input</a>.</li>
+<li><strong>Freecam and spectator modes</strong> exist natively (<code>FlyCamPlayer</code>, reachable from a <code>/fly</code> argument), but <code>forbiddenSaveModes = { AutoCam, Fly }</code>: no player save and no character creation in them. It is a dev flycam, not a persisting character. See <a href="../client/flatscreen-and-flycam.html">flatscreen play and the flycam</a>.</li>
+<li><strong>New effect types</strong> need a new subclass and therefore both sides; new applications of existing effects are free.</li>
+<li><strong>Bag locks from the Quest 1.7.3.0 build</strong> cannot work on any server: no PC or server build has the code.</li>
+</ul>
+<h2 id="the-modded-client-boundary">The modded-client boundary<a class="anchor" href="#the-modded-client-boundary" title="Permanent link">#</a></h2>
+<p>Every feature sits on one side of a line: it works for a player who has only the launcher's stock install, or it needs your client mod. Decide which side your headline feature is on before you build it.</p>
+<p>Note what "stock" means here. Every community server runs <a class="mod-link" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernLib</a> and widens message types to 8 bits, so a truly unmodded client cannot join at all. The baseline player is a launcher-patched client: <a class="mod-link" href="https://github.com/LavaGang/MelonLoader" title="MelonLoader by LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>MelonLoader</a>, <a class="mod-link again" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener">TavernLib</a> and whatever the launcher bundles, and nothing of yours. Public mods in this ecosystem say per server what they need: any client, or a modded client.</p>
+<p>What reaches that baseline player, with how far each lever is proven:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lever</th>
+<th>Reaches a stock client</th>
+<th>Proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Custom cooking recipes (registry injection)</td>
+<td>yes, server side by value</td>
+<td>verified on a local test server</td>
+</tr>
+<tr>
+<td>Crafting stations (dock X, get Y)</td>
+<td>yes</td>
+<td>built, not run</td>
+</tr>
+<tr>
+<td>Custom liquid colours and effects</td>
+<td>yes</td>
+<td>verified live</td>
+</tr>
+<tr>
+<td>Save-string world placement (decor, landmarks)</td>
+<td>yes</td>
+<td>verified live</td>
+</tr>
+<tr>
+<td>Native enchant reward gear</td>
+<td>yes, but it does not survive save and load</td>
+<td>research only</td>
+</tr>
+<tr>
+<td>HUD toasts, in-game menus and panels</td>
+<td>no, needs a client mod</td>
+<td>by construction</td>
+</tr>
+<tr>
+<td>Custom item models, names, new prefabs</td>
+<td>no, a hard wall</td>
+<td>impossible without a client mod</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two lessons generalise. First, "built and deployed" is not "works": a step list is not a result. Track "deployed" and "verified live" as separate columns. Second, anything shipped inside the community launcher is not yours to claim: proximity voice reached every player on this stack because the launcher bundled a voice mod, not because of anything a server mod did.</p>
+<p>Where a modded client pays off is as a renderer and input device over a server-authoritative backend: HUDs, menus, in-world panels, cosmetics rendering, performance controls. The transport is the game's own connection with a custom message type (graceful on both sides: an unknown type logs <code>Unsupported message type</code> once and is skipped, no disconnect). See <a href="../server/two-sided-mods.html">designing a two-sided mod</a>.</p>
+<div class="admonition rule">
+<p class="admonition-title">One DLL can be both halves</p>
+<p>Some features must run on both sides. A custom skill tree, for example, needs the server to enable the tree and grant and persist unlocks, and the client so the player can see it. One DLL in both <code>Mods\</code> folders works; branch on the process (<code>/start_server</code> in the command line), never on <code>NetworkSceneManager.IsServer</code> read at load.</p>
+</div>
+<h2 id="registry-injection-necessary-but-not-sufficient">Registry injection: necessary but not sufficient<a class="anchor" href="#registry-injection-necessary-but-not-sufficient" title="Permanent link">#</a></h2>
+<p>This is the most useful piece of theory on the server side: a registry you can inject into is not a registry anything reads, and features scoped on injectability alone can turn out inert.</p>
+<p>About 50 game registries derive from <code>HashedGeneralValue&lt;T&gt;</code> and share a lazy <code>private static Dictionary&lt;uint,T&gt; items</code> filled by <code>Resources.LoadAll</code> (in <code>Alta.Values.dll</code>). A server mod can build <code>T</code> objects and inject them into that dictionary by reflection. Examples include <code>StewRecipe</code>, <code>PresetLootSet</code>, <code>PopulationDefinition</code>, <code>GrowthDefinition</code>, <code>SmeltingRecipe</code>, <code>GenericCraftingRecipe</code>, <code>MouldDefinition</code>, <code>ProfessionSkill</code>, <code>PlayerUnlock</code>, <code>StatDefinition</code>, <code>Enchantment</code> and <code>Item</code>.</p>
+<blockquote>
+<p>An injected entry only reaches players if a gameplay consumer enumerates the registry (<code>HashedGeneralValue&lt;T&gt;.All</code>, or the private <code>items</code> dictionary) at match, spawn or tick time. Console <code>[Command("list")]</code> listers enumerate too but drive nothing, so exclude them. No gameplay enumeration means your entry is an orphan: never consulted, zero effect.</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Registry</th>
+<th>Verdict</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>StewRecipe</code></td>
+<td>works</td>
+<td>the pot matcher iterates <code>HashedGeneralValue&lt;StewRecipe&gt;.All</code></td>
+</tr>
+<tr>
+<td><code>PresetLootSet</code> (loot tables)</td>
+<td>inert</td>
+<td>no <code>.All</code> use; reached only through authored per-entity save data</td>
+</tr>
+<tr>
+<td><code>PopulationDefinition</code> (spawns)</td>
+<td>inert</td>
+<td>both <code>.All</code> uses are a console lister; spawners read authored serialized arrays</td>
+</tr>
+<tr>
+<td><code>GrowthDefinition</code> (crops)</td>
+<td>inert</td>
+<td>no <code>.All</code> use; consumed through prefab-baked <code>Grower</code> fields, and a new crop needs a new plantable prefab anyway</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two escape hatches work: mutating an existing, already referenced definition in place (append to an existing <code>PresetLootSet.entries[]</code>, retime an existing <code>GrowthStage.duration</code>), which has a global blast radius and wants an announce-first rollout; and editing values inside an entry the game already uses (loot chance through <code>HashedGeneralValue&lt;Distribution&gt;.All</code> and its private <code>nullChance</code>, research only).</p>
+<p>The second half of the rule is the <strong>parity check</strong>: confirm that every hash your entry emits to clients already exists client side. An injected <code>Enchantment</code> is fine to create, but <code>Enchantable.SyncEffect</code> sends it hashed to every client, where it is an unknown hash. Prefab, item and physical material hashes travel in 16-bit fields and must be 1 to 65535 with unique low 16 bits; skill hashes must be 1 to 65535 (the skill message is <code>SerializeBits(hash, 16)</code>) and a brand new skill hash means every client in the chunk needs the mod; <code>SmeltingRecipe</code> hashes must stay below 2^31; hashes that provably stay on the server should sit above 65535 so they can never collide with anything on the wire. Custom skills are the proven case with client support: <a class="mod-link" href="https://github.com/CG-Nik/CustomSkillsAPI" title="CustomSkillsAPI by CG-Nik" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CustomSkillsAPI</a> injects real <code>ProfessionSkill</code> entries and builds <code>ProgressionSlot</code>s at runtime.</p>
+<p>Full detail is on <a href="../systems/registry-injection.html">registry injection</a>, <a href="../systems/skills-and-progression.html">skills and progression</a> and the <a href="../reference/message-numbers.html">message number registry</a>.</p>
+<h2 id="deciding-a-surface">Deciding a surface<a class="anchor" href="#deciding-a-surface" title="Permanent link">#</a></h2>
+<p>Run a feature idea through these questions in order. The first answer that bites usually settles it.</p>
+<ol>
+<li><strong>Does it change anything another player can see or keep?</strong> Items, stats, money, the world, another player's body: server mod. No client surface can do it.</li>
+<li><strong>Where does the consumer of the value run?</strong> Write the sentence "the consumer of this value runs in the ___ process" and check it in the decompile. Server consumer: server. Local renderer or local input: client.</li>
+<li><strong>Must it work for players who installed nothing of yours?</strong> Then the mechanic lives on the server and its visuals reuse hashes the client already ships, or liquid tint. If it needs new art, a new prefab or a new item name on screen, it needs a client mod, and you have chosen a modded-client feature.</li>
+<li><strong>Is it a rule that must hold against a cheater?</strong> Server, even if the stock game seems to enforce it on the client.</li>
+<li><strong>Is it orchestration of things the console can already do?</strong> A launcher addon for an admin at the launcher, an outside program for bots, panels, Discord and logging. Neither needs a DLL in the game.</li>
+<li><strong>Does it need to run on a headset?</strong> A Quest build of the client half, and a server that runs scene index 4. Check early whether it hits an IL2CPP rule (construction of game types, stripped methods, patches that cannot be made); see <a href="../porting/index.html">porting PC mods to Quest</a>.</li>
+<li><strong>Does it inject into a registry?</strong> Grep for gameplay enumeration of that registry and run the parity check before scoping anything on it.</li>
+<li><strong>Does it need a network message?</strong> Pick a number nobody uses from the <a href="../reference/message-numbers.html">message number registry</a>. The community Quest build uses <a class="mod-link" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernLib</a>'s message format, but a number above 31 still reaches a headset only if your Quest mod registers a handler for it.</li>
+</ol>
+<div class="admonition verify">
+<p class="admonition-title">Prove the surface before the feature</p>
+<p>Before the real work, build the smallest version that crosses the boundary you depend on: one server command that changes one value and one client that observes it, or one injected entry that a gameplay path actually consults. Run it on a local server (see <a href="first-hour.html">your first hour</a>). If the smallest version does not cross, the full feature will not either.</p>
+</div>
+<h2 id="where-to-go-next">Where to go next<a class="anchor" href="#where-to-go-next" title="Permanent link">#</a></h2>
+<ul>
+<li>The runtime facts behind all of this: <a href="how-the-game-is-built.html">how the game is built</a>.</li>
+<li>The people and libraries the surfaces rest on: <a href="ecosystem.html">the modding ecosystem</a>.</li>
+<li>Approaches that were tried on each surface and do not work: <a href="../traps/dead-ends/index.html">dead ends</a>.</li>
+</ul>
+    </article>
+    <nav class="pager"><a class="prev" href="how-the-game-is-built.html"><span>Previous</span>How the game is built</a><a class="next" href="ecosystem.html"><span>Next</span>The modding ecosystem</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/start/pick-your-surface.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#the-surfaces">The surfaces</a><ul><li><a href="#server-mods">Server mods</a></li><li><a href="#pc-client-mods">PC client mods</a></li><li><a href="#launcher-addons">Launcher addons</a></li><li><a href="#outside-programs">Outside programs</a></li><li><a href="#quest-mods">Quest mods</a></li></ul></li><li><a href="#the-authority-law">The authority law</a></li><li><a href="#the-hard-walls">The hard walls</a></li><li><a href="#the-modded-client-boundary">The modded-client boundary</a></li><li><a href="#registry-injection-necessary-but-not-sufficient">Registry injection: necessary but not sufficient</a></li><li><a href="#deciding-a-surface">Deciding a surface</a></li><li><a href="#where-to-go-next">Where to go next</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

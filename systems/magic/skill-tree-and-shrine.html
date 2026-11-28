@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom skill trees and shrines · Magic and large systems · ATT Modding Handbook</title>
+<meta name="description" content="Injecting a custom tree into native progression and pointing a native shrine at it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../../index.html">Home</a></li><li><details><summary><a class="sec" href="../../start/index.html">Start here</a></summary><ul><li><a class="" href="../../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../../start/first-hour.html">Your first hour</a></li><li><a class="" href="../../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../../server/index.html">Server mods</a></summary><ul><li><a class="" href="../../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../../server/chunks.html">The chunk grid</a></li><li><a class="" href="../../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../../server/item-names.html">Item naming</a></li><li><a class="" href="../../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../../client/index.html">Client mods</a></summary><ul><li><a class="" href="../../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details open><summary><a class="sec" href="../index.html">Game systems</a></summary><ul><li><a class="" href="../custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../registry-injection.html">Registry injection</a></li><li><a class="" href="../save-strings.html">Save strings</a></li><li><a class="" href="../object-packs.html">Custom items from templates</a></li><li><a class="" href="../models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../cooking.html">Cooking internals</a></li><li><a class="" href="../cooking-library.html">The cooking library</a></li><li><a class="" href="../liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../proximity-voice.html">Case study: proximity voice</a></li><li><details open><summary><a class="sec" href="index.html">Magic and large systems</a></summary><ul><li><a class="" href="circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="skill-tree-and-shrine.html" aria-current="page">Custom skill trees and shrines</a></li><li><a class="" href="mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../../integration/event-feed.html">The event feed</a></li><li><a class="" href="../../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../../integration/security-posture.html">Security posture</a></li><li><a class="" href="../../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../../testing/index.html">Testing</a></summary><ul><li><a class="" href="../../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../../traps/index.html">Traps</a></summary><ul><li><a class="" href="../../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../../traps/console.html">Console and commands</a></li><li><a class="" href="../../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../../reference/index.html">Reference</a></summary><ul><li><a class="" href="../../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../../reference/ports.html">Network ports</a></li><li><a class="" href="../../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../../index.html">Home</a> <span class="sep">/</span> <a href="../index.html">Game systems</a> <span class="sep">/</span> <a href="index.html">Magic and large systems</a></div>
+    <article class="doc">
+      <h1>Custom skill trees and shrines</h1>
+      <p class="lead">Injecting a custom tree into native progression and pointing a native shrine at it.</p>
+      <p>This page is the worked technique for putting a custom skill tree into the game's own progression system: a tree that appears at a native shrine, with its own orbs, dependency chains and icons, without changing a shipped asset. It also covers the numbers a custom tree must hold forever and how many trees the game can carry. Read it before any work on <code>ProfessionSkillTree</code>, <code>SkillShrine</code> or <code>PlayerProgressionManager</code>. For the skill system in general see <a href="../skills-and-progression.html">skills and progression</a>.</p>
+<p>The core of the technique was verified live: injection on both sides, orbs resolving and rendering their icons, chains drawn, the sell-back refusal, a slot dump of a shipped tree, the shrine retarget and binding a shrine by hash and position. What is less proven is marked where it comes up and summed up at the end.</p>
+<h2 id="how-native-progression-is-laid-out">How native progression is laid out<a class="anchor" href="#how-native-progression-is-laid-out" title="Permanent link">#</a></h2>
+<p>The game has eight <code>ProgressionPath</code> values. Each path has one <code>ProfessionSkillTree</code>, kept in a private static <code>treeMap</code> (<code>Dictionary&lt;ProgressionPath, ProfessionSkillTree&gt;</code>) that is filled once, lazily, by <code>Resources.LoadAll&lt;ProfessionSkillTree&gt;("ProgressionTrees/")</code> on the first <code>GetProfessionTree</code> call. A shrine (<code>SkillShrine</code>) shows one tree as a deck of orbs; pulling an orb buys its slot.</p>
+<p>Read from the decompile while surveying a community skill library: <code>ProfessionSkillTree</code> is a <code>ScriptableObject</code> with per-tree <code>path</code>, <code>pathModel</code>, <code>treeIcon</code>, <code>isEnabled</code> and <code>slots</code>. <code>GainExperience</code> refuses unless <code>NetworkSceneManager.IsServer &amp;&amp; tree.IsEnabled</code>. <code>UnlockSlot(ProgressionSlot, bool isConsumingPoints = true, bool isFromLoad = false)</code> is called with <code>isConsumingPoints</code> false on the load path, so a server can grant a slot without spending points. Each player keeps a <code>HashSet&lt;uint&gt; unlockedSlots</code> per path, saved by slot hash, which is why a custom slot hash can never change.</p>
+<p>A live dump of the shipped trees. Slot counts are dumped values; the enabled flag was dumped for Forging, Cooking, Chiseling and DevDebug, and for the other four it is inferred from native XP working on those paths.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Enabled</th>
+<th>Slots</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forging</td>
+<td>yes</td>
+<td>7</td>
+<td>the one fully finished tree we can measure</td>
+</tr>
+<tr>
+<td>Woodcutting</td>
+<td>yes</td>
+<td>6</td>
+<td></td>
+</tr>
+<tr>
+<td>Mining</td>
+<td>yes</td>
+<td>9</td>
+<td></td>
+</tr>
+<tr>
+<td>Melee</td>
+<td>yes</td>
+<td>6</td>
+<td></td>
+</tr>
+<tr>
+<td>Ranged</td>
+<td>yes</td>
+<td>11</td>
+<td></td>
+</tr>
+<tr>
+<td>Cooking</td>
+<td>no</td>
+<td>0</td>
+<td>empty, a clean free shelf</td>
+</tr>
+<tr>
+<td>Chiseling</td>
+<td>no</td>
+<td>3</td>
+<td>shipped unfinished</td>
+</tr>
+<tr>
+<td>DevDebug</td>
+<td>no</td>
+<td>2</td>
+<td>placeholder slots 20080 and 60870, no icon or model</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>DevDebug</code> has exactly two references in the decompiled game: the enum member, and an <code>isAllPaths</code> check inside a developer XP panel prefab. Nothing grants XP on it and vanilla never renders it. The three Chiseling slots are 61437, 26848 and 60718, two of them named "Chiseling Power Strike", every position <code>0, 0, 0</code>.</p>
+<p>Forging's slots, for scale: positions run from y -0.393 to 0.506 and z 0 to 0.354, with x within about 0.1 of zero.</p>
+<h2 id="choosing-where-the-tree-lives">Choosing where the tree lives<a class="anchor" href="#choosing-where-the-tree-lives" title="Permanent link">#</a></h2>
+<p>Three routes were weighed:</p>
+<ol>
+<li>A new tree object replacing an existing <code>treeMap</code> entry.</li>
+<li>A branch on an existing tree.</li>
+<li>A ninth path, <code>(ProgressionPath)8</code>, beyond the enum.</li>
+</ol>
+<p>The ninth path was rejected: the shrine's tree carousel iterates <code>System.Enum.GetValues(typeof(ProgressionPath))</code> and shows trees where <code>IsEnabled</code>, so a value outside the enum is invisible without patching every enumeration site (<code>GetPathPopupColor</code> does bounds-check with a white fallback, so odd values do not crash it). A runtime probe settled on route 1: build your own <code>ProfessionSkillTree</code> and replace <code>treeMap[DevDebug]</code>. The shipped DevDebug asset is never read or changed; its dictionary entry is overwritten.</p>
+<h3 id="capacity-one-tree-per-path">Capacity: one tree per path<a class="anchor" href="#capacity-one-tree-per-path" title="Permanent link">#</a></h3>
+<p>Building tree objects is free. The scarce thing is the <code>ProgressionPath</code> key to file each one under. One tree per path, never two trees on one path and no mixed-subject decks.</p>
+<p>That leaves three shelves without inventing a path value: DevDebug, Cooking and Chiseling.</p>
+<ul>
+<li>DevDebug is the safest first shelf, and the one used here.</li>
+<li>Cooking is the cleanest: no slots to preserve, no placeholder hashes to avoid. Enabling it can switch native cooking XP back on, which suits a real cooking tree.</li>
+<li>Chiseling needs work first. All three orbs would spawn on top of each other at the tree origin, and the targets of its dependencies are unknown (the first dump printed the dependency count, not the targets). A dependency that names a slot off the deck crashes the shrine, see below. If the three shipped slots are kept, they keep their hashes, since those may already be in saves.</li>
+</ul>
+<p>Beyond three, a synthetic path with one shrine per tree would sidestep the carousel, since <code>SetNewPath</code> persists its choice directly. That is research only and depends on how <code>PathExperience</code> serialises a path: an int is fine, a name lookup on a nameless value would corrupt a save.</p>
+<h3 id="the-only-label-is-the-xp-popup">The only label is the XP popup<a class="anchor" href="#the-only-label-is-the-xp-popup" title="Permanent link">#</a></h3>
+<p><code>ProfessionSkillTree</code> has no name field. The skill disk renders <code>TreeIcon</code> as a sprite (<code>ExperienceFillVisualizer.SetPath</code>) and the shrine renders orbs. The only place a path's enum name reaches a player is the floating XP popup, <code>path.ToString() + " + " + xp</code>, which fires only when native XP is granted on an enabled path. (A second <code>pathName.Text = currentPath.ToString()</code> site belongs to the developer XP prefab, not the player shrine.)</p>
+<div class="admonition rule">
+<p class="admonition-title">Put a tree whose subject does not match the path name on a path where no native XP fires</p>
+<p>A climbing tree on the Cooking shelf would show "Cooking +5" while a player climbs. DevDebug is safe because nothing grants DevDebug XP, so the word never appears. Custom XP kept in your own store never touches the native popup; if you want progression feedback, you build it.</p>
+</div>
+<p>The consequence: a tree needs an icon, not a name. An icon-less tree shows a blank entry on the skill disk.</p>
+<div class="admonition note">
+<p class="admonition-title">Is an enabled DevDebug tree visible at every shrine?</p>
+<p>If the carousel reading above is right, enabling the DevDebug tree makes it reachable by rotating the carousel at any native shrine, not just the one pointed at it. This was never checked live.</p>
+</div>
+<h2 id="building-and-injecting-the-tree">Building and injecting the tree<a class="anchor" href="#building-and-injecting-the-tree" title="Permanent link">#</a></h2>
+<p>The tree is made from scratch with <code>ScriptableObject.CreateInstance&lt;ProfessionSkillTree&gt;()</code>, its private <code>path</code>, <code>isEnabled</code> and <code>slots</code> set by reflection. Three traps:</p>
+<ol>
+<li><code>treeMap</code> fills lazily. Replace the entry before it is filled and the first real <code>GetProfessionTree</code> call silently overwrites you. Force the fill first.</li>
+<li><code>ForwardLoad()</code> must run on your instance (private, invoke by reflection). It runs <code>EnsureFullMap()</code>, which builds <code>slotMap</code> and stamps <code>slot.Path</code>. Without it <code>GetSlot(hash)</code> returns false, and <code>GetSlot</code> is what both the shrine and the client use to resolve an orb.</li>
+<li>The tree must be injected on both sides. The server builds the deck (<code>SkillShrine.OpenOnServer</code> walks <code>professionTree.Slots</code> and spawns an orb per slot), but each orb syncs only <code>(pathIndex, slotHash)</code> and the client re-resolves it against its own <code>treeMap</code> in <code>SyncSetup</code>. With no client tree, <code>GetSlot</code> fails silently, <code>InitializeSlot</code> never runs, and the player sees blank grey balls. The game logs <code>Orb received unknow slot for tree</code> (sic), which reads like a game bug.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="n">ProfessionSkillTree</span><span class="w"> </span><span class="n">seed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ProfessionSkillTree</span><span class="p">.</span><span class="n">GetProfessionTree</span><span class="p">(</span><span class="n">ProgressionPath</span><span class="p">.</span><span class="n">Forging</span><span class="p">);</span>
+<span class="n">FieldInfo</span><span class="w"> </span><span class="n">mapField</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="n">ProfessionSkillTree</span><span class="p">).</span><span class="n">GetField</span><span class="p">(</span><span class="s">&quot;treeMap&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">NonPublic</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Static</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="n">ProgressionPath</span><span class="p">,</span><span class="w"> </span><span class="n">ProfessionSkillTree</span><span class="o">&gt;</span><span class="p">)</span><span class="n">mapField</span><span class="p">.</span><span class="n">GetValue</span><span class="p">(</span><span class="k">null</span><span class="p">);</span>
+<span class="n">map</span><span class="p">[</span><span class="n">ProgressionPath</span><span class="p">.</span><span class="n">DevDebug</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tree</span><span class="p">;</span>
+
+<span class="n">ProfessionSkillTree</span><span class="w"> </span><span class="n">back</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ProfessionSkillTree</span><span class="p">.</span><span class="n">GetProfessionTree</span><span class="p">(</span><span class="n">ProgressionPath</span><span class="p">.</span><span class="n">DevDebug</span><span class="p">);</span>
+<span class="n">ProgressionSlot</span><span class="w"> </span><span class="n">probe</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">back</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">back</span><span class="p">.</span><span class="n">GetSlot</span><span class="p">(</span><span class="n">Rows</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">Hash</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">probe</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">probe</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* failed */</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p>The first line forces <code>LoadAll</code>. The last block proves the injection through the same public door the shrine uses; a tree that looks injected but whose slots do not resolve is the failure to rule out.</p>
+<p>Two more mechanical rules:</p>
+<ul>
+<li>Pin every runtime object with <code>hideFlags = HideFlags.HideAndDontSave</code> (the tree, the slots, the skill tokens). A <code>ScriptableObject</code> referenced only from a static dictionary is fair game for <code>Resources.UnloadUnusedAssets</code>.</li>
+<li>Retry the injection on a timer (every 5 s) because the world is not up at module init. Log loudly on the first failure and once more much later, then stay quiet.</li>
+</ul>
+<div class="admonition quest">
+<p class="admonition-title">A vanilla client at a custom shrine sees blank orbs</p>
+<p>Because the client re-resolves each orb against its own tree, any client without the mod, PC or Quest, sees grey balls with no icons at a custom deck. There is no server-side way around it. See <a href="mixed-servers.html">mixed servers</a>.</p>
+</div>
+<h2 id="the-slot-table">The slot table<a class="anchor" href="#the-slot-table" title="Permanent link">#</a></h2>
+<p><code>ProgressionSlot</code> carries everything per slot, all private and set by reflection: <code>name</code> (string), <code>skill</code> (<code>ProfessionSkill</code>), <code>cost</code> (uint), <code>dependencies</code> (<code>List&lt;uint&gt;</code> of slot hashes), <code>hash</code>, <code>indentLevel</code>, <code>position</code> (Vector3) and <code>slotIcon</code> (a <code>Texture2D</code>, not a Sprite).</p>
+<p>Keep the tree as one static table of rows: slot hash, the key of the feature the slot unlocks, the display name, column, tier and dependencies.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">TreeRow</span><span class="p">[]</span><span class="w"> </span><span class="n">Rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TreeRow</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Row</span><span class="p">(</span><span class="mi">90101</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;first/root&quot;</span><span class="p">,</span><span class="w">  </span><span class="s">&quot;Root&quot;</span><span class="p">,</span><span class="w">  </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+<span class="w">    </span><span class="n">Row</span><span class="p">(</span><span class="mi">90102</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;first/child&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Child&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">90101</span><span class="p">),</span>
+<span class="w">    </span><span class="n">Row</span><span class="p">(</span><span class="mi">90103</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;first/leaf&quot;</span><span class="p">,</span><span class="w">  </span><span class="s">&quot;Leaf&quot;</span><span class="p">,</span><span class="w">  </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">90102</span><span class="p">),</span>
+<span class="w">    </span><span class="n">Row</span><span class="p">(</span><span class="mi">90201</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;second/root&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Other&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p>The numbers show the shape only: pick your own block after checking the <a href="../../reference/hash-ranges.html#skill-and-skill-tree-numbers">hash registry</a>.</p>
+<p>The laws behind such a table, each worth an offline test:</p>
+<ul>
+<li>Every dependency names a slot that is on the deck.</li>
+<li>Anything that must always be available (a free starter action) is deliberately not a slot: nobody could buy it and it must never be gated.</li>
+<li>Every slot names a feature your mod knows, or the shrine sells something that can never be used.</li>
+<li>The server and client row tables are identical; a test that parses both files fails on drift.</li>
+<li>No duplicates, no reuse of 20080 or 60870.</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">Opening the shrine throws <code>KeyNotFoundException</code></p>
+<p><strong>Cause.</strong> <code>SkillShrine.ConnectionSyncArgument</code> looks every dependency up in the spawned-orb map with a raw indexer. A dependency on a slot that is not on the deck throws the moment anyone opens the shrine.</p>
+<p><strong>Rule.</strong> Every dependency must be on the deck. Before enabling a shipped unfinished tree, dump the dependency targets, not the count.</p>
+<p><strong>Check.</strong> An offline test walks every row's dependencies against the row set.</p>
+</div>
+<h2 id="hashes-and-slots-are-forever">Hashes and slots are forever<a class="anchor" href="#hashes-and-slots-are-forever" title="Permanent link">#</a></h2>
+<p>Slot hashes are written into every player's save by <code>PathExperience.Serialize</code>, per path. Renumbering one orphans whatever people bought; a duplicate silently loses a slot in the tree's own <code>slotMap</code>. Add rows, never renumber.</p>
+<p>Two failure modes follow from the decompiled save code:</p>
+<ul>
+<li>A server restarted without the tree loads the player, skips each unknown slot hash with a warning ("had old skill ... lost in serialization") and saves clean. The slots are silently lost.</li>
+<li>A tree un-injected while a slot owner is loaded makes every save of that player throw, because the write path calls <code>tree.GetSlot(hash, out slot)</code> and then reads <code>slot.Dependencies</code> with no null check.</li>
+</ul>
+<div class="admonition rule">
+<p class="admonition-title">Keep injecting the tree even when the feature is switched off, and never un-inject it at runtime</p>
+<p>The tree is presentation, but it is also the reader for data already in people's saves. For a clean uninstall, <code>LockSlot</code> removes a hash from <code>unlockedSlots</code>, and <code>DebugClearSlots()</code> clears a path (no client push). Both of these failure modes come from the decompile and are research only.</p>
+</div>
+<p>Moving a tree to another path later is a save migration, not a config change: every bought slot is recorded under the old path, so the new path starts empty unless a migration copies each player's set across on first load, and the old injection has to stay as a read-only shim for old saves. Design that migration before the first player buys a slot.</p>
+<p>Allocate a hash block per tree and assert no cross-block collisions. The <a href="../../reference/hash-ranges.html">hash registry</a> lists the slot blocks already in use, the numbers of the example table above among them: pick your own block and record it there.</p>
+<h2 id="cost-and-the-skill-carrier">Cost and the skill carrier<a class="anchor" href="#cost-and-the-skill-carrier" title="Permanent link">#</a></h2>
+<ul>
+<li>Slot <code>cost</code> must be 0. Native cost is paid in profession points, and <code>IsSlotAvailable</code> returns <code>CantBuy</code> the moment <code>cost &gt; freePoints</code>, which would make every orb unbuyable. Any charge for a custom slot has to be taken by your own code, which also means a custom tree never eats a player's build points.</li>
+<li>Every slot needs a <code>skill</code>. <code>UnlockSlot</code> and <code>LockSlot</code> both read <code>slot.Skill.Hash</code> with no null check. A good carrier is an instance of <code>MiningEchoIntensity</code>, the one concrete <code>ProfessionSkill</code> in the game with an empty body (it overrides neither <code>Unlock</code> nor <code>Lock</code>, and nothing reads it by hash), with its <code>hash</code> field set to the slot hash so <code>PlayerProgressionManager.skillLevel</code> keeps one entry per slot. The <code>hash</code> field is a protected int declared three types up on <code>Alta.Values.HashedGeneralValue</code>, so walk the base types. Missing it is not fatal (every token shares hash 0 and their <code>skillLevel</code> entries merge) but log it.</li>
+</ul>
+<p>The native points cap: <code>ProgressionSettings.UncapSkillPoints(out maxXp)</code> sets <code>maxFreePoints = maxBoughtSkills = 0</code> (0 means uncapped), the game's own "acquire every skill" lever; partial lifts work by setting those two private fields. Custom slots probably count toward the shared <code>MaxBoughtSkills</code> cap, so learned custom slots could block buying native skills (decompile only, never confirmed live). Lift the cap or keep custom slots out of the count.</p>
+<h2 id="layout">Layout<a class="anchor" href="#layout" title="Permanent link">#</a></h2>
+<p>The deck is laid out literally by <code>slot.Position</code>, rotated by the shrine's tree target and offset from it, so chains are drawn where you put them. <code>indentLevel = -1</code> lets <code>GetIndentLevel</code> compute it from dependencies.</p>
+<div class="admonition trap">
+<p class="admonition-title">The tree lies flat on the floor</p>
+<p><strong>Cause.</strong> The layout plane is <code>(y, z)</code>, not <code>(x, y)</code>. A decompile cannot see this because positions are asset data. A live dump of the Mining tree showed every native slot within 0.13 of x = 0 (hand jitter), with the layout in y and z in steps of about 0.26.</p>
+<p><strong>Rule.</strong> Use <code>across = (col - 2.5) * 0.26 * scale</code> and <code>along = (0.26 - tier * 0.26) * scale</code>, written into y and z. Keep a swap switch, because which of the two runs across and which runs down the chain was never settled.</p>
+<p><strong>Check.</strong> A command that prints a shipped tree's real slots live. Reach for it before guessing a layout.</p>
+</div>
+<p>Compare your deck's footprint with Forging's (y 0.899 by z 0.354) and scale it to match. Orb targets are computed on the server and synced, so scale and axis swap need no client update.</p>
+<h2 id="icons">Icons<a class="anchor" href="#icons" title="Permanent link">#</a></h2>
+<ul>
+<li>An orb reads <code>SlotIcon</code> exactly once, at init, and an icon-less slot has its renderer disabled. Bake every icon before injecting.</li>
+<li>Native skill glyphs are 512 square, white hand-inked line art on transparent alpha (blank when previewed on white), with a double-circle rim and dash ticks, sketchy dry-brush strokes and radiating energy lines. Extract the native sprites as style references only, never ship them.</li>
+<li>Icons can be painted in code by a procedural painter, baked one per frame. See <a href="circles-and-procedural-art.html">circles and procedural art</a>.</li>
+<li>Two part kinds suit pictograms: <code>bar(x0,y0,x1,y1,w)</code> and <code>pie(rIn,rOut,a0,span)</code>. A pie's apex sits at the origin and widens away from the centre, so a shape drawn with it points outward and comes out upside down if you treat the narrow end as the base. When you add part kinds to a painter, re-render the existing tiles and compare them channel by channel: a maximum difference of 0 proves no shipped art changed.</li>
+</ul>
+<h2 id="hooking-the-native-unlock">Hooking the native unlock<a class="anchor" href="#hooking-the-native-unlock" title="Permanent link">#</a></h2>
+<p>Three Harmony patches on <code>PlayerProgressionManager</code>, each degrading gracefully if the method moves (log, disable learning, leave the rest of the mod alone):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Patch</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UnlockSlot(ProgressionSlot, bool isConsumingPoints, bool isFromLoad)</code></td>
+<td>prefix</td>
+<td>the native "player pulled the orb out" path, where a purchase is charged</td>
+</tr>
+<tr>
+<td><code>LockSlot(ProgressionSlot)</code></td>
+<td>prefix</td>
+<td>the native shrine sells a skill back; for a custom tree that would desync the tree from the store</td>
+</tr>
+<tr>
+<td><code>IsSlotPracticed(ProgressionSlot)</code></td>
+<td>postfix</td>
+<td>a custom subject has nothing to demonstrate in a practice area, so the practice gate would strand every orb</td>
+</tr>
+</tbody>
+</table></div>
+<p>The unlock prefix in outline:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">slot</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">slot</span><span class="p">.</span><span class="n">Path</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">CustomTree</span><span class="p">.</span><span class="n">Path</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isFromLoad</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">_selfUnlock</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="n">TreeRow</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CustomTree</span><span class="p">.</span><span class="n">ByHash</span><span class="p">(</span><span class="n">slot</span><span class="p">.</span><span class="n">Hash</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">row</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">TryBuy</span><span class="p">(</span><span class="n">__instance</span><span class="p">.</span><span class="n">Player</span><span class="p">,</span><span class="w"> </span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">why</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Refuse</span><span class="p">(</span><span class="n">__instance</span><span class="p">.</span><span class="n">Player</span><span class="p">,</span><span class="w"> </span><span class="n">why</span><span class="p">);</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="n">isConsumingPoints</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+</code></pre></div>
+
+<p><code>TryBuy</code> does what any server purchase does: identify the player, check the feature is switched on, check affordability, debit, grant, push the new state to the client, tell the player. Nothing is spent on a refusal. <code>__instance.Player</code> gets you from the manager to the player. A <code>[ThreadStatic] bool _selfUnlock</code> guards the prefix while your own code is the caller. Any throw inside the hook falls through to vanilla: a throw here would break the native shrine for every path.</p>
+<p>The buy path is <code>SkillOrbReplacer.Operate</code> calling <code>targetManager.UnlockSlot(Slot)</code> (default <code>isConsumingPoints: true</code>) after a 3 s hold. <code>IsSlotPracticed</code> already short-circuits true when <code>ServerConfig.Settings.CanOnlyBuySkillsAfterPracticing</code> is false; the postfix forces it for the custom path regardless. A postfix is better than <code>MarkSlotPracticed</code> because saves do not grow.</p>
+<p>The sell-back prefix refuses. A custom tree whose store has no refund path should refuse every sell-back rather than let the tree and the store disagree.</p>
+<h2 id="keeping-the-tree-in-step-with-the-store">Keeping the tree in step with the store<a class="anchor" href="#keeping-the-tree-in-step-with-the-store" title="Permanent link">#</a></h2>
+<p>The server store is the law and the tree is presentation. Sync runs one way, store onto tree, on every console grant or removal and for every online player when the tree is injected, so a restart relights everyone's tree.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">SkillStatus</span><span class="w"> </span><span class="n">st</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mgr</span><span class="p">.</span><span class="n">IsSlotAvailable</span><span class="p">(</span><span class="n">slot</span><span class="p">);</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">owned</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">st</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">SkillStatus</span><span class="p">.</span><span class="n">TestingLockedOwned</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">st</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">SkillStatus</span><span class="p">.</span><span class="n">Owned</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">learned</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">owned</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">learned</span><span class="p">)</span><span class="w"> </span><span class="n">mgr</span><span class="p">.</span><span class="n">UnlockSlot</span><span class="p">(</span><span class="n">slot</span><span class="p">,</span><span class="w"> </span><span class="k">false</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
+<span class="k">else</span><span class="w">         </span><span class="n">mgr</span><span class="p">.</span><span class="n">LockSlot</span><span class="p">(</span><span class="n">slot</span><span class="p">);</span>
+</code></pre></div>
+
+<div class="admonition trap">
+<p class="admonition-title">Owned slots read as not owned</p>
+<p><strong>Cause.</strong> <code>SkillStatus</code> sorts <code>TestingLockedOwned</code> (4), <code>OwnedLocked</code> (5), <code>TestingOwned</code> (6), <code>Owned</code> (7), <code>TestingAllowed</code> (8), <code>Allowed</code> (9). Owned is a band and <code>Allowed</code> sorts above it, so <code>st &gt;= SkillStatus.Owned</code> is wrong.</p>
+<p><strong>Rule.</strong> Use the game's own band test, from <code>PracticeSlot</code>, as above.</p>
+<p><strong>Check.</strong> Grant one slot by console and confirm the reconcile leaves it lit and the others dark.</p>
+</div>
+<p><code>isFromLoad: true</code> skips the native availability check on purpose: <code>UnlockSlot</code> otherwise refuses unless the slot is <code>Allowed</code>, and a player can legitimately gain a slot out of chain order (a console grant, a discovery).</p>
+<div class="admonition trap">
+<p class="admonition-title">Orbs never light and nothing logs an error</p>
+<p><strong>Cause.</strong> The tree was not injected, so the sync returns at once and every sync is a no-op.</p>
+<p><strong>Rule.</strong> Show whether the tree is injected in your status command, and make the boot log say which.</p>
+<p><strong>Check.</strong> Read the status after boot.</p>
+</div>
+<div class="admonition verify">
+<p class="admonition-title">Testing the buy path</p>
+<p>If the test player already owns every custom slot, injection lights every slot and the only thing a pulled orb can do is hit the sell-back refusal. Remove two slots from the test player's store first, then pull a root orb, then confirm the child orb is ungrabbable until its parent is owned. The buy gesture is native: grab the orb, let go once (that creates the <code>PathExperience</code> and turns <code>CantBuy</code> into <code>TestingAllowed</code>), grab again and pull it away from the deck, hold.</p>
+</div>
+<h2 id="the-shrine">The shrine<a class="anchor" href="#the-shrine" title="Permanent link">#</a></h2>
+<p>The fixture is a Profession Upgrade Shrine, prefab hash 32200 (a companion Skill Orb prefab is 17270). A spawned shrine is fully functional, deck, tree UI and orbs, but it opens as Blacksmithing, because <code>SkillShrine.currentPath</code> is a serialized prefab default.</p>
+<p>Retargeting is one public call, server side (it is <code>IsServer</code> guarded):</p>
+<div class="codehilite"><pre><span></span><code><span class="n">shrine</span><span class="p">.</span><span class="n">SetNewPath</span><span class="p">(</span><span class="n">ProgressionPath</span><span class="p">.</span><span class="n">DevDebug</span><span class="p">);</span>
+</code></pre></div>
+
+<p><code>syncPath.SendToChunks()</code> re-skins clients and <code>SkillShrineSaveData.pathIndex</code> persists the choice. <code>OpenOnServer()</code> builds the deck from <code>GetProfessionTree(currentPath)</code>; the orbs it spawns are <code>SaveMode.Ignore</code>. The deck rebuilds only when the shrine reopens, so after a retarget the player must walk away and back.</p>
+<p>Make a retarget command a dry run by default, printing the old and new path and the new deck's slot count, and acting only on an explicit confirm. Have it refuse to point a shrine at an uninjected tree, which would open with an empty deck.</p>
+<div class="admonition trap">
+<p class="admonition-title">The shrine binding is lost after a restart</p>
+<p><strong>Cause.</strong> Entity ids churn across restarts. A shrine that was entity 15062 was 34823 after a restart, and the old id answered "no entity".</p>
+<p><strong>Rule.</strong> Never persist a fixture's entity id. Persist prefab hash, world position and a radius (2 m works), and re-resolve by scanning entities for the nearest match. A bind command should take an id only as a hint and refuse an entity with no prefab. A failed resolve should say why: "no prefab 32200 within 2m of x,y,z (chunk not loaded, or it was moved)".</p>
+<p><strong>Check.</strong> Restart the server and read the status. See <a href="../../server/entities-and-prefabs.html">entities and prefabs</a>.</p>
+</div>
+<p>The console's <code>spawn</code> verb is an unreliable way to place the shrine, because it binds <code>[players][prefab][args]</code> by position; an editor-style spawn is the reliable route. See <a href="../../server/console-binder.html">the console binder</a>.</p>
+<h2 id="codes-in-a-save-are-permanent">Codes in a save are permanent<a class="anchor" href="#codes-in-a-save-are-permanent" title="Permanent link">#</a></h2>
+<p>The same rule holds for any id a mod writes into saves, records or pages, not only slot hashes: the number is permanent and the word a player sees is data. Use 16-bit codes if there is any chance of growth (one byte runs out), and keep an id's name when its display word changes.</p>
+<h2 id="what-is-proven">What is proven<a class="anchor" href="#what-is-proven" title="Permanent link">#</a></h2>
+<ul>
+<li>Verified live: injection on both sides, icon rendering, chains, the sell-back refusal, the slot dump, the shrine retarget, and binding by hash and position.</li>
+<li>Built, not run: buying a slot by pulling an orb, the chain gate, console and tree sync in both directions, the reconcile after a restart, which of y and z runs across, the shared bought-skill cap, and carousel visibility at other shrines.</li>
+<li>Research only: capacity beyond three shelves, the Chiseling dependency targets, the synthetic path and the save failure modes.</li>
+</ul>
+<p>Related traps: <a href="../../traps/progression-and-registries.html">progression and registries</a> and <a href="../../traps/dead-ends/progression-and-magic.html">progression dead ends</a>. The general registry technique is on <a href="../registry-injection.html">registry injection</a>.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="spells-and-effects.html"><span>Previous</span>Server effects and custom stats</a><a class="next" href="mixed-servers.html"><span>Next</span>Mixed servers</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/systems/magic/skill-tree-and-shrine.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#how-native-progression-is-laid-out">How native progression is laid out</a></li><li><a href="#choosing-where-the-tree-lives">Choosing where the tree lives</a><ul><li><a href="#capacity-one-tree-per-path">Capacity: one tree per path</a></li><li><a href="#the-only-label-is-the-xp-popup">The only label is the XP popup</a></li></ul></li><li><a href="#building-and-injecting-the-tree">Building and injecting the tree</a></li><li><a href="#the-slot-table">The slot table</a></li><li><a href="#hashes-and-slots-are-forever">Hashes and slots are forever</a></li><li><a href="#cost-and-the-skill-carrier">Cost and the skill carrier</a></li><li><a href="#layout">Layout</a></li><li><a href="#icons">Icons</a></li><li><a href="#hooking-the-native-unlock">Hooking the native unlock</a></li><li><a href="#keeping-the-tree-in-step-with-the-store">Keeping the tree in step with the store</a></li><li><a href="#the-shrine">The shrine</a></li><li><a href="#codes-in-a-save-are-permanent">Codes in a save are permanent</a></li><li><a href="#what-is-proven">What is proven</a></li></ul></nav></aside>
+</div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

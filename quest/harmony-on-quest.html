@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmony on Quest · Quest mods · ATT Modding Handbook</title>
+<meta name="description" content="What can be patched on IL2CPP and what silently cannot.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Quest mods</a></summary><ul><li><a class="" href="the-quest-build.html">The Quest build</a></li><li><a class="" href="setup.html">Setting up for Quest modding</a></li><li><a class="" href="first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="harmony-on-quest.html" aria-current="page">Harmony on Quest</a></li><li><a class="" href="assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="headset-operations.html">Headset operations with adb</a></li><li><a class="" href="pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Quest mods</a></div>
+    <article class="doc">
+      <h1>Harmony on Quest</h1>
+      <p class="lead">What can be patched on IL2CPP and what silently cannot.</p>
+      <p>Patching works on the Quest build, and several of our mods depend on it, but it is not the patching you know from PC. On Mono, <a class="mod-link" href="https://github.com/BepInEx/HarmonyX" title="HarmonyX by BepInEx" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>HarmonyX</a> rewrites IL. On the headset there is no IL, only native ARM64 code, so a patch is a native hook with a generated bridge into managed code. That changes which targets are safe: some crash the game the first time they run, some never fire, and one kind quietly breaks a different method. This page covers the mechanism, how we apply patches, the targets proven so far, each failure class, timing and what to do instead. The PC side is on <a href="../client/harmony-patterns.html">Harmony patterns that work</a>.</p>
+<h2 id="how-a-patch-reaches-native-code">How a patch reaches native code<a class="anchor" href="#how-a-patch-reaches-native-code" title="Permanent link">#</a></h2>
+<p>The loader ships <a class="mod-link" href="https://github.com/BepInEx/HarmonyX" title="HarmonyX by BepInEx" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>HarmonyX</a> as <code>0Harmony.dll</code> in its <code>net8</code> folder. When you patch a wrapper method, <a class="mod-link" href="https://github.com/BepInEx/Il2CppInterop" title="Il2CppInterop by BepInEx" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Il2CppInterop</a> does the real work through its <code>Il2CppInterop.HarmonySupport</code> layer: it places an inline hook at the start of the target's native code and generates a bridge method (the log calls it a DMD, <code>il2cpp -&gt; managed</code>) that turns the raw native arguments into wrappers, runs your prefix, the original and your postfix, and converts the result back. That outline is our reading of the headset logs and of the failures below, not a walk through the interop source.</p>
+<p>Everything on this page follows from it:</p>
+<ul>
+<li><strong>There is nothing to transpile.</strong> A transpiler edits IL, and the Quest game has none. <code>port_check.py</code> reports every transpiler as a blocker.</li>
+<li><strong>Only calls that enter the native method body are seen.</strong> Where IL2CPP inlined the method into a caller, the hook is never reached.</li>
+<li><strong>The bridge has to be generated for the target's exact signature.</strong> Some signatures cannot be bridged on ARM64, and some are bridged wrongly.</li>
+<li><strong>The hook needs room.</strong> It overwrites the first instructions of the method. A method shorter than the hook loses more than itself.</li>
+<li><strong>A generic method is several native methods,</strong> one shared by all reference type arguments and one for each value type argument the game used. A patch reaches one of them at most.</li>
+<li><strong>Every patched call crosses from native to managed and back.</strong> On a method that runs every frame, that cost is yours.</li>
+</ul>
+<p>Prefixes, postfixes, <code>__instance</code>, <code>__result</code>, named arguments and a prefix that returns <code>false</code> to skip the original all work. A virtual method can be patched too: a postfix on <code>UserGreeter.LoggedIn</code>, which is virtual, and a prefix on <code>VrMainMenu.JoinServer(GameServerInfo)</code> are both verified live on a headset.</p>
+<h2 id="applying-patches">Applying patches<a class="anchor" href="#applying-patches" title="Permanent link">#</a></h2>
+<p>Patch by hand. The loader scans a mod's assembly for <code>[HarmonyPatch]</code> classes and applies them in one pass, and an exception from one target stops such a pass before the classes after it are patched. <code>[assembly: HarmonyDontPatchAll]</code> turns the scan off. (We have not had a pass fail on this game, because no port of ours uses it.) In our ports each hook is applied in its own try and counted, and the mod refuses to run when a hook it cannot live without is missing:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnInitializeMelon</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">HarmonyLib</span><span class="p">.</span><span class="n">Harmony</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HarmonyLib</span><span class="p">.</span><span class="n">Harmony</span><span class="p">(</span><span class="s">&quot;portalgun.quest&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">patched</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">patched</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">Patch</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="n">JoinServerPipeline</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;ConnectionApprovedByServer&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Approved&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">patched</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">Patch</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="n">SpawnManager</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;SpawnLocal&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Spawned&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">patched</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">Patch</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="n">SmoothLocomotion</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;RepositionCharacter&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Reposition&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="kt">float</span><span class="p">));</span>
+<span class="w">    </span><span class="n">patched</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">Patch</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="n">Pickup</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;EnsureBestGrabFound&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;BestGrab&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">patched</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Error</span><span class="p">(</span><span class="s">&quot;the join or spawn hook is missing; Portal Gun stays off.&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Log</span><span class="p">(</span><span class="n">Version</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; started (&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">patched</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;/4 hooks)&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">Patch</span><span class="p">(</span><span class="n">HarmonyLib</span><span class="p">.</span><span class="n">Harmony</span><span class="w"> </span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">Type</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">method</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">prefix</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">postfix</span><span class="p">,</span><span class="w"> </span><span class="k">params</span><span class="w"> </span><span class="n">Type</span><span class="p">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">try</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">MethodInfo</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">Length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">AccessTools</span><span class="p">.</span><span class="n">Method</span><span class="p">(</span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">AccessTools</span><span class="p">.</span><span class="n">Method</span><span class="p">(</span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">method</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">target</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MissingMethodException</span><span class="p">(</span><span class="n">type</span><span class="p">.</span><span class="n">Name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;.&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">method</span><span class="p">);</span>
+<span class="w">        </span><span class="n">h</span><span class="p">.</span><span class="n">Patch</span><span class="p">(</span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="n">prefix</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HarmonyMethod</span><span class="p">(</span><span class="k">typeof</span><span class="p">(</span><span class="n">Core</span><span class="p">),</span><span class="w"> </span><span class="n">prefix</span><span class="p">),</span><span class="w"> </span><span class="n">postfix</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HarmonyMethod</span><span class="p">(</span><span class="k">typeof</span><span class="p">(</span><span class="n">Core</span><span class="p">),</span><span class="w"> </span><span class="n">postfix</span><span class="p">));</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Error</span><span class="p">(</span><span class="s">&quot;hook &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">type</span><span class="p">.</span><span class="n">Name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;.&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; failed: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">Message</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The <code>started (n/4 hooks)</code> line is what you look for first in a headset log.</p>
+<p>Two more rules of application:</p>
+<ul>
+<li><strong>Target the method on the class that declares it.</strong> Look it up on its own wrapper class, not on a subclass that inherits it. This is a rule we set ourselves; a lookup through a subclass is untested on a headset.</li>
+<li><strong>Order shared hooks with a priority.</strong> Several mods postfix the same join method. Give the one that must run last a low priority: <code>post.priority = -1000</code>, or <code>new HarmonyMethod(...) { priority = Priority.Last }</code>.</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">Every patch runs twice</p>
+<p><strong>Cause.</strong> The loader already applies a mod's <code>[HarmonyPatch]</code> classes. A mod that also calls <code>PatchAll</code> in <code>OnInitializeMelon</code> patches everything a second time. A PC mod whose patch writes a message header then sends that header twice. Its own client reads it twice as well, so the pair works and only a third reader, such as a Quest port, sees the doubling.</p>
+<p><strong>Rule.</strong> Either let the loader patch or patch by hand, never both. When you must read data written by a mod that does this, accept more than one identical copy: a reader that takes one to three covers it.</p>
+<p><strong>Check.</strong> Capture one message and count the header copies. A doubled header reads like <code>24 0 24 24 0 24</code>.</p>
+</div>
+<h2 id="targets-that-have-worked">Targets that have worked<a class="anchor" href="#targets-that-have-worked" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Patch</th>
+<th>Public mods that use it</th>
+<th>Proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UserGreeter.LoggedIn</code></td>
+<td>postfix</td>
+<td></td>
+<td>verified live on a headset</td>
+</tr>
+<tr>
+<td><code>VrMainMenu.JoinServer(GameServerInfo)</code></td>
+<td>prefix</td>
+<td></td>
+<td>verified live on a headset</td>
+</tr>
+<tr>
+<td><code>JoinServerPipeline.ConnectionApprovedByServer(Connection)</code></td>
+<td>postfix</td>
+<td><a class="mod-link" href="https://github.com/TownshipHarbor/PortalGun" title="Portal Gun Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Portal Gun Quest</a> and most ports</td>
+<td>verified live on a headset</td>
+</tr>
+<tr>
+<td><code>SpawnManager.SpawnLocal</code>, taking <code>uint prefabHash</code> and <code>NetworkEntity __result</code></td>
+<td>postfix</td>
+<td><a class="mod-link again" href="https://github.com/TownshipHarbor/PortalGun" title="Portal Gun Quest by Shadow" target="_blank" rel="noopener">Portal Gun Quest</a>, <a class="mod-link" href="https://github.com/Nyx12012/ArmorRestored" title="ArmorRestored by Fizzjay (0.5.x, the Quest port of VMan&#x27;s armor mod); Shadow (0.2.x)" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>ArmorRestored</a> 0.5.1</td>
+<td>verified live on a headset</td>
+</tr>
+<tr>
+<td><code>SmoothLocomotion.RepositionCharacter(float)</code></td>
+<td>prefix that skips</td>
+<td><a class="mod-link again" href="https://github.com/TownshipHarbor/PortalGun" title="Portal Gun Quest by Shadow" target="_blank" rel="noopener">Portal Gun Quest</a></td>
+<td>verified live on a headset</td>
+</tr>
+<tr>
+<td><code>Pickup.EnsureBestGrabFound</code></td>
+<td>prefix</td>
+<td><a class="mod-link again" href="https://github.com/TownshipHarbor/PortalGun" title="Portal Gun Quest by Shadow" target="_blank" rel="noopener">Portal Gun Quest</a></td>
+<td>verified live on a headset</td>
+</tr>
+<tr>
+<td><code>Window.SwitchToPanel(Panel)</code>, <code>Window.FinishSwitch(Panel)</code></td>
+<td>prefix</td>
+<td></td>
+<td>verified live on a headset</td>
+</tr>
+<tr>
+<td><code>SocialTablet.StartupForLocalPlayer</code> (64 bytes of native code)</td>
+<td>postfix</td>
+<td></td>
+<td>verified live on a headset</td>
+</tr>
+<tr>
+<td><code>QuickAccessMenuController.InitializeControllerExtension</code></td>
+<td>postfix</td>
+<td><a class="mod-link again" href="https://github.com/Nyx12012/ArmorRestored" title="ArmorRestored by Fizzjay (0.5.x, the Quest port of VMan&#x27;s armor mod); Shadow (0.2.x)" target="_blank" rel="noopener">ArmorRestored</a> 0.5.1</td>
+<td>verified live on a headset</td>
+</tr>
+<tr>
+<td><code>NetworkScene.Initialize(ISocket, Action&lt;string&gt;)</code></td>
+<td>prefix</td>
+<td><a class="mod-link" href="https://github.com/Nyx12012/QuestForest" title="QuestForest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>QuestForest</a>, <a class="mod-link" href="https://github.com/Nyx12012/QuestOverworld" title="QuestOverworld by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>QuestOverworld</a></td>
+<td>verified live on a headset</td>
+</tr>
+<tr>
+<td><code>RequestJoinMessage.Serialize</code></td>
+<td>postfix</td>
+<td><a class="mod-link again" href="https://github.com/Nyx12012/QuestForest" title="QuestForest by Shadow" target="_blank" rel="noopener">QuestForest</a>, <a class="mod-link" href="https://github.com/Nyx12012/QuestPCContent" title="QuestPCContent by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>QuestPCContent</a></td>
+<td>verified live on a headset</td>
+</tr>
+<tr>
+<td><code>StaticCaveChunk.Initialize()</code></td>
+<td>postfix</td>
+<td><a class="mod-link again" href="https://github.com/Nyx12012/QuestPCContent" title="QuestPCContent by Shadow" target="_blank" rel="noopener">QuestPCContent</a></td>
+<td>verified live on a headset</td>
+</tr>
+<tr>
+<td><code>NameBoard.Setup</code></td>
+<td>postfix</td>
+<td><a class="mod-link local" href="../mods/questvoice.html" title="QuestVoice by Shadow">QuestVoice</a></td>
+<td>verified live on a headset</td>
+</tr>
+<tr>
+<td><code>JoinServerPipeline.ConnectionSequence(Connection, Stream)</code></td>
+<td>postfix</td>
+<td><a class="mod-link again" href="https://github.com/Nyx12012/QuestForest" title="QuestForest by Shadow" target="_blank" rel="noopener">QuestForest</a></td>
+<td>verified live on a headset</td>
+</tr>
+<tr>
+<td><code>LoginManager.AutoLoginAsync</code></td>
+<td>prefix that skips</td>
+<td><a class="mod-link local" href="../mods/questlogin.html" title="QuestLogin by Shadow">QuestLogin</a></td>
+<td>verified live on a headset</td>
+</tr>
+<tr>
+<td><code>JoinResult.ErrorMessage</code> and <code>JoinResult.IsRecoverableFailure</code> (getters)</td>
+<td>postfix</td>
+<td><a class="mod-link local" href="../mods/tavernessentials-quest.html" title="TavernEssentials Quest by Shadow">TavernEssentials Quest</a></td>
+<td>in the released build; not verified to fire on a headset</td>
+</tr>
+<tr>
+<td><code>BoughtSkillVisualizer.Serialize(Stream, PlayerProgressionManager)</code></td>
+<td>prefix and postfix</td>
+<td><a class="mod-link" href="https://github.com/TownshipHarbor/SkillTreePages" title="Skill Tree Pages Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Skill Tree Pages Quest</a></td>
+<td>verified on a local test server only, as a PC build</td>
+</tr>
+<tr>
+<td><code>PlayerProgressionManager.IsSlotAvailable</code></td>
+<td>prefix</td>
+<td><a class="mod-link again" href="https://github.com/TownshipHarbor/SkillTreePages" title="Skill Tree Pages Quest by Shadow" target="_blank" rel="noopener">Skill Tree Pages Quest</a></td>
+<td>verified on a local test server only, as a PC build</td>
+</tr>
+<tr>
+<td><code>PlayerMessageDisplay.Display(string, float, DisplayMessageType)</code></td>
+<td>prefix</td>
+<td><a class="mod-link" href="https://github.com/TownshipHarbor/RepairShop" title="Repair Shop Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Repair Shop Quest</a></td>
+<td>verified on a local test server only, as a PC build</td>
+</tr>
+<tr>
+<td><code>PlayerLikeSpectralGhost.SetupMaterials</code></td>
+<td>prefix</td>
+<td><a class="mod-link again" href="https://github.com/TownshipHarbor/RepairShop" title="Repair Shop Quest by Shadow" target="_blank" rel="noopener">Repair Shop Quest</a></td>
+<td>verified on a local test server only, as a PC build</td>
+</tr>
+</tbody>
+</table></div>
+<p>What these have in common: reference type parameters, or plain <code>float</code> and <code>uint</code>, and a method body with real work in it. "As a PC build" means the same source, built as a PC mod, ran on a local test server. That proves the patch logic and says nothing about the bridge on ARM64.</p>
+<p><code>SpawnManager.SpawnLocal</code> is the standard spawn hook. Postfix it, look at the prefab hash, and keep a plain C# object per entity you care about: set it up once the entity reports <code>IsInitialized</code>, drop it when <code>IsBeingDestroyed</code>. It replaces every "search the scene for my things" loop.</p>
+<h2 id="targets-that-crash-corrupt-or-never-fire">Targets that crash, corrupt or never fire<a class="anchor" href="#targets-that-crash-corrupt-or-never-fire" title="Permanent link">#</a></h2>
+<h3 id="a-struct-parameter-passed-by-value">A struct parameter passed by value<a class="anchor" href="#a-struct-parameter-passed-by-value" title="Permanent link">#</a></h3>
+<p><strong>Cause.</strong> The bridge reads a value type argument from the raw register as if it were a pointer to a boxed value. ARM64 passes a struct of 16 bytes or less in registers, by value. <code>Vector3</code> is 12 bytes, <code>int?</code> is 8. The managed side then gets garbage, or the game crashes. We met this with an <code>int?</code> argument in an injected method. Detours go through the same trampolines, so we apply the rule to patches too. No port of ours kept such a patch, so we have no record of one crashing: this section is a rule by extension, where the <code>out</code> struct case below is a recorded crash.</p>
+<p><strong>Rule.</strong> Never patch a method that takes a struct by value. <code>float</code>, <code>uint</code> and reference types are fine.</p>
+<p><strong>Check.</strong> List the parameter types of every target before you build. Any <code>Vector3</code>, <code>Quaternion</code>, <code>Color</code>, nullable or other struct is a fail. Only a headset shows the crash.</p>
+<p>The PC original of <a class="mod-link" href="https://github.com/calebv2/Portal-Gun" title="Portal Gun by VMan" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Portal Gun</a> patches <code>SmoothLocomotion.ApplyMovement</code>, <code>HandleTeleport</code>, <code>RepositionCharacter(float)</code>, <code>CheckForInfiniteFall</code> and <code>IsCloseToGround</code>. The port keeps the one that takes a <code>float</code> and does the rest from per-frame ticks.</p>
+<h3 id="an-out-or-ref-struct-parameter">An out or ref struct parameter<a class="anchor" href="#an-out-or-ref-struct-parameter" title="Permanent link">#</a></h3>
+<p><strong>Cause.</strong> It is tempting to think an <code>out</code> struct is safe because it travels as a pointer. It is not: the bridge cannot be generated. Verified live on a headset. A port kept the original's postfix on <code>PickupDock.GetPositioning</code>, which returns <code>bool</code> and has three <code>out</code> structs, and the game closed the first time anything docked:</p>
+<div class="codehilite"><pre><span></span><code>System.InvalidProgramException: Invalid IL code in DMD (il2cpp -&gt; managed) GetPositioning (intptr, intptr, intptr, byte, UnityEngine.Vector3&amp;, UnityEngine.Quaternion&amp;, UnityEngine.Vector3&amp;, Il2CppMethodInfo*)
+</code></pre></div>
+
+<p><strong>Rule.</strong> Never patch a method with a struct passed by <code>out</code> or <code>ref</code>. Compile such patches out of the Quest build and reach the result another way.</p>
+<p><strong>Check.</strong> The patch applies without complaint, and a PC build of the same source passes on a local test server. The exception appears in the headset log at the first call, so exercise the path on a headset and read the log.</p>
+<h3 id="a-method-too-small-to-hold-the-hook">A method too small to hold the hook<a class="anchor" href="#a-method-too-small-to-hold-the-hook" title="Permanent link">#</a></h3>
+<div class="admonition trap">
+<p class="admonition-title">An unrelated method starts misbehaving</p>
+<p><strong>Cause.</strong> The inline hook is longer than the method it was written into, so it spills into the next method in the binary. An 8 byte getter, <code>MicMuteQuickAccessAction.get_IsValid</code>, was hooked and the write ran over the hook already sitting on its neighbour <code>get_IsActive</code>. The symptom was a crash in voice, nowhere near the patch. Verified live on a headset.</p>
+<p><strong>Rule.</strong> Never hook an IL2CPP method shorter than 16 bytes. Call a tiny getter; do not patch it. The 8 byte spill and the 16 byte floor are what the evidence gives. Hooks on methods of 52, 64 and 72 bytes are in mods that run on headsets, and the 64 byte one is verified to fire.</p>
+<p><strong>Check.</strong> Look the method's size up in <code>script.json</code> from the <a class="mod-link" href="https://github.com/Perfare/Il2CppDumper" title="Il2CppDumper by Perfare" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Il2CppDumper</a> output before you write the patch.</p>
+</div>
+<h3 id="a-method-il2cpp-inlined">A method IL2CPP inlined<a class="anchor" href="#a-method-il2cpp-inlined" title="Permanent link">#</a></h3>
+<p><strong>Cause.</strong> A small method may be compiled into its callers. The hook sits on a body nobody calls, the patch applies cleanly, and nothing ever fires. Property accessors are the usual victims.</p>
+<p><strong>Rule.</strong> Treat short methods and accessors as suspect. <code>port_check.py</code> marks patches on accessors and on methods of 24 bytes of IL or less as risks. When you need one anyway, keep a second route: back a postfix on a 64 byte method such as <code>SocialTablet.StartupForLocalPlayer</code> with a <code>FindObjectsOfType</code> scan in case it never fires. On a headset that postfix did fire.</p>
+<p><strong>Check.</strong> Log from inside the patch the first time it runs, and exercise that path on a headset. A patch that applies and never logs was inlined or sits on the wrong method.</p>
+<h3 id="a-method-that-is-not-there-or-not-the-one-the-quest-calls">A method that is not there, or not the one the Quest calls<a class="anchor" href="#a-method-that-is-not-there-or-not-the-one-the-quest-calls" title="Permanent link">#</a></h3>
+<p><strong>Cause.</strong> The Quest build is not the PC build with a different compiler. <code>BoughtSkillVisualizer</code> has no <code>Awake</code> on Quest, because its holders are baked. The dock bubble is drawn through <code>EvaluateAndroid(DockVisual, Vector3)</code>, so a postfix on <code>PickupDockVisualSettings.Evaluate</code> never runs, and the method that does run takes a struct by value.</p>
+<p><strong>Rule.</strong> Confirm each target exists in the Quest dump and that the Quest code path goes through it. <code>port_check.py</code> reports a target missing from the Quest wrappers as a blocker. A target you name by a string is not a member reference, so <code>membercheck</code> only lists the lookup for you and <code>dumpcheck</code> does not see it: find the method in <code>dump.cs</code> yourself and confirm it sits under a <code>// RVA: 0x...</code> line (<code>RVA: -1</code> means no code).</p>
+<p><strong>Check.</strong> <code>AccessTools.Method</code> returns null for a missing target, which the counted <code>Patch</code> helper above turns into a logged failure.</p>
+<h3 id="generic-methods-and-state-machines">Generic methods and state machines<a class="anchor" href="#generic-methods-and-state-machines" title="Permanent link">#</a></h3>
+<p>A patch on a generic method hits one native copy at most. A patch on the body of a coroutine or async method targets the <code>MoveNext</code> of a class the compiler named, and that name can differ in the Quest build. <code>port_check.py</code> lists both as risks. We have no proven patch of either kind, so plan around them.</p>
+<p>The method that starts an async operation is an ordinary method and can be patched: <a class="mod-link local" href="../mods/questlogin.html" title="QuestLogin by Shadow">QuestLogin</a> skips <code>LoginManager.AutoLoginAsync</code> with a prefix and starts its own login instead, verified live on a headset. That replaces the call; it does not reach inside the state machine.</p>
+<h3 id="parameter-types-at-a-glance">Parameter types at a glance<a class="anchor" href="#parameter-types-at-a-glance" title="Permanent link">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Game and Unity reference types, delegates</td>
+<td>proven on a headset</td>
+</tr>
+<tr>
+<td><code>float</code>, <code>uint</code></td>
+<td>proven on a headset</td>
+</tr>
+<tr>
+<td><code>string</code>, enums</td>
+<td>used by ports verified only on a local test server, as a PC build</td>
+</tr>
+<tr>
+<td>A struct by value (<code>Vector3</code>, <code>Quaternion</code>, <code>int?</code>)</td>
+<td>never patch</td>
+</tr>
+<tr>
+<td>A struct by <code>out</code> or <code>ref</code></td>
+<td>never patch: the game exits at the first call</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="when-to-patch-and-when-to-act">When to patch, and when to act<a class="anchor" href="#when-to-patch-and-when-to-act" title="Permanent link">#</a></h2>
+<p>Patch in <code>OnInitializeMelon</code>. The targets are native methods that exist from the first moment, so patching does not depend on any game data being loaded. Acting is a different matter:</p>
+<ul>
+<li><strong>Game data arrives later.</strong> Skills, items and prefabs load on first use, and the prefab map fills in batches. A patch should record that something happened and let the update loop do the work when the data is there. See <a href="il2cpp-rules.html#when-your-code-runs">IL2CPP rules for this game</a>.</li>
+<li><strong>Use the join hook as the reset point.</strong> <code>JoinServerPipeline.ConnectionApprovedByServer</code> runs once per server joined. In its postfix set a flag and attach your message handlers to the new connection; in <code>OnUpdate</code> clear what belonged to the last server.</li>
+<li><strong>A start method you hooked on PC may not exist.</strong> Where the Quest build has no <code>Awake</code> to hook, act on the first message the object receives instead.</li>
+<li><strong>Pools are lazy.</strong> The game fills an object pool on first use, so editing a pooled prefab at start, before anything was taken from the pool, changes every instance.</li>
+<li><strong>Loader plugins patch earlier, and you cannot ship one.</strong> A plugin's <code>OnPreModsLoaded</code> runs before any mod, but the <a href="mods-board.html">Download board</a> delivers mods only.</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Approved</span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">connection</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">try</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_reset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">        </span><span class="n">Sync</span><span class="p">.</span><span class="n">Listen</span><span class="p">(</span><span class="n">connection</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Error</span><span class="p">(</span><span class="s">&quot;new connection: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Reposition</span><span class="p">(</span><span class="n">SmoothLocomotion</span><span class="w"> </span><span class="n">__instance</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="o">!</span><span class="n">Passage</span><span class="p">.</span><span class="n">IsPassing</span><span class="p">(</span><span class="n">__instance</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="k">true</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="inside-a-patch">Inside a patch<a class="anchor" href="#inside-a-patch" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Catch everything.</strong> Wrap the whole body, return the safe answer from the catch (a prefix returns <code>true</code> so the original still runs), and log each distinct error once so a per-frame fault does not flood the log.</li>
+<li><strong>Compare pointers.</strong> <code>__instance</code> is a fresh wrapper on every call. Remember objects by <code>__instance.Pointer</code>, and write <code>(object)x == null</code> when you mean "no reference".</li>
+<li><strong>Do not create IL2CPP delegates in a patch that runs inside one of the game's handlers.</strong> Create them once, at init. See the delegate trap on <a href="il2cpp-rules.html#delegates-events-and-threads">IL2CPP rules for this game</a>.</li>
+<li><strong>Keep it cheap.</strong> A whole scene search costs 10 to 12 ms on a large world however little it finds. That is what the spawn hook is for.</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">Reading a few bits and rewinding corrupts the next read</p>
+<p><strong>Cause.</strong> <code>BitReader.BackTrack</code> inside one 32 bit word does not restore the bits. A prefix that peeks at a game stream and rewinds leaves the game reading garbage.</p>
+<p><strong>Rule.</strong> Never peek at a few bits of a game stream and rewind. Parse a <code>Clone()</code> of it (the receive buffer is 2048 words, so the copy is cheap) and consume from the live stream only once you have decided the data is yours.</p>
+<p><strong>Check.</strong> Run the parser over thousands of random stock messages and require that it never claims one.</p>
+</div>
+<div class="codehilite"><pre><span></span><code><span class="n">Il2CppSystem</span><span class="p">.</span><span class="n">Object</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">Clone</span><span class="p">();</span>
+<span class="n">GameStream</span><span class="w"> </span><span class="n">copy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">TryCast</span><span class="o">&lt;</span><span class="n">GameStream</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="n">Il2CppAlta</span><span class="p">.</span><span class="n">Serialization</span><span class="p">.</span><span class="n">StreamReader</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">TryCast</span><span class="o">&lt;</span><span class="n">Il2CppAlta</span><span class="p">.</span><span class="n">Serialization</span><span class="p">.</span><span class="n">StreamReader</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="kt">uint</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">reader</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">reader</span><span class="p">.</span><span class="n">TotalBits</span><span class="p">;</span>
+</code></pre></div>
+
+<h2 id="hooks-below-your-mod">Hooks below your mod<a class="anchor" href="#hooks-below-your-mod" title="Permanent link">#</a></h2>
+<p>The interop layer hooks a handful of runtime functions for its own use, below any mod. A mod can do nothing about them, so test on the community build, where they are known to work.</p>
+<p>Three lines appear in every headset log and are not your patch failing:</p>
+<ul>
+<li>an <code>Il2CppInteropFixes</code> error with <code>MissingMethodException: RegisterTypeOptions.set_LogSuccess</code>,</li>
+<li>a <code>DotnetAssemblyLoadContextFix</code> error with <code>Null method for MelonLoader</code>,</li>
+<li>an <code>IL Compile Error</code> line.</li>
+</ul>
+<p>They are the loader's own early fixes. Class injection and patching work without them.</p>
+<p>When a patch or any other interop call ends the game natively, the loader's log simply stops. Leave breadcrumbs in Android's own log before each risky first call, and register an exit callback that says the last crumb is the culprit. Bionic exports no <code>atexit</code>, so use <code>__cxa_atexit</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="na">[DllImport(&quot;liblog.so&quot;, EntryPoint = &quot;__android_log_write&quot;)]</span>
+<span class="k">static</span><span class="w"> </span><span class="k">extern</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">LogWrite</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">prio</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">MarshalAs</span><span class="p">(</span><span class="n">UnmanagedType</span><span class="p">.</span><span class="n">LPUTF8Str</span><span class="p">)]</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">MarshalAs</span><span class="p">(</span><span class="n">UnmanagedType</span><span class="p">.</span><span class="n">LPUTF8Str</span><span class="p">)]</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">text</span><span class="p">);</span>
+
+<span class="na">[DllImport(&quot;libc.so&quot;, EntryPoint = &quot;__cxa_atexit&quot;)]</span>
+<span class="k">static</span><span class="w"> </span><span class="k">extern</span><span class="w"> </span><span class="k">unsafe</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">AtExitRegister</span><span class="p">(</span><span class="k">delegate</span><span class="o">*</span><span class="w"> </span><span class="k">unmanaged</span><span class="o">&lt;</span><span class="n">IntPtr</span><span class="p">,</span><span class="w"> </span><span class="k">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">fn</span><span class="p">,</span><span class="w"> </span><span class="n">IntPtr</span><span class="w"> </span><span class="n">arg</span><span class="p">,</span><span class="w"> </span><span class="n">IntPtr</span><span class="w"> </span><span class="n">dso</span><span class="p">);</span>
+
+<span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">First</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">what</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">firsts</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="n">what</span><span class="p">))</span><span class="w"> </span><span class="n">LogWrite</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Tag</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;first &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">what</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">unsafe</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">WatchExit</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">AtExitRegister</span><span class="p">(</span><span class="o">&amp;</span><span class="n">AtExit</span><span class="p">,</span><span class="w"> </span><span class="n">IntPtr</span><span class="p">.</span><span class="n">Zero</span><span class="p">,</span><span class="w"> </span><span class="n">IntPtr</span><span class="p">.</span><span class="n">Zero</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="na">[UnmanagedCallersOnly]</span>
+<span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">AtExit</span><span class="p">(</span><span class="n">IntPtr</span><span class="w"> </span><span class="n">arg</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">LogWrite</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Tag</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;native exit(): the last crumb above is the call that ended the game&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The function pointer needs <code>&lt;AllowUnsafeBlocks&gt;true&lt;/AllowUnsafeBlocks&gt;</code> in the project. Also set a flag in <code>AppDomain.CurrentDomain.ProcessExit</code> and stay silent in <code>AtExit</code> when it is set, so an ordinary quit is not reported as a native exit.</p>
+<p>Crumb the first <code>new GameObject</code>, <code>AddComponent</code>, <code>CreateInstance</code> and patch of each kind, not every call: Android's log daemon prunes an app's oldest lines when it floods, so a per-frame crumb must be limited to a short window. Reading that log is covered on <a href="headset-operations.html#reading-a-native-crash">Headset operations with adb</a>.</p>
+<h2 id="what-to-do-instead-of-a-patch">What to do instead of a patch<a class="anchor" href="#what-to-do-instead-of-a-patch" title="Permanent link">#</a></h2>
+<p>Most patches a PC mod carries are not needed on the headset, or have a route that involves no hook at all.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>The PC mod patches</th>
+<th>On Quest</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A server-side method</td>
+<td>Nothing. The server keeps running the PC mod</td>
+<td><a class="mod-link" href="https://github.com/TownshipHarbor/CustomRecipesAPI" title="CustomRecipesAPI Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CustomRecipesAPI Quest</a> has no patch at all</td>
+</tr>
+<tr>
+<td>Movement methods with struct parameters</td>
+<td>A per-frame tick from <code>OnUpdate</code> and <code>OnLateUpdate</code>, plus the one safe prefix</td>
+<td><a class="mod-link" href="https://github.com/TownshipHarbor/PortalGun" title="Portal Gun Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Portal Gun Quest</a> tests the capsule against the portal each frame and leases colliders with <code>Physics.IgnoreCollision</code></td>
+</tr>
+<tr>
+<td>A positioning method with <code>out</code> structs</td>
+<td>An injected component that sets the pose in <code>LateUpdate</code></td>
+<td><code>HipTick</code> in <a class="mod-link local" href="../mods/satchelquest.html" title="SatchelQuest by Shadow">SatchelQuest</a>, verified live on a headset</td>
+</tr>
+<tr>
+<td>A draw method the Quest does not call</td>
+<td>A per-frame tick that hides or changes the thing</td>
+<td>the hip bubble in <a class="mod-link local again" href="../mods/satchelquest.html" title="SatchelQuest by Shadow">SatchelQuest</a></td>
+</tr>
+<tr>
+<td>A MonoBehaviour's <code>LateUpdate</code></td>
+<td>Find the component, disable it, and drive what it drove</td>
+<td>mouth animation in <a class="mod-link local" href="../mods/questvoice.html" title="QuestVoice by Shadow">QuestVoice</a></td>
+</tr>
+<tr>
+<td>Something to find new objects</td>
+<td>The <code>SpawnManager.SpawnLocal</code> postfix, or the game's own lists such as <code>Player.AllPlayers</code></td>
+<td><a class="mod-link" href="https://github.com/Nyx12012/ArmorRestored" title="ArmorRestored by Fizzjay (0.5.x, the Quest port of VMan&#x27;s armor mod); Shadow (0.2.x)" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>ArmorRestored</a> 0.5.1</td>
+</tr>
+<tr>
+<td>A method to learn about docking</td>
+<td>The game's events: <code>PickupDock.ItemDocked</code>, <code>ItemUndocked</code>, and <code>OverridePositioning</code></td>
+<td>noted, not yet used by a port</td>
+</tr>
+<tr>
+<td>A receive method</td>
+<td>Your own handler: <code>connection.SetHandler</code> or <code>entity.MessageHandler.SetHandler</code></td>
+<td>every port with a wire</td>
+</tr>
+<tr>
+<td>A render callback</td>
+<td><code>Application.add_onBeforeRender</code> with a converted delegate</td>
+<td>worker animation in <a class="mod-link" href="https://github.com/TownshipHarbor/RepairShop" title="Repair Shop Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Repair Shop Quest</a></td>
+</tr>
+<tr>
+<td>A virtual on a game class</td>
+<td>An injected subclass with its vtable entries written by hand</td>
+<td>a quick-access wheel action, verified live on a headset</td>
+</tr>
+<tr>
+<td>A tiny getter</td>
+<td>Call it. Never hook it</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The injected component that replaced the crashing <code>out</code> struct patch:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">LateUpdate</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_bag</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="n">_bag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Plat</span><span class="p">.</span><span class="n">Get</span><span class="o">&lt;</span><span class="n">Pickup</span><span class="o">&gt;</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_bag</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="n">PickupDock</span><span class="w"> </span><span class="n">dock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_bag</span><span class="p">.</span><span class="n">Dock</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">HipFit</span><span class="p">.</span><span class="n">IsHip</span><span class="p">(</span><span class="n">dock</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">_dock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dock</span><span class="p">.</span><span class="n">GetInstanceID</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">_dock</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_dock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+<span class="w">        </span><span class="n">_ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HipFit</span><span class="p">.</span><span class="n">FacingOut</span><span class="p">(</span><span class="n">dock</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">_rotation</span><span class="p">,</span><span class="w"> </span><span class="k">out</span><span class="w"> </span><span class="n">_position</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">_ok</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Transform</span><span class="w"> </span><span class="n">snap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dock</span><span class="p">.</span><span class="n">SnapPoint</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">dock</span><span class="p">.</span><span class="n">SnapPoint</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">dock</span><span class="p">.</span><span class="n">transform</span><span class="p">;</span>
+<span class="w">    </span><span class="n">transform</span><span class="p">.</span><span class="n">SetPositionAndRotation</span><span class="p">(</span><span class="n">snap</span><span class="p">.</span><span class="n">TransformPoint</span><span class="p">(</span><span class="n">_position</span><span class="p">),</span><span class="w"> </span><span class="n">snap</span><span class="p">.</span><span class="n">rotation</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">_rotation</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The pose is worked out once per dock and applied every frame while the bag hangs on a hip. Note what the first attempt at a hook-free fix got wrong: relying on the item's own <code>CustomDockPositioning</code> hung the bag high and sideways, because on PC it was the patch, not that field, that placed it. When you remove a patch, reproduce what the patch did, not what the data suggests. How to register and add such a component is on <a href="il2cpp-rules.html#your-own-types">IL2CPP rules for this game</a>.</p>
+<h2 id="proving-a-patch">Proving a patch<a class="anchor" href="#proving-a-patch" title="Permanent link">#</a></h2>
+<div class="admonition verify">
+<p class="admonition-title">Before and on the headset</p>
+<ol>
+<li>Run <code>port_check.py</code> on the PC DLL. It lists every <a class="mod-link" href="https://github.com/BepInEx/HarmonyX" title="HarmonyX by BepInEx" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>HarmonyX</a> target it found, with transpilers and missing targets as blockers and accessors, small, generic and state machine targets as risks. See <a href="../porting/toolkit.html">the porting toolkit</a>.</li>
+<li>Write down the parameter types of every target you keep. Remove any with a struct by value, <code>out</code> or <code>ref</code>.</li>
+<li>Find each target in <code>dump.cs</code> and confirm it sits under a <code>// RVA: 0x...</code> line, then look up its native size in <code>script.json</code>.</li>
+<li>Build and run the usual checks. <code>membercheck</code> lists your <code>AccessTools</code> lookups among the reflection by name: each line is a target you should already have confirmed in step 3.</li>
+<li>On the headset, read the <code>started (n/m hooks)</code> line, then exercise each patched path and look for its first-fire log line. A patch that applies and never logs is inlined or on the wrong method.</li>
+</ol>
+</div>
+<p>A PC build of the same source cannot stand in for step 5. The port that crashed on its <code>out</code> struct patch had passed as a PC build on a local test server, because on Mono that patch is perfectly legal. What else only a headset shows is on <a href="testing-quest-mods.html">Testing Quest mods</a>.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="il2cpp-rules.html"><span>Previous</span>IL2CPP rules for this game</a><a class="next" href="assets-on-quest.html"><span>Next</span>Assets on Quest</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/quest/harmony-on-quest.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#how-a-patch-reaches-native-code">How a patch reaches native code</a></li><li><a href="#applying-patches">Applying patches</a></li><li><a href="#targets-that-have-worked">Targets that have worked</a></li><li><a href="#targets-that-crash-corrupt-or-never-fire">Targets that crash, corrupt or never fire</a><ul><li><a href="#a-struct-parameter-passed-by-value">A struct parameter passed by value</a></li><li><a href="#an-out-or-ref-struct-parameter">An out or ref struct parameter</a></li><li><a href="#a-method-too-small-to-hold-the-hook">A method too small to hold the hook</a></li><li><a href="#a-method-il2cpp-inlined">A method IL2CPP inlined</a></li><li><a href="#a-method-that-is-not-there-or-not-the-one-the-quest-calls">A method that is not there, or not the one the Quest calls</a></li><li><a href="#generic-methods-and-state-machines">Generic methods and state machines</a></li><li><a href="#parameter-types-at-a-glance">Parameter types at a glance</a></li></ul></li><li><a href="#when-to-patch-and-when-to-act">When to patch, and when to act</a></li><li><a href="#inside-a-patch">Inside a patch</a></li><li><a href="#hooks-below-your-mod">Hooks below your mod</a></li><li><a href="#what-to-do-instead-of-a-patch">What to do instead of a patch</a></li><li><a href="#proving-a-patch">Proving a patch</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

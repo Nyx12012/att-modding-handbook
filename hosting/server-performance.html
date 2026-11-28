@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server performance · Hosting and operations · ATT Modding Handbook</title>
+<meta name="description" content="What the stock server does, the costs measured on busy servers, how a server mod can cut them, the client send fix and why multicore is out.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Hosting and operations</a></summary><ul><li><a class="" href="running-a-server.html">Running a community server</a></li><li><a class="" href="join-path-and-config.html">The join path and server config</a></li><li><a class="" href="join-triage.html">Join triage</a></li><li><a class="" href="deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="server-performance.html" aria-current="page">Server performance</a></li><li><a class="" href="server-trust.html">Server trust</a></li><li><a class="" href="version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Hosting and operations</a></div>
+    <article class="doc">
+      <h1>Server performance</h1>
+      <p class="lead">What the stock server does, the costs measured on busy servers, how a server mod can cut them, the client send fix and why multicore is out.</p>
+      <p>This page collects what is known about dedicated server performance on this game: what the stock server already does to protect itself, the costs we measured on busy servers, the cuts a server mod can make from those measurements, the client-side send fix that ends a class of "lost connection" drops, and why "make the server use more cores" is not a mod. Read it before you try to fix a laggy server, and before you blame the server for lag that lives on a client.</p>
+<h2 id="what-the-stock-server-already-does">What the stock server already does<a class="anchor" href="#what-the-stock-server-already-does" title="Permanent link">#</a></h2>
+<p>These come from reading the decompiled server (game build <code>main-1.7.2.1.42203</code>). They are research only unless a line says otherwise.</p>
+<h3 id="two-meanings-of-headless">Two meanings of headless<a class="anchor" href="#two-meanings-of-headless" title="Permanent link">#</a></h3>
+<ul>
+<li><code>ApplicationManager.IsHeadless</code> is true when the game starts with <code>-batchmode</code> or <code>-nographics</code>. It is cached once and gates several hundred client-only branches. The <a class="mod-link" href="https://github.com/ModdingTavern/TavernLauncher" title="TavernLauncher by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Server launcher</a>'s "show game" option starts a server without those flags, so there <code>IsHeadless</code> is false. A mod that needs "am I the server" should look for <code>/start_server</code> in <code>Environment.GetCommandLineArgs()</code>, or use the game's own <code>CommandLineArguments.Contains(CommandLineArguments.StartServerArgument)</code>.</li>
+<li>The second positional boolean of the startup command only chooses between <code>StartServer()</code> and the game's self-relaunch path. Keep it <code>false</code> even with <code>-batchmode</code> present. They are independent switches; do not "fix" one to match the other.</li>
+</ul>
+<h3 id="the-physics-governor">The physics governor<a class="anchor" href="#the-physics-governor" title="Permanent link">#</a></h3>
+<p>The game already has an adaptive physics governor. <code>DynamicPhysicsTimeSet</code> runs every 5 seconds and sets <code>Time.fixedDeltaTime = 1 / Lerp(min, max)</code> from <code>FPSCounter.FPS</code>. Defaults: physics between 15 and 45 Hz, driven by an FPS range of 5 to 20, with <code>IsUpdatingPhysicsFixedFrameCount = true</code>. This is the strongest existing lever over server load. Cooperate with it; do not replace it. When a server is overloaded, physics drops toward 15 Hz on purpose. Changing the governor's bounds changes gameplay, so leave them at the game's values.</p>
+<h3 id="frame-rate-cap-and-garbage-collection">Frame rate cap and garbage collection<a class="anchor" href="#frame-rate-cap-and-garbage-collection" title="Permanent link">#</a></h3>
+<ul>
+<li><code>Application.targetFrameRate = 90</code> is set unconditionally, even on a headless process that never renders. Capping it lower on a server is a free saving, but stay at 30 or above: below that the governor's FPS input pins physics at its 15 Hz floor. This comes from reading the code and was not measured.</li>
+<li>A headless-only <code>GarbageCollectTimer</code> forces <code>GC.Collect</code> on an interval. On <a class="mod-link" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernLib</a> 1.5.2 and later the interval is <code>garbage_collection_timer</code> in <code>server_settings.json</code>, default 30 (the game's own value); live logs show GC ticks about 30.2 seconds apart. An older reading of the decompile said every 2 seconds; treat that as superseded. One server we looked at had set it to 200. It is a tuning lever, not something to remove.</li>
+<li>The game already strips rendering, particles, audio and VR when headless. The wins left are tuning and fixing specific costs, not deleting subsystems.</li>
+</ul>
+<h3 id="server-config-knobs">Server config knobs<a class="anchor" href="#server-config-knobs" title="Permanent link">#</a></h3>
+<p><code>ServerConfiguration.json</code> lives in <code>%APPDATA%\A Township Tale\Servers\&lt;name&gt;\</code> (a startup argument <code>/app_data_path</code> moves the base). It holds <code>PlayerLimit</code> (default <code>-1</code>, meaning uncapped on a vanilla server), <code>MinutesBetweenAutoSaving</code> (default 5), <code>SpawningRateMultiplier</code>, <code>DecayMultiplier</code> and the physics governor's bounds.</p>
+<div class="admonition trap">
+<p class="admonition-title">A physics or autosave value set in the config file has no effect</p>
+<p><strong>Cause.</strong> The physics and autosave keys are marked <code>[DevOnly][JsonProperty]</code>, which suggests they may not persist to disk like the other settings. This was never confirmed either way.</p>
+<p><strong>Rule.</strong> Before relying on config-only tuning, write the value, restart, and read the file back. If it did not stick, tune through a mod.</p>
+<p><strong>Check.</strong> Compare the file before and after a restart.</p>
+</div>
+<p>A related trap for mod authors: the live <code>ServerSettings</code> object is written back to <code>ServerConfiguration.json</code> by the settings save and by the in-game settings boards. A mod that wants a private value for the governor must hand it a clone, or the change leaks into the server's saved config.</p>
+<h2 id="measured-costs-on-busy-servers">Measured costs on busy servers<a class="anchor" href="#measured-costs-on-busy-servers" title="Permanent link">#</a></h2>
+<p>The costs below were found by reading the decompile and then measured on a local test server and with a recorder on a busy live server (up to about 26 players, frames over one second, freezes and crashes). Each one is a real stock game behaviour.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cost</th>
+<th>What happens</th>
+<th>Measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A* graph limit</td>
+<td>The game stops at 255 navigation graphs. Each cave layer adds graphs; after the limit, new cave layers get no pathfinding at all. About 28 MB per graph.</td>
+<td>Hit in 3 of 4 recorded runs on the busy server, up to 85 graphs per hour</td>
+</tr>
+<tr>
+<td>GC per cave scan</td>
+<td>Every new cave graph ends in a blocking <code>GC.Collect</code> inside <code>AstarPath.ScanAsync</code>, then a second identical navmesh cut pass</td>
+<td>Cave scans of 140 to 270 ms with a GC in the frame</td>
+</tr>
+<tr>
+<td>Forest tile recut</td>
+<td><code>RecastGraph.UpdateAreaPost</code> hands every tile to the cut handler, so each forest chunk's first load re-cuts all 18,769 overworld tiles</td>
+<td>2,401 ms per first load, 408 ms when only changed tiles are cut</td>
+</tr>
+<tr>
+<td>Nearest-node search</td>
+<td><code>Walker.Start</code> calls <code>AstarPath.GetNearest</code>, which loops every graph</td>
+<td>17.667 ms per call, 0.389 ms when limited by bounds; frames over 250 ms went 16 to 0</td>
+</tr>
+<tr>
+<td>Scan and update collision</td>
+<td>Cave nav scans queued with overworld updates froze the server</td>
+<td>Frames of 2.3 to 11.8 s inside <code>caveScan</code>, <code>flushWork</code>, <code>recastArea</code></td>
+</tr>
+<tr>
+<td>Cave wipe during a scan</td>
+<td>A cave wipe that lands on a layer scan throws in <code>SpawnManager.DestroyChildPrefabs</code></td>
+<td>Join lock left on, scan abandoned, no new creature paths until restart (stock bug, verified on a local test server with no fix loaded)</td>
+</tr>
+<tr>
+<td>Stuck wander</td>
+<td>A directional wander's <code>GetPointsOnNodes</code> on an empty list throws inside the path callback; <code>ReturnPaths</code> has no try, so the navigator keeps <code>isRequestingPath</code> forever</td>
+<td>The creature stands still for good</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other numbers from the same work, all with one player on a local test server: the overworld graph is 628,718 nodes over 137 by 137 tiles; walking caves spawns 1,000 to 3,000 entities a minute; the heap grows about 1 GB on the first forest visit and settled around 930 MB after GC.</p>
+<p>The cave wipe bug leaves three things behind, all until the next restart: the join lock stays on; the scan's iterator is abandoned with <code>isScanning</code> and the path lock still held, so no creature gets a path and no new graph is built; and <code>Mining Base Generator(Clone)</code> pieces stay at the scene root. It fires when a wipe (<code>ServerWipeManager.IsWiping</code>) lands while a cave layer is being scanned.</p>
+<h2 id="cutting-the-costs-with-a-server-mod">Cutting the costs with a server mod<a class="anchor" href="#cutting-the-costs-with-a-server-mod" title="Permanent link">#</a></h2>
+<p>Every cost in the table can be cut by a server-only mod that patches the game's pathfinding and cave generation code with Harmony. The cuts below were written against game build <code>main-1.7.2.1.42203</code>. They are verified on a local test server, and most of them also ran live on a busy server; the numbers are further down. A public pair of mods that works on the same costs is <a class="mod-link" href="https://github.com/calebv2/ATT-Optimizations" title="ATT-Optimizations by VMan" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>ATT-Optimizations</a> by VMan, described in the trap at the end of this section.</p>
+<h3 id="the-cuts">The cuts<a class="anchor" href="#the-cuts" title="Permanent link">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What is cut</th>
+<th>How</th>
+<th>What to watch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Graph limit</td>
+<td>Remove the graphs of unloaded procedural cave layers nobody is near, oldest first, and any left behind by a mine wipe, so the count holds under a cap (64 worked). A layer gets its graph back when it next loads</td>
+<td>Refuse to remove graphs when <code>euclideanEmbedding.mode</code> is not None</td>
+</tr>
+<tr>
+<td>Nearest-node search</td>
+<td>Make <code>GetNearest</code> search only the graphs whose bounds can contain the point</td>
+<td>Compare a sample of searches (every 256th) with the game's own</td>
+</tr>
+<tr>
+<td>Scan and update collision</td>
+<td>Hold a new layer's scan for up to 10 seconds so overworld updates stay on their own thread, and take a non-blocking pause lease on the path workers before a scan</td>
+<td>A player entering a brand new layer can wait that much longer</td>
+</tr>
+<tr>
+<td>A scan that throws or ends early</td>
+<td>Remove the graph and rescan, up to 3 times, 5 seconds apart</td>
+<td></td>
+</tr>
+<tr>
+<td>Stuck wander</td>
+<td>Turn the throw into a normal failed wander, and clear an uncleared request after <code>OnPathFindFailed</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Cave wipe during a scan</td>
+<td>Guard the scan against the wipe</td>
+<td>Act only while <code>ServerWipeManager.IsWiping</code></td>
+</tr>
+<tr>
+<td>GC per cave scan</td>
+<td>Skip the blocking collection after a cave scan</td>
+<td>A suspect in the crash trap below</td>
+</tr>
+<tr>
+<td>Second cut pass</td>
+<td>Run the navmesh cut pass once instead of twice</td>
+<td>A suspect in the crash trap below</td>
+</tr>
+<tr>
+<td>Forest tile recut</td>
+<td>Re-cut only the tiles that changed</td>
+<td>A suspect in the crash trap below</td>
+</tr>
+<tr>
+<td>Flood fill</td>
+<td>Recalculate reachable areas only for graphs that changed</td>
+<td>Fall back to the full pass when graphs are linked. A suspect in the crash trap below</td>
+</tr>
+<tr>
+<td>Graph mask</td>
+<td>Stop forest updates also hitting cave graphs 32, 64, 96 and so on</td>
+<td>A suspect in the crash trap below</td>
+</tr>
+<tr>
+<td>Navmesh cut checks</td>
+<td>Check cuts once instead of once per graph, every 0.25 seconds</td>
+<td></td>
+</tr>
+<tr>
+<td>Forced GC timer</td>
+<td>Replace the forced full collection with incremental collection in 3 ms slices (the slice the game also uses)</td>
+<td></td>
+</tr>
+<tr>
+<td>Forest piece placement</td>
+<td>The game places forest pieces 10 to a frame on a chunk's first load. A lower number spreads the cost</td>
+<td>The chunk takes longer to appear</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition note">
+<p class="admonition-title">Keeping cave layers loaded does not pay</p>
+<p>Keeping a cave layer loaded for a while after the last player leaves held 25 layers in one test and saved no rebuilds. Saves of held layers also happen that much later, so a host kill loses changes in that window. Do not do it unless a log shows layers being reused.</p>
+</div>
+<h3 id="rules-for-a-mod-that-patches-pathfinding">Rules for a mod that patches pathfinding<a class="anchor" href="#rules-for-a-mod-that-patches-pathfinding" title="Permanent link">#</a></h3>
+<ul>
+<li>Give every cut a setting that returns it to the game's own behaviour, and apply setting changes live (within seconds, with no restart), so any cut can be switched off on a running server.</li>
+<li>Make each cut check itself and fall back to the game's own code on a mismatch or an exception, and log why. A failed graph removal, for example, should log a warning, release pathfinding and switch the graph cap off.</li>
+<li>Print the state on the console: fps, frames over one second, heap, navigation graph count and whether each cut is active.</li>
+<li>Write nothing into world saves.</li>
+<li>If the mod copies crash or log lines into its own reports, scrub tokens, passwords and IP addresses from them. The game's own <code>Latest.log</code> and <code>Player.log</code> are not scrubbed and can hold login tokens.</li>
+<li>A mod that replaces an older one should move the older DLL aside and unpatch its Harmony id at start, so two generations never patch the same methods.</li>
+</ul>
+<h3 id="what-the-cuts-measured">What the cuts measured<a class="anchor" href="#what-the-cuts-measured" title="Permanent link">#</a></h3>
+<p>With one player walking 100 cave layers on a local test server, the graph cap held the count at 64 with a median removal cost of 1.0 ms, creatures kept finding paths, and no frame went over one second. Every sampled nearest-node search matched the game's own result.</p>
+<p>Verified live on a busy server at 16 to 19 players, with the cuts in the table against only a few of them: fps 43.2 to 69.2, p99 frame 132 to 55 ms, frames over 250 ms per minute 16.5 to 1.1, frames over one second per hour 16.6 to 0. This was not a fair race (one run was freshly started at about 1 GB of memory, the other up to 13 hours old), so read it as direction, not a precise gain.</p>
+<div class="admonition trap">
+<p class="admonition-title">Crashes became more frequent after the pathfinding cuts</p>
+<p><strong>Cause.</strong> Unknown. On a busy live server, crashes went from about one per 13 to 16 hours to about one per 1.8 hours once five of the cuts were switched on together: the skipped scan GC, the single cut pass, the changed-tile recut, the changed-graph flood fill and the graph mask. That is far outside chance at the old rate. Those five are suspects with no known mechanism.</p>
+<p><strong>Rule.</strong> Do not call those cuts proven safe. The deciding test is a control run with all of them switched back to the game's behaviour: 10 clean hours convicts the cuts, a crash inside 3 hours clears them.</p>
+<p><strong>Check.</strong> If your server crashes more after adding such cuts, switch them off live and compare crash intervals.</p>
+</div>
+<h3 id="native-crashes-and-nan-bodies">Native crashes and NaN bodies<a class="anchor" href="#native-crashes-and-nan-bodies" title="Permanent link">#</a></h3>
+<p>The busy server also had native crashes: 23 <code>UnityPlayer.dll</code> faults over two weeks. Grouped by offset and read against Unity's symbols, 21 of 23 were in PhysX: the broad phase (<code>internalABP::boxPruningKernel&lt;1&gt;</code>, on a job worker while the main thread was in <code>PhysicsManager::Simulate</code>), a contact sort (<code>physx::shdfnd::sort&lt;Dy::ContactPatch*, ...&gt;</code>) and <code>PxsNphaseImplementationContext::unregisterContactManager</code>. The last box in one dump had min and max of <code>0xffffffff</code>, PhysX 4.1's end-of-list marker, which looks like add and remove bookkeeping rather than a NaN body. Neighbouring Unity issues were fixed only in Unity versions the game does not use. Why it happens is unknown. Changing the broad phase type in the server's project data is an untried idea, and would not touch every crash site.</p>
+<p>A physics recorder caught NaN bodies entering through <code>velocity</code>, <code>AddForce</code>, <code>Rigidbody.position</code>, <code>transform.position</code>, <code>centerOfMass</code> and <code>inertiaTensorRotation</code>, spreading by contact. A server ran 49 to 50 minutes with NaN bodies and did not crash, so NaN is not what crashes it. NaN does not survive a save or restart.</p>
+<p>Still unexplained: the cause of memory growth (339 MB of growth while graphs held at 48 weakens the theory that graphs cause it). Untried ideas: spreading spawns over frames, a NaN guard, a per-layer graph cache.</p>
+<div class="admonition trap">
+<p class="admonition-title">Two pathfinding mods on one server</p>
+<p><strong>Cause.</strong> Any two mods that cut these costs patch the same methods. <a class="mod-link again" href="https://github.com/calebv2/ATT-Optimizations" title="ATT-Optimizations by VMan" target="_blank" rel="noopener">ATT-Optimizations</a> by VMan (Cave Performance and Forest Performance) patches <code>UpdateAreaPost</code>, <code>GetNearest</code>, <code>FloodFill</code>, the <code>ScanAsync</code> state machine and <code>GeneratePathfinding</code>. Read from its source and not run here, it has a stuck-wander fix, a scan retry, a shared 4 ms cave generation budget, a non-blocking scan pause, two path workers and Wyrm targets at 75%.</p>
+<p><strong>Rule.</strong> Run one pathfinding mod, never two.</p>
+<p><strong>Check.</strong> <code>Harmony.GetPatchInfo</code> on <code>RecastGraph.UpdateAreaPost</code> lists more than one owner.</p>
+</div>
+<h2 id="measure-before-you-tune">Measure before you tune<a class="anchor" href="#measure-before-you-tune" title="Permanent link">#</a></h2>
+<p>Mean fps hides the frames that players feel. The method that worked:</p>
+<ol>
+<li>Run a recorder that names the worst frames (which coroutine or step, spawn bursts, whether a GC landed in the frame), counts navigation graphs and heap after GC, and writes a per-second physics log that survives a kill. End the log with a marker on a clean quit, so a log without the marker ended in a crash or a kill.</li>
+<li>Take a baseline at the same player-count band: frames over 250 ms per minute, frames over one second per hour, and p99, not just mean fps.</li>
+<li>Change one setting at a time, with the game's value one setting away. Confirm live that nothing fell back.</li>
+<li>For anything suspected of causing crashes, run a control with every setting at the game's value for more than 10 hours before blaming or clearing it.</li>
+</ol>
+<p>Also check the server's mods before the game. On a client, a census found that one third-party mod's <code>OnUpdate</code> called <code>Resources.FindObjectsOfTypeAll&lt;QuickAccessMenuController&gt;()</code> every frame and cost 15.2 ms per frame, while every game system together cost under 2 ms. Cutting that scan and two others took the same scene from 30.5 to 70.7 fps. That was measured on one PC, not a server, but the lesson transfers: per-frame scans in mods are cheaper to find than engine problems.</p>
+<h3 id="server-lag-versus-client-lag">Server lag versus client lag<a class="anchor" href="#server-lag-versus-client-lag" title="Permanent link">#</a></h3>
+<p>A report of "the town is laggy" is often about client frame time, not the server. On the client, a sweep of seven graphics levers (Overview Camera off, <code>renderViewportScale</code> 0.7, shadows off, shadow distance halved, <code>pixelLightCount</code> 0, LOD bias 0.5, far clip 200) landed within 1.3% of each other because the client was locked at 72 Hz by the OpenVR compositor. A later unlocked run showed <code>renderViewportScale</code> 0.7 applying and still not paying. None of the seven was worth keeping. The client side is covered in <a href="../client/graphics-and-performance.html">graphics levers and performance</a>. The server's governor dropping physics under load is a different system with different fixes.</p>
+<h2 id="drops-that-are-not-the-server-the-send-fix">Drops that are not the server: the send fix<a class="anchor" href="#drops-that-are-not-the-server-the-send-fix" title="Permanent link">#</a></h2>
+<p>A player sees "Lost connection to server" mid-session and the server logs them leaving exactly about 100 seconds later. The client log shows <code>Error in kcp socket. Error: ConnectionClosed ... Disconnecting because SocketException ... lacked sufficient buffer space or because a queue was full</code>, from <code>kcp2k.KcpClientConnection.RawSend</code> inside <code>Kcp.Flush</code> and <code>TickOutgoing</code>. That is Windows error WSAENOBUFS (10055). The game's KCP library treats one failed UDP send on the reliable path as fatal and closes the connection itself; its goodbye also fails to send, which is why the server only notices at its 100 second timeout. The message says "lost connection" but the client hung up on itself.</p>
+<p>The cause is on the player's PC: adapter or driver, Wi-Fi, VPN, filtering or "booster" software, exhausted buffers. Not the server. A line like <code>RecvBuf/SendBuf 65536=&gt;102465536 ... increased to OS limits</code> is normal and unrelated.</p>
+<p>There are two send paths. Unreliable sends (<code>SendUnreliable</code>) already catch the error and log <code>Error when sending from socket</code>, which is harmless. Only the reliable flush (<code>Kcp.Flush</code>, <code>RawSendReliable</code>, <code>RawSend</code> inside <code>TickOutgoing</code>) kills the connection.</p>
+<p>The fix is a client mod with one Harmony finalizer on <code>kcp2k.KcpClientConnection.RawSend(byte[], int)</code>, found by name so it needs no reference to kcp2k. The finalizer swallows a <code>SocketException</code> with code 10055 or 10035 (<code>SocketError.NoBufferSpaceAvailable</code> or <code>WouldBlock</code>) and rethrows anything else. KCP's own retransmission resends the lost packet. Log the first drop at once, then a summary at most every 10 seconds. The one patch also covers <code>KcpClientConnectionNonAlloc</code>, which does not override the method. A minimal version at C# 5 level:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">Type</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AccessTools</span><span class="p">.</span><span class="n">TypeByName</span><span class="p">(</span><span class="s">&quot;kcp2k.KcpClientConnection&quot;</span><span class="p">);</span>
+<span class="n">MethodInfo</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AccessTools</span><span class="p">.</span><span class="n">DeclaredMethod</span><span class="p">(</span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;RawSend&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="kt">byte</span><span class="p">[]),</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="p">});</span>
+<span class="n">HarmonyInstance</span><span class="p">.</span><span class="n">Patch</span><span class="p">(</span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="n">finalizer</span><span class="p">:</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HarmonyMethod</span><span class="p">(</span><span class="k">typeof</span><span class="p">(</span><span class="n">Mod</span><span class="p">).</span><span class="n">GetMethod</span><span class="p">(</span><span class="s">&quot;Finalizer&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Static</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">NonPublic</span><span class="p">)));</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">Exception</span><span class="w"> </span><span class="nf">Finalizer</span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">__exception</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">SocketException</span><span class="w"> </span><span class="n">socket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">__exception</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">SocketException</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">socket</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">IsSendQueueFull</span><span class="p">(</span><span class="n">socket</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">__exception</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Interlocked</span><span class="p">.</span><span class="n">Increment</span><span class="p">(</span><span class="k">ref</span><span class="w"> </span><span class="n">dropped</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Verified on a local test server by throwing <code>SocketException(10055)</code> from <code>RawSend</code> on reliable sends. With no fix, one refused reliable send closed the connection. With the fix, dozens of refused reliable sends left the player connected, grabbing still worked, and no new log signatures appeared. A long real outage still ends through KCP's dead-link limit (20 retransmits) and timeout, by design.</p>
+<div class="admonition trap">
+<p class="admonition-title">A fault test that proves nothing</p>
+<p><strong>Cause.</strong> Injecting failures on the unreliable path tests code the game already handles.</p>
+<p><strong>Rule.</strong> Target the reliable flush path, and confirm the control (no fix) disconnects before you trust a pass.</p>
+<p><strong>Check.</strong> A prefix on <code>RawSendReliable</code> counts how many injected failures hit reliable sends.</p>
+</div>
+<h2 id="why-multicore-is-out">Why multicore is out<a class="anchor" href="#why-multicore-is-out" title="Permanent link">#</a></h2>
+<p>A community request asked for a multi-core server after a report of "cave plus 20 players: 90 to 2.5 fps". The verdict (research only, nothing built) is that it is not doable as a mod, and for the game it would be a rewrite. The full study is in <a href="../history/studies/server-multicore.html">a multicore server</a>.</p>
+<ul>
+<li>The game is Unity 2020.3.23 on Mono. Every <code>MonoBehaviour</code>, <code>Transform</code>, <code>Rigidbody</code> and network message is main-thread only.</li>
+<li>Already off the main thread: cave generation (<code>Alta.Caves.ChunkThread</code>), A* pathfinding (<code>Pathfinding.PathProcessor.threads</code>, <code>GraphUpdateProcessor</code>), the web server, the remote console and console input. PhysX already uses Unity's job workers. Later measurement confirmed path search runs off the main thread.</li>
+<li>Still on the main thread: all game scripts, KCP send, receive and message dispatch, and cave collider cooking (<code>MarchingCubesChunkDisplay.Render</code> setting <code>MeshCollider.sharedMesh</code>, with no <code>Physics.BakeMesh</code> anywhere). Caves are not dug, so collider cooking is a layer-load cost, not a steady one.</li>
+<li>The arithmetic: 90 to 2.5 fps is a 36 times drop. Perfect scaling over 8 cores would still leave about 20 fps. Something specific is pathological, and it has to be found and cut, not spread over cores. That is the route the cuts above take.</li>
+</ul>
+<p>Related pages: <a href="running-a-server.html">running a community server</a>, <a href="join-triage.html">join triage</a> for drops that look like performance, <a href="../traps/measurement-and-voice.html">measurement traps</a>.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="deploying-mods.html"><span>Previous</span>Deploying mods to a live server</a><a class="next" href="server-trust.html"><span>Next</span>Server trust</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/hosting/server-performance.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#what-the-stock-server-already-does">What the stock server already does</a><ul><li><a href="#two-meanings-of-headless">Two meanings of headless</a></li><li><a href="#the-physics-governor">The physics governor</a></li><li><a href="#frame-rate-cap-and-garbage-collection">Frame rate cap and garbage collection</a></li><li><a href="#server-config-knobs">Server config knobs</a></li></ul></li><li><a href="#measured-costs-on-busy-servers">Measured costs on busy servers</a></li><li><a href="#cutting-the-costs-with-a-server-mod">Cutting the costs with a server mod</a><ul><li><a href="#the-cuts">The cuts</a></li><li><a href="#rules-for-a-mod-that-patches-pathfinding">Rules for a mod that patches pathfinding</a></li><li><a href="#what-the-cuts-measured">What the cuts measured</a></li><li><a href="#native-crashes-and-nan-bodies">Native crashes and NaN bodies</a></li></ul></li><li><a href="#measure-before-you-tune">Measure before you tune</a><ul><li><a href="#server-lag-versus-client-lag">Server lag versus client lag</a></li></ul></li><li><a href="#drops-that-are-not-the-server-the-send-fix">Drops that are not the server: the send fix</a></li><li><a href="#why-multicore-is-out">Why multicore is out</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

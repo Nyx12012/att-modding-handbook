@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site map · Reference · ATT Modding Handbook</title>
+<meta name="description" content="Every page in the handbook on one page.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Reference</a></summary><ul><li><a class="" href="runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="ports.html">Network ports</a></li><li><a class="" href="message-numbers.html">Message number registry</a></li><li><a class="" href="hash-ranges.html">Hash registry</a></li><li><a class="" href="prefab-data.html">Prefab and component data</a></li><li><a class="" href="site-map.html" aria-current="page">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Reference</a></div>
+    <article class="doc">
+      <h1>Site map</h1>
+      <p class="lead">Every page in the handbook on one page.</p>
+      <ul>
+<li><a href="../index.html">ATT Modding Handbook</a></li>
+</ul>
+<h2 id="start-here">Start here<a class="anchor" href="#start-here" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../start/index.html">Start here</a>: How the game is built, which surface to mod, and the ecosystem around it.</li>
+<li><a href="../start/how-the-game-is-built.html">How the game is built</a>: The runtime facts everything else assumes, on PC, on the dedicated server and on Quest.</li>
+<li><a href="../start/pick-your-surface.html">Pick the right surface</a>: Server mod, client mod, launcher addon, outside program or Quest mod: where a feature belongs.</li>
+<li><a href="../start/ecosystem.html">The modding ecosystem</a>: The libraries everyone builds on, who maintains them and where mods are published.</li>
+<li><a href="../start/first-hour.html">Your first hour</a>: From nothing to a mod that loads and logs on a local server.</li>
+<li><a href="../start/glossary.html">Glossary</a>: The terms this handbook uses, one line each.</li>
+</ul>
+<h2 id="toolchain">Toolchain<a class="anchor" href="#toolchain" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../setup/index.html">Toolchain</a>: Building, reverse engineering and releasing mods on PC.</li>
+<li><a href="../setup/pc-environment.html">Build environment for PC mods</a>: The compiler, the references and the project file for a net35 mod.</li>
+<li><a href="../setup/reverse-engineering.html">Reverse engineering the game</a>: Decompiling, searching and reading the game without fooling yourself.</li>
+<li><a href="../setup/runtime-probes.html">Runtime probes and a game reference index</a>: Finding out what static reading cannot show, and keeping the answers.</li>
+<li><a href="../setup/project-layout.html">Project layout for one, two and three targets</a>: How to lay out a mod that has a server half, a PC client half and a Quest build.</li>
+<li><a href="../setup/packaging-and-release.html">Packaging and releasing a mod</a>: What goes in the zip, the README and the release, and the mistakes that reach users.</li>
+</ul>
+<h2 id="server-mods">Server mods<a class="anchor" href="#server-mods" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../server/index.html">Server mods</a>: The authoritative side: TavernLib, the console, players, entities, items and the world.</li>
+<li><a href="../server/tavernlib.html">TavernLib</a>: The library every community server runs, what it gives a mod and what changed between versions.</li>
+<li><a href="../server/server-mod-anatomy.html">Anatomy of a server mod</a>: What a server mod is, when its code runs and where Unity-touching patches must go.</li>
+<li><a href="../server/modules-and-commands.html">Modules and console commands</a>: Declaring a module and its commands so the console finds them.</li>
+<li><a href="../server/console-binder.html">The console argument binder</a>: How the console turns text into typed arguments, and how it fails silently.</li>
+<li><a href="../server/result-envelope.html">The result envelope and silent no-ops</a>: Reading a command result correctly, and the cases where success means nothing happened.</li>
+<li><a href="../server/command-catalogue.html">Stock command catalogue</a>: The commands a stock server exposes, grouped by module.</li>
+<li><a href="../server/players-and-identity.html">Players, connections and identity</a>: Who a player is on the server, which identity fields can be trusted and how to resolve a user.</li>
+<li><a href="../server/roles-and-permissions.html">Roles and permissions</a>: The role model a stock server has and how a mod checks it.</li>
+<li><a href="../server/messaging-players.html">Messaging players from the server</a>: Every way a server can put words in front of a player.</li>
+<li><a href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a>: Finding things in the world and identifying them in a way that survives a restart.</li>
+<li><a href="../server/spawning.html">Spawning and save strings</a>: Creating items and structures from code and from text.</li>
+<li><a href="../server/chunks.html">The chunk grid</a>: How the world is divided, and the split between a player's chunk and their body's chunk.</li>
+<li><a href="../server/items-and-containers.html">Items, containers and inventory</a>: Reading and changing what a player or a chest holds.</li>
+<li><a href="../server/item-names.html">Item naming</a>: One item, three spellings: resolving names without guessing.</li>
+<li><a href="../server/stats-health-buffs.html">Stats, health and buffs</a>: The stat model, damage, healing, teleport and timed effects.</li>
+<li><a href="../server/custom-messages.html">Custom network messages</a>: Sending your own messages between a server mod and a client mod.</li>
+<li><a href="../server/two-sided-mods.html">Designing a two-sided mod</a>: A server half and an optional client half that stay honest with each other.</li>
+<li><a href="../server/config-and-migration.html">Config and migration</a>: Loading config, merging defaults and shipping a changed default to servers that already exist.</li>
+<li><a href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a>: Keeping state across restarts and making destructive features safe to ship.</li>
+<li><a href="../server/large-mod-architecture.html">Organising a large server mod</a>: How to structure a server mod that has grown past a handful of features, and the rules that keep it working.</li>
+</ul>
+<h2 id="client-mods">Client mods<a class="anchor" href="#client-mods" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../client/index.html">Client mods</a>: The PC client: MelonLoader, Harmony, VR input, in-game UI, visuals and performance.</li>
+<li><a href="../client/melonloader-on-att.html">MelonLoader on this game</a>: The shape of a client mod and when each callback fires.</li>
+<li><a href="../client/harmony-patterns.html">Harmony patterns that work</a>: Patching the Mono build: what is reliable, what silently fails.</li>
+<li><a href="../client/vr-input-and-hands.html">VR input, hands and movement</a>: Reading the controllers and working with the player's hands and body.</li>
+<li><a href="../client/ui-surfaces.html">In-game UI surfaces</a>: Every place a mod can put an interface in front of a VR player.</li>
+<li><a href="../client/quick-access-bubbles.html">Quick access bubbles</a>: Adding your own bubbles to the player's quick access menu.</li>
+<li><a href="../client/tablet-pages.html">Tablet pages</a>: Adding pages, buttons and lists to the in-game tablet.</li>
+<li><a href="../client/main-menu-and-boards.html">Main menu and boards</a>: Building server browsers, settings boards and a mods board in the main menu.</li>
+<li><a href="../client/social-and-chat.html">Friends, chat and cross-server identity</a>: Social features built on stock servers.</li>
+<li><a href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a>: Putting persistent information in a VR player's view.</li>
+<li><a href="../client/graphics-and-performance.html">Graphics levers and performance</a>: What really costs frames on this game and which levers move them.</li>
+<li><a href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a>: Changing how the world looks without shipping assets.</li>
+<li><a href="../client/procedural-art-and-vfx.html">Procedural art and effects</a>: Drawing textures and effects in code so a mod ships no art.</li>
+<li><a href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a>: Running the VR game on a monitor for development and testing.</li>
+<li><a href="../client/in-game-editors.html">In-game editors</a>: How to build a prefab editor and an effects preview that run inside the game.</li>
+<li><a href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a>: Techniques for changing player size, swimming, solo play and colour assistance from a client mod, and the traps behind each.</li>
+</ul>
+<h2 id="game-systems">Game systems<a class="anchor" href="#game-systems" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../systems/index.html">Game systems</a>: How the game's own systems work and how to extend each of them.</li>
+<li><a href="../systems/custom-content-limits.html">What a server can and cannot add</a>: The hard wall on custom art, its exceptions, and what needs a client mod.</li>
+<li><a href="../systems/registry-injection.html">Registry injection</a>: Adding entries to the game's own registries, and why that alone is not enough.</li>
+<li><a href="../systems/save-strings.html">Save strings</a>: The text format behind every object, and how to write, check and replace it by hand.</li>
+<li><a href="../systems/object-packs.html">Custom items from templates</a>: How to turn a model and a data file into a real item by copying a shipped template.</li>
+<li><a href="../systems/models-from-blender.html">From a Blender model to an item</a>: The route a model takes from a 3D file to something you can hold.</li>
+<li><a href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a>: Wearables, the outfit stream and why custom cosmetic hashes go wrong.</li>
+<li><a href="../systems/cooking.html">Cooking internals</a>: How stews, cauldrons and ingredients work underneath.</li>
+<li><a href="../systems/cooking-library.html">The cooking library</a>: Recipes as an API: adding stews and liquids from a mod.</li>
+<li><a href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a>: What happens when a player drinks, and how effects are shown.</li>
+<li><a href="../systems/crafting-and-recipes.html">Crafting and recipes</a>: The crafting deck, connection slots, the chisel, the recipe API by another author, and server-side container crafting and build copying.</li>
+<li><a href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a>: Smelters, fuel, moulds and adding a new metal.</li>
+<li><a href="../systems/repair-and-durability.html">Repair and durability</a>: Repair boxes, a repair shop and durability by material.</li>
+<li><a href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a>: Chests, bags, docks and world fixtures a mod can rely on.</li>
+<li><a href="../systems/books-and-boards.html">Books, pages and info boards</a>: Written content in the world.</li>
+<li><a href="../systems/skills-and-progression.html">Skills and progression</a>: The skill system, its capacity limits and adding trees and pages.</li>
+<li><a href="../systems/worlds-and-scenes.html">Worlds and scenes</a>: Scenes, scene indices and what forcing a scene does to a save.</li>
+<li><a href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a>: Generated layers, instanced spaces and placing whole structures.</li>
+<li><a href="../systems/npcs-and-enemies.html">NPCs and enemies</a>: Spawning creatures and giving characters jobs, homes and paths.</li>
+<li><a href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a>: How held items get a trigger, land hits on the server, move parts in sync and carry melee damage.</li>
+<li><a href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a>: Driving a large object with a player riding it, and what that shows about rigidbodies over the network.</li>
+<li><a href="../systems/fishing-food-survival.html">Fishing, food and survival</a>: How to build a fishing loop, add new foods, add a thirst stat and make any item edible.</li>
+<li><a href="../systems/wave-modes.html">Building a wave survival mode</a>: How to build round-based enemies, points and props from game creatures, without Unity.</li>
+<li><a href="../systems/voice-and-audio.html">Voice and audio</a>: Why voice is missing on community servers and every route that was tried.</li>
+<li><a href="../systems/proximity-voice.html">Case study: proximity voice</a>: The voice system that works: architecture, ports, codec and launcher integration.</li>
+</ul>
+<h2 id="magic-and-large-systems">Magic and large systems<a class="anchor" href="#magic-and-large-systems" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../systems/magic/index.html">Magic and large systems</a>: What the game gives a mod that adds magic or any other large two-sided system, and where each part is documented.</li>
+<li><a href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a>: Painting circle art in code, the glow shaders the build already has, and pinning visuals to the hand bones.</li>
+<li><a href="../systems/magic/incantation-and-voice.html">Speech recognition input</a>: Why speech recognition cannot run inside the game process, and how a helper process gets spoken words into a mod.</li>
+<li><a href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a>: The game APIs behind server-side effects, custom stats built on the native stat system, per-player save records, and the traps of each.</li>
+<li><a href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a>: Injecting a custom tree into native progression and pointing a native shrine at it.</li>
+<li><a href="../systems/magic/mixed-servers.html">Mixed servers</a>: Requiring a two-sided mod at the join, and what a client without it does with custom stats, liquids, pages and slots.</li>
+</ul>
+<h2 id="quest-mods">Quest mods<a class="anchor" href="#quest-mods" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../quest/index.html">Quest mods</a>: Modding the Meta Quest build: IL2CPP, setup, rules, assets, delivery and testing.</li>
+<li><a href="../quest/the-quest-build.html">The Quest build</a>: What is different about the game on a headset.</li>
+<li><a href="../quest/setup.html">Setting up for Quest modding</a>: The loader, the interop assemblies, adb and the folders on the headset.</li>
+<li><a href="../quest/first-quest-mod.html">Your first Quest mod</a>: A minimal mod that loads on the headset and proves it.</li>
+<li><a href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a>: The rules a Quest mod must follow, each with the failure it prevents.</li>
+<li><a href="../quest/harmony-on-quest.html">Harmony on Quest</a>: What can be patched on IL2CPP and what silently cannot.</li>
+<li><a href="../quest/assets-on-quest.html">Assets on Quest</a>: Bundles, shaders, textures and keeping them loaded.</li>
+<li><a href="../quest/joining-community-servers.html">Joining community servers from Quest</a>: What a headset can join, what the server sees when it does, and how to host for headsets.</li>
+<li><a href="../quest/mods-board.html">Delivering mods: the board and the catalog</a>: How Quest players get mods without a PC.</li>
+<li><a href="../quest/headset-operations.html">Headset operations with adb</a>: Backing up, pushing files, reading logs and recovering a headset.</li>
+<li><a href="../quest/pc-content-on-quest.html">PC content on Quest</a>: Giving Quest players the creatures, items and areas the Quest build lacks.</li>
+<li><a href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a>: Delivering whole scenes to a headset.</li>
+<li><a href="../quest/performance-on-quest.html">Performance on Quest</a>: What costs frames on a headset and the fixes that worked.</li>
+<li><a href="../quest/testing-quest-mods.html">Testing Quest mods</a>: Proving a Quest build before it reaches a headset, and what only a headset can show.</li>
+<li><a href="../quest/quest-traps.html">Quest trap list</a>: Every Quest-specific trap in one place.</li>
+</ul>
+<h2 id="porting-pc-mods-to-quest">Porting PC mods to Quest<a class="anchor" href="#porting-pc-mods-to-quest" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../porting/index.html">Porting PC mods to Quest</a>: What a port is, what needs one and how big it will be.</li>
+<li><a href="../porting/step-by-step.html">A port, step by step</a>: The method we use for every port, from the first scan to a headset run.</li>
+<li><a href="../porting/translation-table.html">Mono to IL2CPP translation table</a>: Before and after pairs for every pattern we have had to translate.</li>
+<li><a href="../porting/toolkit.html">The porting toolkit</a>: Nine tools that size a port, scaffold it, check the Quest build without a headset and publish it.</li>
+<li><a href="../porting/publishing-a-port.html">Publishing a port</a>: Permission, licences, repository layout and releases for a port of someone else's mod.</li>
+<li><a href="../porting/checklist.html">Port review checklist</a>: A list to run before calling a port done.</li>
+</ul>
+<h2 id="port-case-studies">Port case studies<a class="anchor" href="#port-case-studies" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../porting/case-studies/index.html">Port case studies</a>: Real ports of PC mods to the Quest build and what each one taught.</li>
+<li><a href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a>: Porting a recipe API library that other mods depend on.</li>
+<li><a href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a>: Porting a content mod that sits on a ported library.</li>
+<li><a href="../porting/case-studies/stingerreadded.html">Stinger Readded</a>: Porting a weapon mod and splitting out its libraries.</li>
+<li><a href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a>: Two small libraries split out of a larger port.</li>
+<li><a href="../porting/case-studies/synclib.html">SyncLib</a>: Porting the sync library other mods use to talk between halves.</li>
+<li><a href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a>: Porting a UI mod that adds pages to the skill tree.</li>
+<li><a href="../porting/case-studies/repairshop.html">Repair Shop</a>: Porting a mod with workers, baked art and its own network message.</li>
+<li><a href="../porting/case-studies/portalgun.html">Portal Gun</a>: Porting a physics gadget with assets and masks.</li>
+<li><a href="../porting/case-studies/satchel.html">Satchel</a>: Porting an inventory mod and the patch that could not be made.</li>
+<li><a href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a>: A small dock rule change with a server half, two client builds, and testing a hand action without a headset.</li>
+<li><a href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a>: Porting a survival mod with its own message type, and what its client half needs on Quest.</li>
+<li><a href="../porting/case-studies/armor.html">Armor on Quest</a>: How wearable armour reached Quest players, and the porting techniques a worn-item mod needs.</li>
+</ul>
+<h2 id="launcher-and-tools">Launcher and tools<a class="anchor" href="#launcher-and-tools" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../launcher/index.html">Launcher and tools</a>: TavernLauncher, TavernKeeper addons in Python, modpacks and editor tooling.</li>
+<li><a href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a>: What the launcher does for players and server owners, and where addons fit.</li>
+<li><a href="../launcher/launcher-versions.html">Launcher versions and what broke</a>: The compatibility history from 1.8.1 on.</li>
+<li><a href="../launcher/writing-addons.html">Writing a launcher addon</a>: A Python addon from manifest to window.</li>
+<li><a href="../launcher/addon-traps.html">Addon traps</a>: Window lifecycle, toolkit crashes and other things that bite addon authors.</li>
+<li><a href="../launcher/addon-catalogue.html">Addon catalogue</a>: The public launcher addons and upstream launcher work, with what each does, the hook it uses and how far it is proven.</li>
+<li><a href="../launcher/modpacks.html">Modpacks and profiles</a>: Switching sets of mods, and the rule that a server only adds mods.</li>
+<li><a href="../launcher/editor-tooling.html">Editor tooling</a>: How to build editor diagnostics for ATT mod code and a local save string editor, and what building them taught.</li>
+</ul>
+<h2 id="outside-the-game">Outside the game<a class="anchor" href="#outside-the-game" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../integration/index.html">Outside the game</a>: Talking to a server from other programs: the console, the event feed, bots and panels.</li>
+<li><a href="../integration/console-transports.html">Reaching the console</a>: The web server, its ports and the HTTP and websocket transports.</li>
+<li><a href="../integration/auth-and-tokens.html">Auth and tokens</a>: How a console client proves who it is, in concept.</li>
+<li><a href="../integration/event-feed.html">The event feed</a>: Subscribing to what happens on a server.</li>
+<li><a href="../integration/game-channel.html">The game channel link</a>: A custom message type for richer two-way traffic between the game and another process.</li>
+<li><a href="../integration/client-libraries.html">Client libraries</a>: The JavaScript and Python libraries for the console, and others like them.</li>
+<li><a href="../integration/security-posture.html">Security posture</a>: What is closed, what is deliberately open and what an operator must check.</li>
+<li><a href="../integration/discord-bots.html">Discord bots</a>: A bot that drives a server through the console.</li>
+<li><a href="../integration/in-game-bots.html">In-game bots</a>: Giving a bot a body: a tablet menu, menus drawn on the client, a shared room in the sky and crowds of fake players.</li>
+<li><a href="../integration/admin-panels.html">Web admin panels</a>: Sessions, operations and preview then commit.</li>
+<li><a href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a>: Posting to a web service from a net35 server mod.</li>
+</ul>
+<h2 id="hosting-and-operations">Hosting and operations<a class="anchor" href="#hosting-and-operations" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../hosting/index.html">Hosting and operations</a>: Running a community server, deploying mods, fixing joins, performance and trust.</li>
+<li><a href="../hosting/running-a-server.html">Running a community server</a>: The dedicated server, its ports, containers and the files that matter.</li>
+<li><a href="../hosting/join-path-and-config.html">The join path and server config</a>: The ports, the config files and the failure messages behind a join to a community server.</li>
+<li><a href="../hosting/join-triage.html">Join triage</a>: Diagnosing a failed join in order, from the cheapest check.</li>
+<li><a href="../hosting/deploying-mods.html">Deploying mods to a live server</a>: Replacing a DLL without corrupting a running server.</li>
+<li><a href="../hosting/server-performance.html">Server performance</a>: What the stock server does, the costs measured on busy servers, how a server mod can cut them, the client send fix and why multicore is out.</li>
+<li><a href="../hosting/server-trust.html">Server trust</a>: What a server must check for itself, how to write a guard that does it, and what the public guards cover.</li>
+<li><a href="../hosting/version-compatibility.html">Version compatibility for server owners</a>: What to check before updating the game, the server library, the launcher or a mod.</li>
+</ul>
+<h2 id="testing">Testing<a class="anchor" href="#testing" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../testing/index.html">Testing</a>: Offline check suites, and the rules that keep any test of a mod honest.</li>
+<li><a href="../testing/offline-suites.html">Offline check suites</a>: Tests that run without the game and still catch real bugs.</li>
+</ul>
+<h2 id="traps">Traps<a class="anchor" href="#traps" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../traps/index.html">Traps</a>: Hundreds of things that look like they work and do not, each with the cause, the rule and a check.</li>
+<li><a href="../traps/symptom-index.html">Symptom index</a>: Every trap and dead end in the handbook by its heading, on one page.</li>
+<li><a href="../traps/console.html">Console and commands</a>: Traps in sending, binding and reading console commands.</li>
+<li><a href="../traps/items-entities-world.html">Items, entities and the world</a>: Traps in finding, naming and changing things in the world.</li>
+<li><a href="../traps/stats-health-buffs.html">Stats, health and buffs</a>: Traps in the stat model and timed effects.</li>
+<li><a href="../traps/progression-and-registries.html">Progression and registries</a>: Traps in injected game data, skills and progression.</li>
+<li><a href="../traps/config-and-migration.html">Config and migration</a>: Traps in defaults, merges and migrations.</li>
+<li><a href="../traps/client-mods-and-vr.html">Client mods and VR</a>: Traps in client code, input, UI and rendering.</li>
+<li><a href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a>: Traps in compiling, decompiling and searching.</li>
+<li><a href="../traps/tests-and-verification.html">Tests and verification</a>: Traps in tests and in proving a change.</li>
+<li><a href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a>: Traps in running and updating a live server.</li>
+<li><a href="../traps/launcher-addons.html">Launcher addons</a>: Traps in Python addons for the launcher.</li>
+<li><a href="../traps/networking-and-integration.html">Networking and integration</a>: Traps between the game and other programs.</li>
+<li><a href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a>: Traps in preview then commit flows and panels.</li>
+<li><a href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a>: Traps in measuring, audio and speech input, and the feedback and authority of client actions.</li>
+</ul>
+<h2 id="dead-ends">Dead ends<a class="anchor" href="#dead-ends" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../traps/dead-ends/index.html">Dead ends</a>: Approaches that were tried and provably do not work, with the mechanism and the alternative.</li>
+<li><a href="../traps/dead-ends/client.html">Client dead ends</a>: Art, input, performance and voice approaches that do not work.</li>
+<li><a href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a>: Registry injection, authority, stats and console approaches that do not work.</li>
+<li><a href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a>: Harmony, auth, ports and joining approaches that do not work.</li>
+<li><a href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a>: What failed while building a custom progression system.</li>
+<li><a href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a>: Config, deploy, reverse engineering, bots and launcher approaches that do not work, and the ones that only look dead.</li>
+</ul>
+<h2 id="lessons-and-studies">Lessons and studies<a class="anchor" href="#lessons-and-studies" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../history/index.html">Lessons and studies</a>: Method lessons that apply to any closed source game, and the feasibility studies with their verdicts.</li>
+<li><a href="../history/lessons.html">Working habits that paid off</a>: Method lessons and engineering rules, each with its reason, most of them not about this game at all.</li>
+</ul>
+<h2 id="feasibility-studies">Feasibility studies<a class="anchor" href="#feasibility-studies" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../history/studies/index.html">Feasibility studies</a>: Questions examined in depth, with verdicts.</li>
+<li><a href="../history/studies/custom-models-and-textures.html">Custom models and textures</a>: Can a server give players new art? The study and the verdict.</li>
+<li><a href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a>: Could the game carry a large overhaul built from public mods? System by system.</li>
+<li><a href="../history/studies/server-multicore.html">A multicore server</a>: Why the dedicated server cannot use more cores.</li>
+<li><a href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a>: Two studies on relaxing what the game enforces.</li>
+<li><a href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a>: What the game allows for a Quest library that server mods drive, a shared message channel, server-described scenes and hot-loaded builds.</li>
+<li><a href="../history/studies/ideas-backlog.html">Ideas backlog</a>: Everything else that was thought through and not built.</li>
+</ul>
+<h2 id="ai-skill-pack">AI skill pack<a class="anchor" href="#ai-skill-pack" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../ai/index.html">AI skill pack</a>: A skill and a single-file guide that give an AI assistant what it needs to write ATT mods.</li>
+<li><a href="../ai/using-the-skill.html">Using the AI skill pack</a>: Installing the pack in the assistant you use, and working with it so the result is real code.</li>
+<li><a href="../ai/prompts.html">Prompts that work</a>: Prompts for the common modding jobs, and the habits that make an assistant's answer checkable.</li>
+<li><a href="../ai/volumes.html">Files and volumes</a>: Every file of the AI pack, how large it is and what it holds.</li>
+</ul>
+<h2 id="reference">Reference<a class="anchor" href="#reference" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="index.html">Reference</a>: Versions, ports, message numbers, hash ranges and data files.</li>
+<li><a href="runtime-and-versions.html">Runtime and version matrix</a>: Which game builds, loaders, libraries and launchers are known to work together.</li>
+<li><a href="ports.html">Network ports</a>: Every port the game, the server and the tools use.</li>
+<li><a href="message-numbers.html">Message number registry</a>: Custom network message numbers claimed by known mods.</li>
+<li><a href="hash-ranges.html">Hash registry</a>: Custom item, prefab and skill hashes claimed by known mods.</li>
+<li><a href="prefab-data.html">Prefab and component data</a>: Where prefab names, hashes and component ids come from and how to query them.</li>
+</ul>
+<h2 id="mod-catalog">Mod catalog<a class="anchor" href="#mod-catalog" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../mods/index.html">Mod catalog</a>: one page per mod, library, addon and tool.</li>
+</ul>
+    </article>
+    <nav class="pager"><a class="prev" href="prefab-data.html"><span>Previous</span>Prefab and component data</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/reference/site-map.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#start-here">Start here</a></li><li><a href="#toolchain">Toolchain</a></li><li><a href="#server-mods">Server mods</a></li><li><a href="#client-mods">Client mods</a></li><li><a href="#game-systems">Game systems</a></li><li><a href="#magic-and-large-systems">Magic and large systems</a></li><li><a href="#quest-mods">Quest mods</a></li><li><a href="#porting-pc-mods-to-quest">Porting PC mods to Quest</a></li><li><a href="#port-case-studies">Port case studies</a></li><li><a href="#launcher-and-tools">Launcher and tools</a></li><li><a href="#outside-the-game">Outside the game</a></li><li><a href="#hosting-and-operations">Hosting and operations</a></li><li><a href="#testing">Testing</a></li><li><a href="#traps">Traps</a></li><li><a href="#dead-ends">Dead ends</a></li><li><a href="#lessons-and-studies">Lessons and studies</a></li><li><a href="#feasibility-studies">Feasibility studies</a></li><li><a href="#ai-skill-pack">AI skill pack</a></li><li><a href="#reference">Reference</a></li><li><a href="#mod-catalog">Mod catalog</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

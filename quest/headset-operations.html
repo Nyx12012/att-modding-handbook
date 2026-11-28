@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headset operations with adb · Quest mods · ATT Modding Handbook</title>
+<meta name="description" content="Backing up, pushing files, reading logs and recovering a headset.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Quest mods</a></summary><ul><li><a class="" href="the-quest-build.html">The Quest build</a></li><li><a class="" href="setup.html">Setting up for Quest modding</a></li><li><a class="" href="first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="headset-operations.html" aria-current="page">Headset operations with adb</a></li><li><a class="" href="pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Quest mods</a></div>
+    <article class="doc">
+      <h1>Headset operations with adb</h1>
+      <p class="lead">Backing up, pushing files, reading logs and recovering a headset.</p>
+      <p>This is the daily reference for working on a headset from a PC: where the game keeps its files, how to back up a player's data before you try anything, how to put a file where the game can read it, which logs to pull and how to filter them, and how to get a headset out of the usual bad states. First-time setup (developer mode, the USB debugging prompt, getting adb onto the PC) is on <a href="setup.html">Setting up for Quest modding</a>. Players never need any of this: they get mods from the <a href="mods-board.html">board</a>.</p>
+<p>Every command here is plain <code>adb</code> from the Android SDK platform-tools. They are written for PowerShell. The kit's <code>deploy.ps1</code> wraps the push and the log pull; see the <a href="../porting/toolkit.html">porting toolkit</a>.</p>
+<h2 id="where-things-are">Where things are<a class="anchor" href="#where-things-are" title="Permanent link">#</a></h2>
+<p>The package is <code>com.Alta.ATownshipTale</code> for every build, store or community.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Path on the headset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Game data</td>
+<td><code>/sdcard/Android/data/com.Alta.ATownshipTale/files/</code></td>
+</tr>
+<tr>
+<td>Game logs</td>
+<td><code>files/Logs/LogFile.csv</code>, <code>files/Logs/ErrorLogFile.csv</code>, older starts in <code>files/Logs/Archives/LogFile.N.csv</code></td>
+</tr>
+<tr>
+<td>Unpacked metadata</td>
+<td><code>files/il2cpp/</code> (Unity's copy, plus 170 portable PDBs)</td>
+</tr>
+<tr>
+<td>Login tokens (secret)</td>
+<td><code>files/player.prefs</code></td>
+</tr>
+<tr>
+<td>Loader root (community build)</td>
+<td><code>files/MelonLoader/com.Alta.ATownshipTale/</code></td>
+</tr>
+<tr>
+<td>Mods</td>
+<td><code>&lt;loader root&gt;/Mods/</code> (top level <code>*.dll</code> only)</td>
+</tr>
+<tr>
+<td>Plugins, settings</td>
+<td><code>&lt;loader root&gt;/Plugins/</code>, <code>&lt;loader root&gt;/UserData/</code></td>
+</tr>
+<tr>
+<td>Loader logs</td>
+<td><code>&lt;loader root&gt;/MelonLoader/Latest.log</code>, <code>Latest-Bootstrap.log</code>, <code>Logs/</code></td>
+</tr>
+<tr>
+<td>Proxy assemblies</td>
+<td><code>&lt;loader root&gt;/MelonLoader/Il2CppAssemblies/</code> and <code>Config.cfg</code></td>
+</tr>
+<tr>
+<td>Loader's own DLLs</td>
+<td><code>&lt;loader root&gt;/MelonLoader/net8/</code></td>
+</tr>
+<tr>
+<td>OBB (store installs)</td>
+<td><code>/sdcard/Android/obb/com.Alta.ATownshipTale/main.42203.com.Alta.ATownshipTale.obb</code></td>
+</tr>
+<tr>
+<td>Headset screenshots</td>
+<td><code>/sdcard/Oculus/Screenshots/</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>On the community build <a class="mod-link" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>LemonLoader</a>'s folder sits inside the game's own storage, so it needs no all-files access and an uninstall clears the mods with the game. Stock <a class="mod-link again" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener">LemonLoader</a> 0.6.5 uses <code>/sdcard/MelonLoader/com.Alta.ATownshipTale/</code> instead, but a stock install of this game does not get through boot, so that folder is never the target.</p>
+<div class="admonition trap">
+<p class="admonition-title">A pushed mod does nothing</p>
+<p><strong>Cause.</strong> It went to <code>/sdcard/MelonLoader/...</code>, the stock loader's folder, which the community build never reads. Or it is in a subfolder of <code>Mods/</code>. Or adb left it unreadable to the game (see Pushing files the game can read below).</p>
+<p><strong>Rule.</strong> Push to <code>files/MelonLoader/com.Alta.ATownshipTale/Mods/</code> at the top level, then fix the mode.</p>
+<p><strong>Check.</strong> <code>Latest.log</code> lists every mod it loaded and ends with <code>N Mods loaded.</code></p>
+</div>
+<p>To park a mod without deleting it, move it into <code>Mods/disabled/</code>. The loader only reads the top level.</p>
+<h2 id="back-up-before-anything">Back up before anything<a class="anchor" href="#back-up-before-anything" title="Permanent link">#</a></h2>
+<p>An uninstall, a storage cleanup or a factory reset wipes <code>Android/data</code> and the OBB. That is every name the player holds on community servers, every mod and every setting on the headset. (A delisting from the Meta store does not uninstall anything.) Back up first, every time you try something new. The <code>pm path</code> line is the standard Android way to find the installed package file, which is also what you dump for the <a href="setup.html#a-dump-of-the-quest-build">Quest dump</a>.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">adb</span> <span class="n">shell</span> <span class="n">pm</span> <span class="n">path</span> <span class="n">com</span><span class="p">.</span><span class="n">Alta</span><span class="p">.</span><span class="n">ATownshipTale</span>
+<span class="n">adb</span> <span class="n">pull</span> <span class="p">&lt;</span><span class="n">path</span> <span class="n">from</span> <span class="n">above</span><span class="p">&gt;/</span><span class="n">base</span><span class="p">.</span><span class="n">apk</span>
+<span class="n">adb</span> <span class="n">pull</span> <span class="p">/</span><span class="n">sdcard</span><span class="p">/</span><span class="n">Android</span><span class="p">/</span><span class="n">obb</span><span class="p">/</span><span class="n">com</span><span class="p">.</span><span class="n">Alta</span><span class="p">.</span><span class="n">ATownshipTale</span><span class="p">/</span><span class="n">main</span><span class="p">.</span><span class="n">42203</span><span class="p">.</span><span class="n">com</span><span class="p">.</span><span class="n">Alta</span><span class="p">.</span><span class="n">ATownshipTale</span><span class="p">.</span><span class="n">obb</span>
+<span class="n">adb</span> <span class="n">shell</span> <span class="nb">ls </span><span class="n">-R</span> <span class="p">/</span><span class="n">sdcard</span><span class="p">/</span><span class="n">Android</span><span class="p">/</span><span class="n">data</span><span class="p">/</span><span class="n">com</span><span class="p">.</span><span class="n">Alta</span><span class="p">.</span><span class="n">ATownshipTale</span><span class="p">/</span><span class="n">files</span>
+</code></pre></div>
+
+<p>Then pull <code>files/</code> entry by entry. A folder pull aborts at the first file it cannot read, and <code>files/</code> holds crash tombstones that adb cannot read. Skip those. A player's names on community servers live under <code>files/</code> as well, so this backup is what keeps them.</p>
+<div class="admonition rule">
+<p class="admonition-title">Backups are secrets</p>
+<p><code>player.prefs</code>, <code>LogFile.csv</code> and a full logcat hold login tokens and other account secrets. <code>UserData</code> can hold a friends key (<code>identity.priv.xml</code>). Keep backups private and never attach them to a bug report.</p>
+</div>
+<h2 id="restoring-a-backup">Restoring a backup<a class="anchor" href="#restoring-a-backup" title="Permanent link">#</a></h2>
+<p>After a reinstall or a wipe:</p>
+<ol>
+<li>Start the game once and quit at the Registration screen <strong>without logging in</strong>. This makes the game create its folders.</li>
+<li>Push the backed-up files with the recipe below.</li>
+</ol>
+<p>If you log in first, the game creates a fresh identity for that name. Pushing <code>player.prefs</code> does not bring back a session: the Quest build never restores a saved login at boot.</p>
+<h2 id="pushing-files-the-game-can-read">Pushing files the game can read<a class="anchor" href="#pushing-files-the-game-can-read" title="Permanent link">#</a></h2>
+<p>Files adb creates in <code>Android/data</code> belong to <code>shell</code>, group <code>ext_data_rw</code>, mode <code>0660</code> (folders <code>2770</code>). The game cannot read them. adb also cannot create folders there that the game has not made yet: the push fails with <code>secure_mkdirs ... Operation not permitted</code>. Some folders only exist after the first start or the first login.</p>
+<p>The recipe that works:</p>
+<div class="codehilite"><pre><span></span><code><span class="nv">$pkg</span> <span class="p">=</span> <span class="s2">&quot;com.Alta.ATownshipTale&quot;</span>
+<span class="nv">$files</span> <span class="p">=</span> <span class="s2">&quot;/sdcard/Android/data/$pkg/files&quot;</span>
+<span class="nv">$mods</span> <span class="p">=</span> <span class="s2">&quot;$files/MelonLoader/$pkg/Mods&quot;</span>
+<span class="n">adb</span> <span class="n">shell</span> <span class="n">am</span> <span class="n">force-stop</span> <span class="nv">$pkg</span>
+<span class="n">adb</span> <span class="n">shell</span> <span class="n">mkdir</span> <span class="n">-p</span> <span class="nv">$mods</span>
+<span class="n">adb</span> <span class="n">push</span> <span class="n">MyMod</span><span class="p">.</span><span class="n">dll</span> <span class="s2">&quot;$mods/MyMod.dll&quot;</span>
+<span class="n">adb</span> <span class="n">shell</span> <span class="s2">&quot;find $files -user shell -type d -exec chmod 2777 {} +&quot;</span>
+<span class="n">adb</span> <span class="n">shell</span> <span class="s2">&quot;find $files -user shell -type f -exec chmod 0666 {} +&quot;</span>
+<span class="n">adb</span> <span class="n">shell</span> <span class="nb">ls </span><span class="n">-la</span> <span class="nv">$mods</span>
+</code></pre></div>
+
+<p>The listing must show <code>-rw-rw-rw-</code> for each file you pushed. Push files onto folders that exist, never a whole folder that does not. If a game-made file already exists, writing into it keeps the game's ownership: push to a temporary name, then <code>adb shell "cat &lt;tmp&gt; &gt; &lt;target&gt;"</code>.</p>
+<p>Without the <code>mkdir</code> and <code>chmod</code> steps, the first file pushed into every folder adb has to create is lost. The recipe above is verified live on a headset.</p>
+<div class="admonition trap">
+<p class="admonition-title">A hand-pushed mod stops updating from the board</p>
+<p><strong>Cause.</strong> The board remembers the bytes of every file it installed. A file whose bytes differ belongs to you, and the board never touches it again.</p>
+<p><strong>Rule.</strong> When you finish testing a hand-pushed build of a mod the board also delivers, put back the exact file the board installed, or delete yours and let the board reinstall it at the next start.</p>
+<p><strong>Check.</strong> Once the board has reinstalled it, <code>Latest.log</code> lists the mod at the board's version.</p>
+</div>
+<h2 id="reading-logs">Reading logs<a class="anchor" href="#reading-logs" title="Permanent link">#</a></h2>
+<p>Pull <a class="mod-link" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>LemonLoader</a>'s log after <strong>every</strong> start. Its <code>Logs/</code> folder rotates by file name, and names sort wrongly across months (<code>26-10-1_</code> sorts before <code>26-9-30_</code>), so old starts disappear in an order you do not expect.</p>
+<div class="codehilite"><pre><span></span><code><span class="nv">$root</span> <span class="p">=</span> <span class="s2">&quot;/sdcard/Android/data/com.Alta.ATownshipTale/files&quot;</span>
+<span class="n">adb</span> <span class="n">pull</span> <span class="s2">&quot;$root/MelonLoader/com.Alta.ATownshipTale/MelonLoader/Latest.log&quot;</span>
+<span class="n">adb</span> <span class="n">pull</span> <span class="s2">&quot;$root/Logs/ErrorLogFile.csv&quot;</span>
+<span class="n">adb</span> <span class="n">pull</span> <span class="s2">&quot;$root/Logs/LogFile.csv&quot;</span>
+</code></pre></div>
+
+<p>What a good start looks like in <code>Latest.log</code>: <code>Assembly is up to date. No Generation Needed.</code> (or <code>Assembly Generation Successful!</code>), then each mod, then <code>N Mods loaded.</code></p>
+<p>Noise you can ignore: <code>DotnetAssemblyLoadContextFix</code> (<code>Null method for MelonLoader</code>), <code>Il2CppInteropFixes</code> failing with <code>MissingMethodException: RegisterTypeOptions.set_LogSuccess</code>, and an <code>IL Compile Error</code> line that appears in every log. The friends panel null reference at the menu (<code>OculusFriendsListPanel.SetupFriendsList</code>) is stock.</p>
+<p>Read the game's own <code>ErrorLogFile.csv</code> as well. Some failures only show there: an injected override that never bound showed up only as the game's base method throwing in <code>ErrorLogFile.csv</code>, with nothing in <code>Latest.log</code>.</p>
+<h3 id="logcat-filters">logcat filters<a class="anchor" href="#logcat-filters" title="Permanent link">#</a></h3>
+<p>With the cable in, read the buffer once and filter it. Never paste a full logcat anywhere: it holds the Meta user token.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">adb</span> <span class="n">logcat</span> <span class="n">-d</span> <span class="n">-v</span> <span class="n">time</span> <span class="n">-s</span> <span class="n">MelonLoader</span><span class="p">:*</span> <span class="n">libc</span><span class="p">:</span><span class="n">F</span> <span class="n">DEBUG</span><span class="p">:*</span>
+<span class="n">adb</span> <span class="n">logcat</span> <span class="n">-d</span> <span class="n">-v</span> <span class="n">time</span> <span class="n">-s</span> <span class="n">MyModTag</span><span class="p">:*</span> <span class="n">libc</span><span class="p">:</span><span class="n">F</span>
+<span class="n">adb</span> <span class="n">logcat</span> <span class="n">-c</span>
+</code></pre></div>
+
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MelonLoader</code></td>
+<td>The loader, mirrored from <code>Latest.log</code></td>
+</tr>
+<tr>
+<td><code>libc:F</code>, <code>DEBUG</code></td>
+<td>Native aborts and crash dumps</td>
+</tr>
+<tr>
+<td>your own tag</td>
+<td>Breadcrumbs your mod writes (below)</td>
+</tr>
+<tr>
+<td><code>VrApi</code></td>
+<td>Frame rate, app time and CPU and GPU time, for performance runs</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>adb logcat -c</code> clears the buffer before a run so the next read holds only that run.</p>
+<p>For crumbs from your own code, write through liblog (<code>__android_log_write</code>) with a tag and the thread id. Keep any per-frame crumb to a short window (about 120 frames): logd drops an app's <strong>oldest</strong> lines when it floods, which are the lines you need.</p>
+<p>For a performance run, add <code>adb shell dumpsys meminfo com.Alta.ATownshipTale</code> every 15 seconds into a folder, and compare the minute you care about against a baseline minute without your mod. <a href="performance-on-quest.html">Performance on Quest</a> has the numbers we compare against.</p>
+<h2 id="reading-a-native-crash">Reading a native crash<a class="anchor" href="#reading-a-native-crash" title="Permanent link">#</a></h2>
+<p>A managed exception lands in <code>Latest.log</code>. A native one often leaves almost nothing: <code>/data/tombstones</code> is root only and the dropbox stays empty.</p>
+<ul>
+<li>Start with <code>adb logcat -d -s libc:F DEBUG:*</code> and the last crumb your mod wrote.</li>
+<li>"Potentially unexpected fatal signal" from the kernel with no tombstone means a crash inside a crash handler. The first fault is what you need, and ART's <code>F</code> lines in logcat help to find it.</li>
+</ul>
+<p>A native <code>exit()</code> on the main thread followed by a teardown crash (or a Wwise "destroyed mutex") is the signature of constructing a game type from a Quest mod. That and the other IL2CPP causes are on the <a href="quest-traps.html">Quest trap list</a>; <a href="testing-quest-mods.html">Testing Quest mods</a> covers how to find them before the headset.</p>
+<h2 id="what-adb-reverse-carries">What adb reverse carries<a class="anchor" href="#what-adb-reverse-carries" title="Permanent link">#</a></h2>
+<div class="codehilite"><pre><span></span><code><span class="n">adb</span> <span class="n">reverse</span> <span class="n">tcp</span><span class="p">:&lt;</span><span class="n">port</span><span class="p">&gt;</span> <span class="n">tcp</span><span class="p">:&lt;</span><span class="n">port</span><span class="p">&gt;</span>
+<span class="n">adb</span> <span class="n">reverse</span> <span class="p">-</span><span class="n">-list</span>
+</code></pre></div>
+
+<p><code>adb reverse</code> lets code on the headset reach a TCP service on the PC through the cable. Two limits. It carries TCP only, so it never carries the game connection: KCP is UDP and always goes over Wi-Fi, so the server address must be reachable from the headset's network. And a forward exists only while the cable is in, so always repeat a cabled result unplugged.</p>
+<h2 id="recovering-a-headset">Recovering a headset<a class="anchor" href="#recovering-a-headset" title="Permanent link">#</a></h2>
+<p><strong>Stuck on the loading screen after an install.</strong> The proxy assemblies do not match the game library. <a class="mod-link" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>LemonLoader</a> keys its proxies on a SHA-512 of <code>libil2cpp.so</code> (<code>GameAssemblyHash</code> in <code>Config.cfg</code>). When they differ the game never gets past loading. Current community builds clear mismatched proxies on their own. On an older one: force-stop, delete <code>MelonLoader/Il2CppAssemblies/</code> and then <code>Config.cfg</code> under the loader root, and start again. <code>Latest.log</code> must say <code>No Generation Needed</code>.</p>
+<p><strong>Two starts that never reach the menu.</strong> The board's boot guard switches off whatever it installed since the last good start (see the <a href="mods-board.html#the-boot-guard">board page</a>). A mod you pushed by hand is yours and is not switched off: move it to <code>Mods/disabled/</code> yourself.</p>
+<p><strong>No loader log for a start.</strong> Save and close in the game can relaunch it: the loader throws while unpatching on quit, Android kills the process after 10 seconds and starts it again, and that copy writes no loader log. Read the game's <code>LogFile.N.csv</code> for that start.</p>
+<p><strong>"Already connected to this server" after a crash.</strong> A quit from the Meta menu kills the game without a disconnect, and the server holds the old connection for about 100 seconds. Wait it out, or have the server kick the player.</p>
+<p><strong>Uninstalled by accident.</strong> Restore from your backup as above. Without one, the player's identity is gone. Every server that knew the name still holds it for the old identity and answers "Name taken", so the player needs a new name. A server owner should not delete the entry instead: on stock <a class="mod-link" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernLib</a> a later new player can then inherit a deleted player's id and save.</p>
+<div class="admonition trap">
+<p class="admonition-title">A headset quietly running the wrong game version</p>
+<p><strong>Cause.</strong> The kit and the community build are for store build 42203 (<code>main-1.7.2.1.42203</code>, the same build string as the PC client and the dedicated server). A later "supporter branch" build, <code>main-1.7.3.0.42394</code>, exists. It does not boot past the first scene without its own OBB, its native code differs, and no matching PC client or server exists, so its bag locks cannot work on any community server.</p>
+<p><strong>Rule.</strong> Stay on 42203.</p>
+<p><strong>Check.</strong> <code>adb shell dumpsys package com.Alta.ATownshipTale</code> shows <code>versionCode=42203</code>.</p>
+</div>
+<h2 id="version-notes">Version notes<a class="anchor" href="#version-notes" title="Permanent link">#</a></h2>
+<ul>
+<li>Seen on Quest 3 and Quest 3S on Horizon OS (Android 14). Other models are untested.</li>
+<li><a class="mod-link" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>LemonLoader</a> 0.6.5.1 is the last release and the base of every Quest mod. Its stock bootstrap asks for all-files access; the community build needs no grant.</li>
+</ul>
+<h2 id="windows-host-gotchas">Windows host gotchas<a class="anchor" href="#windows-host-gotchas" title="Permanent link">#</a></h2>
+<ul>
+<li>Git Bash rewrites arguments that start with <code>/sdcard/</code>. Prefix the command with <code>MSYS_NO_PATHCONV=1</code>, or use PowerShell.</li>
+<li>A 32-bit <code>cmd</code> running <code>adb pull</code> into <code>System32</code> writes into <code>SysWOW64</code> instead.</li>
+<li><code>bash</code> typed in <code>cmd</code> starts WSL, not Git Bash.</li>
+<li>The Microsoft Store <code>py</code> launcher cannot see <code>%LOCALAPPDATA%\Android</code> because of packaged-app file virtualization; a regular Python install can.</li>
+<li>Bash heredocs collapse backslashes and can turn <code>\a</code>, <code>\r</code> and <code>\b</code> into control characters in a script. Write files with an editor and scan them for control characters.</li>
+</ul>
+    </article>
+    <nav class="pager"><a class="prev" href="mods-board.html"><span>Previous</span>Delivering mods: the board and the catalog</a><a class="next" href="pc-content-on-quest.html"><span>Next</span>PC content on Quest</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/quest/headset-operations.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#where-things-are">Where things are</a></li><li><a href="#back-up-before-anything">Back up before anything</a></li><li><a href="#restoring-a-backup">Restoring a backup</a></li><li><a href="#pushing-files-the-game-can-read">Pushing files the game can read</a></li><li><a href="#reading-logs">Reading logs</a><ul><li><a href="#logcat-filters">logcat filters</a></li></ul></li><li><a href="#reading-a-native-crash">Reading a native crash</a></li><li><a href="#what-adb-reverse-carries">What adb reverse carries</a></li><li><a href="#recovering-a-headset">Recovering a headset</a></li><li><a href="#version-notes">Version notes</a></li><li><a href="#windows-host-gotchas">Windows host gotchas</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

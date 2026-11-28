@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symptom index · Traps · ATT Modding Handbook</title>
+<meta name="description" content="Every trap and dead end in the handbook by its heading, on one page.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Traps</a></summary><ul><li><a class="" href="symptom-index.html" aria-current="page">Symptom index</a></li><li><a class="" href="console.html">Console and commands</a></li><li><a class="" href="items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="progression-and-registries.html">Progression and registries</a></li><li><a class="" href="config-and-migration.html">Config and migration</a></li><li><a class="" href="client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="tests-and-verification.html">Tests and verification</a></li><li><a class="" href="deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="launcher-addons.html">Launcher addons</a></li><li><a class="" href="networking-and-integration.html">Networking and integration</a></li><li><a class="" href="admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="dead-ends/client.html">Client dead ends</a></li><li><a class="" href="dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Traps</a></div>
+    <article class="doc">
+      <h1>Symptom index</h1>
+      <p class="lead">Every trap and dead end in the handbook by its heading, on one page.</p>
+      <p>Search this page for what you are seeing. Each line links to the entry. There are 673 entries.</p>
+<h2 id="console-and-commands">Console and commands<a class="anchor" href="#console-and-commands" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="console.html#a-trailing-confirm-makes-a-command-not-found-or-is-swallowed-as-a-name">A trailing <code>confirm</code> makes a command "not found", or is swallowed as a name</a></li>
+<li><a href="console.html#a-number-passed-to-a-two-optional-verb-returns-nothing">A number passed to a two-optional verb returns nothing</a></li>
+<li><a href="console.html#coordinates-with-spaces-do-not-bind">Coordinates with spaces do not bind</a></li>
+<li><a href="console.html#player-message-shows-your-trailing-argument-on-screen"><code>player message</code> shows your trailing argument on screen</a></li>
+<li><a href="console.html#a-slot-address-is-command-not-found-on-a-delete-verb">A slot address is "Command not found" on a delete verb</a></li>
+<li><a href="console.html#a-value-starting-with-regroups-the-whole-line">A value starting with <code>'</code> regroups the whole line</a></li>
+<li><a href="console.html#a-username-with-a-space-cannot-be-addressed-safely">A username with a space cannot be addressed safely</a></li>
+<li><a href="console.html#replies-come-back-empty-or-for-commands-that-answer-in-prose">Replies come back empty or <code>()</code> for commands that answer in prose</a></li>
+<li><a href="console.html#the-caller-times-out-after-60-seconds-though-the-verb-ran">The caller times out after 60 seconds though the verb ran</a></li>
+<li><a href="console.html#a-finished-write-still-reports-needsconfirm-true">A finished write still reports <code>needsConfirm: true</code></a></li>
+<li><a href="console.html#a-heal-damage-teleport-or-kill-reports-success-and-changes-nothing">A heal, damage, teleport or kill reports success and changes nothing</a></li>
+<li><a href="console.html#a-single-target-write-hits-every-player-on-the-server">A single-target write hits every player on the server</a></li>
+<li><a href="console.html#every-command-that-takes-a-user-not-a-player-returns-401">Every command that takes a user, not a player, returns 401</a></li>
+<li><a href="console.html#an-offline-user-lookup-resolves-to-id-1-or-the-name-player_id">An offline-user lookup resolves to id <code>-1</code> or the name <code>Player_&lt;id&gt;</code></a></li>
+<li><a href="console.html#a-capture-feature-reports-nothing-captured-every-time">A capture feature reports "nothing captured" every time</a></li>
+<li><a href="console.html#another-mods-whole-player-module-vanishes-when-you-register-yours">Another mod's whole <code>player</code> module vanishes when you register yours</a></li>
+<li><a href="console.html#your-command-never-runs-the-games-native-one-answers-every-call">Your command never runs; the game's native one answers every call</a></li>
+<li><a href="console.html#the-wrong-same-named-command-runs-and-your-tie-break-never-fires">The wrong same-named command runs and your tie-break never fires</a></li>
+<li><a href="console.html#a-newly-registered-verb-is-command-not-found-in-any-case-you-type">A newly registered verb is "Command not found" in any case you type</a></li>
+<li><a href="console.html#command-metadata-reads-as-missing-commandmethod-is-always-null">Command metadata reads as missing: <code>Command.Method</code> is always null</a></li>
+<li><a href="console.html#a-command-is-absent-from-help">A command is absent from <code>help</code></a></li>
+<li><a href="console.html#a-command-from-a-community-guide-does-nothing-on-one-server-and-works-on-another">A command from a community guide does nothing on one server and works on another</a></li>
+<li><a href="console.html#player-setstat-does-not-exist-and-the-bypass-does-not-reveal-it"><code>player setstat</code> does not exist, and the bypass does not reveal it</a></li>
+<li><a href="console.html#a-heal-sized-as-a-percentage-heals-the-wrong-amount-a-damage-sized-like-a-heal-kills">A heal sized as a percentage heals the wrong amount, a damage sized like a heal kills</a></li>
+<li><a href="console.html#edit-delete-id-refuses-every-inventory-item"><code>edit delete &lt;id&gt;</code> refuses every inventory item</a></li>
+<li><a href="console.html#a-destroy-answers-normally-and-the-object-is-still-there-or-a-group-delete-aborts">A destroy answers normally and the object is still there, or a group delete aborts</a></li>
+<li><a href="console.html#incorrect-parameter-types-on-a-prefab-that-exists">"incorrect parameter types" on a prefab that exists</a></li>
+<li><a href="console.html#a-ground-snap-in-the-same-batch-as-a-move-lands-at-the-old-height">A ground-snap in the same batch as a move lands at the old height</a></li>
+<li><a href="console.html#a-coordinate-teleport-moves-the-player-but-their-real-home-is-now-elsewhere">A coordinate teleport moves the player but their real home is now elsewhere</a></li>
+<li><a href="console.html#select-then-a-verb-throws-a-null-reference-over-rest"><code>select</code> then a verb throws a null reference over REST</a></li>
+<li><a href="console.html#dock-writes-from-a-user-command-misbehave-with-no-exception">Dock writes from a user command misbehave with no exception</a></li>
+<li><a href="console.html#an-op-greyed-out-as-requires-online-runs-unchecked-from-a-hand-made-request">An op greyed out as "requires online" runs unchecked from a hand-made request</a></li>
+<li><a href="console.html#a-boot-assertion-throws-yet-a-second-start-path-serves-the-refused-table">A boot assertion throws, yet a second start path serves the refused table</a></li>
+<li><a href="console.html#a-desktop-test-exe-crashes-on-the-first-read-of-commandservicecommandcollection">A desktop test exe crashes on the first read of <code>CommandService.CommandCollection</code></a></li>
+</ul>
+<h2 id="items-entities-and-the-world">Items, entities and the world<a class="anchor" href="#items-entities-and-the-world" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="items-entities-world.html#a-bound-fixture-says-entity-not-resolved-after-a-restart">A bound fixture says "entity not resolved" after a restart</a></li>
+<li><a href="items-entities-world.html#an-entity-that-existed-a-moment-ago-now-tests-null">An entity that existed a moment ago now tests <code>== null</code></a></li>
+<li><a href="items-entities-world.html#an-item-table-refuses-an-item-the-config-visibly-names">An item table refuses an item the config visibly names</a></li>
+<li><a href="items-entities-world.html#every-player-reports-global-chunk">Every player reports <code>Global Chunk</code></a></li>
+<li><a href="items-entities-world.html#per-player-state-leaks-between-players-around-disconnects">Per-player state leaks between players around disconnects</a></li>
+<li><a href="items-entities-world.html#a-disconnect-announces-entered-chunk-x-for-the-chunk-the-player-was-already-in">A disconnect announces "entered chunk X" for the chunk the player was already in</a></li>
+<li><a href="items-entities-world.html#a-consoleevents-handler-crashes-when-it-touches-unity">A <code>ConsoleEvents</code> handler crashes when it touches Unity</a></li>
+<li><a href="items-entities-world.html#a-player-is-in-the-caves-trigger-fires-at-mine-entrances">A "player is in the caves" trigger fires at mine entrances</a></li>
+<li><a href="items-entities-world.html#indexing-a-containers-slots-targets-the-wrong-dock">Indexing a container's slots targets the wrong dock</a></li>
+<li><a href="items-entities-world.html#a-container-capture-records-more-rows-than-there-are-items">A container capture records more rows than there are items</a></li>
+<li><a href="items-entities-world.html#clearing-bag-destroys-the-whole-backpack">Clearing "bag" destroys the whole backpack</a></li>
+<li><a href="items-entities-world.html#a-dry-run-preview-names-a-dock-the-item-never-lands-in">A dry-run preview names a dock the item never lands in</a></li>
+<li><a href="items-entities-world.html#a-forced-dock-succeeds-where-it-should-have-been-filtered-out">A forced dock succeeds where it should have been filtered out</a></li>
+<li><a href="items-entities-world.html#moving-an-item-onto-its-own-dock-reports-success">Moving an item onto its own dock reports success</a></li>
+<li><a href="items-entities-world.html#a-rollback-limb-added-for-safety-opens-a-duplication-window">A rollback limb added "for safety" opens a duplication window</a></li>
+<li><a href="items-entities-world.html#a-watched-container-eats-its-contents-every-time-the-chunk-reloads">A watched container eats its contents every time the chunk reloads</a></li>
+<li><a href="items-entities-world.html#destroying-items-inside-a-dock-callback-leaves-partial-state">Destroying items inside a dock callback leaves partial state</a></li>
+<li><a href="items-entities-world.html#a-failed-give-leaves-a-duplicate-item-on-the-ground">A failed give leaves a duplicate item on the ground</a></li>
+<li><a href="items-entities-world.html#a-spawned-and-docked-item-flashes-on-the-ground-first">A spawned and docked item flashes on the ground first</a></li>
+<li><a href="items-entities-world.html#a-spawned-entity-is-gone-after-a-save-and-reload">A spawned entity is gone after a save and reload</a></li>
+<li><a href="items-entities-world.html#a-client-mod-spawns-an-item-and-nothing-appears">A client mod spawns an item and nothing appears</a></li>
+<li><a href="items-entities-world.html#a-ground-sweep-destroys-parts-mounted-on-a-dropped-tool-or-skips-every-chest">A ground sweep destroys parts mounted on a dropped tool, or skips every chest</a></li>
+<li><a href="items-entities-world.html#a-cleanup-command-reports-zero-on-a-quiet-server">A cleanup command reports zero on a quiet server</a></li>
+<li><a href="items-entities-world.html#a-destroy-breaks-id-lookups-an-open-atm-or-map-markers">A destroy breaks id lookups, an open ATM or map markers</a></li>
+<li><a href="items-entities-world.html#a-carrier-pouch-is-destroyed-with-valuables-nobody-priced">A carrier pouch is destroyed with valuables nobody priced</a></li>
+<li><a href="items-entities-world.html#a-crafted-tool-reads-pristine-but-is-broken-and-nothing-can-repair-it">A crafted tool reads pristine but is broken, and nothing can repair it</a></li>
+<li><a href="items-entities-world.html#enchantments-are-gone-after-mailing-an-item">Enchantments are gone after mailing an item</a></li>
+<li><a href="items-entities-world.html#old-saved-spawn-strings-return-null-and-spawn-nothing">Old saved spawn strings return null and spawn nothing</a></li>
+<li><a href="items-entities-world.html#a-custom-potion-renders-solid-white">A custom potion renders solid white</a></li>
+<li><a href="items-entities-world.html#a-pouch-built-as-n-child-prefabs-does-not-spawn-right">A pouch built as N child prefabs does not spawn right</a></li>
+<li><a href="items-entities-world.html#an-inventory-listing-shows-no-data-and-owns-nothing-the-same-way">An inventory listing shows "no data" and "owns nothing" the same way</a></li>
+<li><a href="items-entities-world.html#a-stray-item-rides-along-into-a-craft-or-a-sale">A stray item rides along into a craft or a sale</a></li>
+<li><a href="items-entities-world.html#an-armed-two-step-exchange-can-be-committed-with-empty-hands">An armed two-step exchange can be committed with empty hands</a></li>
+<li><a href="items-entities-world.html#a-teleport-leaves-the-player-with-no-hands">A teleport leaves the player with no hands</a></li>
+<li><a href="items-entities-world.html#a-destroyed-entity-is-back-after-a-restart">A destroyed entity is back after a restart</a></li>
+<li><a href="items-entities-world.html#a-restored-object-vanishes-or-turns-up-in-another-chunks-save">A restored object vanishes or turns up in another chunk's save</a></li>
+<li><a href="items-entities-world.html#items-fall-through-a-console-spawned-forge">Items fall through a console-spawned forge</a></li>
+<li><a href="items-entities-world.html#running-another-scene-rewrites-the-overworlds-chunk-files">Running another scene rewrites the overworld's chunk files</a></li>
+<li><a href="items-entities-world.html#items-fall-through-a-hidden-building-or-bounce-off-invisible-walls">Items fall through a hidden building, or bounce off invisible walls</a></li>
+<li><a href="items-entities-world.html#players-with-no-dev-rights-pull-out-the-gymnasium-teleport-tablet">Players with no dev rights pull out the Gymnasium Teleport Tablet</a></li>
+<li><a href="items-entities-world.html#the-stock-server-accepts-grabs-it-should-question">The stock server accepts grabs it should question</a></li>
+</ul>
+<h2 id="stats-health-and-buffs">Stats, health and buffs<a class="anchor" href="#stats-health-and-buffs" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="stats-health-buffs.html#a-timed-modifier-on-maxhealth-changes-the-number-but-not-the-heart-ceiling">A timed modifier on maxhealth changes the number but not the heart ceiling</a></li>
+<li><a href="stats-health-buffs.html#raising-healthobjectmaxhealth-gives-a-free-heal-and-does-not-undo-cleanly">Raising HealthObject.MaxHealth gives a free heal and does not undo cleanly</a></li>
+<li><a href="stats-health-buffs.html#pinning-base-to-zero-does-not-make-the-value-zero">Pinning Base to zero does not make the value zero</a></li>
+<li><a href="stats-health-buffs.html#a-buff-removed-early-fires-again-later">A buff removed early fires again later</a></li>
+<li><a href="stats-health-buffs.html#a-buff-is-still-applied-after-a-server-restart">A buff is still applied after a server restart</a></li>
+<li><a href="stats-health-buffs.html#writing-damageprotection-by-name-succeeds-and-changes-nothing">Writing damageprotection by name succeeds and changes nothing</a></li>
+<li><a href="stats-health-buffs.html#a-stat-name-missing-from-the-decompile-turns-out-to-be-real">A stat name missing from the decompile turns out to be real</a></li>
+<li><a href="stats-health-buffs.html#a-damage-or-heal-number-one-shots-everything-or-does-nothing">A damage or heal number one-shots everything or does nothing</a></li>
+<li><a href="stats-health-buffs.html#a-stat-written-on-the-client-jitters-snaps-back-or-does-nothing">A stat written on the client jitters, snaps back or does nothing</a></li>
+<li><a href="stats-health-buffs.html#a-set-stat-buff-never-glows-while-a-modify-stat-buff-does">A set-stat buff never glows while a modify-stat buff does</a></li>
+<li><a href="stats-health-buffs.html#server-side-changes-to-buff-visuals-have-no-effect">Server-side changes to buff visuals have no effect</a></li>
+<li><a href="stats-health-buffs.html#a-speed-buff-works-while-running-and-does-nothing-while-walking">A speed buff works while running and does nothing while walking</a></li>
+</ul>
+<h2 id="progression-and-registries">Progression and registries<a class="anchor" href="#progression-and-registries" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="progression-and-registries.html#an-injected-registry-entry-loads-cleanly-and-has-no-effect-in-game">An injected registry entry loads cleanly and has no effect in game</a></li>
+<li><a href="progression-and-registries.html#a-server-side-injected-entry-breaks-or-does-nothing-on-unmodded-clients">A server-side injected entry breaks or does nothing on unmodded clients</a></li>
+<li><a href="progression-and-registries.html#adding-one-custom-entry-makes-every-vanilla-entry-disappear">Adding one custom entry makes every vanilla entry disappear</a></li>
+<li><a href="progression-and-registries.html#a-custom-item-in-an-inventory-shuffles-or-deletes-the-items-after-it-on-rejoin">A custom item in an inventory shuffles or deletes the items after it on rejoin</a></li>
+<li><a href="progression-and-registries.html#custom-item-prefab-or-material-hashes-turn-into-ghosts-on-clients">Custom item, prefab or material hashes turn into ghosts on clients</a></li>
+<li><a href="progression-and-registries.html#removing-a-custom-item-makes-every-copy-vanish-silently">Removing a custom item makes every copy vanish silently</a></li>
+<li><a href="progression-and-registries.html#a-correctly-spelled-name-is-rejected-as-not-found">A correctly spelled name is rejected as not found</a></li>
+<li><a href="progression-and-registries.html#an-effect-spelled-exactly-as-documented-is-not-found">An effect spelled exactly as documented is not found</a></li>
+<li><a href="progression-and-registries.html#a-replaced-treemap-entry-silently-reverts">A replaced treeMap entry silently reverts</a></li>
+<li><a href="progression-and-registries.html#getslot-always-returns-false-on-an-injected-tree">GetSlot always returns false on an injected tree</a></li>
+<li><a href="progression-and-registries.html#shrine-orbs-render-as-blank-grey-balls">Shrine orbs render as blank grey balls</a></li>
+<li><a href="progression-and-registries.html#custom-skill-slots-are-lost-after-a-restart-or-every-save-throws">Custom skill slots are lost after a restart, or every save throws</a></li>
+<li><a href="progression-and-registries.html#renumbering-a-slot-orphans-what-players-bought">Renumbering a slot orphans what players bought</a></li>
+<li><a href="progression-and-registries.html#opening-a-shrine-throws-keynotfoundexception">Opening a shrine throws KeyNotFoundException</a></li>
+<li><a href="progression-and-registries.html#every-custom-orb-reads-cantbuy">Every custom orb reads CantBuy</a></li>
+<li><a href="progression-and-registries.html#an-ownership-test-reports-available-slots-as-owned">An ownership test reports available slots as owned</a></li>
+<li><a href="progression-and-registries.html#unlockslot-or-lockslot-throws-nullreferenceexception-on-a-hand-built-slot">UnlockSlot or LockSlot throws NullReferenceException on a hand-built slot</a></li>
+<li><a href="progression-and-registries.html#an-injected-tree-or-its-skill-tokens-vanish-later-in-the-session">An injected tree or its skill tokens vanish later in the session</a></li>
+<li><a href="progression-and-registries.html#a-forced-unlock-with-unmet-dependencies-does-nothing">A forced unlock with unmet dependencies does nothing</a></li>
+<li><a href="progression-and-registries.html#a-hand-built-deck-lays-out-wrong-and-the-decompile-cannot-say-why">A hand-built deck lays out wrong and the decompile cannot say why</a></li>
+<li><a href="progression-and-registries.html#a-spawned-shrine-always-opens-on-the-wrong-path">A spawned shrine always opens on the wrong path</a></li>
+<li><a href="progression-and-registries.html#there-is-nowhere-to-rename-a-path-and-an-enabled-tree-shows-a-blank-disk-entry">There is nowhere to rename a path, and an enabled tree shows a blank disk entry</a></li>
+<li><a href="progression-and-registries.html#orbs-render-with-no-glyph-even-though-the-icons-exist">Orbs render with no glyph even though the icons exist</a></li>
+<li><a href="progression-and-registries.html#a-custom-stew-recipe-never-fires-with-no-error">A custom stew recipe never fires, with no error</a></li>
+<li><a href="progression-and-registries.html#a-plan-to-ship-custom-models-or-textures-to-stock-players">A plan to ship custom models or textures to stock players</a></li>
+<li><a href="progression-and-registries.html#iron-ingot-casts-as-a-modded-metal">Iron Ingot casts as a modded metal</a></li>
+<li><a href="progression-and-registries.html#a-registered-custom-mould-deck-recipe-or-smelter-metal-never-shows-up">A registered custom mould, deck recipe or smelter metal never shows up</a></li>
+<li><a href="progression-and-registries.html#decrafting-breaks-after-adding-a-recipe-and-vanilla-players-near-a-deck-throw-errors">Decrafting breaks after adding a recipe, and vanilla players near a deck throw errors</a></li>
+</ul>
+<h2 id="config-and-migration">Config and migration<a class="anchor" href="#config-and-migration" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="config-and-migration.html#a-new-build-ships-a-corrected-default-and-the-live-server-behaves-exactly-as-before">A new build ships a corrected default and the live server behaves exactly as before</a></li>
+<li><a href="config-and-migration.html#a-rebuilt-table-never-reaches-the-live-server-however-often-the-dll-is-redeployed">A rebuilt table never reaches the live server however often the DLL is redeployed</a></li>
+<li><a href="config-and-migration.html#a-module-disabled-by-deleting-its-key-is-still-running">A module disabled by deleting its key is still running</a></li>
+<li><a href="config-and-migration.html#a-generated-config-carries-a-flag-one-word-away-from-the-key-that-opens-an-admin-listener">A generated config carries a flag one word away from the key that opens an admin listener</a></li>
+<li><a href="config-and-migration.html#a-crash-during-a-config-write-leaves-the-file-empty-and-every-tuned-number-is-gone">A crash during a config write leaves the file empty and every tuned number is gone</a></li>
+<li><a href="config-and-migration.html#a-hand-edited-config-that-loses-one-line-starts-destroying-items-instantly">A hand-edited config that loses one line starts destroying items instantly</a></li>
+</ul>
+<h2 id="client-mods-and-vr">Client mods and VR<a class="anchor" href="#client-mods-and-vr" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="client-mods-and-vr.html#hotkeys-silently-do-nothing">Hotkeys silently do nothing</a></li>
+<li><a href="client-mods-and-vr.html#a-settings-ui-turns-another-mods-hotkey-into-imeselected">A settings UI turns another mod's hotkey into <code>IMESelected</code></a></li>
+<li><a href="client-mods-and-vr.html#holding-ctrl-and-q-throws-the-player-to-the-main-menu">Holding Ctrl and Q throws the player to the main menu</a></li>
+<li><a href="client-mods-and-vr.html#a-gesture-trigger-never-fires-or-fights-with-movement">A gesture trigger never fires, or fights with movement</a></li>
+<li><a href="client-mods-and-vr.html#lowering-renderviewportscale-zooms-and-crops-the-headset-view">Lowering <code>renderViewportScale</code> zooms and crops the headset view</a></li>
+<li><a href="client-mods-and-vr.html#cameramain-is-null"><code>Camera.main</code> is null</a></li>
+<li><a href="client-mods-and-vr.html#a-head-anchored-hud-disappears-after-respawn">A head-anchored HUD disappears after respawn</a></li>
+<li><a href="client-mods-and-vr.html#a-grass-hide-toggle-does-nothing">A grass hide toggle does nothing</a></li>
+<li><a href="client-mods-and-vr.html#hiding-grass-by-type-makes-buried-resources-invisible">Hiding grass by type makes buried resources invisible</a></li>
+<li><a href="client-mods-and-vr.html#a-shader-level-foliage-binding-also-hides-bushes-and-crops">A shader-level foliage binding also hides bushes and crops</a></li>
+<li><a href="client-mods-and-vr.html#raycast-selection-always-picks-the-wrong-thing">Raycast selection always picks the wrong thing</a></li>
+<li><a href="client-mods-and-vr.html#editing-a-profile-or-menu-material-breaks-every-other-one">Editing a profile or menu material breaks every other one</a></li>
+<li><a href="client-mods-and-vr.html#effects-are-alive-in-the-scene-and-invisible-in-the-headset">Effects are alive in the scene and invisible in the headset</a></li>
+<li><a href="client-mods-and-vr.html#material-acquisition-sticks-on-spritesdefault">Material acquisition sticks on <code>Sprites/Default</code></a></li>
+<li><a href="client-mods-and-vr.html#an-emission-colour-change-shows-nothing">An emission colour change shows nothing</a></li>
+<li><a href="client-mods-and-vr.html#material-name-matching-stops-working-at-runtime">Material name matching stops working at runtime</a></li>
+<li><a href="client-mods-and-vr.html#a-reflection-based-feature-does-nothing-and-the-log-is-clean">A reflection-based feature does nothing and the log is clean</a></li>
+<li><a href="client-mods-and-vr.html#the-whole-post-processing-block-is-inert">The whole post-processing block is inert</a></li>
+<li><a href="client-mods-and-vr.html#a-chunk-streaming-patch-installs-and-never-fires">A chunk-streaming patch installs and never fires</a></li>
+<li><a href="client-mods-and-vr.html#accesstoolsmethodt-run-works-by-accident"><code>AccessTools.Method(t, "Run")</code> works by accident</a></li>
+<li><a href="client-mods-and-vr.html#restored-quality-settings-are-wrong-after-a-lever-is-released">Restored quality settings are wrong after a lever is released</a></li>
+<li><a href="client-mods-and-vr.html#your-graphics-settings-are-overwritten-within-a-frame">Your graphics settings are overwritten within a frame</a></li>
+<li><a href="client-mods-and-vr.html#ambient-light-or-fog-changes-last-one-frame">Ambient light or fog changes last one frame</a></li>
+<li><a href="client-mods-and-vr.html#a-point-light-fullbright-whites-out-the-screen">A point-light fullbright whites out the screen</a></li>
+<li><a href="client-mods-and-vr.html#a-held-graphics-lever-reverts-on-its-own-schedule">A held graphics lever reverts on its own schedule</a></li>
+<li><a href="client-mods-and-vr.html#an-adaptive-governor-looks-the-same-off-as-it-does-idle">An adaptive governor looks the same off as it does idle</a></li>
+<li><a href="client-mods-and-vr.html#release-all-works-then-the-game-degrades-again-within-a-second">Release-all works, then the game degrades again within a second</a></li>
+<li><a href="client-mods-and-vr.html#opening-a-painted-panel-hitches-the-headset">Opening a painted panel hitches the headset</a></li>
+<li><a href="client-mods-and-vr.html#panel-text-changes-colour-as-you-walk-closer">Panel text changes colour as you walk closer</a></li>
+<li><a href="client-mods-and-vr.html#stacked-effect-layers-change-colour-as-the-camera-moves">Stacked effect layers change colour as the camera moves</a></li>
+<li><a href="client-mods-and-vr.html#rotating-a-rig-makes-the-anchor-code-fight-the-animation">Rotating a rig makes the anchor code fight the animation</a></li>
+<li><a href="client-mods-and-vr.html#a-new-marker-sweeps-across-the-world-instead-of-appearing-on-its-target">A new marker sweeps across the world instead of appearing on its target</a></li>
+<li><a href="client-mods-and-vr.html#scanlines-shimmer-when-you-turn-your-head">Scanlines shimmer when you turn your head</a></li>
+<li><a href="client-mods-and-vr.html#a-remote-player-can-flood-your-view-with-effects">A remote player can flood your view with effects</a></li>
+<li><a href="client-mods-and-vr.html#a-hand-anchored-circle-sits-on-the-back-of-the-hand">A hand-anchored circle sits on the back of the hand</a></li>
+<li><a href="client-mods-and-vr.html#a-hand-anchored-ring-flips-when-you-aim-straight-up-or-down">A hand-anchored ring flips when you aim straight up or down</a></li>
+<li><a href="client-mods-and-vr.html#masterhand-does-not-resolve"><code>MasterHand</code> does not resolve</a></li>
+<li><a href="client-mods-and-vr.html#a-typed-foreach-over-playerallplayers-does-not-compile">A typed <code>foreach</code> over <code>Player.AllPlayers</code> does not compile</a></li>
+<li><a href="client-mods-and-vr.html#playercontrollerhealth-is-always-null"><code>PlayerController.Health</code> is always null</a></li>
+<li><a href="client-mods-and-vr.html#getcomponentinparent-returns-null-from-a-switched-off-object"><code>GetComponentInParent</code> returns null from a switched-off object</a></li>
+<li><a href="client-mods-and-vr.html#a-ui-takeover-works-for-about-15-seconds-then-stops">A UI takeover works for about 15 seconds, then stops</a></li>
+<li><a href="client-mods-and-vr.html#turning-off-one-feature-stops-every-other-server-event">Turning off one feature stops every other server event</a></li>
+<li><a href="client-mods-and-vr.html#a-feature-behind-a-gate-never-becomes-reachable">A feature behind a gate never becomes reachable</a></li>
+<li><a href="client-mods-and-vr.html#a-custom-toggle-bubble-is-always-lit">A custom toggle bubble is always lit</a></li>
+<li><a href="client-mods-and-vr.html#custom-wheel-orbs-render-blank">Custom wheel orbs render blank</a></li>
+<li><a href="client-mods-and-vr.html#a-sibling-toggle-stays-lit-after-you-press-its-partner">A sibling toggle stays lit after you press its partner</a></li>
+<li><a href="client-mods-and-vr.html#a-cached-bubble-repaints-the-wrong-orb-after-changing-pages">A cached bubble repaints the wrong orb after changing pages</a></li>
+<li><a href="client-mods-and-vr.html#only-one-hands-wheel-page-repaints">Only one hand's wheel page repaints</a></li>
+<li><a href="client-mods-and-vr.html#blank-icons-and-dead-server-commands-at-the-same-time">Blank icons and dead server commands at the same time</a></li>
+<li><a href="client-mods-and-vr.html#windowshowtextpanel-and-windowshowoptions-throw"><code>Window.ShowTextPanel</code> and <code>Window.ShowOptions</code> throw</a></li>
+<li><a href="client-mods-and-vr.html#a-failed-call-still-runs-the-next-step-or-a-page-spins-forever">A failed call still runs the next step, or a page spins forever</a></li>
+<li><a href="client-mods-and-vr.html#the-social-tablet-stops-responding-after-the-first-poke">The Social Tablet stops responding after the first poke</a></li>
+<li><a href="client-mods-and-vr.html#a-friend-who-rejoins-keeps-a-white-name">A friend who rejoins keeps a white name</a></li>
+<li><a href="client-mods-and-vr.html#the-hello-after-a-rejoin-is-never-answered">The hello after a rejoin is never answered</a></li>
+<li><a href="client-mods-and-vr.html#going-back-to-the-main-menu-turns-the-screen-black">Going back to the main menu turns the screen black</a></li>
+<li><a href="client-mods-and-vr.html#eating-the-leave-orb-closes-the-game">Eating the leave orb closes the game</a></li>
+<li><a href="client-mods-and-vr.html#deploying-a-rebuilt-dll-fails-with-a-mapped-section-error">Deploying a rebuilt DLL fails with a mapped-section error</a></li>
+<li><a href="client-mods-and-vr.html#the-log-from-an-incident-is-gone">The log from an incident is gone</a></li>
+<li><a href="client-mods-and-vr.html#the-client-stalls-or-goes-black-and-the-loader-log-is-empty">The client stalls or goes black and the loader log is empty</a></li>
+<li><a href="client-mods-and-vr.html#a-preferences-watcher-test-never-fires-or-a-hand-edit-is-lost">A preferences watcher test never fires, or a hand edit is lost</a></li>
+<li><a href="client-mods-and-vr.html#settings-apply-live-and-reset-after-a-restart">Settings apply live and reset after a restart</a></li>
+<li><a href="client-mods-and-vr.html#an-injected-override-taking-bool-or-string-never-runs">An injected override taking <code>bool</code> or <code>string</code> never runs</a></li>
+<li><a href="client-mods-and-vr.html#the-game-exits-the-moment-a-quest-mod-creates-an-object">The game exits the moment a Quest mod creates an object</a></li>
+</ul>
+<h2 id="build-reverse-engineering-and-file-scanning">Build, reverse engineering and file scanning<a class="anchor" href="#build-reverse-engineering-and-file-scanning" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="build-and-reverse-engineering.html#grepping-a-log-shows-a-stale-block-or-stops-with-binary-file-matches">Grepping a log shows a stale block or stops with "binary file matches"</a></li>
+<li><a href="build-and-reverse-engineering.html#a-byte-scan-of-a-managed-dll-finds-type-names-but-no-string-literals">A byte scan of a managed DLL finds type names but no string literals</a></li>
+<li><a href="build-and-reverse-engineering.html#a-pipeline-reports-every-term-absent-including-ones-certainly-present">A pipeline reports every term absent, including ones certainly present</a></li>
+<li><a href="build-and-reverse-engineering.html#a-powershell-recursive-scan-finds-nothing-but-ls-finds-the-file">A PowerShell recursive scan finds nothing, but <code>ls</code> finds the file</a></li>
+<li><a href="build-and-reverse-engineering.html#a-name-is-missing-from-the-decompile-so-you-conclude-it-does-not-exist">A name is missing from the decompile, so you conclude it does not exist</a></li>
+<li><a href="build-and-reverse-engineering.html#a-game-type-compiles-for-player-but-not-for-another-type-you-assumed-lived-beside-it">A game type compiles for <code>Player</code> but not for another type you assumed lived beside it</a></li>
+<li><a href="build-and-reverse-engineering.html#ilspycmd-l-finds-no-method-so-you-conclude-the-method-does-not-exist"><code>ilspycmd -l</code> finds no method, so you conclude the method does not exist</a></li>
+<li><a href="build-and-reverse-engineering.html#a-string-literal-suggests-a-method-exists-and-it-cannot-be-found-or-called">A string literal suggests a method exists, and it cannot be found or called</a></li>
+<li><a href="build-and-reverse-engineering.html#a-system-is-written-off-as-built-unwired-and-turns-out-to-be-live">A system is written off as "built, unwired" and turns out to be live</a></li>
+<li><a href="build-and-reverse-engineering.html#a-fix-built-from-a-kits-source-behaves-differently-from-what-users-run">A fix built from a kit's source behaves differently from what users run</a></li>
+<li><a href="build-and-reverse-engineering.html#a-dll-named-after-the-community-launcher-seems-to-implement-a-game-feature">A DLL named after the community launcher seems to implement a game feature</a></li>
+<li><a href="build-and-reverse-engineering.html#a-new-runtime-probe-is-written-for-a-question-already-answered">A new runtime probe is written for a question already answered</a></li>
+<li><a href="build-and-reverse-engineering.html#a-decompile-cache-you-relied-on-is-gone">A decompile cache you relied on is gone</a></li>
+<li><a href="build-and-reverse-engineering.html#a-metadata-base-type-walk-loops-forever-or-names-the-wrong-base-at-systemobject">A metadata base-type walk loops forever or names the wrong base at <code>System.Object</code></a></li>
+<li><a href="build-and-reverse-engineering.html#csc-reports-cs2001-for-files-that-exist-or-for-files-you-never-named"><code>csc</code> reports CS2001 for files that exist, or for files you never named</a></li>
+<li><a href="build-and-reverse-engineering.html#cs1703-names-assemblies-your-command-line-never-mentions">CS1703 names assemblies your command line never mentions</a></li>
+<li><a href="build-and-reverse-engineering.html#csc-fails-with-the-filename-or-extension-is-too-long">csc fails with "The filename or extension is too long"</a></li>
+<li><a href="build-and-reverse-engineering.html#cs0118-on-harmony-cs0104-on-module-or-an-error-on-priorityfirst">CS0118 on <code>Harmony</code>, CS0104 on <code>Module</code>, or an error on <code>Priority.First</code></a></li>
+<li><a href="build-and-reverse-engineering.html#cs0619-on-the-five-argument-harmonypatch">CS0619 on the five-argument <code>harmony.Patch</code></a></li>
+<li><a href="build-and-reverse-engineering.html#a-mod-subscribes-to-game-events-by-reflection-and-never-receives-one">A mod subscribes to game events by reflection and never receives one</a></li>
+<li><a href="build-and-reverse-engineering.html#you-assume-modern-c-is-impossible-because-the-loader-says-net35">You assume modern C# is impossible because the loader says net35</a></li>
+<li><a href="build-and-reverse-engineering.html#a-standalone-exe-links-against-the-games-newtonsoft-and-throws-fileloadexception-0x8013141a">A standalone exe links against the game's Newtonsoft and throws <code>FileLoadException 0x8013141A</code></a></li>
+<li><a href="build-and-reverse-engineering.html#a-trimmed-build-profile-still-ships-the-subsystem-it-was-meant-to-omit">A trimmed build profile still ships the subsystem it was meant to omit</a></li>
+<li><a href="build-and-reverse-engineering.html#two-copies-of-one-mod-cannot-both-be-checked-in-one-powershell-process">Two copies of one mod cannot both be checked in one PowerShell process</a></li>
+<li><a href="build-and-reverse-engineering.html#a-reflection-heavy-powershell-probe-is-refused-as-malicious-content">A reflection-heavy PowerShell probe is refused as "malicious content"</a></li>
+<li><a href="build-and-reverse-engineering.html#python-fails-or-does-nothing-on-windows"><code>python</code> fails or does nothing on Windows</a></li>
+<li><a href="build-and-reverse-engineering.html#a-captured-decompile-is-unreadable-or-nodes-jsonparse-throws-on-a-file-powershell-wrote">A captured decompile is unreadable, or Node's <code>JSON.parse</code> throws on a file PowerShell wrote</a></li>
+<li><a href="build-and-reverse-engineering.html#a-powershell-build-script-fails-with-a-parse-error-far-from-the-bad-line">A PowerShell build script fails with a parse error far from the bad line</a></li>
+<li><a href="build-and-reverse-engineering.html#a-regex-or-windows-path-written-through-a-script-matches-nothing">A regex or Windows path written through a script matches nothing</a></li>
+<li><a href="build-and-reverse-engineering.html#an-awk-rewrite-in-git-bash-turns-a-crlf-file-into-lf">An awk rewrite in Git Bash turns a CRLF file into LF</a></li>
+<li><a href="build-and-reverse-engineering.html#git-bash-counts-crs-in-an-lf-file-or-lists-a-zip-as-empty">Git Bash counts CRs in an LF file, or lists a zip as empty</a></li>
+<li><a href="build-and-reverse-engineering.html#a-startup-script-dies-with-cs1039-on-a-valid-line-but-compiles-offline">A startup script dies with CS1039 on a valid line, but compiles offline</a></li>
+<li><a href="build-and-reverse-engineering.html#only-one-script-in-the-scripts-folder-ever-runs">Only one script in the Scripts folder ever runs</a></li>
+<li><a href="build-and-reverse-engineering.html#a-probe-needs-a-mouse-click-and-cannot-be-operated-in-a-headset">A probe needs a mouse click and cannot be operated in a headset</a></li>
+<li><a href="build-and-reverse-engineering.html#a-material-probe-changes-what-it-measures-and-allocates-heavily">A material probe changes what it measures and allocates heavily</a></li>
+<li><a href="build-and-reverse-engineering.html#a-probe-leaves-no-output-file-and-you-cannot-tell-why">A probe leaves no output file and you cannot tell why</a></li>
+<li><a href="build-and-reverse-engineering.html#a-probe-round-produces-zero-diagnostic-lines-about-a-gate-that-never-opened">A probe round produces zero diagnostic lines about a gate that never opened</a></li>
+<li><a href="build-and-reverse-engineering.html#a-long-probe-run-captures-only-a-fraction-of-its-samples">A long probe run captures only a fraction of its samples</a></li>
+<li><a href="build-and-reverse-engineering.html#a-per-hand-input-probe-logs-only-one-hand">A per-hand input probe logs only one hand</a></li>
+<li><a href="build-and-reverse-engineering.html#cs0127-cs0029-or-cs0136-from-a-probe-fragment-that-looks-fine">CS0127, CS0029 or CS0136 from a probe fragment that looks fine</a></li>
+<li><a href="build-and-reverse-engineering.html#spliced-code-arrives-html-escaped-or-with-stray-markdown-fences">Spliced code arrives HTML-escaped or with stray markdown fences</a></li>
+</ul>
+<h2 id="tests-and-verification">Tests and verification<a class="anchor" href="#tests-and-verification" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="tests-and-verification.html#an-addon-passed-its-offline-suite-and-its-tab-never-appeared-in-the-launcher">An addon passed its offline suite and its tab never appeared in the launcher</a></li>
+<li><a href="tests-and-verification.html#deleting-a-feature-row-shrank-the-feature-set-and-no-test-noticed">Deleting a feature row shrank the feature set and no test noticed</a></li>
+<li><a href="tests-and-verification.html#a-permission-key-was-unusable-by-every-user-and-nothing-reported-it">A permission key was unusable by every user and nothing reported it</a></li>
+<li><a href="tests-and-verification.html#an-offline-suite-left-test-rows-in-the-real-data-file">An offline suite left test rows in the real data file</a></li>
+<li><a href="tests-and-verification.html#green-on-the-desktop-clr-wrong-in-the-game-or-the-reverse">Green on the desktop CLR, wrong in the game, or the reverse</a></li>
+<li><a href="tests-and-verification.html#a-desktop-probe-fails-to-load-game-types-before-main-runs">A desktop probe fails to load game types before <code>Main</code> runs</a></li>
+<li><a href="tests-and-verification.html#a-x-null-branch-goes-one-way-in-the-probe-and-the-other-in-the-game">A <code>x != null</code> branch goes one way in the probe and the other in the game</a></li>
+<li><a href="tests-and-verification.html#a-feature-documented-as-live-tested-never-fired-in-a-real-game">A feature documented as live-tested never fired in a real game</a></li>
+</ul>
+<h2 id="deploy-hosting-and-operations">Deploy, hosting and operations<a class="anchor" href="#deploy-hosting-and-operations" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="deploy-and-hosting.html#unrelated-console-commands-throw-method-has-zero-rva-after-a-deploy">Unrelated console commands throw "Method has zero rva" after a deploy</a></li>
+<li><a href="deploy-and-hosting.html#a-deployed-fix-isnt-working-and-you-cannot-tell-which-build-is-running">A deployed fix "isn't working" and you cannot tell which build is running</a></li>
+<li><a href="deploy-and-hosting.html#a-log-line-you-know-you-shipped-is-missing">A log line you know you shipped is missing</a></li>
+<li><a href="deploy-and-hosting.html#a-file-your-mod-writes-lands-somewhere-nobody-can-find">A file your mod writes lands somewhere nobody can find</a></li>
+<li><a href="deploy-and-hosting.html#pending-work-entries-vanish-after-a-crash-or-after-one-entry-completes">Pending work entries vanish after a crash or after one entry completes</a></li>
+<li><a href="deploy-and-hosting.html#a-redeployed-service-crashes-or-an-unzip-overwrites-live-state">A redeployed service crashes, or an unzip overwrites live state</a></li>
+<li><a href="deploy-and-hosting.html#copying-one-tree-over-another-reintroduces-a-fixed-bug">Copying one tree over another reintroduces a fixed bug</a></li>
+<li><a href="deploy-and-hosting.html#a-backups-archive-check-fails-every-night-although-the-archive-is-fine">A backup's archive check fails every night although the archive is fine</a></li>
+<li><a href="deploy-and-hosting.html#a-second-credential-surface-fails-with-unknown-signing-key-on-an-existing-server">A second credential surface fails with "unknown signing key" on an existing server</a></li>
+<li><a href="deploy-and-hosting.html#a-dependent-service-fails-to-boot-right-after-a-second-key-was-provisioned">A dependent service fails to boot right after a second key was provisioned</a></li>
+<li><a href="deploy-and-hosting.html#an-extra-trusted-signer-appears-on-a-server-that-was-already-provisioned">An extra trusted signer appears on a server that was already provisioned</a></li>
+<li><a href="deploy-and-hosting.html#a-low-trust-token-could-be-replayed-against-the-console">A low-trust token could be replayed against the console</a></li>
+<li><a href="deploy-and-hosting.html#newly-granted-permissions-still-answer-403-after-a-deploy">Newly granted permissions still answer 403 after a deploy</a></li>
+<li><a href="deploy-and-hosting.html#a-log-stream-mirrored-to-chat-leaks-credentials">A log stream mirrored to chat leaks credentials</a></li>
+<li><a href="deploy-and-hosting.html#a-clean-recovery-from-a-corrupt-usersjson-re-mints-every-player">A "clean recovery" from a corrupt users.json re-mints every player</a></li>
+<li><a href="deploy-and-hosting.html#an-emptied-usersjson-boots-clean-with-0-accounts-on-tavernlib-152">An emptied users.json boots clean with "0 accounts" on TavernLib 1.5.2</a></li>
+<li><a href="deploy-and-hosting.html#every-players-character-loads-empty-after-an-upgrade">Every player's character loads empty after an upgrade</a></li>
+<li><a href="deploy-and-hosting.html#a-player-is-locked-out-of-their-account-or-a-stranger-controls-it">A player is locked out of their account, or a stranger controls it</a></li>
+<li><a href="deploy-and-hosting.html#nobody-can-join-while-a-mod-rewrites-usersjson-during-joins">Nobody can join while a mod rewrites users.json during joins</a></li>
+<li><a href="deploy-and-hosting.html#every-new-join-is-rejected-with-too-many-accounts-with-same-origin">Every new join is rejected with "too many accounts with same origin"</a></li>
+<li><a href="deploy-and-hosting.html#a-whitelisted-username-still-cannot-join">A whitelisted username still cannot join</a></li>
+<li><a href="deploy-and-hosting.html#a-name-whitelisted-before-its-player-joined-is-taken-by-someone-else">A name whitelisted before its player joined is taken by someone else</a></li>
+<li><a href="deploy-and-hosting.html#a-community-listing-advertises-port-0">A community listing advertises port 0</a></li>
+<li><a href="deploy-and-hosting.html#docker-compose-down-returns-in-a-second-and-looks-like-a-clean-stop"><code>docker compose down</code> returns in a second and looks like a clean stop</a></li>
+<li><a href="deploy-and-hosting.html#an-admin-console-port-is-reachable-from-the-internet">An admin console port is reachable from the internet</a></li>
+<li><a href="deploy-and-hosting.html#every-route-through-an-ssh-tunnel-returns-empty-reply-from-server">Every route through an SSH tunnel returns "Empty reply from server"</a></li>
+<li><a href="deploy-and-hosting.html#a-tunnel-to-the-admin-panel-fails-to-bind-and-the-page-never-loads">A tunnel to the admin panel fails to bind and the page never loads</a></li>
+<li><a href="deploy-and-hosting.html#a-published-port-is-reachable-or-unreachable-against-the-firewall-rules">A published port is reachable, or unreachable, against the firewall rules</a></li>
+<li><a href="deploy-and-hosting.html#a-server-mod-boots-inside-the-game-client-or-a-server-feature-stays-off">A server mod boots inside the game client, or a server feature stays off</a></li>
+<li><a href="deploy-and-hosting.html#the-hosts-server-log-is-the-clients-and-mods-load-on-the-wrong-side">The host's "server log" is the client's, and mods load on the wrong side</a></li>
+<li><a href="deploy-and-hosting.html#quest_scene-in-the-server-settings-does-not-put-the-server-in-the-quest-scene"><code>quest_scene</code> in the server settings does not put the server in the quest scene</a></li>
+<li><a href="deploy-and-hosting.html#joins-fail-with-cannot-reach-server-at-1762-after-closing-the-server-launcher">Joins fail with "Cannot reach server at ...:1762" after closing the Server launcher</a></li>
+<li><a href="deploy-and-hosting.html#the-launchers-admin-console-wedges-while-port-1760-still-answers">The launcher's admin console wedges while port 1760 still answers</a></li>
+<li><a href="deploy-and-hosting.html#a-mod-breaks-after-a-launcher-update-although-the-new-version-is-installed">A mod breaks after a launcher update although the new version is installed</a></li>
+<li><a href="deploy-and-hosting.html#several-content-mods-load-without-errors-and-none-of-their-content-appears">Several content mods load without errors and none of their content appears</a></li>
+<li><a href="deploy-and-hosting.html#a-hosts-log-is-huge-stale-and-carries-the-players-join-token">A host's log is huge, stale and carries the player's join token</a></li>
+<li><a href="deploy-and-hosting.html#sessions-end-mid-line-with-steady-gc-ticks-and-no-shutdown-lines">Sessions end mid-line with steady GC ticks and no shutdown lines</a></li>
+<li><a href="deploy-and-hosting.html#files-pushed-into-a-quest-games-androiddata-folder-are-ignored">Files pushed into a Quest game's Android/data folder are ignored</a></li>
+</ul>
+<h2 id="launcher-addons">Launcher addons<a class="anchor" href="#launcher-addons" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="launcher-addons.html#a-tab-never-appears-with-no-error-anywhere">A tab never appears, with no error anywhere</a></li>
+<li><a href="launcher-addons.html#a-tab-or-button-is-missing-and-nothing-on-screen-says-why">A tab or button is missing and nothing on screen says why</a></li>
+<li><a href="launcher-addons.html#a-main-window-button-works-on-a-clean-launcher-and-never-appears-on-a-users">A main-window button works on a clean launcher and never appears on a user's</a></li>
+<li><a href="launcher-addons.html#a-tab-fails-to-build-with-the-same-invisible-symptom-as-a-failed-import">A tab fails to build with the same invisible symptom as a failed import</a></li>
+<li><a href="launcher-addons.html#a-multi-step-console-sequence-completes-and-nothing-happened-on-the-server">A multi-step console sequence "completes" and nothing happened on the server</a></li>
+<li><a href="launcher-addons.html#code-assumes-a-live-window-can-drop-and-reconnect-its-console-session">Code assumes a live window can drop and reconnect its console session</a></li>
+<li><a href="launcher-addons.html#commands-target-a-nonexistent-player-named-online-or-no">Commands target a nonexistent player named "Online" or "No"</a></li>
+<li><a href="launcher-addons.html#a-delete-destroys-the-previously-selected-object-or-nothing">A delete destroys the previously selected object, or nothing</a></li>
+<li><a href="launcher-addons.html#group-rotating-a-saved-layout-leaves-the-already-tilted-items-wrong">Group-rotating a saved layout leaves the already tilted items wrong</a></li>
+<li><a href="launcher-addons.html#on-connect-logic-fires-several-times-per-connection">On-connect logic fires several times per connection</a></li>
+<li><a href="launcher-addons.html#a-tab-change-handler-stops-firing-after-the-user-reorders-tabs">A tab-change handler stops firing after the user reorders tabs</a></li>
+<li><a href="launcher-addons.html#the-whole-launcher-ui-freezes">The whole launcher UI freezes</a></li>
+<li><a href="launcher-addons.html#checkboxes-show-unticked-although-their-state-is-on">Checkboxes show unticked although their state is on</a></li>
+<li><a href="launcher-addons.html#hide-the-launcher-passes-its-checks-and-a-launcher-window-is-still-on-the-desktop">"Hide the launcher" passes its checks and a launcher window is still on the desktop</a></li>
+<li><a href="launcher-addons.html#custom-metadata-in-a-shared-config-file-vanishes">Custom metadata in a shared config file vanishes</a></li>
+<li><a href="launcher-addons.html#a-tracker-acts-on-lines-from-the-players-previous-session">A tracker acts on lines from the player's previous session</a></li>
+<li><a href="launcher-addons.html#a-players-seen-tracker-records-chunk-as-a-player">A players-seen tracker records "Chunk" as a player</a></li>
+<li><a href="launcher-addons.html#an-is-the-game-still-running-check-ends-the-game">An "is the game still running" check ends the game</a></li>
+</ul>
+<h2 id="networking-and-integration">Networking and integration<a class="anchor" href="#networking-and-integration" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="networking-and-integration.html#a-server-side-check-keyed-on-a-players-id-or-name-answers-to-someone-else">A server-side check keyed on a player's id or name answers to someone else</a></li>
+<li><a href="networking-and-integration.html#a-refused-join-shows-successfully-connected-to-server-and-retries-for-two-minutes">A refused join shows "Successfully connected to server." and retries for two minutes</a></li>
+<li><a href="networking-and-integration.html#connection-steps-the-games-own-per-join-hold">Connection steps: the game's own per-join hold</a></li>
+<li><a href="networking-and-integration.html#a-player-whose-game-was-killed-cannot-rejoin-for-about-100-seconds">A player whose game was killed cannot rejoin for about 100 seconds</a></li>
+<li><a href="networking-and-integration.html#a-server-connectionipaddress-is-always-null">A server <code>Connection.IpAddress</code> is always null</a></li>
+<li><a href="networking-and-integration.html#a-host-joining-their-own-server-by-a-second-address-gets-that-name-is-taken">A host joining their own server by a second address gets "That name is taken"</a></li>
+<li><a href="networking-and-integration.html#after-one-flaky-first-join-every-later-join-says-name-taken-by-someone-else-or-you-lost-the-token">After one flaky first join, every later join says "Name taken by someone else, or you lost the token"</a></li>
+<li><a href="networking-and-integration.html#joining-a-second-server-in-process-plays-under-the-wrong-id">Joining a second server in-process plays under the wrong id</a></li>
+<li><a href="networking-and-integration.html#every-tavernlib-server-reports-the-same-name-and-id">Every TavernLib server reports the same name and id</a></li>
+<li><a href="networking-and-integration.html#a-custom-handshake-sent-at-join-is-ignored">A custom handshake sent at join is ignored</a></li>
+<li><a href="networking-and-integration.html#name-custom-jwt-claims-distinctly">Name custom JWT claims distinctly</a></li>
+<li><a href="networking-and-integration.html#a-console-token-verifier-always-fails-with-missing-raw-token-data-or-bad-signature">A console token verifier always fails with "missing raw token data" or "bad signature"</a></li>
+<li><a href="networking-and-integration.html#an-auth-prefix-admits-a-request-and-every-request-still-401s">An auth prefix admits a request and every request still 401s</a></li>
+<li><a href="networking-and-integration.html#harmonypatch-returns-without-throwing-and-the-patch-has-no-effect"><code>Harmony.Patch</code> returns without throwing and the patch has no effect</a></li>
+<li><a href="networking-and-integration.html#patches-on-each-closed-generic-type-report-applied-and-one-body-runs-for-every-t">Patches on each closed generic type report applied, and one body runs for every <code>T</code></a></li>
+<li><a href="networking-and-integration.html#a-lock-taken-in-a-prefix-is-held-forever-after-the-method-throws">A lock taken in a prefix is held forever after the method throws</a></li>
+<li><a href="networking-and-integration.html#a-bug-in-a-custom-hook-breaks-the-native-feature-for-everyone">A bug in a custom hook breaks the native feature for everyone</a></li>
+<li><a href="networking-and-integration.html#a-spawner-node-stops-dropping-after-you-add-a-table-or-prefab">A spawner node stops dropping after you add a table or prefab</a></li>
+<li><a href="networking-and-integration.html#a-distribution-item-built-by-reflection-throws-during-a-roll">A <code>Distribution</code> item built by reflection throws during a roll</a></li>
+<li><a href="networking-and-integration.html#a-custom-message-type-never-dispatches-or-a-stock-client-cannot-join-a-tavernlib-server">A custom message type never dispatches, or a stock client cannot join a TavernLib server</a></li>
+<li><a href="networking-and-integration.html#a-message-converted-to-another-encoding-decodes-as-garbage-or-its-second-serialization-throws">A message converted to another encoding decodes as garbage, or its second serialization throws</a></li>
+<li><a href="networking-and-integration.html#a-message-just-over-the-limit-is-refused-with-message-too-large">A message just over the limit is refused with "Message too large"</a></li>
+<li><a href="networking-and-integration.html#a-chatty-server-side-event-source-force-disconnects-clients">A chatty server-side event source force-disconnects clients</a></li>
+<li><a href="networking-and-integration.html#after-a-server-crash-the-log-fills-with-unauthenticated-packet-lines">After a server crash, the log fills with unauthenticated packet lines</a></li>
+<li><a href="networking-and-integration.html#a-client-action-plays-perfectly-and-the-server-rejects-it-as-unknown">A client action plays perfectly and the server rejects it as unknown</a></li>
+<li><a href="networking-and-integration.html#port-1760-answers-http-404-instead-of-a-websocket-handshake">Port 1760 answers HTTP 404 instead of a WebSocket handshake</a></li>
+<li><a href="networking-and-integration.html#work-scoped-around-port-1762-hits-a-protocol-mismatch">Work scoped around "port 1762" hits a protocol mismatch</a></li>
+<li><a href="networking-and-integration.html#players-join-and-buildings-load-but-forest-terrain-is-broken">Players join and buildings load, but forest terrain is broken</a></li>
+<li><a href="networking-and-integration.html#the-container-is-up-the-world-loads-and-every-join-times-out">The container is up, the world loads, and every join times out</a></li>
+<li><a href="networking-and-integration.html#a-tcp-check-on-1757-reads-server-down-or-procnetudp-shows-no-port">A TCP check on 1757 reads "server down", or <code>/proc/net/udp</code> shows no port</a></li>
+<li><a href="networking-and-integration.html#admin-console-commands-make-the-world-hitch-on-a-busy-server">Admin console commands make the world hitch on a busy server</a></li>
+<li><a href="networking-and-integration.html#playerjoined-and-playerleft-never-arrive-on-the-event-feed"><code>PlayerJoined</code> and <code>PlayerLeft</code> never arrive on the event feed</a></li>
+<li><a href="networking-and-integration.html#every-disconnect-logs-twice-one-copy-reading-id-unknown">Every disconnect logs twice, one copy reading "ID: Unknown"</a></li>
+<li><a href="networking-and-integration.html#a-console-client-gets-an-empty-or-wrong-result">A console client gets an empty or wrong result</a></li>
+<li><a href="networking-and-integration.html#a-feature-stops-routing-after-an-unrelated-console-text-change">A feature stops routing after an unrelated console text change</a></li>
+<li><a href="networking-and-integration.html#a-live-test-fails-because-every-operation-answers-announce-mode">A live test fails because every operation answers "announce mode"</a></li>
+<li><a href="networking-and-integration.html#a-newly-added-web-path-404s-though-the-module-registered-without-error">A newly added web path 404s though the module registered without error</a></li>
+<li><a href="networking-and-integration.html#an-access-gate-seems-to-work-and-unlisted-addresses-still-get-every-page">An access gate seems to work and unlisted addresses still get every page</a></li>
+<li><a href="networking-and-integration.html#an-embedio-hosting-mod-fails-to-compile-with-cs0012">An EmbedIO-hosting mod fails to compile with CS0012</a></li>
+<li><a href="networking-and-integration.html#reading-game-state-from-an-http-or-websocket-worker-fails">Reading game state from an HTTP or WebSocket worker fails</a></li>
+<li><a href="networking-and-integration.html#a-double-clicked-command-mints-two-payouts-for-one-deduction">A double-clicked command mints two payouts for one deduction</a></li>
+<li><a href="networking-and-integration.html#stale-or-duplicate-status-messages-pile-up-in-a-channel">Stale or duplicate status messages pile up in a channel</a></li>
+<li><a href="networking-and-integration.html#a-seller-receives-a-double-payout-for-one-sale">A seller receives a double payout for one sale</a></li>
+<li><a href="networking-and-integration.html#a-simultaneous-race-probe-reports-no-bug-and-masks-a-real-one">A simultaneous race probe reports no bug and masks a real one</a></li>
+</ul>
+<h2 id="two-step-writes-and-admin-surfaces">Two-step writes and admin surfaces<a class="anchor" href="#two-step-writes-and-admin-surfaces" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="admin-surfaces.html#one-confirmation-click-authorises-many-identical-destructive-writes">One confirmation click authorises many identical destructive writes</a></li>
+<li><a href="admin-surfaces.html#a-token-minted-for-one-action-commits-a-different-action">A token minted for one action commits a different action</a></li>
+<li><a href="admin-surfaces.html#a-crafted-request-performs-a-deletion-while-claiming-to-preview-it">A crafted request performs a deletion while claiming to preview it</a></li>
+<li><a href="admin-surfaces.html#a-refused-dry-run-comes-back-with-a-working-confirm-button">A refused dry run comes back with a working confirm button</a></li>
+<li><a href="admin-surfaces.html#an-exhausted-session-burns-its-preview-on-a-request-refused-for-budget">An exhausted session burns its preview on a request refused for budget</a></li>
+<li><a href="admin-surfaces.html#behind-a-reverse-proxy-every-session-pins-to-the-proxys-address">Behind a reverse proxy every session pins to the proxy's address</a></li>
+<li><a href="admin-surfaces.html#the-idempotency-cache-grows-for-the-life-of-the-server">The idempotency cache grows for the life of the server</a></li>
+<li><a href="admin-surfaces.html#an-admin-who-opens-a-notification-late-is-locked-out-of-their-own-server">An admin who opens a notification late is locked out of their own server</a></li>
+<li><a href="admin-surfaces.html#a-status-page-reports-about-56-years-of-uptime">A status page reports about 56 years of uptime</a></li>
+<li><a href="admin-surfaces.html#static-files-carry-max-age0-must-revalidate-instead-of-the-gates-no-store">Static files carry <code>max-age=0, must-revalidate</code> instead of the gate's <code>no-store</code></a></li>
+<li><a href="admin-surfaces.html#removing-someones-permission-has-no-effect-on-their-open-session">Removing someone's permission has no effect on their open session</a></li>
+<li><a href="admin-surfaces.html#a-permission-tile-that-no-administrator-can-ever-use">A permission tile that no administrator can ever use</a></li>
+<li><a href="admin-surfaces.html#server-settings-change-with-no-admin-command-run">Server settings change with no admin command run</a></li>
+<li><a href="admin-surfaces.html#a-client-can-claim-developer-powers">A client can claim developer powers</a></li>
+</ul>
+<h2 id="measurement-voice-and-client-actions">Measurement, voice and client actions<a class="anchor" href="#measurement-voice-and-client-actions" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="measurement-and-voice.html#every-arm-of-a-performance-sweep-lands-on-the-same-frame-time">Every arm of a performance sweep lands on the same frame time</a></li>
+<li><a href="measurement-and-voice.html#a-performance-measurement-runs-cleanly-and-answers-a-question-nobody-asked">A performance measurement runs cleanly and answers a question nobody asked</a></li>
+<li><a href="measurement-and-voice.html#a-1-low-column-is-noisy-and-equals-the-max-frame-time">A "1% low" column is noisy and equals the max frame time</a></li>
+<li><a href="measurement-and-voice.html#a-subsystem-gated-on-a-gpu-number-engages-on-a-healthy-frame">A subsystem gated on a GPU number engages on a healthy frame</a></li>
+<li><a href="measurement-and-voice.html#a-speech-recogniser-reports-running-with-zero-errors-and-zero-recognitions">A speech recogniser reports running with zero errors and zero recognitions</a></li>
+<li><a href="measurement-and-voice.html#in-game-keyword-recognition-is-deaf-while-a-desktop-script-hears-fine">In-game keyword recognition is deaf while a desktop script hears fine</a></li>
+<li><a href="measurement-and-voice.html#an-apps-microphone-picker-selects-one-device-and-the-engine-hears-another">An app's microphone picker selects one device and the engine hears another</a></li>
+<li><a href="measurement-and-voice.html#dictation-fails-instantly-with-hresult-0x80045509">Dictation fails instantly with hresult <code>0x80045509</code></a></li>
+<li><a href="measurement-and-voice.html#every-software-audio-check-passes-and-the-microphone-reads-silence">Every software audio check passes and the microphone reads silence</a></li>
+<li><a href="measurement-and-voice.html#microphonedevicescount-0-with-a-working-microphone-plugged-in"><code>Microphone.devices.Count == 0</code> with a working microphone plugged in</a></li>
+<li><a href="measurement-and-voice.html#a-mic-level-0-for-30-s-warning-fires-while-words-stream-in">A "mic level 0 for 30 s" warning fires while words stream in</a></li>
+<li><a href="measurement-and-voice.html#swapping-one-grammar-silently-kills-another">Swapping one grammar silently kills another</a></li>
+<li><a href="measurement-and-voice.html#a-recognised-word-is-accepted-at-high-confidence-and-its-action-never-fires">A recognised word is accepted at high confidence and its action never fires</a></li>
+<li><a href="measurement-and-voice.html#a-wind-up-animation-fires-on-an-input-that-does-not-decide-the-outcome">A wind-up animation fires on an input that does not decide the outcome</a></li>
+<li><a href="measurement-and-voice.html#a-refused-action-still-plays-the-full-animation-and-reads-as-success">A refused action still plays the full animation and reads as success</a></li>
+<li><a href="measurement-and-voice.html#players-are-charged-for-refused-actions-or-refusals-leak-capabilities">Players are charged for refused actions, or refusals leak capabilities</a></li>
+<li><a href="measurement-and-voice.html#the-server-acts-on-a-clients-claimed-mode-or-aim">The server acts on a client's claimed mode or aim</a></li>
+<li><a href="measurement-and-voice.html#a-ripped-game-asset-png-looks-like-a-blank-white-square">A ripped game asset PNG looks like a blank white square</a></li>
+<li><a href="measurement-and-voice.html#after-a-respawn-the-customizer-or-a-cave-teleporter-a-player-hears-nobody">After a respawn, the customizer or a cave teleporter, a player hears nobody</a></li>
+<li><a href="measurement-and-voice.html#a-player-who-restarts-their-game-and-rejoins-is-silent-to-everyone-online">A player who restarts their game and rejoins is silent to everyone online</a></li>
+</ul>
+<h2 id="addon-traps">Addon traps<a class="anchor" href="#addon-traps" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../launcher/addon-traps.html#work-done-once-on-build-runs-again-on-every-tab-reorder">Work done "once, on build" runs again on every tab reorder</a></li>
+<li><a href="../launcher/addon-traps.html#there-is-no-reconnect-inside-a-live-window-up-to-185">There is no reconnect inside a live window (up to 1.8.5)</a></li>
+<li><a href="../launcher/addon-traps.html#the-notebook-is-replaced-so-tab-change-bindings-go-stale">The notebook is replaced, so tab-change bindings go stale</a></li>
+<li><a href="../launcher/addon-traps.html#a-command-sequence-completes-into-nothing-on-a-dead-socket">A command sequence "completes" into nothing on a dead socket</a></li>
+<li><a href="../launcher/addon-traps.html#the-whole-launcher-freezes-during-a-sequence">The whole launcher freezes during a sequence</a></li>
+<li><a href="../launcher/addon-traps.html#calling-after-from-a-worker-thread-dies-when-tk-is-not-in-its-mainloop">Calling <code>after</code> from a worker thread dies when Tk is not in its mainloop</a></li>
+<li><a href="../launcher/addon-traps.html#the-launcher-dies-with-an-empty-error-log-when-an-addon-walks-the-widget-tree">The launcher dies with an empty error log when an addon walks the widget tree</a></li>
+<li><a href="../launcher/addon-traps.html#astral-plane-characters-crash-the-tab-build">Astral-plane characters crash the tab build</a></li>
+<li><a href="../launcher/addon-traps.html#works-from-source-missing-in-the-exe">Works from source, missing in the exe</a></li>
+<li><a href="../launcher/addon-traps.html#a-theme-name-that-does-not-exist-fails-the-import">A theme name that does not exist fails the import</a></li>
+<li><a href="../launcher/addon-traps.html#other-tk-behaviour-that-looks-like-a-bug-in-your-code">Other Tk behaviour that looks like a bug in your code</a></li>
+<li><a href="../launcher/addon-traps.html#a-button-that-shows-in-your-tests-is-missing-for-the-user">A button that shows in your tests is missing for the user</a></li>
+<li><a href="../launcher/addon-traps.html#anchoring-by-object-or-attribute-breaks-anchoring-by-text-breaks-only-on-a-rename">Anchoring by object or attribute breaks; anchoring by text breaks only on a rename</a></li>
+<li><a href="../launcher/addon-traps.html#a-fifth-main-window-button-clips-or-locks-the-window-size">A fifth main-window button clips or locks the window size</a></li>
+<li><a href="../launcher/addon-traps.html#the-server-launcher-window-hides-its-bottom-row">The server launcher window hides its bottom row</a></li>
+<li><a href="../launcher/addon-traps.html#phantom-sessions-from-the-wrong-launch-seam">Phantom sessions from the wrong launch seam</a></li>
+<li><a href="../launcher/addon-traps.html#reading-sysargv-and-the-updater">Reading <code>sys.argv</code> and the updater</a></li>
+<li><a href="../launcher/addon-traps.html#every-targeted-command-aims-at-a-player-called-online-or-no">Every targeted command aims at a player called "Online" or "No"</a></li>
+<li><a href="../launcher/addon-traps.html#old-spawn-files-did-not-spawn-spawn-string-version-rot">Old spawn files "did not spawn" (spawn string version rot)</a></li>
+<li><a href="../launcher/addon-traps.html#the-log-tailer-hands-you-the-previous-session-first">The log tailer hands you the previous session first</a></li>
+<li><a href="../launcher/addon-traps.html#extra-fields-in-the-shared-macro-file-vanish">Extra fields in the shared macro file vanish</a></li>
+<li><a href="../launcher/addon-traps.html#two-addons-with-the-same-tab-key">Two addons with the same tab key</a></li>
+<li><a href="../launcher/addon-traps.html#state-files-corrupted-on-a-crash">State files corrupted on a crash</a></li>
+<li><a href="../launcher/addon-traps.html#keying-data-on-the-wrong-server-identity">Keying data on the wrong server identity</a></li>
+<li><a href="../launcher/addon-traps.html#oskillpid-0-terminates-the-process"><code>os.kill(pid, 0)</code> terminates the process</a></li>
+<li><a href="../launcher/addon-traps.html#a-hidden-launcher-appears-on-the-desktop-anyway">A hidden launcher appears on the desktop anyway</a></li>
+<li><a href="../launcher/addon-traps.html#a-self-restarting-onefile-exe-dies-silently">A self-restarting onefile exe dies silently</a></li>
+<li><a href="../launcher/addon-traps.html#tests-that-touch-the-users-real-data">Tests that touch the user's real data</a></li>
+<li><a href="../launcher/addon-traps.html#a-stub-that-accepts-more-than-the-real-api">A stub that accepts more than the real API</a></li>
+</ul>
+<h2 id="quest-trap-list">Quest trap list<a class="anchor" href="#quest-trap-list" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="../quest/quest-traps.html#the-mod-is-skipped-as-an-incompatible-game">The mod is skipped as an incompatible game</a></li>
+<li><a href="../quest/quest-traps.html#a-pushed-dll-does-nothing">A pushed DLL does nothing</a></li>
+<li><a href="../quest/quest-traps.html#adb-refuses-to-create-a-folder-under-androiddata">adb refuses to create a folder under Android/data</a></li>
+<li><a href="../quest/quest-traps.html#stuck-on-the-loading-screen-before-any-mod-loads">Stuck on the loading screen before any mod loads</a></li>
+<li><a href="../quest/quest-traps.html#the-mod-never-runs-and-logs-nothing">The mod never runs and logs nothing</a></li>
+<li><a href="../quest/quest-traps.html#setup-that-waits-for-late-init-may-never-run">Setup that waits for late init may never run</a></li>
+<li><a href="../quest/quest-traps.html#build-warning-on-a-method-named-like-the-loaders">Build warning on a method named like the loader's</a></li>
+<li><a href="../quest/quest-traps.html#type-look-ups-take-seconds-or-crash">Type look-ups take seconds, or crash</a></li>
+<li><a href="../quest/quest-traps.html#errors-in-every-log-that-mean-nothing">Errors in every log that mean nothing</a></li>
+<li><a href="../quest/quest-traps.html#mono-assertion-after-minutes-in-the-world">Mono assertion after minutes in the world</a></li>
+<li><a href="../quest/quest-traps.html#prefab-missing-at-scene-load">Prefab missing at scene load</a></li>
+<li><a href="../quest/quest-traps.html#every-item-look-up-fails-for-the-rest-of-the-session">Every item look-up fails for the rest of the session</a></li>
+<li><a href="../quest/quest-traps.html#custom-items-swap-or-vanish-after-a-rejoin">Custom items swap or vanish after a rejoin</a></li>
+<li><a href="../quest/quest-traps.html#spawn-says-command-not-found-for-an-item">spawn says "Command not found" for an item</a></li>
+<li><a href="../quest/quest-traps.html#one-failed-look-up-leaves-a-half-built-world">One failed look-up leaves a half-built world</a></li>
+<li><a href="../quest/quest-traps.html#all-allprefabs-and-linq-do-not-work">All, AllPrefabs and LINQ do not work</a></li>
+<li><a href="../quest/quest-traps.html#transformfind-returns-null-for-a-child-that-exists-on-pc">transform.Find returns null for a child that exists on PC</a></li>
+<li><a href="../quest/quest-traps.html#cameramain-is-null-on-the-headset">Camera.main is null on the headset</a></li>
+<li><a href="../quest/quest-traps.html#singleton-look-up-returns-nothing">Singleton look-up returns nothing</a></li>
+<li><a href="../quest/quest-traps.html#the-prefab-list-is-far-shorter-than-on-pc">The prefab list is far shorter than on PC</a></li>
+<li><a href="../quest/quest-traps.html#the-game-closes-with-no-managed-exception-when-you-build-an-object">The game closes with no managed exception when you build an object</a></li>
+<li><a href="../quest/quest-traps.html#a-clone-corrupts-the-object-it-was-copied-from">A clone corrupts the object it was copied from</a></li>
+<li><a href="../quest/quest-traps.html#identity-checks-fail-on-the-same-object">Identity checks fail on the same object</a></li>
+<li><a href="../quest/quest-traps.html#is-and-as-are-never-true">is and as are never true</a></li>
+<li><a href="../quest/quest-traps.html#getcomponentt-returns-null-or-throws"><code>GetComponent&lt;T&gt;</code> returns null or throws</a></li>
+<li><a href="../quest/quest-traps.html#reflection-on-a-game-field-returns-null">Reflection on a game field returns null</a></li>
+<li><a href="../quest/quest-traps.html#gameobject-or-transform-is-null-on-a-component-that-has-one">gameObject or transform is null on a component that has one</a></li>
+<li><a href="../quest/quest-traps.html#missing-method-for-taskfromresult-or-taskcompletionsource">Missing method for Task.FromResult or TaskCompletionSource</a></li>
+<li><a href="../quest/quest-traps.html#segfault-in-an-il2cpp-dictionary-call">Segfault in an Il2Cpp dictionary call</a></li>
+<li><a href="../quest/quest-traps.html#garbage-or-a-crash-in-an-injected-method-taking-a-small-struct">Garbage or a crash in an injected method taking a small struct</a></li>
+<li><a href="../quest/quest-traps.html#an-injected-override-never-runs">An injected override never runs</a></li>
+<li><a href="../quest/quest-traps.html#a-managed-subclass-of-a-game-class-is-invisible-to-the-game">A managed subclass of a game class is invisible to the game</a></li>
+<li><a href="../quest/quest-traps.html#console-commands-from-a-mod-never-register">Console commands from a mod never register</a></li>
+<li><a href="../quest/quest-traps.html#the-game-exits-on-the-first-voice-packet-from-a-pc-player">The game exits on the first voice packet from a PC player</a></li>
+<li><a href="../quest/quest-traps.html#namespace-il2cppalta-does-not-exist">Namespace Il2Cpp.Alta does not exist</a></li>
+<li><a href="../quest/quest-traps.html#the-game-aborts-during-play-with-a-mod-thread-running">The game aborts during play with a mod thread running</a></li>
+<li><a href="../quest/quest-traps.html#no-json-library-on-the-headset">No JSON library on the headset</a></li>
+<li><a href="../quest/quest-traps.html#jsonutilityfromjsonoverwrite-does-nothing-or-throws">JsonUtility.FromJsonOverwrite does nothing or throws</a></li>
+<li><a href="../quest/quest-traps.html#jsonutility-references-resolve-to-the-wrong-objects">JsonUtility references resolve to the wrong objects</a></li>
+<li><a href="../quest/quest-traps.html#a-mod-writes-into-the-game-folder-instead-of-its-own">A mod writes into the game folder instead of its own</a></li>
+<li><a href="../quest/quest-traps.html#a-call-compiles-but-has-no-code-on-the-headset">A call compiles but has no code on the headset</a></li>
+<li><a href="../quest/quest-traps.html#the-game-crashes-the-first-time-anything-docks">The game crashes the first time anything docks</a></li>
+<li><a href="../quest/quest-traps.html#a-patch-on-a-method-that-takes-a-vector3-crashes-or-never-runs">A patch on a method that takes a Vector3 crashes or never runs</a></li>
+<li><a href="../quest/quest-traps.html#hooking-a-tiny-method-breaks-a-different-one">Hooking a tiny method breaks a different one</a></li>
+<li><a href="../quest/quest-traps.html#a-patch-on-a-small-method-or-accessor-misses-most-calls">A patch on a small method or accessor misses most calls</a></li>
+<li><a href="../quest/quest-traps.html#a-patch-on-a-generic-method-hits-one-type-at-most">A patch on a generic method hits one type at most</a></li>
+<li><a href="../quest/quest-traps.html#a-patch-on-an-iterator-or-async-method-finds-no-target">A patch on an iterator or async method finds no target</a></li>
+<li><a href="../quest/quest-traps.html#a-transpiler-does-nothing">A transpiler does nothing</a></li>
+<li><a href="../quest/quest-traps.html#a-pc-patch-target-never-runs-on-quest">A PC patch target never runs on Quest</a></li>
+<li><a href="../quest/quest-traps.html#every-patch-runs-twice">Every patch runs twice</a></li>
+<li><a href="../quest/quest-traps.html#materials-draw-black">Materials draw black</a></li>
+<li><a href="../quest/quest-traps.html#coloured-icons-come-out-the-wrong-colour">Coloured icons come out the wrong colour</a></li>
+<li><a href="../quest/quest-traps.html#foliage-draws-as-white-or-black-cards">Foliage draws as white or black cards</a></li>
+<li><a href="../quest/quest-traps.html#runtime-spawned-scenery-shows-doubled-meshes">Runtime-spawned scenery shows doubled meshes</a></li>
+<li><a href="../quest/quest-traps.html#distant-pieces-draw-as-smudges">Distant pieces draw as smudges</a></li>
+<li><a href="../quest/quest-traps.html#normal-maps-look-wrong">Normal maps look wrong</a></li>
+<li><a href="../quest/quest-traps.html#a-material-or-texture-vanishes-after-leaving-a-server">A material or texture vanishes after leaving a server</a></li>
+<li><a href="../quest/quest-traps.html#a-pc-asset-bundle-will-not-load">A PC asset bundle will not load</a></li>
+<li><a href="../quest/quest-traps.html#bundle-comparison-says-identical-when-it-is-not">Bundle comparison says identical when it is not</a></li>
+<li><a href="../quest/quest-traps.html#custom-scripts-in-a-bundle-are-missing-scripts">Custom scripts in a bundle are missing scripts</a></li>
+<li><a href="../quest/quest-traps.html#textmeshpro-label-throws-in-loadfontasset">TextMeshPro label throws in LoadFontAsset</a></li>
+<li><a href="../quest/quest-traps.html#a-copied-wall-board-draws-nothing">A copied wall board draws nothing</a></li>
+<li><a href="../quest/quest-traps.html#pixel-read-back-is-impossible">Pixel read-back is impossible</a></li>
+<li><a href="../quest/quest-traps.html#a-headset-cannot-see-or-join-the-server">A headset cannot see or join the server</a></li>
+<li><a href="../quest/quest-traps.html#unsupported-message-type-79-on-the-server">Unsupported message type 79 on the server</a></li>
+<li><a href="../quest/quest-traps.html#unsupported-message-type-32-or-35-at-a-join">Unsupported message type 32 or 35 at a join</a></li>
+<li><a href="../quest/quest-traps.html#two-mods-on-one-message-number-one-goes-deaf">Two mods on one message number, one goes deaf</a></li>
+<li><a href="../quest/quest-traps.html#a-message-is-corrupted-after-peeking">A message is corrupted after peeking</a></li>
+<li><a href="../quest/quest-traps.html#stuck-loading-with-an-nre-in-loadfromposition">Stuck loading with an NRE in LoadFromPosition</a></li>
+<li><a href="../quest/quest-traps.html#server-is-not-allowing-connections-of-target-quest">"Server is not allowing connections of target: Quest"</a></li>
+<li><a href="../quest/quest-traps.html#players-get-failed-to-meet-prerequisites-lag-and-disconnects">Players get "failed to meet prerequisites", lag and disconnects</a></li>
+<li><a href="../quest/quest-traps.html#a-client-without-the-mod-breaks-at-scene-sync">A client without the mod breaks at scene sync</a></li>
+<li><a href="../quest/quest-traps.html#a-test-dll-left-in-mods-breaks-other-servers">A test DLL left in Mods breaks other servers</a></li>
+<li><a href="../quest/quest-traps.html#a-refused-player-retries-forever-and-never-sees-why">A refused player retries forever and never sees why</a></li>
+<li><a href="../quest/quest-traps.html#join-marks-read-the-wrong-word">Join marks read the wrong word</a></li>
+<li><a href="../quest/quest-traps.html#already-connected-to-this-server-after-quitting-from-the-meta-menu">"Already connected to this server" after quitting from the Meta menu</a></li>
+<li><a href="../quest/quest-traps.html#a-join-claims-a-player-id-it-does-not-own">A join claims a player id it does not own</a></li>
+<li><a href="../quest/quest-traps.html#a-quest-map-world-loads-the-wrong-save">A Quest-map world loads the wrong save</a></li>
+<li><a href="../quest/quest-traps.html#game-traffic-does-not-follow-adb-reverse">Game traffic does not follow adb reverse</a></li>
+<li><a href="../quest/quest-traps.html#mod-messages-arrive-while-the-player-is-still-loading">Mod messages arrive while the player is still loading</a></li>
+<li><a href="../quest/quest-traps.html#every-modded-client-is-refused-by-a-join-gate">Every modded client is refused by a join gate</a></li>
+<li><a href="../quest/quest-traps.html#ground-stays-blank-around-a-walking-headset-player">Ground stays blank around a walking headset player</a></li>
+<li><a href="../quest/quest-traps.html#every-grab-is-refused-by-the-server">Every grab is refused by the server</a></li>
+<li><a href="../quest/quest-traps.html#a-code-built-prefab-nres-in-spawnexisting">A code-built prefab NREs in SpawnExisting</a></li>
+<li><a href="../quest/quest-traps.html#addcomponent-returns-null-on-an-object-you-just-built">AddComponent returns null on an object you just built</a></li>
+<li><a href="../quest/quest-traps.html#the-player-jumps-about-1-m-on-a-floor-crossing">The player jumps about 1 m on a floor crossing</a></li>
+<li><a href="../quest/quest-traps.html#the-headset-desyncs-on-a-code-built-item">The headset desyncs on a code-built item</a></li>
+<li><a href="../quest/quest-traps.html#an-object-vanishes-in-the-middle-of-use">An object vanishes in the middle of use</a></li>
+<li><a href="../quest/quest-traps.html#a-service-on-the-headset-is-never-reached-at-localhost">A service on the headset is never reached at localhost</a></li>
+<li><a href="../quest/quest-traps.html#headsets-keep-the-old-build">Headsets keep the old build</a></li>
+<li><a href="../quest/quest-traps.html#a-mod-stays-old-although-the-board-says-up-to-date">A mod stays old although the board says up to date</a></li>
+<li><a href="../quest/quest-traps.html#two-copies-of-a-mod-load">Two copies of a mod load</a></li>
+<li><a href="../quest/quest-traps.html#an-update-takes-two-starts">An update takes two starts</a></li>
+<li><a href="../quest/quest-traps.html#a-ticked-mod-is-skipped-for-a-missing-requirement">A ticked mod is skipped for a missing requirement</a></li>
+<li><a href="../quest/quest-traps.html#players-lose-a-mod-they-had-chosen">Players lose a mod they had chosen</a></li>
+<li><a href="../quest/quest-traps.html#plugins-cannot-be-delivered-by-the-board">Plugins cannot be delivered by the board</a></li>
+<li><a href="../quest/quest-traps.html#reinstalling-wipes-the-players-data">Reinstalling wipes the player's data</a></li>
+<li><a href="../quest/quest-traps.html#the-public-build-never-byte-matches-the-tested-one">The public build never byte-matches the tested one</a></li>
+<li><a href="../quest/quest-traps.html#a-rebuilt-dll-differs-from-the-one-that-was-tested">A rebuilt DLL differs from the one that was tested</a></li>
+<li><a href="../quest/quest-traps.html#a-cleanup-deleted-files-outside-the-copy">A cleanup deleted files outside the copy</a></li>
+<li><a href="../quest/quest-traps.html#a-refresh-wiped-the-copys-git-history">A refresh wiped the copy's git history</a></li>
+<li><a href="../quest/quest-traps.html#a-build-script-switch-is-always-on-or-always-off">A build script switch is always on, or always off</a></li>
+<li><a href="../quest/quest-traps.html#a-hand-written-attribute-table-differs-from-the-server">A hand-written attribute table differs from the server</a></li>
+<li><a href="../quest/quest-traps.html#prefab-numbers-from-the-server-are-never-found">Prefab numbers from the server are never found</a></li>
+<li><a href="../quest/quest-traps.html#a-clean-compile-crashes-on-the-headset">A clean compile crashes on the headset</a></li>
+<li><a href="../quest/quest-traps.html#a-pc-test-passes-nothing-docks-in-vr">A PC test passes, nothing docks in VR</a></li>
+<li><a href="../quest/quest-traps.html#a-quest-scene-run-misses-one-behaviour">A quest-scene run misses one behaviour</a></li>
+<li><a href="../quest/quest-traps.html#a-pc-client-sits-on-the-loading-screen-of-a-quest-scene-server">A PC client sits on the loading screen of a quest-scene server</a></li>
+<li><a href="../quest/quest-traps.html#a-headless-server-reports-no-mesh-for-an-item-face">A headless server reports no mesh for an item face</a></li>
+<li><a href="../quest/quest-traps.html#sound-sets-are-null-when-a-content-mod-builds-on-a-headless-server">Sound sets are null when a content mod builds on a headless server</a></li>
+<li><a href="../quest/quest-traps.html#an-offline-checker-cannot-load-the-games-newtonsoft">An offline checker cannot load the game's Newtonsoft</a></li>
+<li><a href="../quest/quest-traps.html#client-and-server-dumps-always-differ-on-one-flag">Client and server dumps always differ on one flag</a></li>
+<li><a href="../quest/quest-traps.html#a-metadata-reader-stalls-for-minutes">A metadata reader stalls for minutes</a></li>
+<li><a href="../quest/quest-traps.html#todays-log-is-gone-after-a-relaunch">Today's log is gone after a relaunch</a></li>
+<li><a href="../quest/quest-traps.html#a-start-wrote-no-melonloader-log">A start wrote no MelonLoader log</a></li>
+<li><a href="../quest/quest-traps.html#the-error-is-in-neither-log-you-read">The error is in neither log you read</a></li>
+<li><a href="../quest/quest-traps.html#the-game-closes-and-the-log-just-stops">The game closes and the log just stops</a></li>
+<li><a href="../quest/quest-traps.html#pulled-logs-leak-credentials">Pulled logs leak credentials</a></li>
+<li><a href="../quest/quest-traps.html#adb-start-command-waits-forever-after-an-install">adb start command waits forever after an install</a></li>
+<li><a href="../quest/quest-traps.html#black-rectangles-in-headset-screenshots">Black rectangles in headset screenshots</a></li>
+<li><a href="../quest/quest-traps.html#frame-counter-reads-0">Frame counter reads 0</a></li>
+<li><a href="../quest/quest-traps.html#paths-and-quoting-break-on-a-windows-host">Paths and quoting break on a Windows host</a></li>
+<li><a href="../quest/quest-traps.html#periodic-hitches-on-the-headset">Periodic hitches on the headset</a></li>
+<li><a href="../quest/quest-traps.html#headset-code-runs-slow">Headset code runs slow</a></li>
+</ul>
+<h2 id="client-dead-ends">Client dead ends<a class="anchor" href="#client-dead-ends" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="dead-ends/client.html#delivering-custom-models-textures-names-or-new-prefabs-to-unmodded-clients">Delivering custom models, textures, names or new prefabs to unmodded clients</a></li>
+<li><a href="dead-ends/client.html#compiling-shaders-at-runtime-for-custom-effects">Compiling shaders at runtime for custom effects</a></li>
+<li><a href="dead-ends/client.html#shipping-font-assets-for-in-game-text-and-runes">Shipping font assets for in-game text and runes</a></li>
+<li><a href="dead-ends/client.html#new-materialfound-as-a-way-to-get-a-shader"><code>new Material(found)</code> as a way to get a shader</a></li>
+<li><a href="dead-ends/client.html#hiding-ambient-grass-by-binding-to-grassclump">Hiding ambient grass by binding to <code>GrassClump</code></a></li>
+<li><a href="dead-ends/client.html#binding-foliage-by-gameobject-name">Binding foliage by GameObject name</a></li>
+<li><a href="dead-ends/client.html#a-culling-mask-or-layer-for-foliage">A culling mask or layer for foliage</a></li>
+<li><a href="dead-ends/client.html#fullbright-with-white-ambient-light-and-a-big-point-light">Fullbright with white ambient light and a big point light</a></li>
+<li><a href="dead-ends/client.html#windowshowtextpanel-and-windowshowoptions-on-the-native-tablet"><code>Window.ShowTextPanel</code> and <code>Window.ShowOptions</code> on the native tablet</a></li>
+<li><a href="dead-ends/client.html#reshaping-terrain-moving-the-overworld-or-loading-another-scene-live">Reshaping terrain, moving the overworld or loading another scene live</a></li>
+<li><a href="dead-ends/client.html#keyboard-hotkeys-through-unityengineinput">Keyboard hotkeys through <code>UnityEngine.Input</code></a></li>
+<li><a href="dead-ends/client.html#gesture-triggers-on-rawinputhasswipe-swipemotion-gestures-or-grabstrength">Gesture triggers on <code>RawInput.HasSwipe</code>, <code>SwipeMotion</code>, <code>Gestures</code> or <code>GrabStrength</code></a></li>
+<li><a href="dead-ends/client.html#vr-freecam-spectator-or-third-person-as-a-persisting-character">VR freecam, spectator or third person as a persisting character</a></li>
+<li><a href="dead-ends/client.html#xrsettingsrenderviewportscale"><code>XRSettings.renderViewportScale</code></a></li>
+<li><a href="dead-ends/client.html#lowering-msaa">Lowering MSAA</a></li>
+<li><a href="dead-ends/client.html#foveated-rendering">Foveated rendering</a></li>
+<li><a href="dead-ends/client.html#physics-timestep-and-gc-tuning">Physics timestep and GC tuning</a></li>
+<li><a href="dead-ends/client.html#disabling-the-overview-camera-as-a-duplicate-scene-pass">Disabling the Overview Camera as a duplicate scene pass</a></li>
+<li><a href="dead-ends/client.html#forking-a-community-fps-counter-as-the-measurement-rig">Forking a community FPS counter as the measurement rig</a></li>
+<li><a href="dead-ends/client.html#optimizationmanagerstop-alone-to-pause-the-native-quality-governor"><code>OptimizationManager.Stop()</code> alone to pause the native quality governor</a></li>
+<li><a href="dead-ends/client.html#in-process-speech-recognition-through-unityenginewindowsspeech">In-process speech recognition through <code>UnityEngine.Windows.Speech</code></a></li>
+<li><a href="dead-ends/client.html#systemspeech-loaded-inside-the-game-process"><code>System.Speech</code> loaded inside the game process</a></li>
+<li><a href="dead-ends/client.html#unityenginemicrophone-and-unityengineaudiosource-for-capture-and-positional-playback"><code>UnityEngine.Microphone</code> and <code>UnityEngine.AudioSource</code> for capture and positional playback</a></li>
+<li><a href="dead-ends/client.html#a-second-consumer-reading-the-voice-mods-microphone-ring-buffer">A second consumer reading the voice mod's microphone ring buffer</a></li>
+<li><a href="dead-ends/client.html#the-shipped-but-unwired-meta-voice-sdk-witai">The shipped but unwired Meta Voice SDK (Wit.ai)</a></li>
+<li><a href="dead-ends/client.html#discord-based-proximity-voice">Discord-based proximity voice</a></li>
+</ul>
+<h2 id="server-and-content-dead-ends">Server and content dead ends<a class="anchor" href="#server-and-content-dead-ends" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="dead-ends/server-and-content.html#the-seam-and-its-limit">The seam and its limit</a></li>
+<li><a href="dead-ends/server-and-content.html#injecting-a-presetlootset-for-custom-loot-tables">Injecting a <code>PresetLootSet</code> for custom loot tables</a></li>
+<li><a href="dead-ends/server-and-content.html#injecting-a-populationdefinition-or-globalpopulationdefinition-for-custom-spawns">Injecting a <code>PopulationDefinition</code> or <code>GlobalPopulationDefinition</code> for custom spawns</a></li>
+<li><a href="dead-ends/server-and-content.html#injecting-a-growthdefinition-for-custom-crops">Injecting a <code>GrowthDefinition</code> for custom crops</a></li>
+<li><a href="dead-ends/server-and-content.html#registries-no-gameplay-consumer-enumerates">Registries no gameplay consumer enumerates</a></li>
+<li><a href="dead-ends/server-and-content.html#the-mutation-route-for-loot-spawns-and-growth">The mutation route for loot, spawns and growth</a></li>
+<li><a href="dead-ends/server-and-content.html#server-only-injection-of-custom-enchantment-entries">Server-only injection of custom <code>Enchantment</code> entries</a></li>
+<li><a href="dead-ends/server-and-content.html#making-non-food-items-stew-ingredients-by-injecting-cookableitem">Making non-food items stew ingredients by injecting <code>CookableItem</code></a></li>
+<li><a href="dead-ends/server-and-content.html#custom-impactors-on-weapon-prefabs-built-from-scratch">Custom impactors on weapon prefabs built from scratch</a></li>
+<li><a href="dead-ends/server-and-content.html#spawning-real-networked-items-from-a-client-mod">Spawning real, networked items from a client mod</a></li>
+<li><a href="dead-ends/server-and-content.html#acting-on-other-players-from-a-client-mod">Acting on other players from a client mod</a></li>
+<li><a href="dead-ends/server-and-content.html#changing-buff-glow-visuals-for-vanilla-players-from-the-server">Changing buff glow visuals for vanilla players from the server</a></li>
+<li><a href="dead-ends/server-and-content.html#the-per-effectposition-cullstateffects-bitmask-to-hide-particles-on-other-players">The per-<code>EffectPosition</code> <code>cullStatEffects</code> bitmask to hide particles on other players</a></li>
+<li><a href="dead-ends/server-and-content.html#turning-off-the-developer-menu-from-the-server">Turning off the developer menu from the server</a></li>
+<li><a href="dead-ends/server-and-content.html#networked-player-scale">Networked player scale</a></li>
+<li><a href="dead-ends/server-and-content.html#detecting-fullbright-or-unityexplorer-from-the-server">Detecting fullbright or UnityExplorer from the server</a></li>
+<li><a href="dead-ends/server-and-content.html#client-side-stat-pinning-infinite-hunger-weightlessness-god-mode">Client-side stat pinning (infinite hunger, weightlessness, god mode)</a></li>
+<li><a href="dead-ends/server-and-content.html#zeroing-carry-weight-by-pinning-a-weight-stat">Zeroing carry weight by pinning a <code>Weight</code> stat</a></li>
+<li><a href="dead-ends/server-and-content.html#raising-the-health-ceiling-with-a-timedstatmodifier-on-maxhealth">Raising the health ceiling with a <code>TimedStatModifier</code> on <code>maxhealth</code></a></li>
+<li><a href="dead-ends/server-and-content.html#the-healthobjectmaxhealth-setter-for-a-temporary-ceiling">The <code>HealthObject.MaxHealth</code> setter for a temporary ceiling</a></li>
+<li><a href="dead-ends/server-and-content.html#looking-for-a-setstat-or-modifystat-method-because-the-strings-are-in-the-dll">Looking for a <code>SetStat</code> or <code>ModifyStat</code> method because the strings are in the DLL</a></li>
+<li><a href="dead-ends/server-and-content.html#assuming-timedstatmodifierremove-cancels-its-timer">Assuming <code>TimedStatModifier.Remove()</code> cancels its timer</a></li>
+<li><a href="dead-ends/server-and-content.html#trusting-a-name-lookup-for-damageprotection">Trusting a name lookup for <code>damageprotection</code></a></li>
+<li><a href="dead-ends/server-and-content.html#wacky-destroy-free-and-wacky-destroyall-for-bulk-world-cleanup"><code>wacky destroy-free</code> and <code>wacky destroyall</code> for bulk world cleanup</a></li>
+<li><a href="dead-ends/server-and-content.html#edit-delete-id-to-remove-an-item-from-an-inventory"><code>edit delete &lt;id&gt;</code> to remove an item from an inventory</a></li>
+<li><a href="dead-ends/server-and-content.html#relying-on-a-native-player-setstat-or-player-modifystat-command">Relying on a native <code>player setstat</code> or <code>player modifystat</code> command</a></li>
+<li><a href="dead-ends/server-and-content.html#shelling-out-to-player-message-from-a-public-mod">Shelling out to <code>player message</code> from a public mod</a></li>
+<li><a href="dead-ends/server-and-content.html#passing-a-duration-to-player-message">Passing a duration to <code>player message</code></a></li>
+<li><a href="dead-ends/server-and-content.html#calling-spawncommandmodulespawn-from-a-background-module">Calling <code>SpawnCommandModule.Spawn</code> from a background module</a></li>
+<li><a href="dead-ends/server-and-content.html#more-than-one-optional-argument-on-a-verb-meant-for-machine-callers">More than one optional argument on a verb meant for machine callers</a></li>
+<li><a href="dead-ends/server-and-content.html#commandcollectionprocessmodule-to-merge-two-mods-modules-of-the-same-name"><code>CommandCollection.ProcessModule</code> to merge two mods' modules of the same name</a></li>
+<li><a href="dead-ends/server-and-content.html#computing-a-command-priority-from-the-rivals-visible-at-registration-time">Computing a command <code>Priority</code> from the rivals visible at registration time</a></li>
+<li><a href="dead-ends/server-and-content.html#dataresult-dataresultstring-as-the-envelope-fallback"><code>data.Result ?? data.ResultString</code> as the envelope fallback</a></li>
+<li><a href="dead-ends/server-and-content.html#treating-an-empty-resultstring-as-failure">Treating an empty <code>ResultString</code> as failure</a></li>
+<li><a href="dead-ends/server-and-content.html#adding-a-rollback-step-to-an-inventory-move">Adding a rollback step to an inventory move</a></li>
+<li><a href="dead-ends/server-and-content.html#dockinto-quantity-0-to-force-a-dock"><code>DockInto(..., quantity: 0)</code> to force a dock</a></li>
+<li><a href="dead-ends/server-and-content.html#escaping-quotes-in-values-put-into-a-console-command-line">Escaping quotes in values put into a console command line</a></li>
+<li><a href="dead-ends/server-and-content.html#exposing-the-dedicated-console-port-through-the-host-firewall">Exposing the dedicated console port through the host firewall</a></li>
+<li><a href="dead-ends/server-and-content.html#run-on-server-from-the-in-game-runtime-console">"Run on server" from the in-game Runtime Console</a></li>
+</ul>
+<h2 id="platform-and-networking-dead-ends">Platform and networking dead ends<a class="anchor" href="#platform-and-networking-dead-ends" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="dead-ends/platform-and-networking.html#a-harmony-prefix-returning-false-to-own-the-verdict-of-a-gate-another-mod-also-patches">A Harmony prefix returning false to own the verdict of a gate another mod also patches</a></li>
+<li><a href="dead-ends/platform-and-networking.html#blanket-approving-the-console-gate">Blanket-approving the console gate</a></li>
+<li><a href="dead-ends/platform-and-networking.html#verifying-a-console-token-from-jwtsecuritytokens-rawheader-rawpayload-and-rawsignature">Verifying a console token from <code>JwtSecurityToken</code>'s <code>RawHeader</code>, <code>RawPayload</code> and <code>RawSignature</code></a></li>
+<li><a href="dead-ends/platform-and-networking.html#es256-ecdsa-for-console-token-signing">ES256 (ECDsa) for console token signing</a></li>
+<li><a href="dead-ends/platform-and-networking.html#passing-the-launchers-auth-disable-startup-argument-to-escape-the-console-gate">Passing the launcher's auth-disable startup argument to escape the console gate</a></li>
+<li><a href="dead-ends/platform-and-networking.html#contributing-an-embedio-web-module-from-postinit">Contributing an EmbedIO web module from <code>PostInit</code></a></li>
+<li><a href="dead-ends/platform-and-networking.html#binding-the-console-web-server-to-httpport">Binding the console web server to <code>http://*:&lt;port&gt;</code></a></li>
+<li><a href="dead-ends/platform-and-networking.html#replacing-join-and-leave-synthesis-with-the-games-native-events">Replacing join and leave synthesis with the game's native events</a></li>
+<li><a href="dead-ends/platform-and-networking.html#reading-consoleeventsplayermovedchunk-to-drive-an-in-game-message">Reading <code>ConsoleEvents.PlayerMovedChunk</code> to drive an in-game message</a></li>
+<li><a href="dead-ends/platform-and-networking.html#chunkregion-caves-as-a-player-is-in-a-cave-layer-test"><code>ChunkRegion == caves</code> as a "player is in a cave layer" test</a></li>
+<li><a href="dead-ends/platform-and-networking.html#deriving-mod-file-paths-from-environmentcurrentdirectory">Deriving mod file paths from <code>Environment.CurrentDirectory</code></a></li>
+<li><a href="dead-ends/platform-and-networking.html#pinning-the-upstream-platform-library-to-an-exact-version">Pinning the upstream platform library to an exact version</a></li>
+<li><a href="dead-ends/platform-and-networking.html#deploying-a-third-party-rebuild-of-the-platform-dll-that-patches-the-console-gate-with-a-prefix-only">Deploying a third-party rebuild of the platform DLL that patches the console gate with a prefix only</a></li>
+<li><a href="dead-ends/platform-and-networking.html#a-write-side-reconcile-safeguard-for-usersjson">A write-side reconcile safeguard for <code>users.json</code></a></li>
+<li><a href="dead-ends/platform-and-networking.html#shipping-the-discord-bot-as-a-c-melonmod-inside-the-game-process">Shipping the Discord bot as a C# MelonMod inside the game process</a></li>
+<li><a href="dead-ends/platform-and-networking.html#a-websocket-to-rest-bridge-on-port-1760-for-the-launchers-admin-tool">A WebSocket-to-REST bridge on port 1760 for the launcher's admin tool</a></li>
+<li><a href="dead-ends/platform-and-networking.html#firewall-changes-as-a-fix-for-port-1760-being-unreachable">Firewall changes as a fix for port 1760 being unreachable</a></li>
+<li><a href="dead-ends/platform-and-networking.html#consuming-the-native-console-event-feed-over-a-fleck-websocket-on-1760">Consuming the native console event feed over a Fleck WebSocket on 1760</a></li>
+<li><a href="dead-ends/platform-and-networking.html#closing-or-firewalling-the-public-console-endpoint-on-port-1761">Closing or firewalling the public console endpoint on port 1761</a></li>
+<li><a href="dead-ends/platform-and-networking.html#publishing-the-game-port-through-dockers-default-bridge-network">Publishing the game port through Docker's default bridge network</a></li>
+<li><a href="dead-ends/platform-and-networking.html#using-the-games-own-server-configyaml-to-register-a-headless-server-with-the-community-listing">Using the game's own <code>server-config.yaml</code> to register a headless server with the community listing</a></li>
+<li><a href="dead-ends/platform-and-networking.html#joining-a-forced-offline-headless-server-by-typing-its-raw-ip-into-the-launchers-join-box">Joining a forced-offline headless server by typing its raw IP into the launcher's join box</a></li>
+<li><a href="dead-ends/platform-and-networking.html#running-the-client-with-the-flatscreen-fly-flag-to-join-a-modded-server">Running the client with the flatscreen <code>/fly</code> flag to join a modded server</a></li>
+<li><a href="dead-ends/platform-and-networking.html#exposing-a-web-admin-panel-on-a-public-interface-over-plaintext-http">Exposing a web admin panel on a public interface over plaintext HTTP</a></li>
+<li><a href="dead-ends/platform-and-networking.html#a-cloud-relay-console-transport">A cloud-relay console transport</a></li>
+<li><a href="dead-ends/platform-and-networking.html#shelling-out-to-a-windows-console-cli-executable-to-mint-console-auth-tokens">Shelling out to a Windows console CLI executable to mint console auth tokens</a></li>
+</ul>
+<h2 id="progression-dead-ends">Progression dead ends<a class="anchor" href="#progression-dead-ends" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="dead-ends/progression-and-magic.html#a-ninth-progressionpath-value-beyond-the-enum-for-a-custom-skill-tree">A ninth <code>ProgressionPath</code> value beyond the enum for a custom skill tree</a></li>
+<li><a href="dead-ends/progression-and-magic.html#mutating-the-shipped-placeholder-tree-asset-in-place">Mutating the shipped placeholder tree asset in place</a></li>
+<li><a href="dead-ends/progression-and-magic.html#expecting-a-custom-progression-path-to-display-a-text-label">Expecting a custom progression path to display a text label</a></li>
+<li><a href="dead-ends/progression-and-magic.html#injecting-a-custom-tree-on-the-server-only">Injecting a custom tree on the server only</a></li>
+<li><a href="dead-ends/progression-and-magic.html#non-zero-native-cost-on-custom-progression-slots">Non-zero native <code>cost</code> on custom progression slots</a></li>
+<li><a href="dead-ends/progression-and-magic.html#a-tree-dependency-on-a-slot-that-is-not-on-the-deck">A tree dependency on a slot that is not on the deck</a></li>
+<li><a href="dead-ends/progression-and-magic.html#renumbering-custom-progression-slot-hashes-after-players-have-used-them">Renumbering custom progression slot hashes after players have used them</a></li>
+<li><a href="dead-ends/progression-and-magic.html#assuming-skill-owned-is-a-threshold-comparison">Assuming skill "owned" is a threshold comparison</a></li>
+<li><a href="dead-ends/progression-and-magic.html#scriptableobjectcreateinstance-art-without-hideflags"><code>ScriptableObject.CreateInstance</code> art without <code>hideFlags</code></a></li>
+<li><a href="dead-ends/progression-and-magic.html#mail-to-server-as-a-resource-intake-channel">Mail-to-server as a resource intake channel</a></li>
+<li><a href="dead-ends/progression-and-magic.html#keying-an-item-table-on-a-hand-guessed-item-name">Keying an item table on a hand-guessed item name</a></li>
+<li><a href="dead-ends/progression-and-magic.html#binding-a-world-fixture-shrine-container-box-by-entity-id">Binding a world fixture (shrine, container, box) by entity id</a></li>
+<li><a href="dead-ends/progression-and-magic.html#spawning-a-fixture-prefab-with-the-consoles-spawn-verb">Spawning a fixture prefab with the console's <code>spawn</code> verb</a></li>
+<li><a href="dead-ends/progression-and-magic.html#naming-an-effect-asset-teleporteffect-in-a-recipe">Naming an effect asset <code>TeleportEffect</code> in a recipe</a></li>
+<li><a href="dead-ends/progression-and-magic.html#inventing-a-custom-teleport-destination-through-a-recipe-field">Inventing a custom teleport destination through a recipe field</a></li>
+<li><a href="dead-ends/progression-and-magic.html#gameobjectfind-plus-teleportationpoint-scanning-to-resolve-named-destinations"><code>GameObject.Find</code> plus <code>TeleportationPoint</code> scanning to resolve named destinations</a></li>
+<li><a href="dead-ends/progression-and-magic.html#accepting-the-world-origin-as-a-valid-teleport-destination">Accepting the world origin as a valid teleport destination</a></li>
+<li><a href="dead-ends/progression-and-magic.html#letting-a-refused-action-still-deploy-its-visual-effect">Letting a refused action still deploy its visual effect</a></li>
+<li><a href="dead-ends/progression-and-magic.html#making-mod-drawn-visual-effects-visible-to-vanilla-clients">Making mod-drawn visual effects visible to vanilla clients</a></li>
+</ul>
+<h2 id="tooling-and-process-dead-ends">Tooling and process dead ends<a class="anchor" href="#tooling-and-process-dead-ends" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="dead-ends/tooling-and-process.html#an-additive-merge-only-missing-keys-config-loader-as-the-way-to-ship-a-changed-default">An additive "merge only missing keys" config loader as the way to ship a changed default</a></li>
+<li><a href="dead-ends/tooling-and-process.html#scp-ing-directly-over-a-dll-the-running-server-has-loaded"><code>scp</code>-ing directly over a DLL the running server has loaded</a></li>
+<li><a href="dead-ends/tooling-and-process.html#grid-based-plot-mechanics-keyed-on-the-cloud-era-chunk-scheme">Grid-based plot mechanics keyed on the cloud-era <code>##-##</code> chunk scheme</a></li>
+<li><a href="dead-ends/tooling-and-process.html#strings-or-any-ascii-byte-scan-to-find-string-literals-in-a-net-dll"><code>strings</code>, or any ASCII byte scan, to find string literals in a .NET DLL</a></li>
+<li><a href="dead-ends/tooling-and-process.html#a-powershell-recursive-scan-to-prove-a-file-is-absent">A PowerShell recursive scan to prove a file is absent</a></li>
+<li><a href="dead-ends/tooling-and-process.html#invoking-cscexe-from-git-bash-or-msys">Invoking <code>csc.exe</code> from Git Bash or MSYS</a></li>
+<li><a href="dead-ends/tooling-and-process.html#grepping-the-decompile-to-verify-a-unity-asset-name-binding">Grepping the decompile to verify a Unity asset-name binding</a></li>
+<li><a href="dead-ends/tooling-and-process.html#ilspycmd-l-to-enumerate-methods"><code>ilspycmd -l</code> to enumerate methods</a></li>
+<li><a href="dead-ends/tooling-and-process.html#dotnet-tool-install-g-ilspycmd-without-a-version-pin"><code>dotnet tool install -g ilspycmd</code> without a version pin</a></li>
+<li><a href="dead-ends/tooling-and-process.html#reverse-engineering-the-wrong-launcher-dll">Reverse engineering the wrong launcher DLL</a></li>
+<li><a href="dead-ends/tooling-and-process.html#unityexplorer-startupcs-scripts-larger-than-about-15-kb">UnityExplorer <code>startup.cs</code> scripts larger than about 15 KB</a></li>
+<li><a href="dead-ends/tooling-and-process.html#patching-a-method-you-did-not-verify-exists">Patching a method you did not verify exists</a></li>
+<li><a href="dead-ends/tooling-and-process.html#cameramain-as-a-ray-origin-or-view-transform"><code>Camera.main</code> as a ray origin or view transform</a></li>
+<li><a href="dead-ends/tooling-and-process.html#xrsettingsshowdeviceview-false-and-camera-targetdisplay-routing"><code>XRSettings.showDeviceView = false</code> and camera <code>targetDisplay</code> routing</a></li>
+<li><a href="dead-ends/tooling-and-process.html#forking-a-community-mod-directly-into-this-build-pipeline">Forking a community mod directly into this build pipeline</a></li>
+<li><a href="dead-ends/tooling-and-process.html#a-test-stub-looser-than-the-real-api">A test stub looser than the real API</a></li>
+<li><a href="dead-ends/tooling-and-process.html#wrapping-clientlauncher_do_launch-to-detect-game-launches">Wrapping <code>ClientLauncher._do_launch</code> to detect game launches</a></li>
+<li><a href="dead-ends/tooling-and-process.html#using-register_post_auth_hook-as-the-right-before-a-game-launch-seam">Using <code>register_post_auth_hook</code> as the "right before a game launch" seam</a></li>
+<li><a href="dead-ends/tooling-and-process.html#discarding-the-version-tail-when-saving-spawn-strings">Discarding the version tail when saving spawn strings</a></li>
+<li><a href="dead-ends/tooling-and-process.html#reviving-prefabulator-for-layout-save-and-load">Reviving Prefabulator for layout save and load</a></li>
+<li><a href="dead-ends/tooling-and-process.html#keeping-one-servers-response-format-workaround-inside-a-public-addon">Keeping one server's response-format workaround inside a public addon</a></li>
+<li><a href="dead-ends/tooling-and-process.html#a-raw-free-text-console-box-on-a-networked-admin-surface">A raw free-text console box on a networked admin surface</a></li>
+<li><a href="dead-ends/tooling-and-process.html#a-single-generic-panel-write-permission-covering-all-write-actions">A single generic "panel-write" permission covering all write actions</a></li>
+<li><a href="dead-ends/tooling-and-process.html#deriving-a-tests-expected-op-list-from-the-live-production-registry">Deriving a test's expected op list from the live production registry</a></li>
+<li><a href="dead-ends/tooling-and-process.html#a-preview-hash-minted-from-session-op-args-alone-with-no-per-take-consumption">A preview hash minted from <code>(session, op, args)</code> alone, with no per-take consumption</a></li>
+<li><a href="dead-ends/tooling-and-process.html#reading-remoteendpoint-directly-in-route-handlers-as-the-source-ip">Reading <code>RemoteEndPoint</code> directly in route handlers as the source IP</a></li>
+<li><a href="dead-ends/tooling-and-process.html#a-god-mode-toggle-instead-of-an-explicit-enabled-argument">A god-mode toggle instead of an explicit enabled argument</a></li>
+<li><a href="dead-ends/tooling-and-process.html#a-queue-rather-than-a-refusal-for-overlapping-economy-commands">A queue, rather than a refusal, for overlapping economy commands</a></li>
+<li><a href="dead-ends/tooling-and-process.html#exposing-inventory-backup-and-restore-through-the-web-panel">Exposing inventory backup and restore through the web panel</a></li>
+<li><a href="dead-ends/tooling-and-process.html#redistributing-a-pre-patched-game-folder-to-make-self-hosting-easier">Redistributing a pre-patched game folder to make self-hosting easier</a></li>
+<li><a href="dead-ends/tooling-and-process.html#trusting-the-stock-game-to-enforce-cosmetic-ownership">Trusting the stock game to enforce cosmetic ownership</a></li>
+<li><a href="dead-ends/tooling-and-process.html#a-host-level-systemd-unit-for-the-listing-heartbeat-inside-a-distributable-kit">A host-level systemd unit for the listing heartbeat, inside a distributable kit</a></li>
+<li><a href="dead-ends/tooling-and-process.html#custom-textures-and-material-reskins-on-modded-clients">Custom textures and material reskins on modded clients</a></li>
+<li><a href="dead-ends/tooling-and-process.html#custom-3d-meshes-on-modded-clients-cheaper-than-the-assetbundle-estimate">Custom 3D meshes on modded clients, cheaper than the AssetBundle estimate</a></li>
+<li><a href="dead-ends/tooling-and-process.html#the-console-event-feed-on-port-1760">The console event feed on port 1760</a></li>
+<li><a href="dead-ends/tooling-and-process.html#speech-recognition-as-a-whole">Speech recognition as a whole</a></li>
+<li><a href="dead-ends/tooling-and-process.html#timed-stat-buffs-in-general">Timed stat buffs in general</a></li>
+<li><a href="dead-ends/tooling-and-process.html#in-place-entity-string-reload-for-an-edit-verb">In-place entity string reload for an <code>edit</code> verb</a></li>
+<li><a href="dead-ends/tooling-and-process.html#a-runtime-scene-hierarchy-dump-command">A runtime scene hierarchy dump command</a></li>
+<li><a href="dead-ends/tooling-and-process.html#the-main-menus-server-boards-and-friends-lists">The main menu's server boards and friends lists</a></li>
+<li><a href="dead-ends/tooling-and-process.html#modern-tls-from-inside-the-games-mono">Modern TLS from inside the game's Mono</a></li>
+<li><a href="dead-ends/tooling-and-process.html#hiding-a-built-in-overworld-building">Hiding a built-in overworld building</a></li>
+<li><a href="dead-ends/tooling-and-process.html#drawn-book-pages-as-a-second-server-to-vanilla-visual-channel">Drawn book pages as a second server-to-vanilla visual channel</a></li>
+</ul>
+    </article>
+    <nav class="pager"><a class="prev" href="index.html"><span>Previous</span>Traps</a><a class="next" href="console.html"><span>Next</span>Console and commands</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/traps/symptom-index.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#console-and-commands">Console and commands</a></li><li><a href="#items-entities-and-the-world">Items, entities and the world</a></li><li><a href="#stats-health-and-buffs">Stats, health and buffs</a></li><li><a href="#progression-and-registries">Progression and registries</a></li><li><a href="#config-and-migration">Config and migration</a></li><li><a href="#client-mods-and-vr">Client mods and VR</a></li><li><a href="#build-reverse-engineering-and-file-scanning">Build, reverse engineering and file scanning</a></li><li><a href="#tests-and-verification">Tests and verification</a></li><li><a href="#deploy-hosting-and-operations">Deploy, hosting and operations</a></li><li><a href="#launcher-addons">Launcher addons</a></li><li><a href="#networking-and-integration">Networking and integration</a></li><li><a href="#two-step-writes-and-admin-surfaces">Two-step writes and admin surfaces</a></li><li><a href="#measurement-voice-and-client-actions">Measurement, voice and client actions</a></li><li><a href="#addon-traps">Addon traps</a></li><li><a href="#quest-trap-list">Quest trap list</a></li><li><a href="#client-dead-ends">Client dead ends</a></li><li><a href="#server-and-content-dead-ends">Server and content dead ends</a></li><li><a href="#platform-and-networking-dead-ends">Platform and networking dead ends</a></li><li><a href="#progression-dead-ends">Progression dead ends</a></li><li><a href="#tooling-and-process-dead-ends">Tooling and process dead ends</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

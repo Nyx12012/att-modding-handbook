@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphics levers and performance · Client mods · ATT Modding Handbook</title>
+<meta name="description" content="What really costs frames on this game and which levers move them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Client mods</a></summary><ul><li><a class="" href="melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="tablet-pages.html">Tablet pages</a></li><li><a class="" href="main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="graphics-and-performance.html" aria-current="page">Graphics levers and performance</a></li><li><a class="" href="lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="in-game-editors.html">In-game editors</a></li><li><a class="" href="movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Client mods</a></div>
+    <article class="doc">
+      <h1>Graphics levers and performance</h1>
+      <p class="lead">What really costs frames on this game and which levers move them.</p>
+      <p>This page is what we measured about client frame rate on the PC VR build: how to measure on a game whose frame is locked by the VR compositor, which graphics settings actually move anything, how the game's own quality auto-scaler gets in the way, where scene clutter lives, and the finding that mattered most (other mods were eating the main thread). Read it before you write a "performance mod" or a graphics toggle. Most of the obvious levers have already been tried and measured, and everything below is technique you can rebuild.</p>
+<h2 id="the-verdicts-first">The verdicts first<a class="anchor" href="#the-verdicts-first" title="Permanent link">#</a></h2>
+<ul>
+<li>In a calm town scene the app is neither CPU bound nor GPU bound. It is locked to the headset refresh by the OpenVR compositor. Verified live.</li>
+<li>No single graphics lever cleared the noise floor in that scene. Not proven useless either: the GPU was nowhere near saturated, so no lever could have shown value there. Verified live.</li>
+<li>In a busy town the frame rate went from 30 to 71 fps when three installed mods stopped doing whole-scene searches on the main thread. The game itself was not the problem. Verified live, once.</li>
+<li><code>XRSettings.renderViewportScale</code> below 1.0 breaks the view in the headset. Never drive it automatically. Verified live: two sweeps showed no provable gain, and the one automatic write left the view zoomed and cropped.</li>
+<li>The units of the XR GPU timing number are unknown. Read it only as a relative number between runs.</li>
+</ul>
+<h2 id="measuring-on-a-compositor-locked-game">Measuring on a compositor-locked game<a class="anchor" href="#measuring-on-a-compositor-locked-game" title="Permanent link">#</a></h2>
+<h3 id="the-sweep-and-what-it-showed">The sweep and what it showed<a class="anchor" href="#the-sweep-and-what-it-showed" title="Permanent link">#</a></h3>
+<p>A seven-lever sweep plus a baseline arm, 150 measured frames per arm, in world, in town:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Arm</th>
+<th>Mean frame (ms)</th>
+<th>App GPU (unitless)</th>
+<th>Compositor GPU (unitless)</th>
+<th>Dropped frames delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>baseline</td>
+<td>14.075</td>
+<td>0.3967</td>
+<td>0.0128</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>Overview Camera off</td>
+<td>13.978</td>
+<td>0.3826</td>
+<td>0.0127</td>
+<td>-1</td>
+</tr>
+<tr>
+<td><code>renderViewportScale</code> 0.7</td>
+<td>14.073</td>
+<td>0.3864</td>
+<td>0.0129</td>
+<td>2</td>
+</tr>
+<tr>
+<td>shadows disabled</td>
+<td>13.893</td>
+<td>0.3881</td>
+<td>0.0129</td>
+<td>-2</td>
+</tr>
+<tr>
+<td><code>shadowDistance</code> x0.5</td>
+<td>14.070</td>
+<td>0.3881</td>
+<td>0.0130</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>pixelLightCount</code> 0</td>
+<td>13.983</td>
+<td>0.3835</td>
+<td>0.0129</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>lodBias</code> 0.5</td>
+<td>13.981</td>
+<td>0.3900</td>
+<td>0.0128</td>
+<td>0</td>
+</tr>
+<tr>
+<td>eye <code>farClipPlane</code> 200</td>
+<td>13.897</td>
+<td>0.3816</td>
+<td>0.0129</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every arm landed between 13.89 and 14.08 ms, and <code>1 / 72 Hz = 13.889 ms</code>. The spread was 1.3% and dropped frames moved by plus or minus 2 across the whole sweep.</p>
+<p>What that means for anyone optimising:</p>
+<ul>
+<li>Under a compositor lock, mean frame time cannot rank a lever. Cutting GPU work does not shorten the frame, it only idles longer before the compositor takes it.</li>
+<li>The sweep ran where there was no problem to find (standing still in town). The town frame rate complaint did not reproduce in that run.</li>
+<li>The only signals a locked pipeline still emits are dropped frames and, if you can calibrate them, GPU timings. Anything adaptive must be built on those.</li>
+</ul>
+<p>Supporting facts about the lock: <code>QualitySettings.vSyncCount</code> is 0 while frames pace at about 71.5 fps against <code>XRDevice.refreshRate = 72</code>, so the lock is the compositor and setting <code>vSyncCount</code> changes nothing. <code>Application.targetFrameRate</code> is -1. The desktop mirror is 1920x1080 at 60 Hz. The eye texture is 2232 x 2292 per eye at scale 1.0.</p>
+<h3 id="xr-statistics-and-the-unknown-gpu-units">XR statistics and the unknown GPU units<a class="anchor" href="#xr-statistics-and-the-unknown-gpu-units" title="Permanent link">#</a></h3>
+<p><code>XRStats</code> and <code>XRSettings</code> live in <code>UnityEngine.VRModule.dll</code>, not in <code>UnityEngine.XRModule.dll</code>. The latter holds a different <code>UnityEngine.XR.Provider.XRStats</code>, and binding to that one gives you the wrong type with no error.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">Type</span><span class="w"> </span><span class="n">stats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="n">XRSettings</span><span class="p">).</span><span class="n">Assembly</span><span class="p">.</span><span class="n">GetType</span><span class="p">(</span><span class="s">&quot;UnityEngine.XR.XRStats&quot;</span><span class="p">);</span>
+<span class="n">MethodInfo</span><span class="w"> </span><span class="n">gpu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stats</span><span class="p">.</span><span class="n">GetMethod</span><span class="p">(</span><span class="s">&quot;TryGetGPUTimeLastFrame&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Public</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Static</span><span class="p">);</span>
+<span class="n">MethodInfo</span><span class="w"> </span><span class="n">dropped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stats</span><span class="p">.</span><span class="n">GetMethod</span><span class="p">(</span><span class="s">&quot;TryGetDroppedFrameCount&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Public</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Static</span><span class="p">);</span>
+<span class="n">MethodInfo</span><span class="w"> </span><span class="n">presents</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stats</span><span class="p">.</span><span class="n">GetMethod</span><span class="p">(</span><span class="s">&quot;TryGetFramePresentCount&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Public</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Static</span><span class="p">);</span>
+<span class="n">PropertyInfo</span><span class="w"> </span><span class="n">hz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="n">XRSettings</span><span class="p">).</span><span class="n">Assembly</span><span class="p">.</span><span class="n">GetType</span><span class="p">(</span><span class="s">&quot;UnityEngine.XR.XRDevice&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">GetProperty</span><span class="p">(</span><span class="s">&quot;refreshRate&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Public</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">BindingFlags</span><span class="p">.</span><span class="n">Static</span><span class="p">);</span>
+</code></pre></div>
+
+<p>All four bind on this build. Report "bound" and "answering" as separate self-check lines: a method can bind and still return false every frame.</p>
+<div class="admonition trap">
+<p class="admonition-title">The GPU column converted to milliseconds or headroom</p>
+<p><strong>Cause.</strong> <code>TryGetGPUTimeLastFrame</code> returns about 0.40 for a stereo 2232x2292 render, which is far too low to be milliseconds. The other reading, a 0 to 1 fraction of the frame period, died when a healthy 72 fps baseline recorded a maximum GPU reading of 1.2293. Both readings are falsified, so the units are unknown.</p>
+<p><strong>Rule.</strong> Treat the number as strictly relative, arm against arm. Any "N ms of headroom" figure derived from it is a conversion through a dead hypothesis.</p>
+<p><strong>Check.</strong> The calibration that would settle it is a sweep with an <code>eyeTextureResolutionScale 0.7</code> arm: if the eye texture width and height shrink and the GPU number moves with them, it tracks real GPU cost. Run the calibration on its own: baseline, then <code>eyeTextureResolutionScale 0.7</code>, then baseline again, 600 frames per arm (about 28 seconds), and give the GPU number no say in anything until it has passed. Built, not run.</p>
+</div>
+<h3 id="building-a-rig-that-is-not-useless">Building a rig that is not useless<a class="anchor" href="#building-a-rig-that-is-not-useless" title="Permanent link">#</a></h3>
+<p>Four rules for a frame-time rig:</p>
+<ol>
+<li><strong>Define "1% low" once and never mix definitions.</strong> With 150 frames, <code>lowN = max(1, 150/100) = 1</code> is the single worst frame, identical to the maximum in every row, and n=1 is noise (24 to 28 ms values are one missed vsync). Report two numbers with distinct names: the mean of the worst 1% with <code>lowN = max(2, n/100)</code>, refused below 200 frames, and the 99th percentile. They are different numbers.</li>
+<li><strong>Report a vsync lock indicator in every row</strong>: the share of frames within plus or minus 5% of the headset period. Above 0.90, print to the console that mean frame time cannot rank levers and that the GPU number and dropped frames should be read instead. A busy town run measured 0.72 to 0.78, under the threshold, so mean frame time was usable there, with real spread (worst 1% about 1.5 times the mean).</li>
+<li><strong>Report the eye texture width and height in every row.</strong> That is how a scale lever demonstrably lands or does not.</li>
+<li><strong>Trigger on demand, not "when the player stops".</strong> A wheel entry the player presses wherever they are standing. Hotkeys are not an option on this build (see <a href="vr-input-and-hands.html">VR input</a>).</li>
+</ol>
+<p>Allocate nothing per frame: one preallocated ring buffer and one preallocated scratch array for the sort. A performance tool that allocates is measuring itself. Use <code>Time.unscaledDeltaTime</code>, not <code>deltaTime</code>. Write one CSV per run; about 11 arms of 90 settle frames then 900 measured frames each is a workable full sweep. Stand still during it.</p>
+<div class="admonition deadend">
+<p class="admonition-title">Forking a community FPS counter as the rig</p>
+<p>One community FPS mod was evaluated as a base. It computes <code>1f / Time.deltaTime</code> once every 0.5 s and discards every other frame, so a 1% low is unreachable by design. It also uses scaled <code>deltaTime</code>, has no CPU and GPU split, and calls <code>FindObjectsOfType&lt;GameObject&gt;()</code> twice a second hunting for the player. Budget a real rig as a from-scratch build.</p>
+</div>
+<h3 id="a-sampler-beats-guesses">A sampler beats guesses<a class="anchor" href="#a-sampler-beats-guesses" title="Permanent link">#</a></h3>
+<p>A release build has no Unity profiler. What found the real problem was a crude sampler: a per-thread <code>TotalProcessorTime</code> delta over 60 seconds plus <code>nvidia-smi -l 1</code> for GPU load. A stock live sample on a mid-range desktop with an 8 GB GPU (headset over Link) read: main thread 77% of one core, GPU 30 to 40%, VRAM 7.68 of 8.15 GB.</p>
+<p>To time the main thread from inside, a client mod can record PlayerLoop markers with wall time and main-thread cycles (<code>QueryThreadCycleTime</code>), the game's own update-module timings, named hooks on suspect methods, per-camera <code>onPreCull</code> to <code>onPostRender</code>, per-mod <a class="mod-link" href="https://github.com/LavaGang/MelonLoader" title="MelonLoader by LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>MelonLoader</a> callbacks, per message type network handling, and a scene census. A wider pass that patches about 450 <code>Update</code>, <code>LateUpdate</code>, <code>FixedUpdate</code> and <code>OnGUI</code> methods plus every update-module listener costs a few ms per frame of overhead, so keep it to a separate window. Resolve every hook against the real game DLLs offline before a run, so a renamed member fails before the game starts. Verified on a local test server.</p>
+<h2 id="where-the-frames-actually-went">Where the frames actually went<a class="anchor" href="#where-the-frames-actually-went" title="Permanent link">#</a></h2>
+<p>The busy-town result: 30 fps to 71 fps once three things stopped eating the main thread.</p>
+<ul>
+<li>One installed mod called <code>FindObjectsOfTypeAll</code> every frame: about 15 ms per frame.</li>
+<li>The Overview Camera (below): about 2 ms.</li>
+<li>Another installed mod called <code>FindObjectsOfType&lt;Pickup&gt;</code> once a second: periodic hitches.</li>
+</ul>
+<p>Throttling exactly those three calls took the sampled main thread from 77.6% to 48.9% and GPU load from 37% to 82%. The GPU is the next limit once mod CPU cost is gone. Throttling from outside is a stopgap; the right fix belongs in the mods themselves. The lesson for your own mod: never search the whole scene per frame or per second. Cache references, hook the event that creates the thing, or walk only the subtree that just spawned.</p>
+<p><code>SteamVR_Render</code> showing about 6 ms is compositor wait, not CPU work.</p>
+<p>Facts about the game's own frame, from the decompile:</p>
+<ul>
+<li>The game times itself. <code>UnityUpdateManager</code> runs about 45 named <code>UpdateModule</code>s (Networking Receiving and Sending, Shared FixedUpdate which is the remote <code>NetworkTransform.HandleRemote</code> lerps, NetworkRigidbody, Hand Interactor, Smooth Locomotion and more), each stopwatching into a protected <code>AverageNumber duration</code>. The <code>BudgetedUpdateModule</code> list is circular.</li>
+<li>KCP receive and send and all message dispatch run on the main thread.</li>
+<li>Player IK (<code>CharacterIKController.FixedUpdateIK</code>, FinalIK <code>LimbIK</code>) runs every fixed step for every player, remote ones included.</li>
+<li><code>fixedDeltaTime</code> is 1/72 and <code>maximumDeltaTime</code> 0.0667. Audio is Wwise. <code>boot.config</code> sets <code>gc-max-time-slice=3</code> (incremental GC).</li>
+<li><a class="mod-link" href="https://github.com/LavaGang/MelonLoader" title="MelonLoader by LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>MelonLoader</a>'s own <code>SM_Component</code> has an <code>OnGUI</code>, so IMGUI runs every frame whenever <a class="mod-link again" href="https://github.com/LavaGang/MelonLoader" title="MelonLoader by LavaGang" target="_blank" rel="noopener">MelonLoader</a> is installed.</li>
+<li>The eye camera forces a depth texture (an extra depth pass), far clip 2200, 4 shadow cascades, and 6 soft point shadow lights.</li>
+<li>A proximity voice mod's Opus encode runs in its MelonMod <code>OnUpdate</code>, on the main thread.</li>
+</ul>
+<h2 id="the-graphics-levers">The graphics levers<a class="anchor" href="#the-graphics-levers" title="Permanent link">#</a></h2>
+<p>The levers worth exposing are the ones in the table below, all default off and sentinel gated: <code>-1</code> for ints and enums and <code>0</code> for positive-only floats mean "leave alone", so the mod can tell "the user wants 0" from "the user never asked".</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>API</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QualitySettings.shadows</code></td>
+<td>0 Disable, 1 HardOnly, 2 All. Stock <code>All</code></td>
+</tr>
+<tr>
+<td><code>QualitySettings.shadowDistance</code></td>
+<td>metres, stock 75</td>
+</tr>
+<tr>
+<td><code>QualitySettings.shadowResolution</code></td>
+<td>0 Low to 3 VeryHigh, stock VeryHigh</td>
+</tr>
+<tr>
+<td><code>QualitySettings.shadowCascades</code></td>
+<td>0, 2 or 4, stock 4</td>
+</tr>
+<tr>
+<td><code>QualitySettings.lodBias</code></td>
+<td>clamp 0.001 to 10, stock 1</td>
+</tr>
+<tr>
+<td><code>QualitySettings.pixelLightCount</code></td>
+<td>0 to 8, stock 5. Consumed as <code>PlatformLight.MaxLightCount = n - 1</code>, so it also cuts torches</td>
+</tr>
+<tr>
+<td><code>QualitySettings.masterTextureLimit</code></td>
+<td>0 full, 1 half, 2 quarter. Buys VRAM, not frame time</td>
+</tr>
+<tr>
+<td><code>QualitySettings.anisotropicFiltering</code></td>
+<td>stock Disable</td>
+</tr>
+<tr>
+<td><code>QualitySettings.softParticles</code></td>
+<td>stock False</td>
+</tr>
+<tr>
+<td><code>QualitySettings.particleRaycastBudget</code></td>
+<td>stock 4096</td>
+</tr>
+<tr>
+<td><code>QualitySettings.antiAliasing</code></td>
+<td>stock 2. Near worthless: deferred pipeline, the forced 2x costs almost nothing</td>
+</tr>
+<tr>
+<td><code>XRSettings.renderViewportScale</code></td>
+<td>clamp 0.5 to 1.0. Manual only, see the trap below</td>
+</tr>
+<tr>
+<td><code>XRSettings.eyeTextureResolutionScale</code></td>
+<td>clamp 0.5 to 1.4. Reallocates the eye textures (visible hitch); bench only</td>
+</tr>
+<tr>
+<td><code>PlayerController.Current.Camera.farClipPlane</code></td>
+<td>clamp near clip + 10 to 2000, stock 2200. The game's own <code>UpdateFarClipMenuAction</code> clamps at 800</td>
+</tr>
+</tbody>
+</table></div>
+<p>Other stock quality state: quality level 0 of 2 (names <code>Fantastic</code> and <code>Low</code>), <code>shadowProjection=StableFit</code>, <code>shadowmaskMode=Shadowmask</code>, <code>softVegetation=True</code>, <code>realtimeReflectionProbes=False</code>, <code>streamingMipmapsActive=False</code>.</p>
+<p>Never tried: the game's own saved settings (<code>DefaultCullingDistance</code>, <code>PixelLightCount</code> 1 to 8, <code>HasAmbientOcclusionEnabled</code>, <code>RenderOneCameraFromOtherPlayers</code>). If you want a lever that also shows in the game's menus, start there.</p>
+<p>Best deltas on the unitless GPU column, against a noise floor of about 2%: far clip -3.8%, Overview Camera -3.6%, pixel lights -3.3%, render scale -2.6%, shadows -2.2%, shadow distance -2.2%, LOD bias -1.7%. No lever qualified.</p>
+<div class="admonition rule">
+<p class="admonition-title">Every lever ships with a measured delta or it does not ship</p>
+<p>Nothing in a lever block defaults on. A switch the player cannot feel, or one that silently does nothing, is worse than no switch.</p>
+</div>
+<h3 id="two-laws-for-writing-quality-settings">Two laws for writing quality settings<a class="anchor" href="#two-laws-for-writing-quality-settings" title="Permanent link">#</a></h3>
+<p><strong>Write on change, never per frame.</strong> A widely installed community mod rewrites <code>lodBias</code>, <code>shadowDistance</code> and far clip unconditionally every <code>LateUpdate</code>. Anything that writes every frame wins every race and makes the whole stack unreadable. <a class="mod-link local" href="../mods/fasttale.html" title="FastTale by CircuitLord">FastTale</a> is the better shape to copy: it checks every frame but writes only on drift (<code>if (QualitySettings.antiAliasing != num) QualitySettings.antiAliasing = num;</code>). A calmer shape still: check on a 2-second watchdog tick, rewrite only when the live value has drifted from what you last set, and keep a record per lever of the value you wrote, so drift repair can tell your value from somebody else's.</p>
+<p><strong>Capture originals on first override, not at startup.</strong> <code>UnityQualitySettingsController.Initialize</code> re-forces <code>antiAliasing=2</code>, <code>lodBias=1</code> and <code>shadows=All</code> at load. A snapshot taken in <code>OnInitializeMelon</code> is a snapshot of the wrong moment, and "restore" then writes garbage.</p>
+<div class="admonition trap">
+<p class="admonition-title">Zoomed, cropped view after a render scale change</p>
+<p><strong>Cause.</strong> With <code>XRSettings.renderViewportScale</code> below 1.0 the game renders a sub-rectangle of the eye texture, but the OpenVR compositor keeps sampling the full texture, so the sub-rectangle stretches over the whole field of view. It does not pay either: 0.7 moved the GPU number 2.6% against a 2% floor in one sweep, and in another, with 0.7 demonstrably applied (the CSV read <code>0.69982</code>), the GPU number went up 1.5%. An automatic write of 0.9 left the view zoomed and cropped until the scale was restored.</p>
+<p><strong>Rule.</strong> No client mod may ever drive <code>renderViewportScale</code> automatically. Keep a manual knob for re-tests after a SteamVR update if you must, default it off, and log every XR write loudly in both directions, restores included. Never behind a verbose flag: an unlogged write is very hard to trace.</p>
+<p><strong>Check.</strong> The eye texture width and height in the telemetry row, and the visible field of view right after the write.</p>
+</div>
+<h3 id="ruled-out">Ruled out<a class="anchor" href="#ruled-out" title="Permanent link">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Why it is dead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MSAA reduction</td>
+<td>Deferred pipeline; the forced 2x is near free</td>
+</tr>
+<tr>
+<td>Foveated rendering</td>
+<td>No vendor API path on Unity 2020.3 built-in pipeline</td>
+</tr>
+<tr>
+<td>Client physics timestep or GC tuning</td>
+<td>Movement is client authoritative; desync risk</td>
+</tr>
+<tr>
+<td><code>renderViewportScale</code> in any automatic ladder</td>
+<td>The trap above</td>
+</tr>
+<tr>
+<td>Overview Camera as a GPU win</td>
+<td>About 3.6% of a unitless GPU number, n=1, inside plausible noise. It is not the duplicate full scene pass it was suspected of being. Its main-thread cost is a separate figure, below</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-games-auto-scaler-and-the-frame-governor">The game's auto-scaler and the frame governor<a class="anchor" href="#the-games-auto-scaler-and-the-frame-governor" title="Permanent link">#</a></h2>
+<p>The game ships a dynamic quality scaler, <code>OptimizationManager</code> (global namespace), which writes <code>QualitySettings.lodBias</code>, <code>shadowResolution</code> and <code>shadowDistance</code> by frame time. Any mod holding a quality lever has to suspend it, or every measurement is a race and every lever silently expires.</p>
+<p>Whether it runs on a client is not settled: the class exists and is patchable, but a main-thread measurement found no instance of <code>OptimizationManager</code> at all on a stock client. Have your self-check report whether <code>OptimizationManager.instance</code> exists right now rather than assuming either, and count suspends and resumes.</p>
+<h3 id="suspending-it">Suspending it<a class="anchor" href="#suspending-it" title="Permanent link">#</a></h3>
+<p><code>instance.Stop()</code> alone is not enough. <code>UpdatePosition</code> is subscribed to <code>PositionChanged</code>, re-applies quality directly and restarts the coroutine. Gate both entry points with Harmony prefixes:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">Suspended</span><span class="p">;</span>
+<span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Gate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="o">!</span><span class="n">Suspended</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">Type</span><span class="w"> </span><span class="n">om</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AccessTools</span><span class="p">.</span><span class="n">TypeByName</span><span class="p">(</span><span class="s">&quot;OptimizationManager&quot;</span><span class="p">);</span>
+<span class="n">MethodInfo</span><span class="w"> </span><span class="n">run</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AccessTools</span><span class="p">.</span><span class="n">Method</span><span class="p">(</span><span class="n">om</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Run&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Type</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="n">HarmonyMethod</span><span class="w"> </span><span class="n">gate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HarmonyMethod</span><span class="p">(</span><span class="k">typeof</span><span class="p">(</span><span class="n">QualityGate</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;Gate&quot;</span><span class="p">);</span>
+<span class="n">h</span><span class="p">.</span><span class="n">Patch</span><span class="p">(</span><span class="n">run</span><span class="p">,</span><span class="w"> </span><span class="n">prefix</span><span class="p">:</span><span class="w"> </span><span class="n">gate</span><span class="p">);</span>
+<span class="n">h</span><span class="p">.</span><span class="n">Patch</span><span class="p">(</span><span class="n">AccessTools</span><span class="p">.</span><span class="n">Method</span><span class="p">(</span><span class="n">om</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;UpdatePosition&quot;</span><span class="p">),</span><span class="w"> </span><span class="n">prefix</span><span class="p">:</span><span class="w"> </span><span class="n">gate</span><span class="p">);</span>
+
+<span class="n">Suspended</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="n">run</span><span class="p">.</span><span class="n">Invoke</span><span class="p">(</span><span class="n">inst</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">);</span>
+</code></pre></div>
+
+<p><code>Run</code> is overloaded (<code>public Run()</code> and a private <code>Run(IPlayer)</code>). Unqualified <code>AccessTools.Method(t, "Run")</code> throws <code>AmbiguousMatchException</code> internally; Harmony 2.x happens to catch it and retry with an empty signature, so it lands on the right method by luck. Pass <code>new Type[0]</code> explicitly. To resume, flip the gate off before calling <code>Run()</code>, or your own gate blocks your own resume call. More on overloads in <a href="harmony-patterns.html">Harmony patterns</a>.</p>
+<p>Instrument it. A governor that only syncs while a lever is held does nothing at all when none is: zero suspends across a ten-minute live session. "Enabled" and "doing something" are different questions. Count suspends and resumes, and make the self-check pass condition the invariant: suspended exactly when a lever is held. Both halves of that are defects.</p>
+<h3 id="the-replacement-loop">The replacement loop<a class="anchor" href="#the-replacement-loop" title="Permanent link">#</a></h3>
+<p>A replacement governor should be opt in and default off. Drive it on dropped frames, never on frame time (under the lock frame time is a flat line). Down fast, up slow: two bad periods to step down, eight calm ones to step up. A stutter is answered at once; a recovery is not guessed from one calm second.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rung</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>lodBias 0.8</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>plus <code>shadowDistance</code> 0.6x of the original, not the current</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>lodBias 0.65</code>, <code>shadowDistance</code> 0.5x, <code>pixelLights 1</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>lodBias 0.5</code>, <code>shadowDistance</code> 0.4x</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rules:</p>
+<ul>
+<li>The GPU input gets no vote until the calibration above has passed, behind a flag that defaults off. Comparing an unidentified quantity with a guessed threshold is how a governor ends up writing render scale: a threshold of 0.85 read as a fraction means nothing when a healthy baseline reads 1.2293. Print the raw number in every rung log as calibration evidence, but do not let it decide anything.</li>
+<li>Uncalibrated slack means "no drops for 8 periods", so a dead XR stats surface decays the rungs to idle instead of pinning them.</li>
+<li>Every rung change logs its trigger. Without that, the trigger of an incident cannot be recovered.</li>
+<li>Copy the log out of <code>MelonLoader\Logs\</code> right after an interesting run, before later runs replace it.</li>
+<li>The governor only fills levers the user left on "leave alone". A value typed into the config always outranks a guess.</li>
+<li>"Release all" must reset the governor's rung. Otherwise a 2-second watchdog re-applies the held rung within one tick and the panic button silently un-presses itself.</li>
+<li>No rung touches render scale, and there is no minimum render scale setting. Built, not run: a governor following these rules has not been re-verified live.</li>
+</ul>
+<h2 id="clutter-and-the-foliage-seam">Clutter and the foliage seam<a class="anchor" href="#clutter-and-the-foliage-seam" title="Permanent link">#</a></h2>
+<h3 id="the-overview-camera">The Overview Camera<a class="anchor" href="#the-overview-camera" title="Permanent link">#</a></h3>
+<p><code>View Points/Overview Camera</code> is a second, non-stereo camera (fov 110, far clip 3000, culling mask all, its own <code>PostProcessLayer</code>) that renders the scene every frame in town for a flat view nobody in a headset looks at, and nothing in the game disables it. Three instruments gave three figures, and they measure different things: the GPU sweep showed a noise-level delta on the unitless GPU column, an earlier frame-time estimate put it at about 0.20 ms, and the later main-thread measurement charged it about 2 ms of main-thread time in a busy town. Ship switching it off as hygiene, on by default, not as a measured GPU lever.</p>
+<p>Find it by structure, not name: it carries <code>CameraClaimer</code> and <code>ListenerClaimer</code> and is not a stereo eye. The VR eye camera also carries <code>CameraClaimer</code>, so that alone is not enough. Switching it off moves neither the audio listener nor voice: <code>CameraClaimer.current</code> only moves in <code>Start</code> or on the dev F3 key, <code>ListenerClaimer.Current</code> only in <code>Awake</code>, and voice positions come from <code>playerController.Head</code> (decompile, checked twice). In VR the desktop window mirrors the left eye (<code>gameViewRenderMode = LeftEye</code>); what switching the Overview Camera off does to the monitor view is unverified. Camera resolution rules (no <code>Camera.main</code>, use <code>PlayerController.Current.Camera</code>) are on the <a href="vr-input-and-hands.html">VR input</a> page.</p>
+<h3 id="grass-the-seam-is-still-unknown">Grass: the seam is still unknown<a class="anchor" href="#grass-the-seam-is-still-unknown" title="Permanent link">#</a></h3>
+<p>Ambient grass has no known switch. What is settled:</p>
+<ul>
+<li>The community name seam (<code>"Grass LO Group"</code>, <code>"*_Grass_*"</code>) matched zero objects in a live headset run.</li>
+<li><code>GrassClump</code> is a harvestable buried pickup, not scenery. It has one reference in the whole decompile, its own class declaration, and picks a random mesh in <code>Start()</code>, the signature of a spawned item. The buried-pickup machinery is <code>SpawnBuried : IDigable</code>, <code>BuriedItemTag : ItemComponent</code>, <code>BasicDigable</code> and <code>DiggingImpactor</code>. Hiding it hides resources, which is a gameplay change.</li>
+<li><code>GrassClumpHolder</code>, <code>GrassBlade</code>, <code>GrassBladeMesh</code> and <code>GrassEditorHolder</code> are authoring-side mesh builders.</li>
+<li><code>GrassManager : NetworkEntityBehaviour</code> only drives wind: a <code>_WindMap</code> global shader texture, networked every 90 s.</li>
+<li>The terrain route is closed. <code>Environment/MasterTerrain_Test</code> is a real 4096x1000x4096 Unity <code>Terrain</code>, and a live probe read <code>drawTreesAndFoliage=False detailObjectDistance=0 detailObjectDensity=0 detailPrototypes=0 treeInstances=0</code>. There is nothing there to turn off.</li>
+<li>The layer route is probably dead: the 32-layer table has no foliage layer, and outdoor chunk content sits on Default, Terrain and Wall, all load bearing.</li>
+<li>Chunk content is named <code>"Joined Mesh for &lt;MATERIAL&gt; LOD&lt;n&gt;"</code>, plus <code>Impostor</code> and <code>&lt;asset&gt;_LOD0/1</code> under <code>WorldLandmarkMarker</code> holders. Object names derive from material names, and grass is likely batched into chunk-wide joined meshes.</li>
+</ul>
+<p>A live material census (49,345 enabled renderers, 763 distinct shared materials, 121 shaders):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Shader</th>
+<th>Distinct materials</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Township Tale/Cheap/SimpleStandard</code></td>
+<td>175</td>
+</tr>
+<tr>
+<td><code>AmplifyFeatAlta/Octahedron Impostor NoSpecOcc</code></td>
+<td>90</td>
+</tr>
+<tr>
+<td><code>Township Tale/NO Wind Foliage</code></td>
+<td>37</td>
+</tr>
+<tr>
+<td><code>Custom/NonDirectional Standard Surface Particles</code></td>
+<td>36</td>
+</tr>
+<tr>
+<td><code>Township Tale/RampLerp</code></td>
+<td>32</td>
+</tr>
+<tr>
+<td><code>Standard</code></td>
+<td>24</td>
+</tr>
+<tr>
+<td><code>Township Tale/WindFoliage</code></td>
+<td>23</td>
+</tr>
+<tr>
+<td><code>Township/Stats/SurfaceStatBar</code></td>
+<td>21</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 60 foliage materials cover trees, bushes and crops as well as grass, so a shader binding hides harvestable bushes too. If you try again, bind specific materials. A legitimate outcome is that grass is not separately addressable and the toggle is cut. Keep probe dumps as a permanent evidence cache and search them before writing a new probe (<a href="../setup/runtime-probes.html">runtime probes</a>).</p>
+<div class="admonition trap">
+<p class="admonition-title">Hiding grass hides resources or trees</p>
+<p><strong>Cause.</strong> <code>GrassClump</code> is a buried pickup, and the foliage shaders are shared by trees, bushes and crops.</p>
+<p><strong>Rule.</strong> Find out what a type does (who constructs it, who references it) before binding to it. Bind specific materials found in a runtime census, never a shader or a type name.</p>
+<p><strong>Check.</strong> A census count of what matched, then a look in the world.</p>
+</div>
+<h3 id="catching-streamed-content">Catching streamed content<a class="anchor" href="#catching-streamed-content" title="Permanent link">#</a></h3>
+<p>Chunks stream continuously, so a one-shot scene scan goes stale within a minute of walking. Hook the source:</p>
+<div class="codehilite"><pre><span></span><code>Alta.Chunks.ChunkPrefabPointer+PointerInstance.set_Spawned   (postfix)
+</code></pre></div>
+
+<p><code>ChunkPrefabPointer.OnPointerSpawned</code> does not exist; a patch on it was silently dead. The real flow is the private static <code>ChunkPrefabPointer.LoadNext</code> instantiating content and assigning it to <code>PointerInstance.Spawned</code>, a plain <code>GameObject</code> property. A postfix on the setter fires exactly once per spawn and is cheaper than one on <code>LoadNext</code>. The setter also fires with <code>null</code> on unload: filter it. Walk only the subtree that just spawned, do a full hierarchy walk once per scene load and never on a timer, and read <code>sharedMaterials</code>, never <code>.materials</code> (which clones a material per renderer). The chunk grid itself is described in <a href="../server/chunks.html">the chunk grid</a>.</p>
+<h3 id="hiding-a-built-in-building">Hiding a built-in building<a class="anchor" href="#hiding-a-built-in-building" title="Permanent link">#</a></h3>
+<p>Buildings are not merged with their neighbours. Live, from <a class="mod-link" href="https://github.com/sinai-dev/UnityExplorer" title="UnityExplorer by sinai-dev" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>UnityExplorer</a>'s C# console: <code>SetActive(false)</code> on the Town Hall's chunk-prefab root removed the shell with neighbours intact, and a second pass hid every networked root inside the plot.</p>
+<ul>
+<li>Hide the root (<code>"Chunk 17-33_prefab(Clone)"</code> for the Town Hall: about 133 direct children and about 1,700 colliders). The named <code>"Building Town Hall"</code> child is only a marker. Name searches also hit numbered siblings and an unreferenced duplicate, so never hide by name in shipped code.</li>
+<li>Each <code>LocationChunk</code> holds three pointer lists: <code>NormalPointer</code> (PC), <code>androidNormalPointer</code> and <code>ColliderOnlyPointer</code> (headless). One prefab GUID is listed by several chunks, so key a hide on the GUID. Quest GUIDs differ from PC ones.</li>
+<li>Runtime hide: postfix <code>Alta.Chunks.ChunkPrefabPointer.LoadAndUnload(float)</code>, read the private static <code>inRam</code> (<code>Dictionary&lt;string, PointerInstance&gt;</code>) and call <code>Spawned.SetActive(false)</code>, re-applied on every stream-in. Permanent skip: prefix the private <code>StaticChunkContentManager.LoadPointerAsync(string)</code> with a completed <code>Task</code>. Never edit the pointer lists at runtime (<code>pointerCount</code> is frozen, giving null tasks or an overrun). These two hooks are from the decompile; only the manual hide is verified.</li>
+<li>A building has a distance landmark twin spawned by <code>WorldLandmarkManager</code> when none of its chunks is loaded: prefix <code>WorldLandmark.Load()</code> to return false, or call <code>Unload()</code>. Client only.</li>
+<li>Station bodies and interiors are separate "Building Chunk" prefabs and networked entities. Area-clear skip rules must be exact: items carry <code>ChunkDetector</code> and <code>StatManager</code>, so skip only type names ending in "Chunk", containing "Player", or equal to "SpawnArea".</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">Items fall through a drawn wall or bounce off an invisible one</p>
+<p><strong>Cause.</strong> The server holds a collider-only twin of the world. Hiding a building on the client leaves its colliders on the server, and hiding it on the server leaves a drawn wall with no collision.</p>
+<p><strong>Rule.</strong> Hide on both ends or not at all.</p>
+<p><strong>Check.</strong> Drop an item where the wall was, on a client with and without the mod.</p>
+</div>
+<h2 id="other-mods-that-write-the-same-settings">Other mods that write the same settings<a class="anchor" href="#other-mods-that-write-the-same-settings" title="Permanent link">#</a></h2>
+<p>Two widely installed mods write the same settings: <a class="mod-link local" href="../mods/att-rendering-settings.html" title="ATT Rendering Settings by Dosh">ATT Rendering Settings</a> (writes every <code>LateUpdate</code>; its lever ranges are far clip 100 to 10000, fog, LOD multiplier 0.5 to 15, shadow distance 20 to 1500, bloom) and <a class="mod-link local" href="../mods/fasttale.html" title="FastTale by CircuitLord">FastTale</a> (writes <code>antiAliasing</code> and its Overview Camera toggle only on drift). Scan <code>Mods\</code> at boot and name either of them in one startup warning and in the self-check, from one shared scan. Give the player a "release everything" action on an in-game surface such as the <a href="quick-access-bubbles.html">quick access bubbles</a>.</p>
+<h2 id="what-is-proven">What is proven<a class="anchor" href="#what-is-proven" title="Permanent link">#</a></h2>
+<ul>
+<li>Verified live: the compositor lock and the sweep table, the <code>renderViewportScale</code> break, the busy-town main-thread result, the grass census and terrain probe, the manual building hide.</li>
+<li>Built, not run: the governor rules in their current form and the GPU calibration sweep.</li>
+<li>Research only (decompile): the runtime building-hide hooks, the Overview Camera's effect on the monitor mirror.</li>
+<li>Open: the GPU timing units, whether any lever clears the noise floor in a real busy-town hitch once mod CPU cost is gone, and whether grass is addressable at all.</li>
+</ul>
+<p>For the headset build see <a href="../quest/performance-on-quest.html">performance on Quest</a>; for the dedicated server see <a href="../hosting/server-performance.html">server performance</a>. Every trap above is also in <a href="../traps/client-mods-and-vr.html">client mods and VR traps</a> and <a href="../traps/measurement-and-voice.html">measurement traps</a>.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="hud-and-overlays.html"><span>Previous</span>HUD, map overlays and nameplates</a><a class="next" href="lighting-post-recolour.html"><span>Next</span>Lighting, post-processing and recolour</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/client/graphics-and-performance.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#the-verdicts-first">The verdicts first</a></li><li><a href="#measuring-on-a-compositor-locked-game">Measuring on a compositor-locked game</a><ul><li><a href="#the-sweep-and-what-it-showed">The sweep and what it showed</a></li><li><a href="#xr-statistics-and-the-unknown-gpu-units">XR statistics and the unknown GPU units</a></li><li><a href="#building-a-rig-that-is-not-useless">Building a rig that is not useless</a></li><li><a href="#a-sampler-beats-guesses">A sampler beats guesses</a></li></ul></li><li><a href="#where-the-frames-actually-went">Where the frames actually went</a></li><li><a href="#the-graphics-levers">The graphics levers</a><ul><li><a href="#two-laws-for-writing-quality-settings">Two laws for writing quality settings</a></li><li><a href="#ruled-out">Ruled out</a></li></ul></li><li><a href="#the-games-auto-scaler-and-the-frame-governor">The game&#x27;s auto-scaler and the frame governor</a><ul><li><a href="#suspending-it">Suspending it</a></li><li><a href="#the-replacement-loop">The replacement loop</a></li></ul></li><li><a href="#clutter-and-the-foliage-seam">Clutter and the foliage seam</a><ul><li><a href="#the-overview-camera">The Overview Camera</a></li><li><a href="#grass-the-seam-is-still-unknown">Grass: the seam is still unknown</a></li><li><a href="#catching-streamed-content">Catching streamed content</a></li><li><a href="#hiding-a-built-in-building">Hiding a built-in building</a></li></ul></li><li><a href="#other-mods-that-write-the-same-settings">Other mods that write the same settings</a></li><li><a href="#what-is-proven">What is proven</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web admin panels · Outside the game · ATT Modding Handbook</title>
+<meta name="description" content="Sessions, operations and preview then commit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Outside the game</a></summary><ul><li><a class="" href="console-transports.html">Reaching the console</a></li><li><a class="" href="auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="event-feed.html">The event feed</a></li><li><a class="" href="game-channel.html">The game channel link</a></li><li><a class="" href="client-libraries.html">Client libraries</a></li><li><a class="" href="security-posture.html">Security posture</a></li><li><a class="" href="discord-bots.html">Discord bots</a></li><li><a class="" href="in-game-bots.html">In-game bots</a></li><li><a class="" href="admin-panels.html" aria-current="page">Web admin panels</a></li><li><a class="" href="webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Outside the game</a></div>
+    <article class="doc">
+      <h1>Web admin panels</h1>
+      <p class="lead">Sessions, operations and preview then commit.</p>
+      <p>A web admin panel is a page that lets staff run server operations from a browser. It is also the easiest way to put the server owner's console on the network by accident. This page describes how to build one as a server mod: where it listens, how a session is minted, how an operation is declared, and how a two-step write is bound to its preview. Every rule on it came from a defect or a threat model. Read it before you mint a panel session, add an operation, or build any two-step write.</p>
+<p>Proof levels differ by part. The separate listener, the gate, the handoff, sessions and read operations are verified live. The preview and commit rails are built, not run. Running console commands in process is verified on a local test server.</p>
+<p>The console itself is on <a href="console-transports.html">Reaching the console</a>. Short versions of the traps below are on <a href="../traps/admin-surfaces.html">two-step writes and admin surfaces</a>.</p>
+<h2 id="why-a-panel-lives-inside-the-server">Why a panel lives inside the server<a class="anchor" href="#why-a-panel-lives-inside-the-server" title="Permanent link">#</a></h2>
+<p>The console's <code>/console</code> route runs any admin command. A console server bound to loopback must never become publicly routable, and a panel must never turn into a second way to reach it. One decision follows from that: the server mod serves the page and the data, writes go through console verbs that already carry their own dry run, ceiling and audit, and the data model and command envelope are kept independent of the transport. Anything outside the server, a Discord bot for example, only mints a one-time link.</p>
+<p>A panel inside the process also has advantages a bot-hosted page lacks: it reads roles live, it can reuse C# code instead of a console hop, and it keeps working when the bot is down.</p>
+<h2 id="a-separate-web-server-not-a-route">A separate web server, not a route<a class="anchor" href="#a-separate-web-server-not-a-route" title="Permanent link">#</a></h2>
+<p>Give the panel its own <code>EmbedIO.WebServer</code> on its own loopback port, rather than a route on the web server that hosts the console. A server that carries <code>AltaConsoleModule</code> serves <code>/console</code> to everyone who can reach its port, so any module registered beside it inherits <code>/console</code>'s exposure. Several EmbedIO web servers in one server process (a console, an event socket, a panel) run side by side without trouble.</p>
+<p>Turn the separation into a hard failure at boot: refuse to start the panel listener if any module attached to it is an <code>AltaConsoleModule</code>, or if its first module is not the gate described below.</p>
+<p>Keep the panel's on switch out of any config file that is generated or merged: a config merge can flip a flag in such a file. A dedicated file whose presence turns the panel on, and which holds only the port, cannot be changed that way. Bind <code>http://127.0.0.1:&lt;port&gt;</code> unconditionally, and refuse in code any setting that asks for a public bind.</p>
+<div class="admonition deadend">
+<p class="admonition-title">A panel on a public interface without TLS</p>
+<p>Plain HTTP on a public bind has no confidentiality (a passive tap reads the session id on every request) and no integrity: an on-path attacker can rewrite the CSP header and inject script into the panel page itself, then read the session id from the closure that exists to protect it. Every mechanism below assumes the page is trustworthy. Someone who fully compromises one session can run every operation in the registry against every player, with that session's permissions, for as long as the session lives. Do not bind a panel to a public interface until TLS is in front of it.</p>
+</div>
+<p>Reach the panel over an SSH tunnel: <code>ssh -L &lt;free local port&gt;:127.0.0.1:&lt;panel port&gt; &lt;SERVER_HOST&gt;</code>, then <code>http://127.0.0.1:&lt;local port&gt;/</code>. Printing that command in the boot log saves the operator a lookup.</p>
+<div class="admonition trap">
+<p class="admonition-title"><code>curl: (52) Empty reply from server</code> through the tunnel</p>
+<p><strong>Cause.</strong> <code>ssh -L</code> accepts the local TCP connection unconditionally. When the local end of the tunnel is already bound (another local program holds the same port), the channel closes with no bytes, which looks exactly like a hung server.</p>
+<p><strong>Rule.</strong> Use a free local port and the literal <code>127.0.0.1</code>, not <code>localhost</code>. Never diagnose a server through a tunnel alone.</p>
+<p><strong>Check.</strong> Curl the loopback port on the server itself and list listeners with <code>ss -ltnp</code> before trusting any symptom relayed by the tunnel.</p>
+</div>
+<h2 id="minting-a-session-the-handoff">Minting a session: the handoff<a class="anchor" href="#minting-a-session-the-handoff" title="Permanent link">#</a></h2>
+<p>A session starts from a handoff, not from a login form. Something the staff member is already signed in to (a Discord bot's slash command is the usual choice) is the only entry point. It mints a single-use RS256 JWT, a handoff and not a session, carrying the invoker's Discord id and the permission keys resolved from their Discord roles, and replies privately with the URL. The token rides in the URL fragment, never the query string: a fragment is never sent in a <code>Referer</code> and never lands in an access log. The page reads it once and calls <code>history.replaceState()</code> in the same tick, before any other script can read it.</p>
+<p>The server validates the handoff offline, in this order:</p>
+<ol>
+<li><code>alg</code> is <code>RS256</code> and <code>kid</code> is the one fixed key id the panel expects.</li>
+<li>A purpose claim is in the payload, and the header is asserted not to carry one. A minimal claim reader returns the first textual match of a claim name; if a future reader scanned the whole token, a header field could shadow a payload field and silently invert the panel and console purposes.</li>
+<li>The signature verifies against a public key in a directory that holds only panel keys, using <code>RSACryptoServiceProvider</code> with PKCS#1 v1.5 and SHA-256, the one RSA path proven on the game's Mono. A missing key file is an unknown signing key.</li>
+<li><code>exp</code> is checked with a 5 second skew, and with a 120 second handoff a lifetime over 125 seconds is refused as a minting bug or a forgery.</li>
+<li>A server id claim matches this server's own id, so a link minted for one server does not open another.</li>
+<li><code>jti</code> is burned once, so even the rightful holder clicking twice fails the second time.</li>
+<li><code>sub</code> is a bare 5 to 24 digit number (a Discord id shape, never a username) and appears in the panel's own allowlist, separate from the console's allowlist.</li>
+<li>The permission keys are one comma-separated string claim, each key checked against <code>[A-Za-z0-9._-]</code>, at most 40 characters, deduplicated. Not a JSON array, so no second parser has to be correct.</li>
+</ol>
+<div class="admonition rule">
+<p class="admonition-title">The key directory split is the real control</p>
+<p>The panel's public key lives in its own directory, never in the directory the console's token verifiers read. Those verifiers look only in their own trusted directory, so a handoff posted straight to <code>/console</code> dies on an unknown signing key with no purpose logic needed anywhere. Verified on a local test server with a real handoff. Keep the handoff signing key apart from the console signing key on the minting side as well.</p>
+</div>
+<h2 id="the-gate">The gate<a class="anchor" href="#the-gate" title="Permanent link">#</a></h2>
+<p>The gate is a <code>WebModuleBase</code> at module index 0, on base route <code>"/"</code>, with <code>IsFinalHandler =&gt; false</code>. Assert all three at boot.</p>
+<ul>
+<li>Route <code>"/"</code> matches every request (EmbedIO's <code>RouteMatcher.Match</code> returns <code>UnsafeFromRoot</code> for a one-character route), so the page, the API routes and the images are all guarded. A gate on the API path alone would leave the page and its scripts open, which is enough to enumerate every operation and key.</li>
+<li>EmbedIO keeps dispatching modules until one calls <code>SetHandled()</code>. An allowed request falls through. To deny, the gate must write its own response body and call <code>SetHandled()</code>; setting a status code and returning lets the next module serve the page anyway.</li>
+</ul>
+<p>In order, the gate resolves the source IP, applies the security headers (on denials too), and refuses an unresolvable IP, an IP not on the allowlist, a temporarily blocked IP, or one over its rate limit. The headers:</p>
+<div class="codehilite"><pre><span></span><code>Cache-Control: no-store
+Referrer-Policy: no-referrer
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Content-Security-Policy: default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;;
+    img-src &#39;self&#39; data:; connect-src &#39;self&#39;; form-action &#39;none&#39;;
+    frame-ancestors &#39;none&#39;; base-uri &#39;none&#39;; object-src &#39;none&#39;
+</code></pre></div>
+
+<p>Fail the build if inline script or an external reference reaches the static files. EmbedIO's <code>FileModule.SetDefaultCacheHeaders</code> runs after the gate and overwrites <code>no-store</code> with <code>max-age=0, must-revalidate</code> on static files; that is harmless as long as static files hold no secrets, and API answers keep <code>no-store</code>.</p>
+<p>Source IP is one function used by both the gate and the router. <code>X-Forwarded-For</code> is refused unless a setting names a trusted proxy; otherwise a proxy in front would collapse every address into one, the allowlist would pass everyone, and the IP pin on sessions would never fire, while a status command still reported the filter as on.</p>
+<p>Limits that held up in use: 240 requests a minute per IP, and 10 per 10 seconds on the route that exchanges a handoff. Five failed handoffs from one address block it for 15 minutes; one failure is not enough because an expired link is the ordinary case. The IP allow file is re-read at most once a second, supports CIDR, and an empty or missing list fails closed. The gate catches its own exceptions, logs them, and falls through rather than silently refusing every request.</p>
+<h2 id="sessions">Sessions<a class="anchor" href="#sessions" title="Permanent link">#</a></h2>
+<p>Sessions are in memory only; a restart drops them all, which is the intended behaviour for an admin surface. A session id is 256 bits from <code>RNGCryptoServiceProvider</code>, hex encoded, never a JWT or a cookie, sent as <code>Authorization: Bearer &lt;sid&gt;</code>, and held by the page only in a closure.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Absolute lifetime</td>
+<td>900 s</td>
+<td>Hard lifetime from mint</td>
+</tr>
+<tr>
+<td>Idle lifetime</td>
+<td>600 s</td>
+<td>Dropped if unused this long</td>
+</tr>
+<tr>
+<td>Preview lifetime</td>
+<td>90 s</td>
+<td>How long a preview stays redeemable</td>
+</tr>
+<tr>
+<td>Sessions per user</td>
+<td>3</td>
+<td>Concurrent sessions per Discord id; oldest evicted</td>
+</tr>
+<tr>
+<td>Destructive budget</td>
+<td>25</td>
+<td>Destructive commits per session</td>
+</tr>
+</tbody>
+</table></div>
+<p>Permissions are frozen at mint. Only the bot can read Discord roles, so removing someone's role does not end an open session; an operator command that revokes one session, or all of them, does. A callback from the server into Discord is the wrong fix, because it opens a new inbound trust surface. Sessions are pinned to the IP they were minted from, and a session seen from another address is dropped. A file holding a UTC time before which every session is invalid is read at boot. An idempotency cache (60 seconds) returns the first answer to a retried request with the same client-minted idempotency token. In practice the page mints a fresh token per call, so the cache only serves real retries; the short expiry matters because a polling dashboard stores about ten full answers a minute.</p>
+<h2 id="routes-and-envelopes">Routes and envelopes<a class="anchor" href="#routes-and-envelopes" title="Permanent link">#</a></h2>
+<p>The API stays small:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Verb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exchange a handoff for a session</td>
+<td>POST</td>
+</tr>
+<tr>
+<td>Who am I, what keys, how long is left</td>
+<td>GET</td>
+</tr>
+<tr>
+<td>Live roster, read in process</td>
+<td>GET</td>
+</tr>
+<tr>
+<td>Operations filtered to this session's grants</td>
+<td>GET</td>
+</tr>
+<tr>
+<td>Dry-run a destructive operation and mint a preview hash</td>
+<td>POST</td>
+</tr>
+<tr>
+<td>Run a read, or commit a previewed write</td>
+<td>POST</td>
+</tr>
+<tr>
+<td>Revoke this session</td>
+<td>POST</td>
+</tr>
+</tbody>
+</table></div>
+<p>A request to run an operation names the operation and carries its arguments by name, a client-minted idempotency token and, for a destructive operation, the preview hash. A success carries the exact console line that ran, so an operator can paste it into the console and reproduce what the panel did. Failures always have one shape (not ok, a short code, a message) with a fixed set of codes: not found, unauthorized, forbidden, invalid argument, preview required, budget spent, preview stale, offline, not previewable and server error. No CORS headers are ever sent.</p>
+<div class="admonition trap">
+<p class="admonition-title">A declined command renders as a success</p>
+<p><strong>Cause.</strong> A console verb can answer its own refusal as data, for example <code>{"ok": false, "err": "..."}</code>, inside a successful HTTP 200 and a successful console reply. The console ran the command; the command declined.</p>
+<p><strong>Rule.</strong> Check the inner payload's <code>ok</code> as well as the envelope's.</p>
+</div>
+<h2 id="adding-an-operation">Adding an operation<a class="anchor" href="#adding-an-operation" title="Permanent link">#</a></h2>
+<p>The operation registry is the only place that builds a console line. There is no free-text command field anywhere: a text box that posts an arbitrary string is <code>/console</code> with extra steps. Each operation is a row:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Operation</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Name</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">PermKey</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">ArgSpec</span><span class="p">[]</span><span class="w"> </span><span class="n">Args</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Template</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">Source</span><span class="w"> </span><span class="n">From</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">Destructive</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">PreviewSupported</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">RequiresOnline</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">RequiresPreviewHash</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Summary</span><span class="p">;</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">ConfirmArg</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>To add one:</p>
+<ol>
+<li>Pick a permission key. Keep keys fine grained (an admin trusted with a harmless buff is not trusted to empty a backpack), and pin the full key list with a test, so a new key is a deliberate two-file change: the registry and the key list of whatever mints the handoff. A key missing from an old session's list refuses its operation (403) for that session's whole life.</li>
+<li>Write the row: a <code>Template</code> with <code>{token}</code> placeholders for a console operation (<code>From = Console</code>), or no template for an in-process operation.</li>
+<li>Give every argument a type from the table below.</li>
+<li>Mark it <code>Destructive</code> if it changes anything. <code>RequiresPreviewHash</code> is then set automatically.</li>
+<li>Verify the whole table at boot. If verification throws, the listener does not start. Set the "configured" flag only after verification passes, so a later operator restart of the panel cannot serve a table that failed its own check.</li>
+</ol>
+<p>The rules that boot verification enforces, each from a real failure:</p>
+<ul>
+<li>Every operation has a <code>PermKey</code>, or anyone holding any key could call it.</li>
+<li>A console operation has a template; an in-process operation has none and may not declare <code>RequiresOnline</code>, because the router checks that only on the console branch and the catalogue would advertise a check that never runs.</li>
+<li>A destructive console operation binding a player id must declare <code>RequiresOnline</code>. <code>PlayerListConverter.ConvertFrom</code> skips ids it cannot resolve and returns an empty list, so a verb aimed at an offline or mistyped id loops over nothing and returns an empty "success".</li>
+<li>Every <code>{token}</code> maps to a declared argument and every declared argument appears in the template.</li>
+<li>Any token that looks like an identity (<code>player</code>, <code>username</code>, <code>user</code>, <code>name</code>, <code>playerid</code>) must be typed as a player id, never bound by name.</li>
+<li>At most one optional argument, and it is last in both the arguments and the template.</li>
+<li>A two-step verb's <code>ConfirmArg</code> is that one trailing optional, typed as an enum accepting only <code>confirm</code>. A destructive operation with <code>PreviewSupported</code> but no <code>ConfirmArg</code> is refused, because previewing it would run it. A destructive operation with a confirm argument but no preview support is refused too.</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">An omitted optional shifts every argument after it</p>
+<p><strong>Cause.</strong> The console binds arguments positionally by type. An omitted optional in the middle of a line collapses, so every later argument moves one slot early. Against an <code>int</code> the call fails with "Command not found"; against a <code>string</code> it silently accepts the wrong value, so a number meant for a later parameter ends up bound to the string one.</p>
+<p><strong>Rule.</strong> At most one optional per template, and it is last. Supply every other optional as a required value; a UI has the value in hand anyway. See <a href="../server/console-binder.html">the console binder</a>.</p>
+<p><strong>Check.</strong> Render the command with and without the optional and read the console's answer.</p>
+</div>
+<h3 id="argument-types-refuse-never-escape">Argument types: refuse, never escape<a class="anchor" href="#argument-types-refuse-never-escape" title="Permanent link">#</a></h3>
+<p>The console splits arguments on quote characters, so a value containing one changes which command runs. Refuse any string containing <code>"</code>, CR or LF, and check the fully rendered line again.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Accepts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PlayerId</code></td>
+<td>A positive integer up to <code>int.MaxValue</code>, never a name</td>
+</tr>
+<tr>
+<td><code>Int</code></td>
+<td>A whole number in a declared range</td>
+</tr>
+<tr>
+<td><code>Float</code></td>
+<td>A finite double in a declared range, rendered with <code>"R"</code> formatting</td>
+</tr>
+<tr>
+<td><code>Text</code></td>
+<td>Up to 120 characters, quotes and newlines refused</td>
+</tr>
+<tr>
+<td><code>Message</code></td>
+<td>Free text, substituted instead of refused</td>
+</tr>
+<tr>
+<td><code>Enum</code></td>
+<td>An exact case-insensitive match from a declared list</td>
+</tr>
+</tbody>
+</table></div>
+<p>A structured value such as an inventory slot or an item reference gets its own type with one strict pattern, never <code>Text</code>.</p>
+<p><code>Message</code> is the one exception, used only for the body of a message shown to a player: CR and LF become spaces, <code>"</code> becomes <code>'</code>, the text is capped at 200 characters, and the result records that it changed so the caller can flag it. Refusing a whole sentence over one quote mark is worse than changing it, and substitution is allowed only for this least dangerous row.</p>
+<h2 id="preview-then-commit">Preview then commit<a class="anchor" href="#preview-then-commit" title="Permanent link">#</a></h2>
+<p>A two-step verb is a console command that takes a trailing <code>confirm</code> argument: without it, the verb answers what it would do and changes nothing. Preview then commit ties a click in the browser to that dry run. Two guarantees, two mechanisms.</p>
+<p><strong>The preview happened.</strong> The hash is SHA-256 over the session id, the operation name, the canonical arguments and the dry run's own answer from the game, each length-prefixed (<code>name=&lt;len&gt;:&lt;value&gt;;</code>) so no separator has to be forbidden in a value. Because it covers the game's reply, nobody can compute it without taking the preview, and it changes if the world changed between preview and commit, which turns "the state moved under me" into a clean refusal.</p>
+<p><strong>The commit matches the preview.</strong> A session can hold several previews, so the stored record names the operation and its canonical arguments, and the commit compares both as whole ordinal strings. Without that, a hash minted for one inventory slot would authorise a commit against another. The confirm token is always left out of the canonical form, since it differs by design between the preview (<code>""</code>) and the commit (<code>"confirm"</code>).</p>
+<p>The rest of the binding:</p>
+<ul>
+<li><strong>The preview is consumed on read.</strong> When the lookup only peeks, one confirmation click authorises every identical commit for 90 seconds, up to the budget of 25.</li>
+<li><strong>The confirm token is minted on the server from which route runs.</strong> The preview route always renders it empty and the commit route always renders <code>confirm</code>, overwriting whatever the caller sent. A hand-made preview request carrying <code>"confirm": "confirm"</code> still only previews.</li>
+<li><strong>The preview route runs the same checks as a commit</strong>: session, permission, arguments and the online gate. Otherwise it would be a side door for reading state. Only destructive operations are previewable; others are answered as not previewable.</li>
+<li><strong>Two-step verbs get a real dry run.</strong> The panel sends the same line without the confirm token and the console's own verb answers with what it would do. Single-shot verbs (<code>set-stat</code>, <code>damage</code>, <code>teleport</code>, <code>kill</code>) get an echo preview: the rendered line is shown and nothing is sent. They still cost a preview, a click and a unit of budget.</li>
+<li><strong>A refused dry run mints no hash.</strong> The console reply succeeds whether the verb approved or refused, so read the dry run's own approval field strictly: a missing field means no. A refusal goes back to the page as a refused preview with no hash.</li>
+<li><strong>Order of budget checks.</strong> Peek the budget, then consume the preview, then spend the budget after the record matches. The wrong order burns the preview on a request that is then refused for budget.</li>
+</ul>
+<div class="admonition verify">
+<p class="admonition-title">Proving the preview rails</p>
+<p>Rails tested with no UI caller hide defects: the consumed-on-read, strict-approval and budget-order rules above only showed up with a first real caller. Test a preview path from a real caller, then aim it at an empty slot and expect a refused preview with no hash.</p>
+</div>
+<h2 id="the-console-call-and-the-audit-trail">The console call and the audit trail<a class="anchor" href="#the-console-call-and-the-audit-trail" title="Permanent link">#</a></h2>
+<p>A panel that reaches the console over HTTP keeps one backend for it. That backend mints a fresh RS256 console token per call (120 second expiry, claims in the order <code>UserId, Username, is_verified, Policy, jti, iat, exp</code>, the same bytes every other signer produces, see <a href="auth-and-tokens.html">auth and tokens</a>) and posts it to the loopback <code>/console</code>, one HTTP call per operation with keep-alive and proxy off. Unwrap the reply once, at that boundary, by the rules on <a href="console-transports.html#the-rest-reply-is-double-encoded">Reaching the console</a>, recursing at most 6 levels into re-wrapped <code>CommandResult</code> strings. A void verb such as <code>kill</code> answers an empty string on success, so an empty answer is not an error. The alternative with no HTTP hop and no token is <a href="#running-console-commands-in-process">running the command in process</a>.</p>
+<p>The audit log is one JSON line per call, append-only, rotated at 8 MB. If another tool on the server (a bot) already keeps an audit, use the same field names so one reader handles both. Every call is audited, including every denial, with arguments, outcome, elapsed milliseconds and the exact console line. Session ids are truncated to 8 hex characters, and the file is treated as credential-adjacent and kept out of any public repository. The audit never throws: a logging failure must not block or corrupt the action.</p>
+<p>Operator commands run over the ordinary console, so operating the panel never depends on the panel working. A useful set: status; a list of sessions, each with its frozen key list (the only way to see what a role removal has not undone); revoke by session id prefix, or all; stop, which disposes the web server and clears every session, preview and idempotency entry; and start, which refuses if the registry never finished configuring.</p>
+<h2 id="the-front-end">The front end<a class="anchor" href="#the-front-end" title="Permanent link">#</a></h2>
+<p>Static files, no build step, no npm, no CDN. Views talk only through document-level <code>CustomEvent</code>s. One script is the only file that knows the panel speaks HTTP; the session id lives in its closure, with no cookie (CSRF) and no <code>localStorage</code> (which would turn an XSS into permanent theft). Every <code>fetch</code> sets <code>credentials: 'omit'</code> and <code>redirect: 'error'</code>, and any 401 clears the session with no silent retry. Every game string goes through an escaping function or <code>textContent</code>.</p>
+<p>Details that came from live data: the roster edits rows in place (a full redraw every 3 seconds fights the admin's click) and keeps a "recently offline" group of up to 25; stats render as an ordered list because a live server returns <code>damageprotection</code> twice and keying by name drops one, and stat names are never case-normalised (<code>Frost</code>, <code>left-hand-stamina</code> and <code>maxHandStamina</code> were all seen); an inventory grid is driven only by the slots the server reports (a worn Hoarder Bag showed 26 sub-docks), empty docks are drawn, and "no snapshot" is never drawn as an empty inventory.</p>
+<div class="admonition deadend">
+<p class="admonition-title">Drag and drop for composite items</p>
+<p>A drag built from "take" and "give" is destructive: taking an item drops it to the ground, and giving respawns a new entity, which destroys durability and contents. Ship a move that keeps the same entity, or a "move to" menu.</p>
+</div>
+<h2 id="what-a-panel-should-leave-out">What a panel should leave out<a class="anchor" href="#what-a-panel-should-leave-out" title="Permanent link">#</a></h2>
+<p>No free-text command field. No item creation: verbs that create or restore items need an explicit grant, are never implied by an administrator default, and a test asserts they are disjoint from the panel keys (a restore can duplicate items). No transforming existing world entities. No editing <code>users.json</code>, keys, allowlists or config from the panel, since a stolen session would become permanent. No log viewing, because logs can hold credentials. No event WebSocket on the panel listener: a socket that authenticates on its first frame has no <code>Origin</code> check, and WebSockets are not bound by same-origin rules.</p>
+<p>If a Discord bot with its own inventory editor runs beside a server mod panel, exactly one of them owns inventory edits. Only one offline edit queue and one backup store may exist, or an edit applies twice.</p>
+<h2 id="redeploying-a-panel">Redeploying a panel<a class="anchor" href="#redeploying-a-panel" title="Permanent link">#</a></h2>
+<div class="admonition trap">
+<p class="admonition-title">Controls are greyed out (403) after a good deploy</p>
+<p><strong>Cause.</strong> Permissions are frozen at mint, so a session opened before a key-list change keeps the old keys for its whole life; reloading the tab changes nothing. Partial deploys look the same.</p>
+<p><strong>Rule.</strong> Move three pieces together: the server DLL (copied to a <code>.new</code> path and then renamed, see <a href="../hosting/deploying-mods.html">deploying mods</a>), the whole web folder, and the key list of whatever mints the handoff, with a restart of that minter. Then mint a fresh link.</p>
+<p><strong>Check.</strong> List the open sessions and read the frozen key list of each.</p>
+</div>
+<h2 id="running-console-commands-in-process">Running console commands in-process<a class="anchor" href="#running-console-commands-in-process" title="Permanent link">#</a></h2>
+<p>A panel inside the server does not need the HTTP hop. Verified on a local test server: <code>CommandService.Handle(text, context)</code> must be called on the main thread and returns <code>Task&lt;CommandResult&gt;</code>. The first call takes about 1 second cold, later ones 5 to 15 ms. Read <code>CommandResult&lt;T&gt;.Result</code> by reflection and serialise it with the game's own Newtonsoft; <code>ResultString</code> is only the type name for data commands.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="n">CommandContext</span><span class="w"> </span><span class="nf">Context</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">owner</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">owner</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">CommandContext</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">UserInfoWithPermissions</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Panel&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;server_owner&quot;</span><span class="w"> </span><span class="p">}));</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">CommandContext</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">UserInfoWithPermissions</span><span class="p">(</span><span class="o">-</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;PanelStaff&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">true</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">string</span><span class="p">[</span><span class="mi">0</span><span class="p">]));</span>
+<span class="p">}</span>
+<span class="n">task</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CommandService</span><span class="p">.</span><span class="n">Handle</span><span class="p">(</span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="n">Context</span><span class="p">(</span><span class="n">owner</span><span class="p">));</span>
+<span class="n">task</span><span class="p">.</span><span class="n">ContinueWith</span><span class="p">(...,</span><span class="w"> </span><span class="n">TaskContinuationOptions</span><span class="p">.</span><span class="n">ExecuteSynchronously</span><span class="p">);</span>
+</code></pre></div>
+
+<div class="admonition trap">
+<p class="admonition-title">A staff button runs a command the role should not reach</p>
+<p><strong>Cause.</strong> The default command context is user <code>Server</code>, id 0, which passes <code>server_owner</code> gates.</p>
+<p><strong>Rule.</strong> Always pass your own context. For staff, a context with no policies keeps the game's own <code>[WithPermissionOnly]</code> gates in force: gated commands then answer "Command not found". Treat <code>Success</code> as "ran", never as "did something": <a class="mod-link" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernLib</a> 1.5.4 answers <code>Success</code> for an unmatched player name.</p>
+<p><strong>Check.</strong> Run a gated command through the staff context and expect "Command not found".</p>
+</div>
+<p>For the web side, a <code>TcpListener</code> with one thread per connection is enough. Queue game calls and drain them in <code>OnUpdate</code>, and run continuations with <code>TaskContinuationOptions.ExecuteSynchronously</code>. Blocking pool threads while continuations also needed the pool made 20 commands take 3.3 seconds; a thread per connection did them in 25 ms (50 in 49 ms).</p>
+<div class="admonition deadend">
+<p class="admonition-title">The game's dev-board console as an admin channel</p>
+<p><a class="mod-link again" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener">TavernLib</a> cancels <code>CommandSync.RouteCommand</code>, so the game's own dev-board console is dead on <a class="mod-link again" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener">TavernLib</a> servers.</p>
+</div>
+<h2 id="a-panel-that-reads-roles-on-the-server">A panel that reads roles on the server<a class="anchor" href="#a-panel-that-reads-roles-on-the-server" title="Permanent link">#</a></h2>
+<p>The handoff model above freezes permissions at mint because only the bot can read Discord roles. When the roles live on the server instead, in <a class="mod-link" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernLib</a>'s <code>users.json</code>, a panel needs no bot at all. Parts of this model are verified on a local test server and the rest is research only; none of it is verified live.</p>
+<p>The server PC itself, at 127.0.0.1, is the owner with no login. Staff need a role in <code>users.json</code> and a one-time link that only the owner's console can mint: single use, valid 10 minutes, then a session of up to 7 days. <code>owner</code> gets everything; <code>admin</code> and <code>moderator</code> get the buttons, with no console and no raw replies. The web files can be embedded as resources in the mod's DLL, which makes the panel a one-file install.</p>
+<h3 id="the-security-list">The security list<a class="anchor" href="#the-security-list" title="Permanent link">#</a></h3>
+<p>Bind 127.0.0.1 by default plus at most one configured address, meant for a private VPN or a trusted LAN. Refuse a wildcard bind (<code>0.0.0.0</code>) on purpose: plain HTTP never goes on the internet. Every request's <code>Host</code> must be the bound address (421 otherwise, which stops DNS rebinding). Every POST needs <code>Content-Type: application/json</code> and an <code>Origin</code> equal to the panel's own (stops cross-site POSTs). Send CSP <code>default-src 'self'</code> with no inline script, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: no-referrer</code>, and <code>Cache-Control: no-store</code> on API answers. Remote sessions are HttpOnly SameSite=Strict cookies stored hashed. Links are single use (an invite 24 hours, a login link 10 minutes) and carried in the URL fragment. The role is re-read on every request, so removing a role in <code>users.json</code> locks the person out on their next click. Every action including denials is audited. Any view of server logs or server health masks JWTs, because <a class="mod-link again" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener">TavernLib</a> logs raw join tokens.</p>
+<div class="admonition rule">
+<p class="admonition-title">Identity is the connection's username</p>
+<p>Take the caller's identity from the connection (<code>connection.UserInfo.Username</code>), never from player state that a client can influence. See <a href="../server/players-and-identity.html">players and identity</a>.</p>
+</div>
+<p>Read roles through <a class="mod-link again" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener">TavernLib</a>'s <code>Roles.GetRoles(string)</code> and <code>HasRole(Connection, string)</code>, by reflection if the mod should not hard-reference the library. There is one <code>users.json</code> under <code>%APPDATA%/TheModdingTavern/</code>, both on servers that use <a class="mod-link again" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener">TavernLib</a>'s own auth and on launcher-hosted servers (the launcher's Edit Roles writes it), and no <a class="mod-link again" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener">TavernLib</a> console command sets roles. Do not write <code>users.json</code> from a panel: <a class="mod-link again" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener">TavernLib</a> and the launcher both write it, and a third writer would tear it. No ban command exists on stock or on <a class="mod-link again" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener">TavernLib</a> 1.5.x, so a panel that offers bans has to bring its own. See <a href="../server/roles-and-permissions.html">roles and permissions</a>.</p>
+<h2 id="reskinning-a-panel">Reskinning a panel<a class="anchor" href="#reskinning-a-panel" title="Permanent link">#</a></h2>
+<p>Two traps when restyling a panel. If the CSP has no <code>font-src</code>, <code>'self'</code> does not admit <code>data:</code> URIs, so self-hosted fonts need a server route and a <code>.woff2</code> MIME type, which turns a CSS change into a server restart. An unset session-signing secret means a random key per process, so every restart logs everyone out.</p>
+<div class="admonition deadend">
+<p class="admonition-title">Item thumbnails from the UI glyph atlas</p>
+<p>Only 6.4 percent of prefabs matched, because that atlas holds HUD glyphs, not item icons. Use a set of item pictures made for the purpose instead.</p>
+</div>
+<h2 id="why-not-a-hosted-multi-server-panel">Why not a hosted multi-server panel<a class="anchor" href="#why-not-a-hosted-multi-server-panel" title="Permanent link">#</a></h2>
+<p>A hosted panel that serves many servers carries two problems that do not go away. A command queue in a hosted database could run admin commands on other people's servers, which makes the service key a master key, and the service would store other servers' players' personal data. The alternative for several servers is "two bookmarks, not a protocol": one panel per server, no federation, no shared database, no central command queue.</p>
+<p>If a shared sign-in is ever wanted, the shape that keeps the damage bounded (research only) is Discord OAuth for identity and revocable scoped keys for authorisation, with grants refused at write time unless they are a subset of the panel keys, and revocation ending live sessions. In the same shape a client mod gets its own credential: 32 random bytes shown once, stored only as a SHA-256 in a grant row, presented as <code>Authorization: Bearer</code>, with a smaller key set than a browser session. A browser cookie is never a mod credential and the other way round.</p>
+<div class="admonition note">
+<p class="admonition-title">Preview then commit outside the panel</p>
+<p>A preview hash belongs to a panel session and does not carry over to a web page served by something else, such as a bot. What carries over is the discipline, in about 60 lines: run the verb's own dry run, hash the session, verb, arguments and dry-run text, return the text and the hash, and consume the hash on commit. Built, not run. One catch: a verb with no confirm parameter has no dry run to run, so its preview is a fresh read of the target slot, labelled live or snapshot, and an unreadable slot is never shown as empty.</p>
+</div>
+<p>See also <a href="security-posture.html">security posture</a> for what an operator must check before exposing anything.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="in-game-bots.html"><span>Previous</span>In-game bots</a><a class="next" href="webhooks-from-the-server.html"><span>Next</span>Webhooks from inside the server</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/integration/admin-panels.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#why-a-panel-lives-inside-the-server">Why a panel lives inside the server</a></li><li><a href="#a-separate-web-server-not-a-route">A separate web server, not a route</a></li><li><a href="#minting-a-session-the-handoff">Minting a session: the handoff</a></li><li><a href="#the-gate">The gate</a></li><li><a href="#sessions">Sessions</a></li><li><a href="#routes-and-envelopes">Routes and envelopes</a></li><li><a href="#adding-an-operation">Adding an operation</a><ul><li><a href="#argument-types-refuse-never-escape">Argument types: refuse, never escape</a></li></ul></li><li><a href="#preview-then-commit">Preview then commit</a></li><li><a href="#the-console-call-and-the-audit-trail">The console call and the audit trail</a></li><li><a href="#the-front-end">The front end</a></li><li><a href="#what-a-panel-should-leave-out">What a panel should leave out</a></li><li><a href="#redeploying-a-panel">Redeploying a panel</a></li><li><a href="#running-console-commands-in-process">Running console commands in-process</a></li><li><a href="#a-panel-that-reads-roles-on-the-server">A panel that reads roles on the server</a><ul><li><a href="#the-security-list">The security list</a></li></ul></li><li><a href="#reskinning-a-panel">Reskinning a panel</a></li><li><a href="#why-not-a-hosted-multi-server-panel">Why not a hosted multi-server panel</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

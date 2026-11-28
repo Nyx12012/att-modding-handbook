@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IL2CPP rules for this game · Quest mods · ATT Modding Handbook</title>
+<meta name="description" content="The rules a Quest mod must follow, each with the failure it prevents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Quest mods</a></summary><ul><li><a class="" href="the-quest-build.html">The Quest build</a></li><li><a class="" href="setup.html">Setting up for Quest modding</a></li><li><a class="" href="first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="il2cpp-rules.html" aria-current="page">IL2CPP rules for this game</a></li><li><a class="" href="harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="headset-operations.html">Headset operations with adb</a></li><li><a class="" href="pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Quest mods</a></div>
+    <article class="doc">
+      <h1>IL2CPP rules for this game</h1>
+      <p class="lead">The rules a Quest mod must follow, each with the failure it prevents.</p>
+      <p>The Quest game has no managed game code. A Quest mod is .NET 8 code that reaches the native game through wrapper assemblies generated by <a class="mod-link" href="https://github.com/BepInEx/Il2CppInterop" title="Il2CppInterop by BepInEx" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Il2CppInterop</a> and loaded by <a class="mod-link" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>LemonLoader</a>. The compiler is happy with a lot of code that ends the game on the headset, usually with no managed exception at all. This page is every rule we have had to learn for this game, grouped by subject, each with the reason and a working example. Before and after pairs for porting sit on the <a href="../porting/translation-table.html">translation table</a>; the checks that enforce these rules at your desk are in <a href="../porting/toolkit.html">the porting toolkit</a>.</p>
+<p>Each rule says how far it has been proven. "Verified live on a headset" means it ran on a real Quest. "Verified on a local test server" means the same source, built for PC, passed on a local test server: that proves logic and wire formats, never IL2CPP behaviour. "Built, not run" means it compiles and passes the offline checks.</p>
+<h2 id="the-model-behind-every-rule">The model behind every rule<a class="anchor" href="#the-model-behind-every-rule" title="Permanent link">#</a></h2>
+<p>A wrapper object is a small managed object that holds a <code>Pointer</code> to a native object. Four consequences drive most of this page:</p>
+<ul>
+<li>You get a new wrapper on every call, so two wrappers of one native object are different C# objects.</li>
+<li>A wrapper has the type the member was declared with. A <code>Component</code> fetched as <code>Component</code> is never an instance of <code>SkinnedMeshRenderer</code> to C#, whatever the native object is.</li>
+<li>Every game field, public or private, shows up as a property of the same name. .NET reflection over a wrapper does not see native fields.</li>
+<li>The wrappers also contain methods the Quest build does not have: <a class="mod-link" href="https://github.com/BepInEx/Il2CppInterop" title="Il2CppInterop by BepInEx" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Il2CppInterop</a> rebuilds stripped Unity methods from Unity's managed source, so a clean compile proves nothing about what exists on the headset.</li>
+</ul>
+<p>Names change too: a global game type is <code>Il2Cpp.&lt;Name&gt;</code>, <code>Alta.X</code> is <code>Il2CppAlta.X</code>, <code>ATT.X</code> is <code>Il2CppATT.X</code>, the game's own <code>System.*</code> is <code>Il2CppSystem.*</code>, and Unity types keep their names. See <a href="the-quest-build.html">The Quest build</a>.</p>
+<h2 id="identity-and-the-game-attribute">Identity and the game attribute<a class="anchor" href="#identity-and-the-game-attribute" title="Permanent link">#</a></h2>
+<div class="admonition rule">
+<p class="admonition-title">Name the Quest game in MelonGame</p>
+<p><code>[assembly: MelonGame("Alta", "Att_Quest")]</code>. With the PC name <code>A Township Tale</code> the loader skips the mod as made for another game, and the only sign is that it is missing from the loaded list. <code>quest_lint.py</code> reports it as <code>melon-game</code>.</p>
+</div>
+<p>Keep the <code>MelonInfo</code> version a plain <code>x.y.z</code> and raise it for every new DLL: the <a href="mods-board.html">Download board</a> compares versions by semver, so new bytes under an old version never reach a headset.</p>
+<p>Do not give a mod class a method named <code>Register</code>. On this loader it hides <code>MelonBase.Register</code> and the build fails with warnings as errors, or calls the wrong one.</p>
+<h2 id="creating-objects">Creating objects<a class="anchor" href="#creating-objects" title="Permanent link">#</a></h2>
+<h3 id="never-construct-a-game-type-with-new">Never construct a game type with new<a class="anchor" href="#never-construct-a-game-type-with-new" title="Permanent link">#</a></h3>
+<div class="admonition trap">
+<p class="admonition-title">The game closes the moment the mod creates an object</p>
+<p><strong>Cause.</strong> <code>new</code> of a game class through its wrapper ends in a native <code>exit()</code> on the main thread. There is no managed exception and nothing in the loader's log. A <code>FORTIFY: pthread_mutex_lock called on a destroyed mutex</code> line or a SIGSEGV right after is only the teardown, not the cause. Why the native constructor does this is not pinned down. Verified live on a headset with the game's own <code>StreamWriter</code> and with a settings panel entry. Every port since treats all game classes the same way: <code>StreamReader</code>, <code>GrabPoint</code>, <code>MethodSync</code>, <code>Item.CustomDockPositioning</code>, a <code>NetworkPrefab[]</code> made with <code>new</code>.</p>
+<p><strong>Rule.</strong> Never construct a game type. Clone or reuse an instance the game made. The same applies to <code>Activator.CreateInstance</code>, <code>System.Array.CreateInstance</code> and <code>GetUninitializedObject</code> on game types, and to <code>new Il2CppReferenceArray&lt;T&gt;(...)</code> built from a size or a managed array.</p>
+<p><strong>Check.</strong> <code>quest_lint.py</code> rule <code>constructs-game-type</code>, and the construction list of <code>membercheck</code>. See <a href="../porting/toolkit.html">the porting toolkit</a>.</p>
+</div>
+<p>What you may construct, all verified live on a headset: <code>new GameObject</code>, <code>Mesh</code>, <code>Texture2D</code>, <code>Material</code> and <code>RenderTexture</code>, plain values such as <code>Vector3</code>, <code>Quaternion</code> and <code>Color</code>, <code>new Il2CppStructArray&lt;T&gt;(managedArray)</code>, an <code>Il2CppReferenceArray&lt;T&gt;</code> wrapped from a pointer (see Arrays below), and your own injected classes.</p>
+<p>How to get a game object without constructing one:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Do this</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Another asset or prefab like one the game has</td>
+<td><code>Object.Instantiate((Object)x)</code>, then <code>TryCast&lt;T&gt;()</code></td>
+<td>a <code>SmeltingRecipe</code> from recipe 31642, a <code>ChiselDefinition</code> from 46222, a liquid from Water 44872, an item prefab from donor 19180</td>
+</tr>
+<tr>
+<td>A plain game class (not a Unity object)</td>
+<td><code>MemberwiseClone()</code>, public on the wrapper, then <code>TryCast&lt;T&gt;()</code> and set every field</td>
+<td><code>ItemCount</code>, <code>PrefabSpawnPosition</code>, <code>ProgressionSlot</code>, <code>Item.CustomDockPositioning</code>, <code>Glyph.Positioning</code>, <code>EdibleObject.EatenStage</code></td>
+</tr>
+<tr>
+<td>A copy the game offers itself</td>
+<td><code>existing.Copy()</code></td>
+<td><code>EffectDefinitionApplication</code></td>
+</tr>
+<tr>
+<td>A new ScriptableObject</td>
+<td><code>ScriptableObject.CreateInstance(Il2CppType.Of&lt;T&gt;())</code>, then <code>TryCast&lt;T&gt;()</code></td>
+<td><code>MouldItemComponent</code>, an injected wheel bubble</td>
+</tr>
+<tr>
+<td>A component</td>
+<td><code>go.AddComponent(Il2CppType.Of&lt;T&gt;())</code></td>
+<td>everything</td>
+</tr>
+<tr>
+<td>An object that is already there</td>
+<td>take it and reset its fields</td>
+<td>a cloned prefab's own first <code>GrabPoint</code>, an existing settings panel entry</td>
+</tr>
+<tr>
+<td>Hundreds of serializable objects</td>
+<td>fill them with <code>JsonUtility.FromJsonInternal(json, target, target.GetIl2CppType())</code></td>
+<td>the forest data in <a class="mod-link" href="https://github.com/Nyx12012/QuestForest" title="QuestForest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>QuestForest</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The clone helper from <a class="mod-link" href="https://github.com/TownshipHarbor/CustomRecipesAPI" title="CustomRecipesAPI Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CustomRecipesAPI Quest</a>, and one use of it (the PC original was <code>new ItemCount()</code>):</p>
+<div class="codehilite"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">Clone</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">value</span><span class="p">)</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Il2CppSystem</span><span class="p">.</span><span class="n">Object</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Il2CppSystem</span><span class="p">.</span><span class="n">Object</span><span class="w"> </span><span class="n">copy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">value</span><span class="p">.</span><span class="n">MemberwiseClone</span><span class="p">();</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">typed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">copy</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">copy</span><span class="p">.</span><span class="n">TryCast</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">typed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">InvalidOperationException</span><span class="p">(</span><span class="s">&quot;the copy of a &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="n">T</span><span class="p">).</span><span class="n">Name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; came back empty&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">typed</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">ItemCount</span><span class="w"> </span><span class="nf">NewItemCount</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">SmeltingRecipe</span><span class="w"> </span><span class="n">donor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Need</span><span class="o">&lt;</span><span class="n">SmeltingRecipe</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">31642u</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;smelting recipe 31642&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Il2CppReferenceArray</span><span class="o">&lt;</span><span class="n">ItemCount</span><span class="o">&gt;</span><span class="w"> </span><span class="n">input</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">donor</span><span class="p">.</span><span class="n">input</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nf">Clone</span><span class="p">(</span><span class="n">input</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Copies of game-made instances are verified live on a headset in <a class="mod-link local" href="../mods/satchelquest.html" title="SatchelQuest by Shadow">SatchelQuest</a> (a dock spot and the glyph positions), and <a class="mod-link" href="https://github.com/TownshipHarbor/PortalGun" title="Portal Gun Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Portal Gun Quest</a> reuses its cloned prefab's own grab point there. <code>ScriptableObject.CreateInstance</code> by type is verified live on a headset for game classes (<a class="mod-link again" href="https://github.com/Nyx12012/QuestForest" title="QuestForest by Shadow" target="_blank" rel="noopener">QuestForest</a>) and for an injected class (a quick-access wheel action). Creating the game's <code>Item</code> this way is verified on a local test server only.</p>
+<h3 id="reset-a-clone-to-constructor-state">Reset a clone to constructor state<a class="anchor" href="#reset-a-clone-to-constructor-state" title="Permanent link">#</a></h3>
+<div class="admonition trap">
+<p class="admonition-title">Extra entries appear on the object you cloned from</p>
+<p><strong>Cause.</strong> <code>MemberwiseClone</code> copies references. The clone shares the donor's lists, and the game later writes into them. In <a class="mod-link" href="https://github.com/TownshipHarbor/CustomSkillsAPI" title="CustomSkillsAPI Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CustomSkillsAPI Quest</a> a cloned <code>ProgressionSlot</code> shared <code>inheritSlots</code> with its donor, and <code>AddInherit</code> writes the parent's list.</p>
+<p><strong>Rule.</strong> After cloning, set every field to what the constructor would have left, and give the clone its own list for every list field that you or the game will change.</p>
+<p><strong>Check.</strong> Compare the donor's list counts before and after setup.</p>
+</div>
+<div class="codehilite"><pre><span></span><code><span class="n">ProgressionSlot</span><span class="w"> </span><span class="n">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Clone</span><span class="p">(</span><span class="n">tree</span><span class="p">.</span><span class="n">Slots</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="n">slot</span><span class="p">.</span><span class="n">Path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">(</span><span class="n">ProgressionPath</span><span class="p">);</span>
+<span class="n">slot</span><span class="p">.</span><span class="n">skill</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">skill</span><span class="p">;</span>
+<span class="n">slot</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">skill</span><span class="p">.</span><span class="n">name</span><span class="p">;</span>
+<span class="n">slot</span><span class="p">.</span><span class="n">cost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1u</span><span class="p">;</span>
+<span class="n">slot</span><span class="p">.</span><span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">GameList</span><span class="p">.</span><span class="n">List</span><span class="o">&lt;</span><span class="kt">uint</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="n">slot</span><span class="p">.</span><span class="n">hash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0u</span><span class="p">;</span>
+<span class="n">slot</span><span class="p">.</span><span class="n">indentLevel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">;</span>
+<span class="n">slot</span><span class="p">.</span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vector3</span><span class="p">.</span><span class="n">zero</span><span class="p">;</span>
+<span class="n">slot</span><span class="p">.</span><span class="n">slotIcon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
+<span class="n">slot</span><span class="p">.</span><span class="n">inheritSlots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">GameList</span><span class="p">.</span><span class="n">List</span><span class="o">&lt;</span><span class="n">ProgressionSlot</span><span class="o">&gt;</span><span class="p">();</span>
+</code></pre></div>
+
+<p><code>GameList</code> is an alias, <code>Il2CppSystem.Collections.Generic</code> on Quest and <code>System.Collections.Generic</code> in a PC build of the same source, so one source compiles for both.</p>
+<div class="admonition note">
+<p class="admonition-title">Constructing a core library list is not settled</p>
+<p>The snippet constructs <code>Il2CppSystem.Collections.Generic.List&lt;T&gt;</code>. <a class="mod-link again" href="https://github.com/TownshipHarbor/CustomSkillsAPI" title="CustomSkillsAPI Quest by Shadow" target="_blank" rel="noopener">CustomSkillsAPI Quest</a> does that and its own member check allows it, but it has not run on a headset yet. <a class="mod-link again" href="https://github.com/Nyx12012/QuestForest" title="QuestForest by Shadow" target="_blank" rel="noopener">QuestForest</a>, which has, names a constructed IL2CPP list among the constructions that can end the game, forbids it in its own audit and fills objects through <code>JsonUtility</code> instead. The toolkit's <code>membercheck</code> reports it as a constructed game type unless you add it to the allow file. Until a headset run settles it, treat a constructed core library list as built, not run, and prefer clearing and refilling a list the game made where one exists.</p>
+</div>
+<p>When a copy must own its data, prove it. A new liquid made by copying Water 44872 needs a <code>LiquidData</code> of its own, so check the copy and refuse to continue if it still points at Water's:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">LiquidDefinition</span><span class="w"> </span><span class="n">holder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Plat</span><span class="p">.</span><span class="n">Copy</span><span class="p">(</span><span class="n">water</span><span class="p">);</span>
+<span class="n">LiquidData</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">holder</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">holder</span><span class="p">.</span><span class="n">Data</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">data</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">Plat</span><span class="p">.</span><span class="n">Same</span><span class="p">(</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">water</span><span class="p">.</span><span class="n">Data</span><span class="p">))</span>
+<span class="w">    </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">ArgumentException</span><span class="p">(</span><span class="s">&quot;copying Water did not give a liquid of its own, so nothing is changed&quot;</span><span class="p">);</span>
+</code></pre></div>
+
+<p>A runtime-made registry entry also needs its own <code>hash</code> equal to its registry key, set together with its <code>Prefab</code>. An item left at hash 0 saves as 0, reads back as nothing, and shifts every later child in the dock it was in.</p>
+<h2 id="casts-type-tests-and-identity">Casts, type tests and identity<a class="anchor" href="#casts-type-tests-and-identity" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Casts.</strong> <code>is</code> and <code>as</code> on a wrapper test the wrapper's declared type, so they are wrong for anything fetched as a base type. Use <code>x.TryCast&lt;T&gt;()</code> and test for null. This covers interfaces too: <code>m.TryCast&lt;INetworkEntityBehaviour&gt;() != null</code>. Before <code>InternalMessage.SendToServer</code>, cast the entity with <code>TryCast&lt;INetworkEntity&gt;()</code>.</li>
+<li><strong>Real type.</strong> <code>o.GetIl2CppType().Name</code> gives the native class name, <code>GetIl2CppType().FullName</code> the exact type.</li>
+<li><strong>Identity.</strong> Compare <code>a.Pointer == b.Pointer</code>. Never <code>ReferenceEquals</code>, never <code>==</code> between wrappers when you mean "the same object", never a managed <code>HashSet</code> or <code>Dictionary</code> keyed by a wrapper: key by <code>Pointer</code>.</li>
+<li><strong>Null.</strong> Unity's overloaded <code>==</code> applies to wrappers of Unity objects. Write <code>(object)x == null</code> when the question is "do I have a reference at all".</li>
+<li><strong>Contains.</strong> <code>List&lt;T&gt;.Contains</code> on a game list compares wrappers. Walk the list and compare pointers.</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">As</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="kt">object</span><span class="w"> </span><span class="k">value</span><span class="p">)</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Il2CppObjectBase</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Il2CppObjectBase</span><span class="w"> </span><span class="n">wrapper</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">value</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Il2CppObjectBase</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">wrapper</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">wrapper</span><span class="p">.</span><span class="n">TryCast</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Same</span><span class="p">(</span><span class="n">UnityEngine</span><span class="p">.</span><span class="n">Object</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">UnityEngine</span><span class="p">.</span><span class="n">Object</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="kt">object</span><span class="p">)</span><span class="n">a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="kt">object</span><span class="p">)</span><span class="n">b</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">Pointer</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">Pointer</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>membercheck</code> lists every <code>is</code> and <code>as</code> on a game type, and fails them with <code>--strict</code>.</p>
+<h2 id="fields-properties-and-reflection">Fields, properties and reflection<a class="anchor" href="#fields-properties-and-reflection" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Private fields are properties.</strong> Write <code>component.definition = definition;</code> and <code>p.hash = (int)hash;</code>. <code>GetField(..., NonPublic)</code>, <code>AccessTools.FieldRefAccess</code> and <code>Traverse</code> on a wrapper return null or throw, so a port that keeps such calls compiles and does nothing.</li>
+<li><strong>A field can hide an inherited property.</strong> Because fields become properties of the same name, a game class with a private field called <code>gameObject</code> or <code>transform</code> hides <code>Component.gameObject</code>. <code>StaticEnvironmentPieceInstance</code> has both as cache fields, and they are null on a prefab. Cast first: <code>((Component)piece.Prefab).gameObject</code>. Verified live on a headset, where it caused 73 unresolved assets in one run.</li>
+<li><strong>Reflection by name needs the Quest names.</strong> Type names carry the <code>Il2Cpp</code> prefix.</li>
+<li><strong>Walking all fields.</strong> When PC code truly walks every field of a component (one port removes references to deleted objects from every array and list field), do it through the runtime: <code>il2cpp_class_get_fields</code> per class up to <code>MonoBehaviour</code>, arrays rebuilt with <code>il2cpp_array_new</code> and stored with <code>il2cpp_gc_wbarrier_set_field</code>, lists compacted in place through <code>_items</code>, <code>_size</code> and <code>_version</code>. Verified live on a headset in <a class="mod-link local" href="../mods/satchelquest.html" title="SatchelQuest by Shadow">SatchelQuest</a>.</li>
+<li><strong>Game attributes on mod code do nothing.</strong> The game builds its registries from its own native metadata, so a console <code>[Module]</code> or <code>[Command]</code> on a mod class is never seen. Attribute passes the game runs over its own prefabs, such as the <code>[GetComponent...]</code> fill, do not run for objects you build: write the assignments by hand. <a class="mod-link" href="https://github.com/TownshipHarbor/SyncLib" title="SyncLib Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>SyncLib Quest</a> does this from a table checked field by field against the server's dump. Read the attribute's named arguments in a decompile first (<code>Type = typeof(...)</code>, <code>IncludeInActive = true</code>), because a signature index does not carry them.</li>
+<li><strong>Reflection on your own mods is fine.</strong> It is managed code. One port hands data to two other ports through their static fields this way.</li>
+</ul>
+<p><code>membercheck</code> lists reflection by name on game types.</p>
+<h3 id="looking-a-type-up-by-name">Looking a type up by name<a class="anchor" href="#looking-a-type-up-by-name" title="Permanent link">#</a></h3>
+<p>Do not scan for types. <code>AccessTools.TypeByName</code> walks every loaded type: about 160 ms a call across some 32,000 wrapper types, and one mod made that call for each of 78 types. <code>Assembly.GetTypes()</code> is worse, because it throws a <code>TypeLoadException</code> on two Unity module wrappers on the headset (<code>UnityEngine.VirtualTexturingModule</code> and <code>UnityEngine.UIElementsModule</code>). Ask each loaded assembly for the one name, in a try, skip and log the assemblies that throw, and cache the answer per name:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="n">Assembly</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">assemblies</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Type</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">GetType</span><span class="p">(</span><span class="n">fullName</span><span class="p">,</span><span class="w"> </span><span class="k">false</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">failed</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">GetName</span><span class="p">().</span><span class="n">Name</span><span class="p">);</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Verified live on a headset: that change took the mod's setup from 16.4 s to about 2.6 s.</p>
+<h2 id="arrays-and-collections">Arrays and collections<a class="anchor" href="#arrays-and-collections" title="Permanent link">#</a></h2>
+<h3 id="arrays">Arrays<a class="anchor" href="#arrays" title="Permanent link">#</a></h3>
+<p>A game <code>T[]</code> is an <code>Il2CppReferenceArray&lt;T&gt;</code> for reference types and an <code>Il2CppStructArray&lt;T&gt;</code> for values. Value arrays are made straight from a managed array. A reference array is made by the runtime and wrapped from its pointer, which is the one <code>new</code> of that type that is safe:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">Il2CppReferenceArray</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">RefArray</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">list</span><span class="p">)</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Il2CppSystem</span><span class="p">.</span><span class="n">Object</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Il2CppSystem</span><span class="p">.</span><span class="n">Array</span><span class="w"> </span><span class="n">arr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Il2CppSystem</span><span class="p">.</span><span class="n">Array</span><span class="p">.</span><span class="n">CreateInstance</span><span class="p">(</span><span class="n">Il2CppType</span><span class="p">.</span><span class="n">Of</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(),</span><span class="w"> </span><span class="n">list</span><span class="p">.</span><span class="n">Count</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Il2CppReferenceArray</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Il2CppReferenceArray</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">arr</span><span class="p">.</span><span class="n">Pointer</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">list</span><span class="p">.</span><span class="n">Count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">list</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">r</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="n">skill</span><span class="p">.</span><span class="n">damageModifierPerLevel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Il2CppStructArray</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="kt">float</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">damage</span><span class="w"> </span><span class="p">});</span>
+<span class="n">mesh</span><span class="p">.</span><span class="n">vertices</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Il2CppStructArray</span><span class="o">&lt;</span><span class="n">Vector3</span><span class="o">&gt;</span><span class="p">(</span><span class="n">vertices</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Both kinds of array are verified live on a headset. To grow a game array field, build a new array one longer, copy, and assign the field. Allocate a buffer once when a call fills one every frame, for example <code>Physics.defaultPhysicsScene.OverlapCapsule(a, b, radius, buffer, -1, QueryTriggerInteraction.Ignore)</code>. <code>GetComponents</code> and <code>FindObjectsOfType</code> return an <code>Il2CppArrayBase&lt;T&gt;</code>, which <code>foreach</code> can walk.</p>
+<h3 id="lists-and-dictionaries">Lists and dictionaries<a class="anchor" href="#lists-and-dictionaries" title="Permanent link">#</a></h3>
+<p>Game lists are <code>Il2CppSystem.Collections.Generic.List&lt;T&gt;</code>. LINQ and <code>foreach</code> do not compile over them: walk by index. Walk a dictionary with <code>.Values.GetEnumerator()</code> and <code>MoveNext()</code>, or use <code>ContainsKey</code> and the indexer. Change a game list in place (<code>Clear</code>, then <code>Add</code>) so that anything else holding the list sees the change. Copy a managed <code>List&lt;uint&gt;</code> into a game list element by element when a game field needs it.</p>
+<div class="admonition trap">
+<p class="admonition-title">Segfault inside a dictionary call</p>
+<p><strong>Cause.</strong> Calling an IL2CPP generic collection method with an enum key crashed the game on a headset: <code>Il2CppSystem.Collections.Generic.Dictionary&lt;SoundEffect, SoundEffectSet&gt;.ContainsKey</code>.</p>
+<p><strong>Rule.</strong> Do not call generic collection methods keyed by an enum. Find the value another way: a sound set, for example, can be found with <code>Resources.FindObjectsOfTypeAll</code>.</p>
+<p><strong>Check.</strong> Only a headset shows it.</p>
+</div>
+<h3 id="the-games-registries">The game's registries<a class="anchor" href="#the-games-registries" title="Permanent link">#</a></h3>
+<ul>
+<li>Read <code>HashedGeneralValue&lt;T&gt;.items</code> after calling <code>HashedGeneralValue&lt;T&gt;.CheckItems()</code>, and <code>PrefabManager.prefabMap</code> after <code>PrefabManager.PrepareSpawnSetups()</code>. Both are static properties on the wrappers. Never use <code>.All</code> or <code>AllPrefabs</code> on Quest.</li>
+<li>After adding an item, set <code>HashedGeneralValue&lt;Item&gt;.itemsByName</code> to null (or add the name) so name lookups rebuild. Read back to verify: <code>PrefabManager.GetPrefab(hash)</code> must return the same pointer.</li>
+<li>Do not call <code>HashedGeneralValue&lt;T&gt;.Get(uint)</code> from early mod code. On a miss it sets <code>isFail = items.Count == 0</code>, so one call before the items load breaks every lookup for the session. This was found on PC and the code is the same on Quest.</li>
+<li>The prefab map fills in batches on Quest. One port failed with "no vanilla Bag prefab" at scene load while the map held 43, then 156, then 252 entries. Retry whenever the count changes, look up by hash and never fail for good on a miss. Verified live on a headset.</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">Find</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="kt">uint</span><span class="w"> </span><span class="n">hash</span><span class="p">)</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">HashedGeneralValue</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">HashedGeneralValue</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">.</span><span class="n">CheckItems</span><span class="p">();</span>
+<span class="w">    </span><span class="n">Il2CppSystem</span><span class="p">.</span><span class="n">Collections</span><span class="p">.</span><span class="n">Generic</span><span class="p">.</span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">uint</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HashedGeneralValue</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">.</span><span class="n">items</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">items</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">items</span><span class="p">.</span><span class="n">ContainsKey</span><span class="p">(</span><span class="n">hash</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">items</span><span class="p">[</span><span class="n">hash</span><span class="p">]</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="generics">Generics<a class="anchor" href="#generics" title="Permanent link">#</a></h2>
+<div class="admonition rule">
+<p class="admonition-title">Only the generic instances the game itself used exist</p>
+<p>IL2CPP compiles a generic method once for all reference type arguments and once more for each value type argument, and keeps only the copies the game needed. A call to an instance with no copy compiles against the wrappers and has no code on the headset.</p>
+</div>
+<ul>
+<li><strong>Unity helpers.</strong> Our ports do not use <code>GetComponent&lt;T&gt;</code>, <code>GetComponentsInChildren&lt;T&gt;</code>, <code>AddComponent&lt;T&gt;</code>, <code>FindObjectsOfType&lt;T&gt;</code>, <code>Resources.FindObjectsOfTypeAll&lt;T&gt;</code>, <code>Resources.Load&lt;T&gt;</code>, <code>Object.Instantiate&lt;T&gt;</code>, <code>ScriptableObject.CreateInstance&lt;T&gt;</code> or <code>LoadAsset&lt;T&gt;</code>. They use the overload that takes a type, pass <code>Il2CppType.Of&lt;T&gt;()</code>, and <code>TryCast&lt;T&gt;()</code> the result. That form is an ordinary method the offline checks can judge, where every generic call has to be looked up in the dump by hand. The generic form is not dead for every helper: <code>GetComponent&lt;T&gt;</code>, <code>GetComponentInChildren&lt;T&gt;</code>, <code>GetComponentsInChildren&lt;T&gt;</code> and <code>AddComponent&lt;T&gt;</code> with a class as <code>T</code> run on headsets in <a class="mod-link local" href="../mods/questvoice.html" title="QuestVoice by Shadow">QuestVoice</a> and <a class="mod-link local" href="../mods/tavernessentials-quest.html" title="TavernEssentials Quest by Shadow">TavernEssentials Quest</a>. Treat the generic <code>Instantiate</code>, <code>CreateInstance</code>, <code>Load</code> and <code>LoadAsset</code> as unproven.</li>
+<li><strong>The game's own helpers.</strong> <code>Item.GetComponent</code> is the game's method, not Unity's: call <code>item.GetComponent(Il2CppType.Of&lt;T&gt;(), null)</code> and <code>TryCast</code>. Do not use <code>SingletonBehaviour&lt;T&gt;.Instance</code>; use <code>FindObjectOfType</code>. An instance the game does use is fine once you have found it in the dump: <code>GlobalSettings&lt;SmoothLocomotionSettings&gt;.get_Instance</code> is there, and so is the <code>HashSet&lt;IPlayer&gt;</code> enumerator behind <code>Player.AllPlayers</code>.</li>
+<li><strong>Tasks.</strong> There is no <code>Task.FromResult&lt;TEnum&gt;</code> and no <code>TaskCompletionSource&lt;bool&gt;</code> in the build. An <code>AsyncTaskMethodBuilder&lt;T&gt;</code> exists for every async result type the game has, so build pending tasks through those. <code>FromResult</code> with a reference type works, because reference instances share one copy of the code.</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">All</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">Component</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">inactive</span><span class="p">)</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Component</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">List</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">list</span><span class="p">;</span>
+<span class="w">    </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="n">Component</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">GetComponentsInChildren</span><span class="p">(</span><span class="n">Il2CppType</span><span class="p">.</span><span class="n">Of</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(),</span><span class="w"> </span><span class="n">inactive</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">T</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">TryCast</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">t</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="n">list</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="n">t</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">list</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>quest_lint.py</code> flags the known task cases as <code>missing-generic</code>. <code>membercheck</code> lists every generic call for you to look up in <code>dump.cs</code> by hand.</p>
+<h2 id="structs-and-value-types">Structs and value types<a class="anchor" href="#structs-and-value-types" title="Permanent link">#</a></h2>
+<ul>
+<li>Passing a <code>Vector3</code>, <code>Quaternion</code> or <code>Color</code> to an ordinary game or Unity method through a wrapper is fine.</li>
+<li>The trouble is in the other direction, when native code calls your managed code. <a class="mod-link" href="https://github.com/BepInEx/Il2CppInterop" title="Il2CppInterop by BepInEx" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Il2CppInterop</a> trampolines, for injected methods and patch detours alike, read an <code>Il2CppSystem.ValueType</code> argument from the raw register as if it were a pointer, but ARM64 passes structs of 16 bytes or less (<code>int?</code> is one) by value. The result is garbage or a crash. In an injected method take such a parameter as <code>long</code>: slots match by name and argument count, and the <code>long</code> form is what runs on a headset. Never patch a method with a struct parameter: see <a href="harmony-on-quest.html">Harmony on Quest</a>.</li>
+<li>Some struct members have no code: the <code>LayerMask.value</code> setter (write <code>m_Mask</code>, untested because no port has needed it), <code>AnimatorStateInfo.shortNameHash</code> (read the field <code>m_Name</code>), <code>Bounds.SqrDistance</code> (do the min and max math yourself).</li>
+<li>Neither offline check verifies memory layout or struct sizes. Signature equality is as close as they get.</li>
+</ul>
+<h2 id="strings-and-text">Strings and text<a class="anchor" href="#strings-and-text" title="Permanent link">#</a></h2>
+<ul>
+<li>Strings cross the wrappers as managed <code>string</code>. <code>stream.SerializeString(ref text, (StringEncoding)0)</code> works as written.</li>
+<li>An injected override that takes a <code>string</code> or a <code>bool</code> never binds: see Your own types below.</li>
+<li>There is no managed Newtonsoft on the headset: the game's own copy is compiled into the native game. Parse with <code>System.Text.Json</code>, a small reader of your own, or a regex for a few keys. <code>JsonUtility.FromJsonOverwrite</code> has no native body on Quest; the icall <code>JsonUtility.FromJsonInternal(string, object, Type)</code> was kept and works.</li>
+<li>Player build <code>JsonUtility</code> references are <code>{"m_FileID":&lt;instanceID&gt;,"m_PathID":0}</code>, not the editor's <code>{"instanceID":n}</code>. With the editor form nothing matched and 385 references resolved to the wrong objects without an error.</li>
+<li><code>ColorUtility.ToHtmlStringRGB</code> has no code. Format the hex yourself.</li>
+<li>Numbers print differently under Mono and .NET 8. A line for line compare between a PC server's log and a headset's must tolerate decimals.</li>
+<li>Object names in the Quest data are not always the PC names. The skill orb's visible child is <code>Orb windows</code> on PC and <code>Orb android</code> on Quest. Look in the Quest data before you call <code>transform.Find</code>.</li>
+<li>Use <code>MelonEnvironment.UserDataDirectory</code> for files. Do not compute a path from the assembly location.</li>
+</ul>
+<h2 id="delegates-events-and-threads">Delegates, events and threads<a class="anchor" href="#delegates-events-and-threads" title="Permanent link">#</a></h2>
+<p>A game delegate is a native object. Convert a managed one with <code>DelegateSupport.ConvertDelegate</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">SerializeConnectionMethod</span><span class="w"> </span><span class="nf">ConnectionMethod</span><span class="p">(</span><span class="n">Action</span><span class="o">&lt;</span><span class="n">Connection</span><span class="p">,</span><span class="w"> </span><span class="n">GameStream</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="cp">#if QUEST</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">DelegateSupport</span><span class="p">.</span><span class="n">ConvertDelegate</span><span class="o">&lt;</span><span class="n">SerializeConnectionMethod</span><span class="o">&gt;</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>
+<span class="cp">#else</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">SerializeConnectionMethod</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>
+<span class="cp">#endif</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The same goes for Unity callbacks: <code>Application.add_onBeforeRender(DelegateSupport.ConvertDelegate&lt;UnityAction&gt;(new Action(BeforeRender)))</code>. Game events do not take method groups; convert first, then add.</p>
+<div class="admonition trap">
+<p class="admonition-title">Native exit on the first message from another player</p>
+<p><strong>Cause.</strong> An IL2CPP delegate created per call inside one of the game's own handlers. <a class="mod-link local" href="../mods/questvoice.html" title="QuestVoice by Shadow">QuestVoice</a> created one per speaker inside the handler for its message type, and the game exited on the first voice packet. Verified live on a headset.</p>
+<p><strong>Rule.</strong> Create each delegate once, at init or from <code>OnUpdate</code>, and keep it in a static field so it is never collected. A message handler does no work: it reads the payload and queues it under a lock. The main loop parses.</p>
+<p><strong>Check.</strong> A headset run with a second player. A PC build of the same source cannot show it.</p>
+</div>
+<div class="codehilite"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Receive</span><span class="p">(</span><span class="n">Connection</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">GameStream</span><span class="w"> </span><span class="n">s</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">string</span><span class="w"> </span><span class="n">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
+<span class="w">    </span><span class="n">s</span><span class="p">.</span><span class="n">SerializeString</span><span class="p">(</span><span class="k">ref</span><span class="w"> </span><span class="n">json</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">StringEncoding</span><span class="p">)</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="k">lock</span><span class="w"> </span><span class="p">(</span><span class="n">_lock</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_pending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">json</span><span class="p">;</span>
+<span class="w">        </span><span class="n">_hasPending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="admonition rule">
+<p class="admonition-title">No thread of yours may create garbage while the game runs</p>
+<p>The loader's runtime is Mono. A garbage collection started by a thread the game's own collector does not stop can land while that collector holds the world, and Mono then aborts the game. Keep worker threads allocation free (the microphone thread in <a class="mod-link local again" href="../mods/questvoice.html" title="QuestVoice by Shadow">QuestVoice</a> only captures), do the allocating work in the game's update, and poll sockets on the main loop instead of running a receive thread. Verified live on a headset.</p>
+</div>
+<p>Two more:</p>
+<ul>
+<li>A method that hooks <code>AppDomain.AssemblyResolve</code> must not itself touch a type from the assembly it resolves. The JIT needs that assembly to compile the method, so the mod never runs. Put the hook in one method and the first use in another. Seen on a headset.</li>
+<li>A connection has one handler per message type and <code>SetHandler</code> replaces it without a word. Two mods on one number means the second takes the first's traffic. Pick a number no other mod claims (the <a href="../reference/message-numbers.html">message number registry</a> lists the known ones), and when two mods must share one, have a single mod own the handler, register last and forward.</li>
+</ul>
+<p>In an API library, call each subscriber of your own events separately so one failing mod cannot stop the rest:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="n">Delegate</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">action</span><span class="p">.</span><span class="n">GetInvocationList</span><span class="p">())</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">((</span><span class="n">Action</span><span class="p">)</span><span class="n">d</span><span class="p">)();</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Error</span><span class="p">(</span><span class="n">eventName</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; handler &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Who</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; failed: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ex</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h2 id="stripped-members">Stripped members<a class="anchor" href="#stripped-members" title="Permanent link">#</a></h2>
+<div class="admonition rule">
+<p class="admonition-title">Every game and Unity member you call must have code in the Quest build</p>
+<p>IL2CPP strips what the game never called. The wrappers still show those members, some rebuilt from Unity's managed source, so the compiler cannot tell you. In the <code>dump.cs</code> that <a class="mod-link" href="https://github.com/Perfare/Il2CppDumper" title="Il2CppDumper by Perfare" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Il2CppDumper</a> writes, a method with native code sits under a <code>// RVA: 0x...</code> line. <code>// RVA: -1</code>, or no entry at all, means it was stripped (an abstract method shows <code>-1</code> too, with a <code>Slot:</code>). A <code>get_X</code> or <code>set_X</code> is fine when a field <code>X</code> exists, because the wrapper reads the field. Run <code>membercheck</code> (is there code) and <code>dumpcheck</code> (does it exist with this signature) on every build. Each has caught misses the other did not.</p>
+</div>
+<p>Members found missing so far, with what we use instead:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>State on Quest</th>
+<th>Stand-in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AssetBundle.LoadFromStream</code>, <code>LoadFromMemory</code></td>
+<td>no code</td>
+<td>write the bytes to a file, <code>AssetBundle.LoadFromFile</code></td>
+</tr>
+<tr>
+<td><code>TextMesh</code> setters other than text, font and alignment</td>
+<td>stripped</td>
+<td>TextMeshPro</td>
+</tr>
+<tr>
+<td><code>UnityEventBase.SetPersistentListenerState</code></td>
+<td>stripped</td>
+<td>set <code>m_PersistentCalls.m_Calls[i].m_CallState</code> and <code>m_CallsDirty</code></td>
+</tr>
+<tr>
+<td><code>Renderer.forceRenderingOff</code></td>
+<td>no code</td>
+<td><code>renderer.enabled = false</code></td>
+</tr>
+<tr>
+<td><code>LayerMask.value</code> setter</td>
+<td>no code</td>
+<td>write <code>m_Mask</code> (untested)</td>
+</tr>
+<tr>
+<td><code>PhysicsScene.OverlapBox</code></td>
+<td>stripped</td>
+<td><code>OverlapCapsule</code> along the box's long axis, then a bounds filter</td>
+</tr>
+<tr>
+<td><code>Bounds.SqrDistance</code></td>
+<td>stripped</td>
+<td>own min and max math</td>
+</tr>
+<tr>
+<td><code>MaterialPropertyBlock.isEmpty</code></td>
+<td>stripped</td>
+<td>treat the block as empty</td>
+</tr>
+<tr>
+<td><code>AnimatorStateInfo.shortNameHash</code></td>
+<td>not usable</td>
+<td>the field <code>m_Name</code></td>
+</tr>
+<tr>
+<td><code>AnimatorControllerParameter.type</code></td>
+<td>stripped</td>
+<td>none recorded; the port stopped needing it</td>
+</tr>
+<tr>
+<td><code>Mathf.PerlinNoise</code></td>
+<td>stripped</td>
+<td>own value noise</td>
+</tr>
+<tr>
+<td><code>Graphics.Blit(src, dest, scale, offset)</code>, <code>RenderTexture.GetTemporary(w, h, depth, format)</code></td>
+<td>not in the dump</td>
+<td>no pixel read back; use textures whole</td>
+</tr>
+<tr>
+<td><code>ColorUtility.ToHtmlStringRGB</code></td>
+<td>no code</td>
+<td>own formatting</td>
+</tr>
+<tr>
+<td><code>JsonUtility.FromJsonOverwrite</code></td>
+<td>no native body</td>
+<td><code>JsonUtility.FromJsonInternal</code></td>
+</tr>
+<tr>
+<td><code>QualitySettings.masterTextureLimit</code>, <code>maximumLODLevel</code>, <code>GetQualityLevel</code></td>
+<td>no code</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>UnityEngine.AI.NavMeshAgent</code></td>
+<td>type not in the dump (<code>dumpcheck</code> reports it)</td>
+<td>none: compile the code that names it out of the Quest build</td>
+</tr>
+<tr>
+<td>Game <code>Stream.SerializeByte</code></td>
+<td>stripped</td>
+<td><code>SerializeBits(ref value, 8)</code>, the same bits on the wire</td>
+</tr>
+<tr>
+<td>Game <code>Stream.TotalByteCount</code></td>
+<td>missing</td>
+<td><code>s.TryCast&lt;StreamReader&gt;().reader.TotalBits</code></td>
+</tr>
+<tr>
+<td><code>CosmeticPacker.Input.Arguments</code> and <code>.PartId</code> getters</td>
+<td>no compiled getter</td>
+<td>the backing fields</td>
+</tr>
+<tr>
+<td><code>BoughtSkillVisualizer.Awake</code></td>
+<td>the method is absent (holders are baked)</td>
+<td>act on the first message instead</td>
+</tr>
+<tr>
+<td><code>PickupDockVisualSettings.Evaluate</code></td>
+<td>never called on Quest</td>
+<td>the headset draws through <code>EvaluateAndroid(DockVisual, Vector3)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Silencing a cloned <code>UnityEvent</code> without the stripped call, verified live on a headset:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">Off</span><span class="p">(</span><span class="n">UnityEventBase</span><span class="w"> </span><span class="n">ev</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ev</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">PersistentCallGroup</span><span class="w"> </span><span class="k">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ev</span><span class="p">.</span><span class="n">m_PersistentCalls</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Il2CppSystem</span><span class="p">.</span><span class="n">Collections</span><span class="p">.</span><span class="n">Generic</span><span class="p">.</span><span class="n">List</span><span class="o">&lt;</span><span class="n">PersistentCall</span><span class="o">&gt;</span><span class="w"> </span><span class="n">calls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">group</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">group</span><span class="p">.</span><span class="n">m_Calls</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">calls</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">calls</span><span class="p">.</span><span class="n">Count</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">PersistentCall</span><span class="w"> </span><span class="n">call</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">calls</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">call</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="n">call</span><span class="p">.</span><span class="n">m_CallState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UnityEventCallState</span><span class="p">.</span><span class="n">Off</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">ev</span><span class="p">.</span><span class="n">m_CallsDirty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Not every member without a body is dead. Some property setters still work because the engine call behind them was kept: <code>Renderer.motionVectorGenerationMode</code>, <code>renderingLayerMask</code> and <code>rendererPriority</code> are proven on a headset. Treat such a member as unknown until you have seen it work, then record it in the <code>membercheck</code> allow file as a <code>standin</code>.</p>
+<p>Confirmed to have code in the Quest build: <code>GameObject.CreatePrimitive</code>, <code>AssetBundle.LoadFromFile</code> and <code>LoadAsset(string, Type)</code>, <code>ImageConversion.LoadImage</code>, <code>MapBoardDirectRenderer.map</code> and <code>.mapBoard</code>, and the shaders <code>Unlit/Texture</code> and <code>Unlit/Color</code>. Of these, <code>CreatePrimitive</code> and <code>AssetBundle.LoadFromFile</code> have not yet been called by one of our mods on a headset. Not everything behaves like PC even when present: <code>Camera.main</code> is null on the headset because the player camera is not tagged. Take <code>PlayerController.Current.Camera</code>, or the enabled stereo camera with the highest depth.</p>
+<h2 id="your-own-types">Your own types<a class="anchor" href="#your-own-types" title="Permanent link">#</a></h2>
+<p>A managed class is invisible to native code until you register it with <code>ClassInjector</code>. Three shapes are verified live on a headset.</p>
+<p><strong>A MonoBehaviour.</strong> Give it an <code>IntPtr</code> constructor, register once, add it by type:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">HipTick</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MonoBehaviour</span>
+<span class="p">{</span>
+<span class="cp">#if QUEST</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">HipTick</span><span class="p">(</span><span class="n">IntPtr</span><span class="w"> </span><span class="n">ptr</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">base</span><span class="p">(</span><span class="n">ptr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">_registered</span><span class="p">;</span>
+<span class="cp">#endif</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">AddTo</span><span class="p">(</span><span class="n">GameObject</span><span class="w"> </span><span class="n">go</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="cp">#if QUEST</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">_registered</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">ClassInjector</span><span class="p">.</span><span class="n">RegisterTypeInIl2Cpp</span><span class="o">&lt;</span><span class="n">HipTick</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">            </span><span class="n">_registered</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">go</span><span class="p">.</span><span class="n">AddComponent</span><span class="p">(</span><span class="n">Il2CppType</span><span class="p">.</span><span class="n">Of</span><span class="o">&lt;</span><span class="n">HipTick</span><span class="o">&gt;</span><span class="p">());</span>
+<span class="cp">#else</span>
+<span class="w">        </span><span class="n">go</span><span class="p">.</span><span class="n">AddComponent</span><span class="o">&lt;</span><span class="n">HipTick</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="cp">#endif</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>A subclass of a game ScriptableObject.</strong> Register, then create it with <code>ScriptableObject.CreateInstance(Il2CppType.Of&lt;T&gt;())</code> and <code>TryCast</code>. Its overrides need the next trap.</p>
+<p><strong>A plain object that implements a game interface.</strong> Derive from <code>Il2CppSystem.Object</code>, name the interfaces at registration, and construct through the injector's own constructor pair. Ask the runtime whether the game will accept it before you hand it over. The shape is verified live on a headset (an injected object standing in for the game's social client). The example below is a user of the game's virtual keyboard; the game calling it on a headset is not verified:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">KeyboardUser</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Il2CppSystem</span><span class="p">.</span><span class="n">Object</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">KeyboardUser</span><span class="p">(</span><span class="n">IntPtr</span><span class="w"> </span><span class="n">pointer</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">base</span><span class="p">(</span><span class="n">pointer</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="nf">KeyboardUser</span><span class="p">()</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">base</span><span class="p">(</span><span class="n">ClassInjector</span><span class="p">.</span><span class="n">DerivedConstructorPointer</span><span class="o">&lt;</span><span class="n">KeyboardUser</span><span class="o">&gt;</span><span class="p">())</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ClassInjector</span><span class="p">.</span><span class="n">DerivedConstructorBody</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Register</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ClassInjector</span><span class="p">.</span><span class="n">RegisterTypeInIl2Cpp</span><span class="o">&lt;</span><span class="n">KeyboardUser</span><span class="o">&gt;</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">RegisterTypeOptions</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Interfaces</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Type</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="n">IUseVirtualKeyboard</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">IL2CPP</span><span class="p">.</span><span class="n">il2cpp_class_is_assignable_from</span><span class="p">(</span>
+<span class="w">            </span><span class="n">Il2CppClassPointerStore</span><span class="o">&lt;</span><span class="n">IUseVirtualKeyboard</span><span class="o">&gt;</span><span class="p">.</span><span class="n">NativeClassPtr</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Il2CppClassPointerStore</span><span class="o">&lt;</span><span class="n">KeyboardUser</span><span class="o">&gt;</span><span class="p">.</span><span class="n">NativeClassPtr</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Hand it to the game as the interface with <code>Cast&lt;IUseVirtualKeyboard&gt;()</code>.</p>
+<div class="admonition trap">
+<p class="admonition-title">An injected override silently never runs</p>
+<p><strong>Cause.</strong> On Quest, <code>ClassInjector</code> reads a game virtual's <code>bool</code> and <code>string</code> parameters as <code>Il2CppSystem.Boolean</code> and <code>Il2CppSystem.String</code>, so a managed override declared with the primitive or with <code>string</code> never matches and the vtable slot keeps the game's method. Parameterless overrides match, and interface slots are not affected. The only trace is an exception from the base method in the game's own <code>ErrorLogFile.csv</code>, never in the loader's log. Verified live on a headset: a settings drum that would not turn.</p>
+<p><strong>Rule.</strong> After <code>RegisterTypeInIl2Cpp</code>, write the vtable entry yourself. We do it for every override of an injected game subclass, not only the <code>bool</code> and <code>string</code> ones, and log what was bound.</p>
+<p><strong>Check.</strong> <code>quest_lint.py</code> rule <code>injected-override</code>. It drops to "check" when it sees the DLL writing vtable entries.</p>
+</div>
+<div class="codehilite"><pre><span></span><code><span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">unsafe</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Own</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">method</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">INativeClassStruct</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UnityVersionHandler</span><span class="p">.</span><span class="n">Wrap</span><span class="p">((</span><span class="n">Il2CppClass</span><span class="o">*</span><span class="p">)</span><span class="n">Il2CppClassPointerStore</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">.</span><span class="n">NativeClassPtr</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Il2CppMethodInfo</span><span class="o">*</span><span class="w"> </span><span class="n">ours</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">MethodCount</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">ours</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="n">Methods</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">NameOf</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="n">Methods</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">method</span><span class="p">)</span><span class="w"> </span><span class="n">ours</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">Methods</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ours</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;no &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; in the injected class&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="n">VirtualInvokeData</span><span class="o">*</span><span class="w"> </span><span class="n">vt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">VirtualInvokeData</span><span class="o">*</span><span class="p">)</span><span class="n">c</span><span class="p">.</span><span class="n">VTable</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">VtableCount</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Il2CppMethodInfo</span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vt</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">method</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">NameOf</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">method</span><span class="p">)</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ours</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; bound&quot;</span><span class="p">;</span>
+<span class="w">        </span><span class="n">vt</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ours</span><span class="p">;</span>
+<span class="w">        </span><span class="n">vt</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">methodPtr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UnityVersionHandler</span><span class="p">.</span><span class="n">Wrap</span><span class="p">(</span><span class="n">ours</span><span class="p">).</span><span class="n">MethodPointer</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; slot &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; re-pointed&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;no &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">method</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; slot in the vtable&quot;</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>NameOf</code> is <code>Marshal.PtrToStringAnsi(IL2CPP.il2cpp_method_get_name((IntPtr)m))</code>, and the project needs <code>&lt;AllowUnsafeBlocks&gt;true&lt;/AllowUnsafeBlocks&gt;</code>. An injected quick-access wheel action calls <code>Own</code> for <code>Run</code>, <code>get_IsValid</code>, <code>get_IsActive</code>, <code>get_IsIgnored</code> and <code>get_HasEffectOnRun</code>: verified live on a headset. The trap was found on the Mods board of <a class="mod-link local" href="../mods/tavernessentials-quest.html" title="TavernEssentials Quest by Shadow">TavernEssentials Quest</a>, which writes its vtable entries the same way.</p>
+<p>Three habits around injection:</p>
+<ul>
+<li><strong>Guard a risky first use with a marker file.</strong> Before adding an injected object to the game for the first time, write a marker file under your mod's <code>UserData</code> folder, and delete it once the object is in place. If the file is still there at the next start, the game died during that step, so leave the feature off and say why in the log. A native exit cannot be caught, but it can be remembered.</li>
+<li><strong>Injection does not make a game type.</strong> Game attributes on an injected class still do nothing, and a subclass of a game class is still unknown to the game's registries.</li>
+<li><strong>You often do not need it.</strong> Most of our ports inject nothing. They keep plain C# objects in a dictionary keyed by entity id and tick them from the mod's <code>OnUpdate</code> and <code>OnLateUpdate</code>. Use injection when the game must call your object (a wheel action, a keyboard user) or when a per-object Unity callback is much simpler than a manager.</li>
+</ul>
+<h2 id="when-your-code-runs">When your code runs<a class="anchor" href="#when-your-code-runs" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Game data may not be loaded at <code>OnInitializeMelon</code>.</strong> Skills, trees and items load on first use. Check for what you need, and when it is missing retry from the update loop: every 60 frames, giving up with an error after 3600.</li>
+<li><strong>Do not depend on <code>OnLateInitializeMelon</code> alone.</strong> Whether this loader calls it at the expected time is not proven on a headset. The ports that set up there also run setup at frame 300 if it never came.</li>
+<li><strong>Things disappear.</strong> Client chunk streaming destroys and respawns entities, often with the same entity id, and can do it in the middle of your work. Check <code>== null</code> on every tick and release cleanly. Verified live on a headset: a portal unloaded during a crossing.</li>
+<li><strong>Catch per stage and name the failure.</strong> One uncaught <code>NullReferenceException</code> in one lookup left a headset with no forest and half a world. Wrap each lookup, log which one failed, and carry on or stop on purpose.</li>
+<li><strong>Every call into the game crosses into native code.</strong> Keep per-frame work light. Whole scene searches are the worst case: see <a href="performance-on-quest.html">Performance on Quest</a>.</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Start</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="k">when</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">done</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">setup</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">string</span><span class="w"> </span><span class="n">missing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Plat</span><span class="p">.</span><span class="n">Missing</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">missing</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">waiting</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">waiting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span><span class="w"> </span><span class="n">MelonEvents</span><span class="p">.</span><span class="n">OnUpdate</span><span class="p">.</span><span class="n">Subscribe</span><span class="p">(</span><span class="n">Tick</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">done</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Run</span><span class="p">(</span><span class="s">&quot;setup&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">setup</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Tick</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">frames</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">frames</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">60</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">frames</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">3600</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">done</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span><span class="w"> </span><span class="n">Error</span><span class="p">(</span><span class="s">&quot;gave up&quot;</span><span class="p">);</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Start</span><span class="p">(</span><span class="s">&quot;frame &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">frames</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="coroutines">Coroutines<a class="anchor" href="#coroutines" title="Permanent link">#</a></h3>
+<p>None of the ports behind this page starts a coroutine. Delayed and repeated work runs from <code>MelonMod.OnUpdate</code>, <code>OnLateUpdate</code> or <code>MelonEvents.OnUpdate.Subscribe</code> with a frame counter, as above. So a managed enumerator handed to the game or to the loader is untested here: treat it as unproven until you have seen it run on a headset. A patch aimed at one of the game's coroutines is a risk of its own, because the compiler-made state machine class can carry a different name in the Quest build.</p>
+<h2 id="which-check-catches-which-rule">Which check catches which rule<a class="anchor" href="#which-check-catches-which-rule" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Caught offline by</th>
+<th>Left to a headset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Game name in <code>MelonGame</code></td>
+<td><code>quest_lint.py</code> <code>melon-game</code>, <code>membercheck</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Constructed game type</td>
+<td><code>quest_lint.py</code> <code>constructs-game-type</code>, <code>membercheck</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Stripped or missing member</td>
+<td><code>membercheck</code>, <code>dumpcheck</code></td>
+<td>members that work with no body</td>
+</tr>
+<tr>
+<td><code>is</code> and <code>as</code>, reflection by name</td>
+<td><code>membercheck</code> (listed, fails with <code>--strict</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Generic instance the game never used</td>
+<td><code>quest_lint.py</code> <code>missing-generic</code>, <code>membercheck</code> (listed)</td>
+<td>enum keys in generic collections</td>
+</tr>
+<tr>
+<td>Injected override with <code>bool</code> or <code>string</code></td>
+<td><code>quest_lint.py</code> <code>injected-override</code></td>
+<td>whether your vtable write bound</td>
+</tr>
+<tr>
+<td>Patch targets that are accessors, small, generic or state machines</td>
+<td><code>port_check.py</code> on the PC DLL (risks)</td>
+<td>struct parameters, and whether a patch fires at all</td>
+</tr>
+<tr>
+<td>Built-in <code>Standard</code> shader</td>
+<td><code>quest_lint.py</code> <code>standard-shader</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Shared lists after a clone, delegates made in handlers, threads and garbage</td>
+<td>nothing</td>
+<td>all of it</td>
+</tr>
+</tbody>
+</table></div>
+<p>The commands are on <a href="../porting/toolkit.html">the porting toolkit</a>. What only a headset can show, and how to find the call that ended the game when the log simply stops, is on <a href="testing-quest-mods.html">Testing Quest mods</a>. The whole list of Quest traps by symptom is the <a href="quest-traps.html">Quest trap list</a>.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="first-quest-mod.html"><span>Previous</span>Your first Quest mod</a><a class="next" href="harmony-on-quest.html"><span>Next</span>Harmony on Quest</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/quest/il2cpp-rules.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#the-model-behind-every-rule">The model behind every rule</a></li><li><a href="#identity-and-the-game-attribute">Identity and the game attribute</a></li><li><a href="#creating-objects">Creating objects</a><ul><li><a href="#never-construct-a-game-type-with-new">Never construct a game type with new</a></li><li><a href="#reset-a-clone-to-constructor-state">Reset a clone to constructor state</a></li></ul></li><li><a href="#casts-type-tests-and-identity">Casts, type tests and identity</a></li><li><a href="#fields-properties-and-reflection">Fields, properties and reflection</a><ul><li><a href="#looking-a-type-up-by-name">Looking a type up by name</a></li></ul></li><li><a href="#arrays-and-collections">Arrays and collections</a><ul><li><a href="#arrays">Arrays</a></li><li><a href="#lists-and-dictionaries">Lists and dictionaries</a></li><li><a href="#the-games-registries">The game&#x27;s registries</a></li></ul></li><li><a href="#generics">Generics</a></li><li><a href="#structs-and-value-types">Structs and value types</a></li><li><a href="#strings-and-text">Strings and text</a></li><li><a href="#delegates-events-and-threads">Delegates, events and threads</a></li><li><a href="#stripped-members">Stripped members</a></li><li><a href="#your-own-types">Your own types</a></li><li><a href="#when-your-code-runs">When your code runs</a><ul><li><a href="#coroutines">Coroutines</a></li></ul></li><li><a href="#which-check-catches-which-rule">Which check catches which rule</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

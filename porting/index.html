@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porting PC mods to Quest · ATT Modding Handbook</title>
+<meta name="description" content="What a port is, what needs one and how big it will be.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html" aria-current="page">Porting PC mods to Quest</a></summary><ul><li><a class="" href="step-by-step.html">A port, step by step</a></li><li><a class="" href="translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="toolkit.html">The porting toolkit</a></li><li><a class="" href="publishing-a-port.html">Publishing a port</a></li><li><a class="" href="checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="case-studies/synclib.html">SyncLib</a></li><li><a class="" href="case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="case-studies/satchel.html">Satchel</a></li><li><a class="" href="case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a></div>
+    <article class="doc">
+      <h1>Porting PC mods to Quest</h1>
+      <p class="lead">What a port is, what needs one and how big it will be.</p>
+      <p>A port takes the half of a PC mod that runs in a player's game and rebuilds it for the Quest build of A Township Tale. This page says what changes between the two builds, which mods need no port at all, how to tell a small port from a large one before you start, and how the rest of this section is laid out. Read it before you open the first source file.</p>
+<h2 id="what-a-port-is">What a port is<a class="anchor" href="#what-a-port-is" title="Permanent link">#</a></h2>
+<p>The PC game runs on Mono. Its game code ships as managed assemblies, a mod references them directly, and <a class="mod-link" href="https://github.com/LavaGang/MelonLoader" title="MelonLoader by LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>MelonLoader</a> loads the mod into the same runtime. The Quest game is IL2CPP: no managed game code exists on the headset. <a class="mod-link" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>LemonLoader</a> (the Android build of <a class="mod-link again" href="https://github.com/LavaGang/MelonLoader" title="MelonLoader by LavaGang" target="_blank" rel="noopener">MelonLoader</a>, the 0.6.5 line with <a class="mod-link" href="https://github.com/BepInEx/Il2CppInterop" title="Il2CppInterop by BepInEx" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Il2CppInterop</a> 1.4.6) loads <code>net8.0</code> mods that compile against wrapper assemblies generated from the game with <a class="mod-link" href="https://github.com/SamboyCoding/Cpp2IL" title="Cpp2IL by SamboyCoding" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Cpp2IL</a> and <a class="mod-link again" href="https://github.com/BepInEx/Il2CppInterop" title="Il2CppInterop by BepInEx" target="_blank" rel="noopener">Il2CppInterop</a>. Every call from a mod into the game crosses from managed code into native code through one of those wrappers.</p>
+<p>So a port is a recompile of the mod's source against the wrappers, with every line that cannot cross that boundary rewritten. It is never a binary patch of the PC DLL: a Mono DLL cannot load into the IL2CPP process.</p>
+<p>Four facts shape every port we have done.</p>
+<ul>
+<li><strong>A port is the player half only.</strong> A Quest is never a server. The server keeps the original author's unchanged PC DLL, PC players keep the original client, and PC and Quest players share the server.</li>
+<li><strong>One source builds twice.</strong> The same <code>src\</code> compiles as the Quest mod (<code>QUEST</code> defined) and as a PC "twin" (<code>TWIN</code> defined). The twin exists so that everything except the wrapper-specific lines can run on a PC against the author's real server DLL.</li>
+<li><strong>The port must be the original, not an improvement.</strong> The client has to build the same registry entries, the same networked shapes and read the same bytes as the PC client, or it desyncs from the server. Ports copy the original's order of operations, and sometimes its quirks.</li>
+<li><strong>A port stays idle where the mod is absent.</strong> A Quest player joins many servers. Every port checks that the server speaks first, or that its content exists, and otherwise does nothing. <a class="mod-link" href="https://github.com/TownshipHarbor/PortalGun" title="Portal Gun Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Portal Gun Quest</a> stays idle on servers without <a class="mod-link" href="https://github.com/calebv2/Portal-Gun" title="Portal Gun by VMan" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Portal Gun</a>, and <a class="mod-link local" href="../mods/satchelquest.html" title="SatchelQuest by Shadow">SatchelQuest</a> ran for over an hour on a busy server without <a class="mod-link" href="https://github.com/Cheeto35/Satchel" title="Satchel by Cheeto35" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Satchel</a> with no exceptions (both verified).</li>
+</ul>
+<p>A Quest client can only join a server that runs the Quest scene, so a server for Quest players of a port runs the original mod and that scene. See <a href="../quest/joining-community-servers.html">Joining community servers from Quest</a>.</p>
+<h2 id="what-changes-between-the-builds">What changes between the builds<a class="anchor" href="#what-changes-between-the-builds" title="Permanent link">#</a></h2>
+<p>The game assembly is the same version on both builds, so the PC decompile answers most questions about Quest behaviour. What differs is how a mod reaches it. The mechanisms are explained on <a href="../quest/the-quest-build.html">The Quest build</a> and <a href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a>. This table is the short form.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>PC (Mono)</th>
+<th>Quest (IL2CPP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target</td>
+<td>C# 5 level source on <code>net35</code>, loaded by <a class="mod-link" href="https://github.com/LavaGang/MelonLoader" title="MelonLoader by LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>MelonLoader</a></td>
+<td><code>net8.0</code>, loaded by <a class="mod-link" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>LemonLoader</a></td>
+</tr>
+<tr>
+<td><code>MelonGame</code></td>
+<td><code>("Alta", "A Township Tale")</code></td>
+<td><code>("Alta", "Att_Quest")</code>. A mod with the PC name is skipped as incompatible</td>
+</tr>
+<tr>
+<td>Game type names</td>
+<td><code>Pickup</code> (global namespace), <code>Alta.Inventory.Item</code>, <code>System.Collections.Generic.List&lt;T&gt;</code></td>
+<td><code>Il2Cpp.Pickup</code>, <code>Il2CppAlta.Inventory.Item</code>, <code>Il2CppSystem.Collections.Generic.List&lt;T&gt;</code>. Unity types keep their names</td>
+</tr>
+<tr>
+<td>Fields</td>
+<td>Private fields reached by reflection</td>
+<td>Every field, public or private, is a property on the wrapper. Reflection by name finds nothing</td>
+</tr>
+<tr>
+<td>Construction</td>
+<td><code>new</code> of any game class</td>
+<td><code>new</code> of a game class ends in a native exit. Clone or reuse an instance the game made</td>
+</tr>
+<tr>
+<td>Arrays, lists, delegates</td>
+<td>Managed arrays, <code>List&lt;T&gt;</code>, <code>Action</code></td>
+<td><code>Il2CppReferenceArray&lt;T&gt;</code>, <code>Il2CppStructArray&lt;T&gt;</code>, <code>Il2CppSystem</code> collections, delegates converted with <code>DelegateSupport.ConvertDelegate</code></td>
+</tr>
+<tr>
+<td>Casts and identity</td>
+<td><code>is</code>, <code>as</code>, <code>ReferenceEquals</code></td>
+<td><code>TryCast&lt;T&gt;()</code>, compare <code>Pointer</code>. Two wrappers of one native object are different C# objects</td>
+</tr>
+<tr>
+<td>Generics</td>
+<td>Any instantiation</td>
+<td>Only the instantiations the game itself used exist</td>
+</tr>
+<tr>
+<td>Members</td>
+<td>Everything in the decompile exists</td>
+<td>Some members are stripped. The wrappers still show many of them, so a clean compile proves little</td>
+</tr>
+<tr>
+<td><a class="mod-link" href="https://github.com/BepInEx/HarmonyX" title="HarmonyX by BepInEx" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>HarmonyX</a></td>
+<td>IL patches, transpilers</td>
+<td>Native detours. No transpilers, no patches on methods with struct parameters, small methods may be inlined</td>
+</tr>
+<tr>
+<td>Game attributes</td>
+<td><code>[Command]</code> and <code>[Module]</code> on mod classes are found by reflection, and a library can run the game's <code>[GetComponent]</code> fill over a prefab it built</td>
+<td>The game builds its registries from native metadata and never sees a managed type. The ports write the <code>[GetComponent]</code> assignments out by hand</td>
+</tr>
+<tr>
+<td>Mod classes the game calls</td>
+<td>Subclass or implement and it works</td>
+<td>Class injection, an <code>IntPtr</code> constructor, sometimes a hand-written vtable entry</td>
+</tr>
+<tr>
+<td>Assets</td>
+<td>Windows bundles, <code>LoadFromStream</code>, any shader</td>
+<td>Android bundles only, <code>LoadFromFile</code> only, the built-in Standard shader draws black, PC custom shaders have no Quest programs</td>
+</tr>
+<tr>
+<td>Game data</td>
+<td>PC object names. The original mods find their donor prefabs in the map at scene load</td>
+<td>Some object names differ (<code>Orb windows</code> is <code>Orb android</code>), and the prefab map fills in batches, so a donor can be missing at scene load</td>
+</tr>
+<tr>
+<td>Missing code</td>
+<td>Nothing</td>
+<td>The Quest build drops server hosting, SteamVR and the PC console modules</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each row has its before and after code on the <a href="translation-table.html">translation table</a>.</p>
+<h2 id="what-needs-no-port">What needs no port<a class="anchor" href="#what-needs-no-port" title="Permanent link">#</a></h2>
+<p>Run <code>port_check.py</code> from <a href="toolkit.html">the porting toolkit</a> on the PC DLL before deciding anything. Its report covers the whole DLL, so read it with these cases in mind.</p>
+<p><strong>Server-only mods.</strong> A mod that only runs on the dedicated server has nothing to port. Console modules, config loaders, spawn rules and server-side Harmony patches stay on the server in the author's PC DLL.</p>
+<p><strong>The server half of a two-sided mod.</strong> The same applies to the server files inside a mod that has both halves. In <a class="mod-link" href="https://github.com/CG-Nik/CustomRecipesAPI" title="CustomRecipesAPI by CG-Nik" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CustomRecipesAPI</a>, smelting and the <code>SpawnHelper.Spawn</code> prefix that offsets smelted items only ever run on a server, so <a class="mod-link" href="https://github.com/TownshipHarbor/CustomRecipesAPI" title="CustomRecipesAPI Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CustomRecipesAPI Quest</a> has no Harmony patch at all. The scan of the PC build of <a class="mod-link local" href="../mods/hydrate-or-diedrate-quest.html" title="Hydrate or Diedrate Quest by TheRavenSeb">Hydrate or Diedrate Quest</a> reported two blockers, and both were console attributes in the server half.</p>
+<p><strong>Mods that are already Quest builds.</strong> <code>port_check.py</code> prints that the DLL is a Quest (IL2CPP) build already and exits 0.</p>
+<p>What does need a port is anything the player's own game must do or know. The useful question is not "is this a server mod" but "what does a Quest player's game need from it". For <a class="mod-link again" href="https://github.com/CG-Nik/CustomRecipesAPI" title="CustomRecipesAPI by CG-Nik" target="_blank" rel="noopener">CustomRecipesAPI</a> the answer was short and exact:</p>
+<ul>
+<li>A <code>Mould</code> syncs as a hash and the client resolves it in its own <code>MouldDefinition</code> registry, so custom moulds must be registered on the headset.</li>
+<li><code>PickupDock.CheckAllowed</code> runs on the client for hand docks, so the mould press filters must be widened on the headset.</li>
+<li>Chisel definitions and the chiseling page collection are read on the client.</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">A mod that looks server-only still needs a client half</p>
+<p><strong>Cause.</strong> Some rules are checked by the player's own game before the server hears about them. In <a class="mod-link" href="https://github.com/Nyx12012/-Server-Mod-GourdHoops" title="GourdHoops by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GourdHoops</a> only the server refuses a failed dock check, but the client picks its dock candidates with the same rule first. A player without the mod sees hung gourds and can take them off, but cannot hang one.</p>
+<p><strong>Rule.</strong> For every feature, find which side runs the check. If the client filters, the client needs the change.</p>
+<p><strong>Check.</strong> Join with a stock client as a control run and try the feature by hand.</p>
+</div>
+<h2 id="how-big-will-it-be">How big will it be<a class="anchor" href="#how-big-will-it-be" title="Permanent link">#</a></h2>
+<p><code>port_check.py</code> sorts what it finds into blockers, rewrites, risks and info. The counts are a first estimate. Two sizings we kept (the second counts every referenced member one by one rather than with <code>port_check.py</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>PC mod</th>
+<th>Result</th>
+<th>What it meant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="mod-link local" href="../mods/hydrate-or-diedrate-quest.html" title="Hydrate or Diedrate Quest by TheRavenSeb">Hydrate or Diedrate Quest</a> (PC build)</td>
+<td>2 blockers, 12 rewrites, 1 risk</td>
+<td>Both blockers sat in the server half. A small port</td>
+</tr>
+<tr>
+<td><a class="mod-link" href="https://github.com/ModdingTavern/TavernEssentials" title="TavernEssentials by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernEssentials</a> 0.12.2</td>
+<td>361 game members: 288 the same shape, 17 field to property, 51 needing conversions, 5 different, plus 102 reflection sites</td>
+<td>The conversions were mechanical. Class injection was the real work</td>
+</tr>
+</tbody>
+</table></div>
+<p>The public ports so far, ordered by size. "Members" is the number of game and Unity members the Quest DLL calls, as counted by the member check. The size labels are our own judgement, from those counts and from what each port had to rebuild. The last column says how far each one is proven: "Local test server" means its PC twin was verified on a local test server and the Quest DLL passed the offline checks, with no headset run yet.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Size</th>
+<th>What made it that size</th>
+<th>Members</th>
+<th>Proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="mod-link" href="https://github.com/TownshipHarbor/HandOnSideStructurePatch" title="HandOnSideStructurePatch Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>HandOnSideStructurePatch Quest</a></td>
+<td>Tiny</td>
+<td>Copies two fields between two skills</td>
+<td>6</td>
+<td>Local test server</td>
+</tr>
+<tr>
+<td><a class="mod-link" href="https://github.com/TownshipHarbor/MetalHandleMoulds" title="MetalHandleMoulds Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>MetalHandleMoulds Quest</a></td>
+<td>Small</td>
+<td>Content on a ported library, one mesh-only bundle</td>
+<td>20</td>
+<td>Local test server</td>
+</tr>
+<tr>
+<td><a class="mod-link local" href="../mods/gourdhoops-quest.html" title="GourdHoops Quest by Shadow">GourdHoops Quest</a></td>
+<td>Small</td>
+<td>One dock rule and one object that cannot be constructed</td>
+<td>29</td>
+<td>Local test server</td>
+</tr>
+<tr>
+<td><a class="mod-link" href="https://github.com/TownshipHarbor/CustomSkillsAPI" title="CustomSkillsAPI Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CustomSkillsAPI Quest</a></td>
+<td>Small library</td>
+<td>24 public members kept, one cloned type</td>
+<td>33</td>
+<td>Local test server</td>
+</tr>
+<tr>
+<td><a class="mod-link" href="https://github.com/TownshipHarbor/CustomRecipesAPI" title="CustomRecipesAPI Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CustomRecipesAPI Quest</a></td>
+<td>Medium library</td>
+<td>73 public members kept, a donor for every constructed type</td>
+<td>43</td>
+<td>Local test server</td>
+</tr>
+<tr>
+<td><a class="mod-link" href="https://github.com/TownshipHarbor/StingerReadded" title="StingerReadded Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>StingerReadded Quest</a></td>
+<td>Medium</td>
+<td>An asset rebuilt from the game's own, icons baked</td>
+<td>50</td>
+<td>Local test server</td>
+</tr>
+<tr>
+<td><a class="mod-link" href="https://github.com/TownshipHarbor/SkillTreePages" title="Skill Tree Pages Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Skill Tree Pages Quest</a></td>
+<td>Large</td>
+<td>Detects a modded wire per message, panel art baked</td>
+<td>114</td>
+<td>Local test server</td>
+</tr>
+<tr>
+<td><a class="mod-link local" href="../mods/satchelquest.html" title="SatchelQuest by Shadow">SatchelQuest</a></td>
+<td>Large</td>
+<td>An identical networked shape, a reflection walk redone on the IL2CPP runtime</td>
+<td>not recorded</td>
+<td>Verified live on a headset</td>
+</tr>
+<tr>
+<td><a class="mod-link" href="https://github.com/TownshipHarbor/PortalGun" title="Portal Gun Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Portal Gun Quest</a></td>
+<td>Large</td>
+<td>Prefabs built from scratch, a portal view, movement without struct patches</td>
+<td>286</td>
+<td>0.1.0 verified live on a headset. 0.1.1 verified on a local test server</td>
+</tr>
+<tr>
+<td><a class="mod-link" href="https://github.com/TownshipHarbor/SyncLib" title="SyncLib Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>SyncLib Quest</a></td>
+<td>Large library</td>
+<td>Two wire versions, bundles, component data read from type trees</td>
+<td>not recorded</td>
+<td>Verified on a local test server and by offline tests</td>
+</tr>
+<tr>
+<td><a class="mod-link" href="https://github.com/TownshipHarbor/RepairShop" title="Repair Shop Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Repair Shop Quest</a></td>
+<td>Largest</td>
+<td>76 embedded entities rebuilt in order, three bundles baked, worker animation, many stripped members</td>
+<td>478</td>
+<td>Local test server</td>
+</tr>
+</tbody>
+</table></div>
+<p>What moves a port up that table, most expensive first:</p>
+<ol>
+<li><strong>Classes the game must call.</strong> Subclasses of game types, managed classes implementing game interfaces and mod components need class injection, and some overrides need a vtable entry written by hand.</li>
+<li><strong>Networked prefabs built in code.</strong> The headset must build the same embedded entity list, in the same order, with the same hashes and behaviours as the server. That needs a parity check, not just a build.</li>
+<li><strong>Assets with textures, materials or shaders.</strong> These are built per platform. They are baked into a pack at build time or rebuilt in Unity for Android.</li>
+<li><strong>Harmony patches on methods with struct parameters, or on methods the Quest build does not have.</strong> Each one needs a different design: a tick, an event or an injected component.</li>
+<li><strong>Libraries the mod references.</strong> Each non-game library needs its own Quest build first, with the PC API kept member for member.</li>
+<li><strong>Reflection sites and collection crossings.</strong> Mechanical, but there can be a hundred of them.</li>
+<li><strong>Stripped Unity members.</strong> Each needs a stand-in found by the checks, not by the compiler.</li>
+</ol>
+<h2 id="decision-tree">Decision tree<a class="anchor" href="#decision-tree" title="Permanent link">#</a></h2>
+<ol>
+<li><strong>Does any of the mod's code run in a player's game?</strong> If not, stop: the server keeps the PC DLL.</li>
+<li><strong>Does a Quest player's game need that code to see or use the feature?</strong> List exactly what (registry entries, client-side checks, drawing, input, a wire format). If the list is empty, stop.</li>
+<li><strong>Does the mod reference a library that is not part of the game?</strong> Port the library first, as its own DLL with the same assembly name and API. A port that folds its libraries into its own DLL works, but leaves other mods nothing to build on: <a class="mod-link" href="https://github.com/TownshipHarbor/StingerReadded" title="StingerReadded Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>StingerReadded Quest</a> ships <a class="mod-link" href="https://github.com/TownshipHarbor/CustomSkillsAPI" title="CustomSkillsAPI Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CustomSkillsAPI Quest</a> and <a class="mod-link" href="https://github.com/TownshipHarbor/HandOnSideStructurePatch" title="HandOnSideStructurePatch Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>HandOnSideStructurePatch Quest</a> as separate DLLs, exactly like the PC mod.</li>
+<li><strong>Does it use game attributes on its own types, or a transpiler?</strong> Those do not port. Console commands stay on the server. A transpiler needs a new design.</li>
+<li><strong>Does it subclass a game type, implement a game interface, or add its own components?</strong> Plan class injection, or replace the component with a plain object ticked from <code>OnUpdate</code>.</li>
+<li><strong>Do any Harmony targets take a struct by value, by <code>out</code> or by <code>ref</code>, or have a tiny body?</strong> Plan a hook-free route for each.</li>
+<li><strong>Does it ship a bundle?</strong> Meshes and data only: mark it for Android with <code>questbundle</code>. Anything with textures, materials, shaders or audio: bake or rebuild.</li>
+<li><strong>Does it register networked prefabs or items?</strong> Find out where the numbers come from (sent by the server at join, or fixed in code) and plan the shape parity check.</li>
+<li><strong>Is the author's permission recorded?</strong> If not, ask before writing code. See <a href="publishing-a-port.html">Publishing a port</a>.</li>
+</ol>
+<h2 id="the-phases-of-a-port">The phases of a port<a class="anchor" href="#the-phases-of-a-port" title="Permanent link">#</a></h2>
+<p>Each phase is a section of <a href="step-by-step.html">A port, step by step</a>.</p>
+<ol>
+<li>Permission, the exact release and its source.</li>
+<li>Scan the PC DLL and write down what the player half needs.</li>
+<li>Set up the two-target project.</li>
+<li>Move the source in and fix it by category, using the translation table.</li>
+<li>Build the Quest DLL and the PC twin.</li>
+<li>Check every reference against the real Quest build.</li>
+<li>Run the twin on a PC against the author's server DLL.</li>
+<li>Package.</li>
+<li>Run it on a headset.</li>
+<li>Publish.</li>
+</ol>
+<h2 id="what-each-stage-proves">What each stage proves<a class="anchor" href="#what-each-stage-proves" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Proves</th>
+<th>Does not prove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Quest project compiles</td>
+<td>Names and signatures match the wrappers</td>
+<td>That the member exists on the headset, or that anything runs</td>
+</tr>
+<tr>
+<td>Lint, member check, dump check</td>
+<td>No constructed game types, every member has native code and exists in the Quest metadata with that signature</td>
+<td>Behaviour, memory layout</td>
+</tr>
+<tr>
+<td>The PC twin on a local test server</td>
+<td>Logic, order of operations, the wire, networked shapes, parity with the author's client</td>
+<td>Anything inside <code>#if QUEST</code>, which never runs on a PC</td>
+</tr>
+<tr>
+<td>A headset run</td>
+<td>The loader accepts the mod, the IL2CPP paths work, hands and picture</td>
+<td>Anything the run did not exercise</td>
+</tr>
+</tbody>
+</table></div>
+<p>Headset runs have caught things no earlier stage could: a Harmony patch on a method with <code>out</code> struct parameters that closed the game at the first dock, mod-made materials freed by the game's asset unload, and a prefab that was not in the map yet at scene load. Plan for more than one build after the first headset run.</p>
+<h2 id="the-toolkit-in-one-paragraph">The toolkit in one paragraph<a class="anchor" href="#the-toolkit-in-one-paragraph" title="Permanent link">#</a></h2>
+<p><a href="toolkit.html">The porting toolkit</a> is nine scripts that read files and never start the game. <code>port_check.py</code> sizes a port from the PC DLL. <code>new_port.py</code> writes the two-target project. <code>quest_lint.py</code>, <code>membercheck</code> and <code>dumpcheck</code> check a built Quest DLL against the real Quest build, which is the only way to find stripped members before a headset does. <code>apidiff</code> holds a library port to the PC API, <code>questbundle</code> marks a mesh-only bundle for Android, <code>publish.py</code> writes the public copy and <code>deploy.ps1</code> pushes a DLL to a headset.</p>
+<h2 id="how-this-section-is-organised">How this section is organised<a class="anchor" href="#how-this-section-is-organised" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="step-by-step.html">A port, step by step</a>: the method, phase by phase, with what proves each phase is done.</li>
+<li><a href="translation-table.html">Mono to IL2CPP translation table</a>: every before and after pair we have needed.</li>
+<li><a href="toolkit.html">The porting toolkit</a>: the scripts and their commands.</li>
+<li><a href="publishing-a-port.html">Publishing a port</a>: permission, licences, the public copy and releases.</li>
+<li><a href="checklist.html">Port review checklist</a>: the list to run before calling a port done.</li>
+<li><a href="case-studies/index.html">Port case studies</a>: each finished port, what its PC mod does, what changed and why.</li>
+</ul>
+<p>For writing a Quest mod from nothing, start at <a href="../quest/first-quest-mod.html">Your first Quest mod</a> instead. For the tests around a port, see <a href="../quest/testing-quest-mods.html">Testing Quest mods</a>.</p><div class="cards">
+<a class="card" href="step-by-step.html"><span class="card-title">A port, step by step</span><span class="card-text">The method we use for every port, from the first scan to a headset run.</span></a>
+<a class="card" href="translation-table.html"><span class="card-title">Mono to IL2CPP translation table</span><span class="card-text">Before and after pairs for every pattern we have had to translate.</span></a>
+<a class="card" href="toolkit.html"><span class="card-title">The porting toolkit</span><span class="card-text">Nine tools that size a port, scaffold it, check the Quest build without a headset and publish it.</span></a>
+<a class="card" href="publishing-a-port.html"><span class="card-title">Publishing a port</span><span class="card-text">Permission, licences, repository layout and releases for a port of someone else&#x27;s mod.</span></a>
+<a class="card" href="checklist.html"><span class="card-title">Port review checklist</span><span class="card-text">A list to run before calling a port done.</span></a>
+<a class="card" href="case-studies/index.html"><span class="card-title">Port case studies</span><span class="card-text">Each finished port: what the PC mod does, what changed for Quest and why.</span><span class="card-tag">13 pages</span></a>
+</div>
+    </article>
+    <nav class="pager"><a class="prev" href="../quest/quest-traps.html"><span>Previous</span>Quest trap list</a><a class="next" href="step-by-step.html"><span>Next</span>A port, step by step</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/porting/index.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#what-a-port-is">What a port is</a></li><li><a href="#what-changes-between-the-builds">What changes between the builds</a></li><li><a href="#what-needs-no-port">What needs no port</a></li><li><a href="#how-big-will-it-be">How big will it be</a></li><li><a href="#decision-tree">Decision tree</a></li><li><a href="#the-phases-of-a-port">The phases of a port</a></li><li><a href="#what-each-stage-proves">What each stage proves</a></li><li><a href="#the-toolkit-in-one-paragraph">The toolkit in one paragraph</a></li><li><a href="#how-this-section-is-organised">How this section is organised</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

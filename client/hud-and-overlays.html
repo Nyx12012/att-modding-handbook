@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUD, map overlays and nameplates · Client mods · ATT Modding Handbook</title>
+<meta name="description" content="Putting persistent information in a VR player&#x27;s view.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Client mods</a></summary><ul><li><a class="" href="melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="tablet-pages.html">Tablet pages</a></li><li><a class="" href="main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="hud-and-overlays.html" aria-current="page">HUD, map overlays and nameplates</a></li><li><a class="" href="graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="in-game-editors.html">In-game editors</a></li><li><a class="" href="movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Client mods</a></div>
+    <article class="doc">
+      <h1>HUD, map overlays and nameplates</h1>
+      <p class="lead">Putting persistent information in a VR player&#x27;s view.</p>
+      <p>Some information has to stay in front of the player: a readout that follows the head, a bar on the wrist, a name over another player, a mark on the map, an orb that takes you home. In VR every one of these is a comfort decision as well as a rendering problem, and on this game each has a trap in where it is parented, which layer it is on and which camera draws it. This page covers the surfaces that carry persistent information, how each is built, the layer and render-order rules, a visual language that holds up in a headset, and how far each technique is proven. For one-off interfaces (wheel bubbles, tablet pages, menu boards) see <a href="ui-surfaces.html">In-game UI surfaces</a>.</p>
+<h2 id="proof-at-a-glance">Proof at a glance<a class="anchor" href="#proof-at-a-glance" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stock head-locked message</td>
+<td>Used by several mods</td>
+</tr>
+<tr>
+<td>Head-anchored text HUD</td>
+<td>Built, not run on its own</td>
+</tr>
+<tr>
+<td>World-anchored panel</td>
+<td>Verified live in a headset (the panel showed; its text colour flipped up close); the render-order fix is built, not run</td>
+</tr>
+<tr>
+<td>Extra wrist bar cloned from a stock bar</td>
+<td>Verified live (the tint shows)</td>
+</tr>
+<tr>
+<td>Client-local stat bar fed by a server half</td>
+<td>Built, not run</td>
+</tr>
+<tr>
+<td>Green nameplates for friends (<a class="mod-link" href="https://github.com/ModdingTavern/TavernEssentials" title="TavernEssentials by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernEssentials</a>)</td>
+<td>Verified live</td>
+</tr>
+<tr>
+<td>Custom nameplates with levels and titles</td>
+<td>Research only</td>
+</tr>
+<tr>
+<td>Friend icons on the map (<a class="mod-link again" href="https://github.com/ModdingTavern/TavernEssentials" title="TavernEssentials by Shadow" target="_blank" rel="noopener">TavernEssentials</a>, server side)</td>
+<td>Verified live</td>
+</tr>
+<tr>
+<td>Marks drawn on the map board</td>
+<td>Not proven: built, and the marks have not been seen to show</td>
+</tr>
+<tr>
+<td>Labels on held items</td>
+<td>Built, not run</td>
+</tr>
+<tr>
+<td>Leave orb back to the menu (<a class="mod-link again" href="https://github.com/ModdingTavern/TavernEssentials" title="TavernEssentials by Shadow" target="_blank" rel="noopener">TavernEssentials</a>)</td>
+<td>Verified live</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="find-the-right-camera-first">Find the right camera first<a class="anchor" href="#find-the-right-camera-first" title="Permanent link">#</a></h2>
+<p>Everything here is positioned against the player's eye, and the obvious way to get it is wrong.</p>
+<div class="admonition trap">
+<p class="admonition-title">Camera.main is null</p>
+<p><strong>Cause.</strong> Nothing in the game is tagged <code>MainCamera</code>; a live dump found 24 cameras. <code>Camera.allCameras[0]</code> returns <code>FallbackCamera</code> (culling mask 0, disabled) or a spyglass scope.</p>
+<p><strong>Rule.</strong> Use <code>PlayerController.Current.Camera</code> (<code>PlayerController</code> is in the global namespace, <code>Current</code> is a public static property). If that is null, take the highest-<code>depth</code> camera with <code>stereoEnabled == true</code>.</p>
+<p><strong>Check.</strong> Log which camera resolved, by name.</p>
+</div>
+<p>The eye camera is <code>.../Height Fixer/VR Head (eye)</code>: stereo, depth 0, fov 97.48, near 0.1, far 2200, <code>cullingMask</code> <code>0xFFFDFFFF</code> (every layer except layer 17), <code>depthTextureMode</code> Depth, non-zero <code>layerCullDistances</code> (layer 0 culls at 100 m) with <code>layerCullSpherical</code> true. <code>PlayerController.Current</code> is null in the main menu and is nulled when the player is destroyed, which makes it the honest "a world is loaded" signal. The wheel and the controllers also exist in the menu scene, so gate anything in-world on <code>GameModeManager.CurrentMode != null</code>.</p>
+<h2 id="head-locked-and-head-anchored-text">Head-locked and head-anchored text<a class="anchor" href="#head-locked-and-head-anchored-text" title="Permanent link">#</a></h2>
+<p><strong>The stock way.</strong> <code>PlayerController.Current.MessageDisplay.Display(msg, secs)</code> shows head-locked text with the game's own look. Use it for short notices.</p>
+<p><strong>A head-anchored HUD.</strong> Draw the readout as a <code>TextMesh</code> repositioned every frame from the eye camera, and refresh the text about four times a second:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">void</span><span class="w"> </span><span class="nf">LateTick</span><span class="p">(</span><span class="n">Transform</span><span class="w"> </span><span class="n">hud</span><span class="p">,</span><span class="w"> </span><span class="n">Camera</span><span class="w"> </span><span class="n">eye</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Transform</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">eye</span><span class="p">.</span><span class="n">transform</span><span class="p">;</span>
+<span class="w">    </span><span class="n">hud</span><span class="p">.</span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">position</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">forward</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.6f</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">up</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.22f</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">right</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.20f</span><span class="p">;</span>
+<span class="w">    </span><span class="n">hud</span><span class="p">.</span><span class="n">rotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">rotation</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="admonition trap">
+<p class="admonition-title">The HUD disappears after you die</p>
+<p><strong>Cause.</strong> It was parented to the player rig, and the game rebuilds the rig on respawn.</p>
+<p><strong>Rule.</strong> Ride the camera: set position and rotation from the camera transform each frame, never parent to it.</p>
+<p><strong>Check.</strong> Die, respawn, and look for the HUD.</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">Text costs frames even when it does not change</p>
+<p><strong>Cause.</strong> Setting <code>TextMesh.text</code> rebuilds the mesh. The game's <code>TextRenderer</code> text setter is <code>Regex.Unescape</code> plus a refresh with no unchanged check, so a 0.25 second refresh re-setting 15 texts is a measurable cost.</p>
+<p><strong>Rule.</strong> Guard every text assignment: compare with the last value and skip when equal.</p>
+</div>
+<h2 id="world-anchored-panels-and-the-comfort-rules">World-anchored panels and the comfort rules<a class="anchor" href="#world-anchored-panels-and-the-comfort-rules" title="Permanent link">#</a></h2>
+<p>Information that the player reads for more than a moment belongs in the world, not on the face. A shape that works: a pair of quads back to back (Unity quads are one-sided) plus two <code>TextMesh</code> children, spawned fixed in the world about 1.3 m ahead, turning only to face the head, never head-locked. It unfolds on open with <code>OutBack</code> easing (overshoot constant 1.9) and closes on a different curve, because a close that is only the open reversed reads wrong. Whether the overshoot reads as a jolt in a headset has not been checked.</p>
+<p>The rules this handbook recommends for any persistent VR surface:</p>
+<ul>
+<li><strong>Never head-lock a panel.</strong> Anchor it in the world and turn it to face the head. Only a small HUD line rides the camera.</li>
+<li><strong>Animate a child transform, not the root.</strong> Hang the chrome off a frame child that the unfold scales; hang the text off the root so it is never squashed, and the anchor code never fights the animation.</li>
+<li><strong>Top-anchor body text under the header rule.</strong> A readout is a list that grows down; centring leaves short bodies floating mid-frame.</li>
+<li><strong>Uppercase, letter-spaced headers only up to 9 characters</strong>, or they run off the frame.</li>
+<li><strong>Keep scanlines faint and on an odd pitch.</strong> A strong even comb beats against the headset's panel grid and shimmers when the head turns.</li>
+<li><strong>Prewarm.</strong> Bake and cache procedural textures from the first <code>OnUpdate</code>, so a 512 by 320 per-pixel bake never lands on the frame the player opens the panel.</li>
+<li><strong>An unavailable action must still look unavailable.</strong></li>
+<li><strong>Give players a scale knob.</strong> A range of 0.6 to 2.0, scaling frame and text together without a rebuild, is enough.</li>
+<li><strong>Never make anything glow brighter than stock.</strong> Visual mods that raise brightness or glow are a cheat risk.</li>
+</ul>
+<h3 id="a-palette">A palette<a class="anchor" href="#a-palette" title="Permanent link">#</a></h3>
+<p>One palette and one ownership convention let a player tell at a glance whose surface they are looking at: player surfaces cyan, admin surfaces amber. These values read well on a dark backdrop in a headset:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>RGB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line</td>
+<td>(0.62, 0.92, 1.00)</td>
+</tr>
+<tr>
+<td>Bright</td>
+<td>(0.88, 0.98, 1.00)</td>
+</tr>
+<tr>
+<td>Glow</td>
+<td>(0.30, 0.72, 1.00)</td>
+</tr>
+<tr>
+<td>Back</td>
+<td>(0.015, 0.035, 0.072)</td>
+</tr>
+<tr>
+<td>BackLift</td>
+<td>(0.05, 0.10, 0.17)</td>
+</tr>
+<tr>
+<td>HeaderInk</td>
+<td>(0.76, 0.96, 1.00)</td>
+</tr>
+<tr>
+<td>BodyInk</td>
+<td>(0.87, 0.94, 1.00)</td>
+</tr>
+<tr>
+<td>CyanOn / CyanOff</td>
+<td>(0.36, 0.78, 1) / (0.10, 0.17, 0.26)</td>
+</tr>
+<tr>
+<td>AmberOn / AmberOff</td>
+<td>(1, 0.70, 0.26) / (0.22, 0.16, 0.08)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Let a server owner's art win over painted art: a drop-in icon image beside the mod should replace the painted badge with no rebuild. A <code>TextMesh</code>'s world height is about <code>fontSize * characterSize * 0.1</code>.</p>
+<h2 id="layers-and-render-order">Layers and render order<a class="anchor" href="#layers-and-render-order" title="Permanent link">#</a></h2>
+<p>Three separate things decide whether your overlay is drawn and in what order.</p>
+<p><strong>The camera's culling mask.</strong> The eye camera draws every layer except 17, and culls layer 0 beyond 100 m. An object on a layer the camera skips is active, <code>isVisible</code> may even read true from another camera, and nothing shows. Put an overlay on the layer of the surface it decorates, and when it is invisible, log the eye camera's <code>cullingMask</code> and your object's layer before anything else. There is no foliage or grass layer to switch off: outdoor chunks put content on Default, Terrain and Wall, so no culling bit is free to drop.</p>
+<p><strong>Render queue.</strong> Transparent materials sort by camera distance, so stacked transparent quads flip order as the player walks up to them: the header repaints behind its own backdrop, or text changes colour. Two fixes. Either set <code>material.renderQueue</code> explicitly per layer (border below backdrop below text), so the order is fixed at any distance (for example border 2980, backdrop 2990, text 3000), or collapse the chrome into one procedurally painted RGBA texture on one transparent layer, since two layers (chrome, then text) cannot show the bug. Stacked effect layers should use additive blending, which is order-independent; any genuine alpha layer needs an explicit queue. For reference: the map board surface draws with <code>Township Tale/Cheap/SimpleStandard</code> at queue 2450 on layer 13, and a <code>Sprites/Default</code> overlay defaults to 3100. An opaque custom object can use <code>renderQueue = 2000</code> so VR cameras do not treat it as transparent.</p>
+<p><strong>The shader you can count on.</strong> <code>Sprites/Default</code> is the only shader a MelonMod can rely on, and a MelonMod usually ships no art pipeline, so overlays are generated textures on <code>Sprites/Default</code>. It premultiplies in the fragment shader: store straight alpha and let the material colour's alpha scale the whole thing (that is what fades ride on). Set <code>wrapMode = Clamp</code>, or a transparent glow gutter tiles across the quad. Build a <code>Color[]</code> and call <code>SetPixels</code> once; per-texel <code>SetPixel</code> is far slower. <a href="procedural-art-and-vfx.html">Procedural art and effects</a> goes further.</p>
+<div class="admonition verify">
+<p class="admonition-title">Look at it before the headset does</p>
+<p>Panel art that is deterministic pixel math can be ported to Python with PIL and rendered to an image before any headset time. That catches body text floating mid-frame, a header lost in its band and a shimmering scanline pitch. Text size in such a render is an estimate; layout, glow, brackets and the unfold are exact. Then walk from 3 m to 0.5 m and back in the game to check the sort order.</p>
+</div>
+<h2 id="wrist-bars">Wrist bars<a class="anchor" href="#wrist-bars" title="Permanent link">#</a></h2>
+<p>The game's own stat bars sit on the forearm: <code>forearm_R_mov/Stat Bars/Bars Parent/player_statCylinder Hunger</code>. <code>Bars Parent</code> is created at runtime by <code>StatBarVisibilityGroup.Initialize</code>, only for the local player, and destroyed on death, so anything attached to it must be re-attached after a respawn. The classes are <code>StatBar : StatBarSimple : StatBarBase</code>, plus <code>StatBarNotch</code>, <code>StatBarVisibilityGroup.bars</code>, <code>StatBarBase.trackedStatDefinition</code> and <code>StatBar.statIconRenderer</code>. The bar shader takes the floats <code>_FillProgress</code>, <code>_NegativeChangeProgress</code>, <code>_PositiveChangeProgress</code> and <code>_AlphaLimit</code> (the fade), and the colours <code>_FillColor</code>, <code>_PositiveChangeColor</code>, <code>_NegativeChangeColor</code> and <code>_EmptyColor</code>.</p>
+<p>To make a new bar, clone the hunger bar: <code>DestroyImmediate</code> the clone's <code>StatBar</code>, hide its icon, hue-shift every saturated colour property (0.56 gives blue), and every <code>LateUpdate</code> copy <code>_AlphaLimit</code> from the hunger material so the clone fades with the real bars, drive the fill yourself, and re-material the cloned notches. On the right arm the bars sit at x 0.115 (Health), 0.095 (Hunger) and 0.102 (Fullness, a <code>DiscreteStatBar</code>); what is on the left arm is unknown (a probe showed only stamina there). Verified live: the blue tint shows on the cloned bar.</p>
+<div class="admonition trap">
+<p class="admonition-title">Tinting the cloned bar tints the hunger bar</p>
+<p><strong>Cause.</strong> <code>Initialize</code> swaps <code>renderer.sharedMaterial</code> for an instance, and a cloned bar shares that instance with the original.</p>
+<p><strong>Rule.</strong> Give the clone a <code>new Material</code>, and <code>DestroyImmediate</code> the clone's <code>StatBar</code> so the game does not drive it.</p>
+<p><strong>Check.</strong> Both bars show different colours at once.</p>
+</div>
+<p>A wrist bar is client-local. A real networked stat would be a new <code>StatDefinition</code> hash in every client and every save, which is permanent, so the safe path is a client-local value fed by your own message. For a drink-based stat, a server prefix on <code>PlayerDrinkingMouth.LiquidAmountChanged</code> reads who drank (the mouth's <code>ConsumptionManager</code> private field <code>consumer</code>, its <code>.Player</code>, <code>.NetworkPlayer</code> and connection) and how much (<code>newLevel - oldLevel</code>). The server half can drain health while the value is 0, like the game's starvation, and send the value on a custom message to a client postfix on <code>ConnectToServerUtility.SetupConnectionToServer</code>; the bar is a cloned wrist bar. This needs <a class="mod-link" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernLib</a> on both ends and adds no hashes. Built, not run. A second <code>SetHandler</code> for the same message number overwrites the first, so take a free number from the registry (40, for one, is taken by <a class="mod-link local" href="../mods/hydrate-or-diedrate-quest.html" title="Hydrate or Diedrate Quest by TheRavenSeb">Hydrate or Diedrate Quest</a>). See <a href="../server/custom-messages.html">Custom network messages</a> and <a href="../reference/message-numbers.html">Message number registry</a>.</p>
+<h2 id="nameplates">Nameplates<a class="anchor" href="#nameplates" title="Permanent link">#</a></h2>
+<h3 id="the-games-own-nameplates">The game's own nameplates<a class="anchor" href="#the-games-own-nameplates" title="Permanent link">#</a></h3>
+<p>The game already draws names over players (<code>ShowNames.NameBoardHandler</code>) and colours friends green. On community servers friends never turned green, for two reasons: the friend list was empty (see <a href="social-and-chat.html">Friends, chat and cross-server identity</a>), and the handler copies <code>FriendshipManager.IsFriend</code> into its own <code>isFriend</code> once, when it is made, and ignores the change event until <code>hasSpawned</code>. TE's <code>Social/Game/NameBoards.cs</code> postfixes the handler's <code>Activate</code> to call its own <code>UpdateFriendship</code>, and the client re-asserts <code>UpdateStatus(true)</code> per avatar once a second. Verified: a friend rejoining beside you turns green, and the log says <code>nameplate marked as a friend.</code>. The <code>Activate</code> patch was probed under Mono only, because <code>Activate</code> calls Unity internal calls that <a class="mod-link" href="https://github.com/BepInEx/HarmonyX" title="HarmonyX by BepInEx" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>HarmonyX</a> cannot patch on the desktop CLR.</p>
+<h3 id="custom-nameplates-research-only">Custom nameplates (research only)<a class="anchor" href="#custom-nameplates-research-only" title="Permanent link">#</a></h3>
+<p>A plate with name, title and progression levels was designed and not built. What the design settled:</p>
+<ul>
+<li><strong>Render</strong> as a world-space billboard <code>TextMesh</code> (look at the camera, then flip 180 degrees), guard every text assignment, set an explicit layer and render queue, fade with distance and cap the draw distance, and never render the local player's own plate. The toggle belongs on the wrist wheel beside the game's own name-display toggle, with the choice kept in MelonPreferences.</li>
+<li><strong>Mapping a body to an identity is the unknown.</strong> One community admin mod finds "the player" as the nearest parentless <code>CharacterController</code>, which grabs the wrong body when two players stand close. Do not copy it. Map through the server's roster by network entity id, the same way TE maps avatars to keys.</li>
+<li><strong><code>HealthObject</code> is on trees and resources too.</strong> Health is synced and <code>HealthObject.HealthChanged</code> fires on clients, so health bars and damage numbers can be client-only, but filter to players before decorating anything.</li>
+<li><strong>Data is already there.</strong> The game tracks seven progression paths per player (Forging, Woodcutting, Mining, Chiseling, Cooking, Melee, Ranged), readable on the server, and has never shown them; a server half would push them to the client.</li>
+<li><strong>Not money on a plate.</strong> Wealth on a plate invites begging and targeting. No player health bars either, for social comfort.</li>
+<li>Scene object names such as "Stat Bars" or a head bone cannot be confirmed from the decompile: dump the live hierarchy before binding to them.</li>
+</ul>
+<h2 id="map-overlays">Map overlays<a class="anchor" href="#map-overlays" title="Permanent link">#</a></h2>
+<h3 id="friend-icons-are-the-servers-decision">Friend icons are the server's decision<a class="anchor" href="#friend-icons-are-the-servers-decision" title="Permanent link">#</a></h3>
+<p>Which players show as friends on the map is decided on the server. <code>PlayerLandmark.CustomizeIcon</code> runs only in <code>ServerLandmarkManager.ForceSync</code>, every second per player landmark per viewer, using <code>shown.FriendshipManager.IsFriendsWith(viewer.UserInfo.Identifier)</code> on server objects. A client mod cannot change it; TE's server half fills each mutual pair's server-side friend lists by login id. Verified live.</p>
+<h3 id="drawing-on-the-map-board">Drawing on the map board<a class="anchor" href="#drawing-on-the-map-board" title="Permanent link">#</a></h3>
+<p>A client mod can add to the map boards what the local player alone sees, for example names beside the landmarks the board already shows. One source can build both a PC DLL and a Quest DLL (<code>#if QUEST</code> in one platform file; the Quest <code>MelonGame</code> is <code>("Alta", "Att_Quest")</code>).</p>
+<p>How the board draws, read from the decompile: <code>MapBoardDirectRenderer.RenderMap</code> blits into a RenderTexture (2048 square on PC, 1024 on Quest) in this order: the map, landmark icons below the mask, undiscovered pieces, icons above the mask, then the "here" icon at the board's own position. Icons come from <code>MapLandmarkDisplay.activeMarkers</code>; each <code>MarkerInfo</code> has a position (xz) and a <code>DiscoveredIcon</code> (a <code>LandmarkIcon</code> with Sprite and Scale) and no name, which is why names have to be added. A marker's spot on the texture is <code>WorldToMapPosition(xz) + MapOffsetScale.xy</code>; whether the centre sits at 0.5 plus that offset is still to be checked. The Map Board prefab is 60974. Its surface, <code>previewRenderer</code>, is a readable Unity plane quad (local XY, uv = local + 0.5), on layer 13 with <code>Township Tale/Cheap/SimpleStandard</code> at queue 2450. The map side faces +yaw when spawned with <code>select rotate exact 0,yaw,0</code>. The live map rectangle runs from (-1688, -805) to (190, 1073) at zoom 2. Icon names seen: <code>Unknown Icon</code>, <code>Other Player Icon</code> (at a player), <code>Map Board Icon</code>.</p>
+<p>Drawing the marks as <code>SpriteRenderer</code>s with generated textures on top of the board surface, rather than into the game's RenderTexture, is not proven. A mark can be active, report <code>isVisible</code> true and sit at the right spot with <code>Sprites/Default</code> at queue 3100, and still not show in the picture. The first thing to rule out is the layer: put the overlay root on the surface's layer 13 (built, not run). The eye camera's dumped mask skips only layer 17, so if the layer is not the cause, log the camera's actual mask in that scene and check the overlay's sort against the queue 2450 surface.</p>
+<div class="admonition trap">
+<p class="admonition-title">Cloned text draws nothing</p>
+<p><strong>Cause.</strong> A <code>TextRenderer</code> clone only draws if its donor already draws. A player with no local <code>SocialTablet</code>, the usual text donor (a flatscreen test client, for one), gets no labels at all.</p>
+<p><strong>Rule.</strong> Clone from text that is visible in the current scene, with a fallback to any active, visible scene <code>TextRenderer</code>. Do not make marks wait for text.</p>
+</div>
+<h2 id="labels-on-held-items">Labels on held items<a class="anchor" href="#labels-on-held-items" title="Permanent link">#</a></h2>
+<p>A client-only label can show a <code>TextMesh</code> above the held <code>Pickup</code> with the item name, its metal (<code>PhysicalMaterialPart.PhysicalMaterial.name</code>) and its liquid (<code>LiquidContent.Liquid.name</code>). Paired with per-metal colours chosen to stay distinguishable under the common colour-blindness types, this helps colour-blind players without making anything glow, and it works on any server. Find the held item with <code>PlayerController.Current.Left/RightController.Interactor.InteractingWith as Pickup</code>. Built, not run.</p>
+<h2 id="the-leave-orb">The leave orb<a class="anchor" href="#the-leave-orb" title="Permanent link">#</a></h2>
+<p>Getting home is persistent information too: the wrist wheel always holds the game's own leave orb, <code>Alta.QuickAccessActions.ReturnToMainMenuAction</code>. It spawns an orb and glyph 1 m ahead (<code>PooledObjectDefinition.Get</code>, <code>ForceSetIsInitialized</code>, <code>SaveMode.Ignore</code>, Alta's client-only spawn idiom), and eating it calls <code>ActionOrb.OnValidLetGo</code>, then <code>LetGoValid</code>. On a <a class="mod-link" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernLib</a> client it quits the game instead, and with that patch removed it leaves a black screen. The fix, the reason and the log lines are in <a href="main-menu-and-boards.html#the-leave-orb-and-the-black-screen">Main menu and boards</a>.</p>
+<h2 id="what-a-client-overlay-cannot-do">What a client overlay cannot do<a class="anchor" href="#what-a-client-overlay-cannot-do" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Other players do not see it.</strong> Everything on this page is drawn on the local client. A painted skin, for example, is visible only to modded viewers: <code>CosmeticSkinColor</code> uses the base <code>CustomizationArguments</code> (size 0), the outfit sync sends only the skin item hash, and <code>Attach</code> sets its own fixed colour.</li>
+<li><strong>Player scale is not networked.</strong> All four NetworkTransforms on the player prefab have <code>isIncludingScale=0</code>, so you cannot make others see a scaled player; see <a href="movement-experiments.html">Movement experiments</a>.</li>
+<li><strong>An overlay is not authority.</strong> Showing a value on the wrist does not make it real on the server. Anything that matters needs a server half; see <a href="../server/two-sided-mods.html">Designing a two-sided mod</a>.</li>
+</ul>
+<p>More traps for client visuals are collected in <a href="../traps/client-mods-and-vr.html">Client mods and VR traps</a>, and performance costs of drawing in <a href="graphics-and-performance.html">Graphics levers and performance</a>.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="social-and-chat.html"><span>Previous</span>Friends, chat and cross-server identity</a><a class="next" href="graphics-and-performance.html"><span>Next</span>Graphics levers and performance</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/client/hud-and-overlays.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#proof-at-a-glance">Proof at a glance</a></li><li><a href="#find-the-right-camera-first">Find the right camera first</a></li><li><a href="#head-locked-and-head-anchored-text">Head-locked and head-anchored text</a></li><li><a href="#world-anchored-panels-and-the-comfort-rules">World-anchored panels and the comfort rules</a><ul><li><a href="#a-palette">A palette</a></li></ul></li><li><a href="#layers-and-render-order">Layers and render order</a></li><li><a href="#wrist-bars">Wrist bars</a></li><li><a href="#nameplates">Nameplates</a><ul><li><a href="#the-games-own-nameplates">The game&#x27;s own nameplates</a></li><li><a href="#custom-nameplates-research-only">Custom nameplates (research only)</a></li></ul></li><li><a href="#map-overlays">Map overlays</a><ul><li><a href="#friend-icons-are-the-servers-decision">Friend icons are the server&#x27;s decision</a></li><li><a href="#drawing-on-the-map-board">Drawing on the map board</a></li></ul></li><li><a href="#labels-on-held-items">Labels on held items</a></li><li><a href="#the-leave-orb">The leave orb</a></li><li><a href="#what-a-client-overlay-cannot-do">What a client overlay cannot do</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

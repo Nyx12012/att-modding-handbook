@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VR input, hands and movement · Client mods · ATT Modding Handbook</title>
+<meta name="description" content="Reading the controllers and working with the player&#x27;s hands and body.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Client mods</a></summary><ul><li><a class="" href="melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="vr-input-and-hands.html" aria-current="page">VR input, hands and movement</a></li><li><a class="" href="ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="tablet-pages.html">Tablet pages</a></li><li><a class="" href="main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="in-game-editors.html">In-game editors</a></li><li><a class="" href="movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Client mods</a></div>
+    <article class="doc">
+      <h1>VR input, hands and movement</h1>
+      <p class="lead">Reading the controllers and working with the player&#x27;s hands and body.</p>
+      <p>This page is about the player as a client mod sees them: how input reaches the game, which input channels are real and which are dead, the XR settings and cameras that bite, the hand objects and bones, grabbing and docking, anchoring things to a hand or the head, and the hooks into locomotion and height. It assumes the mod shape on <a href="melonloader-on-att.html">MelonLoader on this game</a> and the patching rules on <a href="harmony-patterns.html">Harmony patterns that work</a>. Everything here is the PC client; the Quest build differs, see <a href="../quest/the-quest-build.html">The Quest build</a>.</p>
+<h2 id="legacy-input-is-dead">Legacy input is dead<a class="anchor" href="#legacy-input-is-dead" title="Permanent link">#</a></h2>
+<p><code>UnityEngine.Input</code> throws on this build. The game switched active input handling to the Input System package, so every legacy call raises:</p>
+<div class="codehilite"><pre><span></span><code>You are trying to read Input using the UnityEngine.Input class, but you have
+switched active Input handling to Input System package in Player Settings.
+</code></pre></div>
+
+<p>The consequences, all of them:</p>
+<ul>
+<li><code>Input.GetKeyDown(...)</code> can never fire. F1, F3, F4, F5 and F12 hotkeys written that way are dead. It is not a window focus problem and alt-tabbing does not fix it.</li>
+<li>A native class that still calls legacy input is not proof that it works. Keybinds written on that belief are silent no-ops, and nothing in the log says so unless you catch the throw.</li>
+<li>A mod whose only panic button is a key has no panic button.</li>
+</ul>
+<div class="admonition rule">
+<p class="admonition-title">Every action must be reachable from an in-game surface</p>
+<p>Put controls on the quick access wheel or the tablet (<a href="ui-surfaces.html">In-game UI surfaces</a>). Keys are a convenience for flatscreen and desktop use, never the only way in.</p>
+</div>
+<p>If you keep a legacy key handler at all, wrap it so the first throw disables it for the session and says so once:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">void</span><span class="w"> </span><span class="nf">Keys</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">_inputDead</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="k">try</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Down</span><span class="p">(</span><span class="n">KeyPanic</span><span class="p">))</span><span class="w"> </span><span class="n">Panic</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">_inputDead</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">        </span><span class="n">MelonLogger</span><span class="p">.</span><span class="n">Warning</span><span class="p">(</span><span class="s">&quot;legacy Input threw; hotkeys disabled for this session, &quot;</span>
+<span class="w">               </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;config and wheel still work: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">Message</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The real fix is the Input System package, which is right there: <code>Unity.InputSystem.dll</code> is in <code>Managed\</code>, so a build that references the whole folder already has it. The call shape is:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">UnityEngine.InputSystem</span><span class="p">;</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Keyboard</span><span class="p">.</span><span class="n">current</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">Keyboard</span><span class="p">.</span><span class="n">current</span><span class="p">[</span><span class="n">Key</span><span class="p">.</span><span class="n">F1</span><span class="p">].</span><span class="n">wasPressedThisFrame</span><span class="p">)</span><span class="w"> </span><span class="n">Toggle</span><span class="p">();</span>
+<span class="n">Mouse</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Mouse</span><span class="p">.</span><span class="n">current</span><span class="p">;</span>
+</code></pre></div>
+
+<p>This is verified live: a client mod ported from legacy input to <code>Keyboard.current</code> and <code>Mouse.current</code> worked in game, and community mods read keys the same way. In a headset the keyboard is still out of reach, so the rule above stands.</p>
+<div class="admonition verify">
+<p class="admonition-title">Keys really work</p>
+<p>Search the <a class="mod-link" href="https://github.com/LavaGang/MelonLoader" title="MelonLoader by LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>MelonLoader</a> log for <code>legacy Input threw</code>. Then press the key in game with the window focused and watch for the action's own log line.</p>
+</div>
+<h2 id="the-controller-channels-measured">The controller channels, measured<a class="anchor" href="#the-controller-channels-measured" title="Permanent link">#</a></h2>
+<p>A 33-minute live dump (3,758 samples, both hands, sampled once a second per hand through <code>PlayerController.Current</code> -&gt; <code>LeftController</code> / <code>RightController</code> -&gt; <code>PlayerInput</code> -&gt; <code>RawInput</code>) settled which raw channels carry a signal:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HasSwipe</code></td>
+<td>True 0 times in 3,758 samples. The swipe channel never fires</td>
+</tr>
+<tr>
+<td><code>SwipeMotion</code></td>
+<td><code>(0, 0)</code> in 3,758 of 3,758 samples</td>
+</tr>
+<tr>
+<td><code>Gestures</code></td>
+<td>Byte-identical to <code>SmoothLocomotion</code> in every nonzero sample: an alias of the locomotion stick, not its own channel</td>
+</tr>
+<tr>
+<td><code>GrabStrength</code></td>
+<td>Pinned at <code>1</code> on both hands at all times. Useless</td>
+</tr>
+<tr>
+<td><code>GrabAxis</code></td>
+<td>The real grab signal: an analog 0..1 axis with 42 distinct values. It rails (3,119 samples at exactly 0, 599 at exactly 1) with about 40 analog values in between</td>
+</tr>
+<tr>
+<td><code>SecondaryAxis</code></td>
+<td>Always 0</td>
+</tr>
+<tr>
+<td><code>SmoothRotationSpeed</code></td>
+<td>Strongly left-dominant, not left-only: 299 nonzero left samples, 40 right. Tracks locomotion</td>
+</tr>
+</tbody>
+</table></div>
+<p>What follows from it:</p>
+<ul>
+<li>Threshold <code>GrabAxis</code>; never test <code>== 1</code>, or you miss partial grips.</li>
+<li>Read <code>SmoothRotationSpeed</code> on both hands; skipping the right drops about 12% of the signal.</li>
+<li>A gesture trigger built on these channels either never fires (swipe) or collides with movement (<code>Gestures</code> is the stick).</li>
+</ul>
+<div class="admonition deadend">
+<p class="admonition-title">Gesture triggers on the raw input channels</p>
+<p>The swipe channel is dead and the gesture channel is the locomotion stick. The wheel is the trigger. A gesture would have to be built on the hand transform's own velocity instead of these channels; no such gesture is verified, so treat it as research only.</p>
+</div>
+<h3 id="where-input-enters-the-game">Where input enters the game<a class="anchor" href="#where-input-enters-the-game" title="Permanent link">#</a></h3>
+<p><code>PlayerInput</code> holds a platform device controller, and that slot is the clean seam for feeding input of your own. Install one with <code>PlayerInput.SetPlatformController(...)</code>, passing your own <code>DeviceInputController</code> subclass (like the game's own flycam controller) that wraps the original, so the game does its own edge detection. A postfix on <code>PlayerInput.SetPlatformController</code> re-wraps whenever the game assigns a controller again. One-shot buttons are consumed on read in <code>PopulateInput</code>. This route is proven only at the main menu. The older alternative, vetoing pose writes with prefixes on <code>OpenXRInputController.UpdatePosition</code> and <code>CameraStabelizer.StabelizeCamera</code> (the game's spelling) and writing <code>PlayerInput.TargetTransform</code> and <code>RawInput</code> by reflection every frame, has no edge detection and fights the game. If you do puppet <code>RawInput</code> directly (<code>Velocity</code>, <code>GrabAxis</code>, the <code>Grab</code>, <code>HardGrab</code>, <code>Teleport</code> and <code>MetaMenu</code> buttons), finish by calling the instance method <code>Event(playerInput)</code> on each button's <code>InputSource</code>, and raise events only when its <code>IsChanged</code> is set, the way <code>ControllerInput.SetAndCallEvents</code> does, not every frame (from the decompile, research only). Flatscreen use is covered on <a href="flatscreen-and-flycam.html">Flatscreen play and the flycam</a>.</p>
+<h2 id="xr-pitfalls">XR pitfalls<a class="anchor" href="#xr-pitfalls" title="Permanent link">#</a></h2>
+<h3 id="render-scale-below-10-breaks-the-view">Render scale below 1.0 breaks the view<a class="anchor" href="#render-scale-below-10-breaks-the-view" title="Permanent link">#</a></h3>
+<div class="admonition trap">
+<p class="admonition-title">Zoomed, cropped view in the headset after a render scale change</p>
+<p><strong>Cause.</strong> With <code>XRSettings.renderViewportScale</code> below 1.0 the game renders the sub-rectangle while the OpenVR compositor keeps sampling the full eye texture, so the sub-rectangle is stretched over the whole field of view. It does not even pay: at 0.7 (confirmed applied, read back as <code>0.69982</code>) the GPU time moved by 2.6% against a 2% noise floor in one measurement and went up 1.5% in another. A write of 0.9 left the view zoomed and cropped until the scale was restored.</p>
+<p><strong>Rule.</strong> No mod may auto-drive <code>renderViewportScale</code>. Keep at most a manual setting, default off. Log every XR write loudly, never behind a verbose flag, in both directions including restores.</p>
+<p><strong>Check.</strong> <code>eyeW</code> and <code>eyeH</code> and the visible field of view after the write.</p>
+</div>
+<p><code>XRSettings.eyeTextureResolutionScale</code> is the other scale. It genuinely reallocates the eye textures, with a visible hitch every time it changes. It is a benchmark-only setting for calibrating GPU timings; never leave it on.</p>
+<h3 id="there-is-no-main-camera">There is no main camera<a class="anchor" href="#there-is-no-main-camera" title="Permanent link">#</a></h3>
+<div class="admonition trap">
+<p class="admonition-title">Camera-relative code does nothing, or follows the wrong camera</p>
+<p><strong>Cause.</strong> Nothing is tagged <code>MainCamera</code>, so <code>Camera.main</code> is null. A live dump found 24 cameras. A fallback to <code>Camera.allCameras[0]</code> returns <code>FallbackCamera</code> (culling mask 0, disabled) or a spyglass scope.</p>
+<p><strong>Rule.</strong> Use <code>PlayerController.Current.Camera</code> (<code>PlayerController</code> is in the global namespace; <code>Current</code> is a public static property; <code>Camera</code> is <code>public Camera Camera =&gt; playerCamera</code>). Fall back to the highest-<code>depth</code> camera with <code>stereoEnabled == true</code>.</p>
+<p><strong>Check.</strong> Log the name of the camera you resolved.</p>
+</div>
+<p>The cameras you will meet:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Camera</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.../Height Fixer/VR Head (eye)</code></td>
+<td>The eye. Stereo, depth 0, fov 97.48, near 0.1, far 2200, cullingMask <code>0xFFFDFFFF</code>, <code>depthTextureMode</code> Depth, nonzero <code>layerCullDistances</code> (layer 0 at 100 m), <code>layerCullSpherical</code> true</td>
+</tr>
+<tr>
+<td><code>View Points/Overview Camera</code></td>
+<td>Non-stereo, fov 110, renders every frame in town</td>
+</tr>
+<tr>
+<td><code>FallbackCamera</code></td>
+<td>Disabled, depth -100, culling mask 0, <code>DontDestroyOnLoad</code>. What <code>allCameras[0]</code> hands you</td>
+</tr>
+<tr>
+<td><code>Stabelized VR Camera</code></td>
+<td>Disabled, non-stereo, 1920x1080 (the spelling is the game's)</td>
+</tr>
+<tr>
+<td><code>SpyGlass/SpyglassScope/Camera</code></td>
+<td>Stereo, depth 1, enabled but inactive in the hierarchy</td>
+</tr>
+</tbody>
+</table></div>
+<p>On the desktop the window mirrors the left eye (<code>gameViewRenderMode = LeftEye</code>).</p>
+<h3 id="the-compositor-owns-the-frame-lock">The compositor owns the frame lock<a class="anchor" href="#the-compositor-owns-the-frame-lock" title="Permanent link">#</a></h3>
+<p><code>QualitySettings.vSyncCount</code> is 0 while frames pace at about 71.5 fps against <code>XRDevice.refreshRate = 72</code>: the lock is the OpenVR compositor. Do not read <code>vSyncCount</code> as evidence of anything. <code>Application.targetFrameRate</code> is -1, the desktop mirror is 1920x1080 at 60, and the eye texture is 2232 x 2292 per eye at scale 1.0. What this means for performance work is on <a href="graphics-and-performance.html">Graphics levers and performance</a>.</p>
+<h3 id="detecting-a-headset">Detecting a headset<a class="anchor" href="#detecting-a-headset" title="Permanent link">#</a></h3>
+<p><code>XRDevice.isPresent</code> is an obsolete-as-error member on this Unity version and will not compile. Check <code>XRSettings.isDeviceActive</code>, or whether an XR display subsystem is running; a flatscreen mod can use the same test to stay asleep when a headset is present. <code>XRSettings</code> and <code>XRStats</code> live in <code>UnityEngine.VRModule.dll</code>, not <code>UnityEngine.XRModule.dll</code>.</p>
+<h2 id="the-player-and-the-hands">The player and the hands<a class="anchor" href="#the-player-and-the-hands" title="Permanent link">#</a></h2>
+<p>The local player is <code>PlayerController.Current</code>, null in the main menu and nulled on destroy. Its two hands are <code>PlayerController.Current.LeftController</code> and <code>.RightController</code>. Each controller carries an <code>Interactor</code>, and what the hand is holding is <code>controller.Interactor.InteractingWith</code>, which you cast to <code>Pickup</code> for an item.</p>
+<p>Two controllers exist, one per hand, and anything that initialises per controller (the quick access wheel is the main case) runs twice. Guard on <code>ctrl.PlayerController.IsLocalPlayer</code>, because remote players' rigs exist on your client too.</p>
+<h3 id="hand-bones">Hand bones<a class="anchor" href="#hand-bones" title="Permanent link">#</a></h3>
+<p>The skeleton hangs off <code>Alta.Character.MasterHand</code>, which is not in the global namespace. It sits on the same GameObject as <code>Controller</code> and <code>Hand</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">Alta</span><span class="p">.</span><span class="n">Character</span><span class="p">.</span><span class="n">MasterHand</span><span class="w"> </span><span class="n">mh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ctrl</span><span class="p">.</span><span class="n">GetComponent</span><span class="o">&lt;</span><span class="n">Alta</span><span class="p">.</span><span class="n">Character</span><span class="p">.</span><span class="n">MasterHand</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="n">Transform</span><span class="w"> </span><span class="n">wrist</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mh</span><span class="p">.</span><span class="n">MasterHandRoot</span><span class="p">;</span>
+<span class="n">Transform</span><span class="p">[]</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Alta</span><span class="p">.</span><span class="n">Character</span><span class="p">.</span><span class="n">MasterHand</span><span class="p">.</span><span class="n">GetFingerBonesFromRoot</span><span class="p">(</span><span class="n">mh</span><span class="p">.</span><span class="n">MasterHandRoot</span><span class="p">);</span>
+</code></pre></div>
+
+<p><code>MasterHandRoot</code> is <code>wrist_L_jnt</code> or <code>wrist_R_jnt</code>. <code>GetFingerBonesFromRoot</code> returns <code>[thumb, index, middle, ring, little]</code> (the child index map is <code>{4, 0, 2, 3, 1}</code>). Check the order by bone name (<code>thumb</code>, <code>middle</code>) instead of trusting the indices, and keep a fallback that finds <code>wrist_L_jnt</code> / <code>wrist_R_jnt</code> and their <code>thumbroot</code>, <code>middleroot</code> and <code>indexroot</code> children by name. Log which tier bound. The fingertip is the index root, then <code>GetChild(0)</code> twice (<code>index_01</code>, <code>index_02</code>), guarding each hop with <code>childCount</code>.</p>
+<h3 id="a-palm-frame-and-why-its-sign-needs-a-headset">A palm frame, and why its sign needs a headset<a class="anchor" href="#a-palm-frame-and-why-its-sign-needs-a-headset" title="Permanent link">#</a></h3>
+<p>A palm frame derived from bones is stable from the first try. It may also come out mirrored, sitting on the back of the hand in every pose, and nothing offline can tell you.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">Vector3</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="mi">2</span><span class="p">].</span><span class="n">position</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">w</span><span class="p">;</span>
+<span class="n">Vector3</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">position</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">w</span><span class="p">;</span>
+<span class="n">Vector3</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isRightHand</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">Vector3</span><span class="p">.</span><span class="n">Cross</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Vector3</span><span class="p">.</span><span class="n">Cross</span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Here <code>w</code> is the wrist position. Centre is the wrist plus half of the wrist-to-middle vector, the normal is the cross product above (order swapped on the right hand), and the tangent is the normalised middle vector. This frame is verified live. Getting the cross order wrong mirrors the frame on both hands, which only a headset shows. Locking a skyward local axis of the wrist IK target instead is a dead end: it locks onto the wrong axis again and again. Budget one headset check for the sign of any bone-derived frame.</p>
+<h3 id="anchoring-things-to-a-hand-or-the-head">Anchoring things to a hand or the head<a class="anchor" href="#anchoring-things-to-a-hand-or-the-head" title="Permanent link">#</a></h3>
+<div class="admonition rule">
+<p class="admonition-title">Do not parent to the rig: pose your own root every frame</p>
+<p>The game rebuilds the player rig on respawn, and anything parented to it dies with it. Keep your own root (<code>DontDestroyOnLoad</code> if it must survive scene loads), write its position and rotation from the hand or camera transform every frame, and animate a child, never the root.</p>
+</div>
+<p>For a hand, float the effect about 0.07 m off the palm along the normal and spin a child. For the head, a readout rides the eye camera without being parented to it:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">Transform</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cam</span><span class="p">.</span><span class="n">transform</span><span class="p">;</span>
+<span class="n">_root</span><span class="p">.</span><span class="n">transform</span><span class="p">.</span><span class="n">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">position</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">forward</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.6f</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">up</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.22f</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">right</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.20f</span><span class="p">;</span>
+<span class="n">_root</span><span class="p">.</span><span class="n">transform</span><span class="p">.</span><span class="n">rotation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">rotation</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Refresh the text a few times a second (4 Hz is enough), not every frame, and guard every text assignment because setting text is not free. World-anchored panels should face the head but stay fixed in the world, never head-locked, for comfort. More on <a href="hud-and-overlays.html">HUD, map overlays and nameplates</a> and, for bone-anchored effects, <a href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a>.</p>
+<p>The game itself has a per-hand light, <code>LightHands : ControllerExtension</code>, which rides both in-world hand rigs with modes Off, Strong (white, range 100) and Flickering (candle, range 10), and which a client mod can drive per hand.</p>
+<h2 id="grabbing-interacting-and-docking">Grabbing, interacting and docking<a class="anchor" href="#grabbing-interacting-and-docking" title="Permanent link">#</a></h2>
+<ul>
+<li>What a hand holds is <code>controller.Interactor.InteractingWith</code> (above); read it there rather than tracking grabs yourself.</li>
+<li>Grab Assist skips items moving faster than 0.1 m/s (<code>GrabAssistController.GetPickupTargetScore</code>). This comes from the decompile.</li>
+<li>If you read a stack cap, read the vanilla value from Settings, not from the getter, because another mod patches the getter to 10000.</li>
+</ul>
+<div class="admonition rule">
+<p class="admonition-title">Grabs and docks are client requests: the server must check them</p>
+<p>A grab or a dock is a request from the client. A server that wants to protect what players hold and wear needs a server-side check. See <a href="../hosting/server-trust.html">Server trust</a>.</p>
+</div>
+<p>Health is synced and <code>HealthObject.HealthChanged</code> fires on clients, so health bars and damage numbers can be client-only. <code>HealthObject</code> also sits on trees and resources, so filter before you decorate "players". Damage itself is server-only (<code>ReceiveDamage</code>), so a client-side damage or protection toggle does nothing on a remote server.</p>
+<h2 id="movement-and-locomotion-hooks">Movement and locomotion hooks<a class="anchor" href="#movement-and-locomotion-hooks" title="Permanent link">#</a></h2>
+<p>Movement is client-authoritative: the client moves the player and the server sees the result. That is why a server cannot trust speed and why a speed check needs care (below).</p>
+<p>The hooks that have been used or read:</p>
+<ul>
+<li><strong>Speed.</strong> A server that cares about speed has to measure it itself, from positions over time (below).</li>
+<li><strong>Movement override.</strong> <code>SmoothLocomotion.MovementOverride</code> is a <code>Delegate.Combine</code> multicast: every subscriber runs and the last one's <code>bool</code> wins. The climber registers first. A mod that adds its own delegate (for swimming, one returning <code>climbing || swimming</code>) should check at start that its delegate is last.</li>
+<li><strong>Falling.</strong> <code>TreatAsGrounded</code> only resets <code>fallFromHeight</code>. A swimming mod that wants a drop into deep water not to hurt also has to prefix <code>TryApplyFallDamage</code> on the client, and that needs no server half. A server therefore cannot rely on fall damage having been applied.</li>
+<li><strong>Water.</strong> The water seams are <code>DepthCheckLocoCheck.EnterDepth</code> and <code>LeaveDepth</code>; that class's private fields are <code>shallowActions</code>, <code>deepActions</code>, <code>isRaycasting</code>, <code>raycastHeight</code>, <code>raycastMask</code>, <code>minDepth</code>, <code>heightModifierForDepth</code> and <code>teleportBlock</code>. <code>SendToSafetyLocoAction.Begin</code> teleports only <code>IsLocalPlayer</code>, so water work needs no server half.</li>
+<li><strong>The infinite-fall rescue.</strong> It runs on the client (<code>SmoothLocomotion.CheckForInfiniteFall</code> calling <code>MoveToSafety</code>), so a server cannot count on it. A second, server-side rescue respawns a player who is outside every chunk box (cave layers are 15 m slabs); that one is the only rescue a server controls.</li>
+<li><strong>Stick walking without a headset.</strong> <code>SmoothLocomotion.SetEnableController(true)</code>. <code>IsProvidingPosition</code> is hard-coded true, so no headset is needed.</li>
+<li><strong>Feet.</strong> <code>PlayerController.PlayerFeetPosition</code> is the anchor for effects at the player's feet.</li>
+</ul>
+<p>Swimming and scale as worked experiments are on <a href="movement-experiments.html">Movement experiments</a>.</p>
+<h3 id="the-measured-movement-envelope">The measured movement envelope<a class="anchor" href="#the-measured-movement-envelope" title="Permanent link">#</a></h3>
+<p>From raw position and time deltas in a live session:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Speed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standing</td>
+<td>0.00 m/s (median)</td>
+</tr>
+<tr>
+<td>Walk</td>
+<td>about 2.84 m/s (90th percentile)</td>
+</tr>
+<tr>
+<td>Run (dominant bin)</td>
+<td>3.5 to 4.0 m/s</td>
+</tr>
+<tr>
+<td>Sprint (clean cluster)</td>
+<td>6.0 to 6.5 m/s</td>
+</tr>
+<tr>
+<td>7 to 20 m/s</td>
+<td>2 to 3 samples, effectively empty</td>
+</tr>
+<tr>
+<td>True teleport</td>
+<td>one sample, about 152 to 164 m/s (18.20 m in 0.120 s)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Vertical: up to about +5.7 m/s (the jump impulse), down to about -9.3 m/s (a short drop, not terminal velocity).</p>
+<div class="admonition trap">
+<p class="admonition-title">Sprints read as 20 to 31 m/s</p>
+<p><strong>Cause.</strong> The sampled player transform moves in steps of about 0.45 s: it stands still for 3 or 4 samples, then jumps 2.2 to 2.7 m. Each sample in the 20 to 31 m/s band is one row between zeros, and averaged over the step it is 5 to 6 m/s, a sprint. Bursts of 40 m/s and more over a few consecutive samples come from the same artifact.</p>
+<p><strong>Rule.</strong> Measure speed over a window of at least 0.5 s, or from the locomotion body rather than the root, or a check flags every sprint. Do not hard-code any of the decimals above; re-derive them from your own log. Also discard any probe maximum that equals its own cutoff (one probe reported <code>maxSpeed=24.89</code> because it dropped everything over 25 m/s as a teleport).</p>
+<p><strong>Check.</strong> Plot position over time before choosing a threshold.</p>
+</div>
+<h2 id="height-scale-and-controller-offsets">Height, scale and controller offsets<a class="anchor" href="#height-scale-and-controller-offsets" title="Permanent link">#</a></h2>
+<p>The player's head height is written by <code>PlayerHeightFixer.OnPreCull</code>, which reads <code>PlayerAdjustableHeightFixerSettings.Height</code>. A postfix on that getter can add an offset in metres; for offsets beyond the stock range, widen the local <code>PlayerHeightFixer</code>'s private <code>minHeight</code> / <code>maxHeight</code> (stock 0.5 / 2.5), for example to 0.3 / 4, while an offset is active. <code>ActualHeightFix</code> also moves the hands, through the SteamVR and OpenXR <code>UpdatePosition</code> paths and <code>PlayerInput.PositionPostProcessor</code>, so one patch shifts head and hands together. The head reaches other players through <code>copyTo</code> = Remote Head (a local NetworkTransform, up to 10 m), so every viewer sees the offset; body and hands keep their real size. The game's own Height Assist steps are -0.5, -0.2, 0, 0.2 and 0.5. This height offset approach is built, not run.</p>
+<div class="admonition deadend">
+<p class="admonition-title">Making other players see you scaled</p>
+<p>Player scale is never networked. All four NetworkTransforms on <code>VR Player Character New</code> (prefab 49582: Remote Head, both hands, Body) have <code>isIncludingScale = 0</code>, the root has no NetworkTransform, <code>wacky inputscale</code> is a no-op, and <code>PlayerCharacter.ScaleChanged</code> is never raised. Avatars are legless, so a low head already reads as a small player: move head and hands instead. A rare true miniature after a teleport has been seen and is unexplained (research lead: the entity gets a scaled <code>ChunkingParent</code>).</p>
+</div>
+<p>Custom controller offsets (shifting where the hands sit relative to the tracked controllers, for a different controller model or grip angle) are not known to have been built. The seams that exist are the ones above: <code>PlayerInput.PositionPostProcessor</code> and the platform <code>UpdatePosition</code> paths (<code>OpenXRInputController.UpdatePosition</code>) that <code>ActualHeightFix</code> already goes through, and the <code>SetPlatformController</code> slot for replacing the input device wholesale. Treat any offset design as research only, and note one trap from the flatscreen work: <code>VRTrackedDevice.UpdatePosition</code> writes only when a headset pose exists, so anything parented to the rig without a headset sits at the floor.</p>
+<h2 id="what-goes-wrong-in-one-list">What goes wrong, in one list<a class="anchor" href="#what-goes-wrong-in-one-list" title="Permanent link">#</a></h2>
+<ul>
+<li>Keybinds through <code>UnityEngine.Input</code>: never fire.</li>
+<li><code>Camera.main</code>: null. <code>Camera.allCameras[0]</code>: the wrong camera.</li>
+<li><code>renderViewportScale</code> below 1.0: zoomed and cropped view.</li>
+<li><code>GrabAxis == 1</code>: misses partial grips. <code>GrabStrength</code>: always 1.</li>
+<li>Swipe and gesture channels: dead or aliased to the stick.</li>
+<li>A bone-derived frame: sign unknowable until a headset round.</li>
+<li>Anything parented to the rig: dies on respawn.</li>
+<li>Wheel and controller setup: runs in the main menu and once per hand.</li>
+<li>Client-side speed numbers: sampled in 0.45 s steps.</li>
+<li>Client grabs and docks: requests the server must check itself.</li>
+</ul>
+<p>The full list with causes and checks is on <a href="../traps/client-mods-and-vr.html">Client mods and VR</a>, and the approaches that were tried and failed are on <a href="../traps/dead-ends/client.html">Client dead ends</a>.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="harmony-patterns.html"><span>Previous</span>Harmony patterns that work</a><a class="next" href="ui-surfaces.html"><span>Next</span>In-game UI surfaces</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/client/vr-input-and-hands.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#legacy-input-is-dead">Legacy input is dead</a></li><li><a href="#the-controller-channels-measured">The controller channels, measured</a><ul><li><a href="#where-input-enters-the-game">Where input enters the game</a></li></ul></li><li><a href="#xr-pitfalls">XR pitfalls</a><ul><li><a href="#render-scale-below-10-breaks-the-view">Render scale below 1.0 breaks the view</a></li><li><a href="#there-is-no-main-camera">There is no main camera</a></li><li><a href="#the-compositor-owns-the-frame-lock">The compositor owns the frame lock</a></li><li><a href="#detecting-a-headset">Detecting a headset</a></li></ul></li><li><a href="#the-player-and-the-hands">The player and the hands</a><ul><li><a href="#hand-bones">Hand bones</a></li><li><a href="#a-palm-frame-and-why-its-sign-needs-a-headset">A palm frame, and why its sign needs a headset</a></li><li><a href="#anchoring-things-to-a-hand-or-the-head">Anchoring things to a hand or the head</a></li></ul></li><li><a href="#grabbing-interacting-and-docking">Grabbing, interacting and docking</a></li><li><a href="#movement-and-locomotion-hooks">Movement and locomotion hooks</a><ul><li><a href="#the-measured-movement-envelope">The measured movement envelope</a></li></ul></li><li><a href="#height-scale-and-controller-offsets">Height, scale and controller offsets</a></li><li><a href="#what-goes-wrong-in-one-list">What goes wrong, in one list</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

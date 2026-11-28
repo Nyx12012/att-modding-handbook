@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooking internals · Game systems · ATT Modding Handbook</title>
+<meta name="description" content="How stews, cauldrons and ingredients work underneath.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Game systems</a></summary><ul><li><a class="" href="custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="registry-injection.html">Registry injection</a></li><li><a class="" href="save-strings.html">Save strings</a></li><li><a class="" href="object-packs.html">Custom items from templates</a></li><li><a class="" href="models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="cooking.html" aria-current="page">Cooking internals</a></li><li><a class="" href="cooking-library.html">The cooking library</a></li><li><a class="" href="liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="repair-and-durability.html">Repair and durability</a></li><li><a class="" href="containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="skills-and-progression.html">Skills and progression</a></li><li><a class="" href="worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="voice-and-audio.html">Voice and audio</a></li><li><a class="" href="proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Game systems</a></div>
+    <article class="doc">
+      <h1>Cooking internals</h1>
+      <p class="lead">How stews, cauldrons and ingredients work underneath.</p>
+      <p>This page describes how the game's stew pot works underneath: the registry recipes live in, how a pot decides which recipe it is cooking, where effects and colour come from, what a pot remembers across a save, and which parts run on the server. Read it before you write anything that touches cooking, whether you inject recipes yourself or use <a class="mod-link" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CookingLib</a> (covered on <a href="cooking-library.html">the cooking library</a>). Drinking the result and the buff visuals are on <a href="liquids-and-effects.html">liquids, drinks and buff visuals</a>.</p>
+<p>Most facts here come from reading the decompiled game and were then checked against a running server. Where something is research only, the text says so.</p>
+<h2 id="what-cooking-means-in-this-game">What "cooking" means in this game<a class="anchor" href="#what-cooking-means-in-this-game" title="Permanent link">#</a></h2>
+<p>There are two unrelated systems that players call cooking.</p>
+<ul>
+<li><strong>Stews.</strong> Ingredients go into a cooking pot of hot water. When the pot holds enough of them it picks a recipe, swaps its contents for a stew liquid, and the stew cooks from Raw to Cooked to Burnt. This is the only recipe driven system, and everything below is about it.</li>
+<li><strong>Roasting and grilling.</strong> A food held over heat turns into its cooked item and then its burnt item. This is a baked stage chain on the prefab (<code>Cookable.cookedVersion</code>, <code>Cookable.burntVersion</code>, driven through <code>HeatPoint</code>), not a recipe. "Custom recipes" never means roasting. You can retarget the chain (the cooking library has a roasting API for it), but there is no recipe table to add to.</li>
+</ul>
+<p>The pot itself: only Cauldron Medium carries a <code>CookingPot</code> component in both the client and the server prefab lists, so any idea of "rules per pot type" is moot in the shipped game. Its default definition takes 4 ingredients and 3 garnishes. Cauldron Medium is prefab hash 45082 in a runtime prefab dump (the one that lists the <code>CookingPot</code> and <code>StewManager</code> components); use that number with <code>spawn</code> and when you match pots by <code>entity.Prefab.Hash</code>.</p>
+<h2 id="the-recipe-registry">The recipe registry<a class="anchor" href="#the-recipe-registry" title="Permanent link">#</a></h2>
+<p><code>StewRecipe</code> lives in namespace <code>Alta.Cooking</code> and subclasses <code>HashedGeneralValue&lt;StewRecipe&gt;</code> (namespace <code>Alta</code>), with <code>[HashedPath("Cooking/Stew Recipes")]</code>. <code>HashedGeneralValue&lt;T&gt;</code> is the game's lazily loaded static registry pattern:</p>
+<ul>
+<li>A private static <code>Dictionary&lt;uint, T&gt; items</code>, filled on first touch by <code>CheckItems()</code> through <code>Resources.LoadAll&lt;T&gt;("Cooking/Stew Recipes/")</code>.</li>
+<li>A separate lazy <code>itemsByName</code> dictionary for name lookups.</li>
+<li>Vanilla hashes sit in 1..65535 (<code>HashHelper.MaxHash</code>). The lookup itself has no range check, so a key above 65535 works locally.</li>
+<li><code>OnValidate</code> never runs at runtime.</li>
+</ul>
+<p>Every field on a recipe is private and serialized:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hash</code></td>
+<td><code>int</code></td>
+<td>Protected, on the non-generic <code>HashedGeneralValue</code> base, not on <code>StewRecipe</code></td>
+</tr>
+<tr>
+<td><code>baseVersionHash</code></td>
+<td><code>uint</code></td>
+<td>The stew entity prefab the pot swaps to when this recipe matches</td>
+</tr>
+<tr>
+<td><code>possibleLiquids</code></td>
+<td><code>List&lt;LiquidDefinition&gt;</code></td>
+<td>Base liquids the recipe accepts; every vanilla recipe lists only Water</td>
+</tr>
+<tr>
+<td><code>stewIngredients</code></td>
+<td><code>List&lt;StewIngredientBase&gt;</code></td>
+<td>The slots</td>
+</tr>
+<tr>
+<td><code>extraEffects</code></td>
+<td><code>EffectDefinitionApplication[]</code></td>
+<td>Effects the recipe adds</td>
+</tr>
+<tr>
+<td><code>effectModifiers</code></td>
+<td><code>EffectDefinitionApplication[]</code></td>
+<td>Per-effect multipliers on the total</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>EffectDefinitionApplication</code> has a public constructor, <code>new EffectDefinitionApplication(effectDef, strength)</code>.</p>
+<p><code>SmeltingRecipe</code>, <code>GenericCraftingRecipe</code> and <code>MouldDefinition</code> use the same <code>HashedGeneralValue</code> pattern, so the injection technique below also works for smelting and workbench recipes (see <a href="smelting-and-metals.html">smelting, moulds and metals</a> and <a href="crafting-and-recipes.html">crafting and recipes</a>). The general rules for adding to game registries are on <a href="registry-injection.html">registry injection</a>.</p>
+<div class="admonition trap">
+<p class="admonition-title">Injecting one recipe makes the vanilla recipes disappear</p>
+<p><strong>Cause.</strong> The registry fills lazily. If you add your entry to <code>items</code> before <code>CheckItems()</code> has run, the lazy fill sees a non-empty dictionary and the vanilla assets never load.</p>
+<p><strong>Rule.</strong> Touch <code>HashedGeneralValue&lt;StewRecipe&gt;.All</code> first, then inject.</p>
+<p><strong>Check.</strong> Count the entries before and after your injection and assert the vanilla count did not change.</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">A registry breaks for good after a single lookup</p>
+<p><strong>Cause.</strong> <code>HashedGeneralValue&lt;T&gt;.Get(uint)</code> on a miss sets <code>isFail = items.Count == 0</code>. Called before the items have loaded, it marks the registry failed permanently.</p>
+<p><strong>Rule.</strong> Never call <code>Item.Get</code> or any <code>Get(uint)</code> from early mod code. Read loaded assets instead.</p>
+<p><strong>Check.</strong> A later lookup of a known vanilla hash still returns it.</p>
+</div>
+<h2 id="slots-and-ingredients">Slots and ingredients<a class="anchor" href="#slots-and-ingredients" title="Permanent link">#</a></h2>
+<p>A slot is one of two <code>StewIngredientBase</code> kinds:</p>
+<ul>
+<li><code>CookableCollectionDefinition</code>: an explicit <code>List&lt;CookableItem&gt;</code>. Scores 2 per slot.</li>
+<li><code>CookableCategoryDefinition</code>: a category, matched by reference (<code>cookable.Category == this</code>). Scores 1 per slot. Reuse the existing category assets; never create a new one. Enumerate their members with <code>CookableCategoryDefinition.AllCookableItems.Keys</code>.</li>
+</ul>
+<p>Ingredient identity is the <code>CookableItem</code> ScriptableObject reference. To get one from an item name: <code>HashedGeneralValue&lt;Item&gt;.Get(name).GetComponent&lt;CookableItem&gt;()</code> (but see the name trap below).</p>
+<p>Facts from a live registry dump: 7 categories, 110 cookable items, 16 base stew prefabs (later counted as 54 stew stage prefabs, one per stage per stew), 12 liquids, and every vanilla recipe has exactly 4 slots. The same dump gives the cooking setting <code>MinimumStewingTemperature: 80</code> (the stewing temperature <a class="mod-link" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CookingLib</a>'s pot rules can change). Some oddities in the shipped data:</p>
+<ul>
+<li>The vanilla Onion slot holds Potato halves.</li>
+<li>The Fruit, Pork, Vegetables and Garnish categories are not used by any vanilla recipe.</li>
+<li>Six Dais Meat items belong to no category (<code>Category == null</code>), so no category slot can ever take them. This is game data, not dump corruption.</li>
+<li>The Default stew can lock a pot below 4 ingredients, and the Mushroom Mix burnt stage empties the pot.</li>
+</ul>
+<h3 id="what-makes-an-item-an-ingredient">What makes an item an ingredient<a class="anchor" href="#what-makes-an-item-an-ingredient" title="Permanent link">#</a></h3>
+<p>Two gates decide whether something dropped in a pot counts:</p>
+<ol>
+<li><code>CookingPot.IsCookable</code> is an exact type check, <code>GetType() == typeof(CookableItem)</code>. A subclass fails; this is how the game tells garnishes apart.</li>
+<li>The <code>Cookable</code> <code>NetworkEntityBehaviour</code> baked into the item's prefab. This one cannot be injected.</li>
+</ol>
+<div class="admonition trap">
+<p class="admonition-title">Making a non-food an ingredient breaks the pot on load</p>
+<p><strong>Cause.</strong> Passing gate 1 without gate 2 throws a null reference inside <code>OnTriggerEnter</code>. On the drop path it only logs. On the load path it breaks the pot, because <code>LoadSetup</code> throws inside the same try block as <code>InitializeWithChildrenAsServer</code>.</p>
+<p><strong>Rule.</strong> Do not attach a <code>CookableItem</code> to the Item itself. The working design (used by the cooking library) keeps a detached <code>CookableItem</code> per registered item and drives the dissolve from its own tick.</p>
+<p><strong>Check.</strong> Put the item in a pot, restart the server, and confirm the pot loads and keeps cooking.</p>
+</div>
+<h2 id="how-a-pot-picks-a-recipe">How a pot picks a recipe<a class="anchor" href="#how-a-pot-picks-a-recipe" title="Permanent link">#</a></h2>
+<p><code>StewManager.CheckForValidRecipe</code> calls <code>StewRecipe.FindStewRecipeForIngredients</code> once the pot holds at least <code>pot.Definition.MinNumberOfIngredients</code> items. The code default is 4. The rules, all verified live with injected recipes:</p>
+<ul>
+<li>The ingredient count must exactly equal the slot count. Not fewer, not more. A 3-slot recipe can never fire in a default pot.</li>
+<li>The pot's liquid must be in the recipe's <code>possibleLiquids</code>.</li>
+<li>Every slot must be satisfied by a distinct ingredient, assigned greedily.</li>
+<li>The highest score wins. An explicit collection slot (2) beats a category slot (1), so a custom recipe with explicit items can shadow a vanilla category recipe of the same size. Ties go to whichever recipe the registry enumerates first, which favours vanilla.</li>
+<li>Garnishes are a separate list and do not count toward the ingredient total.</li>
+<li>No match gives <code>CookingSettings.NonRecipeStewPrefab</code>, the "mystery stew".</li>
+<li>The matcher has no food check. It only compares <code>CookableItem</code> references.</li>
+</ul>
+<p>A pot mid-stew holds Default Raw Stew. Non Recipe Raw Stew appears only at the lock. After the lock new ingredients are rejected, but a garnish still rebuilds the liquid (<code>AddGarnish</code> then <code>UpdateLiquidContainer</code>).</p>
+<div class="admonition trap">
+<p class="admonition-title">A custom stew recipe never fires</p>
+<p><strong>Cause.</strong> One of the matching rules failed: wrong slot count for the pot, the same ingredient needed for two slots, a base liquid that is not in <code>possibleLiquids</code>, or a tie that vanilla won.</p>
+<p><strong>Rule.</strong> Slot count equals the pot's ingredient count (4 by default). Use ingredient combinations no vanilla recipe uses. In explicit slots, list both the Ripe and the Cooked spelling of a food, because the pot converts ingredients as they heat.</p>
+<p><strong>Check.</strong> Cook the exact combination and read the server log, then connect a vanilla client and cook it again.</p>
+</div>
+<p>A brute force run over ingredient combinations found that pots of 4 identical items often beat real recipes: 4 cooked eggplant halves gave protection 0.64, against 0.31 for the best recipe.</p>
+<h2 id="where-a-stews-effects-come-from">Where a stew's effects come from<a class="anchor" href="#where-a-stews-effects-come-from" title="Permanent link">#</a></h2>
+<p><code>StewRecipe.GetStewEffects</code> builds the effect list:</p>
+<ol>
+<li>The global stew effects (<code>GlobalStewEffects</code>, live value <code>Feed:3</code>).</li>
+<li>Each ingredient's own effects (every <code>CookableItem</code> carries base effects), times the stage multiplier.</li>
+<li>The base liquid's effects.</li>
+<li>The recipe's <code>extraEffects</code>, times the stage multiplier.</li>
+<li>Garnishes.</li>
+<li>Then <code>effectModifiers</code> scale per effect.</li>
+</ol>
+<p>The stage multiplier is about 0.3 at Raw, full at Cooked and nothing at Burnt. The result is baked into <code>new LiquidData(stew.LiquidVisualData, effects, ingredients, chunkVisuals, tint)</code> and written as <code>LiquidContent { IsCustom = true }</code> into the pot's <code>LiquidContainer</code>. That is the same server-authoritative custom liquid path a hand-authored potion uses, which is why vanilla clients can see and drink a stew from an injected recipe.</p>
+<p><code>CookingSettings.IsAssumingNoEffectModificationOnMissing</code> decides what happens to an effect that has no modifier. Its live value is <code>True</code>: a missing modifier means no modification, not zero. Read it per world rather than assuming.</p>
+<p>Garnish values, decoded from the shipped assets:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Garnish</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Salt</td>
+<td>damage x1.1, protection x1.05</td>
+</tr>
+<tr>
+<td>Garlic Half Cooked</td>
+<td>+0.11 Nourish, protection x1.2, speed x1.2</td>
+</tr>
+<tr>
+<td>Garlic Full Cooked</td>
+<td>+0.1 Nourish, protection x1.15, speed x1.15</td>
+</tr>
+<tr>
+<td>Garlic ripe</td>
+<td>protection x1.1</td>
+</tr>
+<tr>
+<td>Garlic unripe, burnt</td>
+<td>nothing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Garnishes are a plain list, so duplicates stack. The four vanilla buff effects all last 900 seconds, and <code>strengthAffects</code> changes value only, so nothing (salt included) changes how long a buff lasts.</p>
+<div class="admonition trap">
+<p class="admonition-title">The server throws when a food or stew page unlocks</p>
+<p><strong>Cause.</strong> A food or stew carrying more than 3 effects. The page builder cannot hold more, and it throws on the server.</p>
+<p><strong>Rule.</strong> At most 3 effects on any food or stew. A stew page shows at most 3 extra effects.</p>
+<p><strong>Check.</strong> Unlock the page (or let a player drink the stew) and watch the server log.</p>
+</div>
+<h3 id="effect-limits-on-the-wire">Effect limits on the wire<a class="anchor" href="#effect-limits-on-the-wire" title="Permanent link">#</a></h3>
+<p>Only liquids send effects to clients, each as a 16-bit hash plus a strength clamped to plus or minus 100. There is no duration on the wire, so a recipe cannot carry a per-recipe duration. New <code>EffectDefinition</code> instances are therefore safe on the server only; a vanilla client given an unknown number logs <code>Missing hash</code> and skips it. The full list of effect names, the reason new liquid definitions fail on vanilla clients, and how durations work are on <a href="liquids-and-effects.html">liquids, drinks and buff visuals</a>.</p>
+<h2 id="a-custom-recipe-borrows-a-look">A custom recipe borrows a look<a class="anchor" href="#a-custom-recipe-borrows-a-look" title="Permanent link">#</a></h2>
+<p>A recipe's <code>baseVersionHash</code> must point at an existing stew entity prefab, one of the game's <code>*_Recipe_Raw_Stew</code> prefabs. A vanilla client has no asset for a prefab it never shipped, so it cannot render a new one. The practical result: a custom recipe gets genuinely new ingredients and effects, but it borrows the name and appearance of an existing stew. A new stew name or model would need a client mod, which has not been built.</p>
+<p>A vanilla client also has no journal page for a custom recipe, because the page provider walks a client-side registry the recipe was never added to. That is cosmetic; the recipe still cooks.</p>
+<div class="admonition trap">
+<p class="admonition-title">Injected recipes break random recipe pages for vanilla clients</p>
+<p><strong>Cause.</strong> A random stew recipe page is rolled on the server: <code>StewRecipePageProvider.GetRandom</code> picks from every registered <code>StewRecipe</code>, injected ones included, and sends a 16-bit number. A client that lacks that recipe throws in <code>GeneratePage(null)</code>.</p>
+<p><strong>Rule.</strong> Put a guard prefix on <code>StewRecipePageProvider.GetRandom</code> (a non-generic class) that skips your recipes. A <code>SerializeIngredientsList</code> patch is not needed; that method has no caller.</p>
+<p><strong>Check.</strong> Unlock several random recipe pages on a server with injected recipes while a vanilla client is connected.</p>
+</div>
+<h2 id="colour-tints-and-look-depth-colours">Colour: tints and look depth colours<a class="anchor" href="#colour-tints-and-look-depth-colours" title="Permanent link">#</a></h2>
+<p>A stew's colour comes from two places:</p>
+<ul>
+<li>The <strong>look</strong>, a liquid visual borrowed from the stew prefab. A look has its own colours for the shallow surface, the depth, the rim, fresnel and foam.</li>
+<li>The <strong>tint</strong>, <code>LiquidData.colorTint</code>. For the default stew it is the base liquid's tint, and after that the stew prefab's <code>tintColor</code>.</li>
+</ul>
+<p>What players see is <code>colorTint</code> times the look's <code>liquidColor</code>, per channel. The tint is written only to the shallow colour, the LOD, the bottle, pours and particles. Depth, rim, fresnel and foam stay the look's own. There are 47 looks and none is white: the brightest is Vision Cooked at (1, 0.99, 0.77), and Default Raw is a 0.749 grey. A tint can only darken.</p>
+<p>Verified on a local test server: a bottle shows the tint, while bowls and pots show the look's untinted depth colour through it. So a strongly tinted liquid reads bright in a bottle and muddy in a pot, and a neutral look such as Default Stew Raw is the right base for dyes. On Quest the Water look's <code>androidLiquidColor</code> differs from PC; the stew looks are identical.</p>
+<p>The seam for a per-recipe tint is a prefix on private <code>StewManager.CreateContentWithTint(Color)</code>. One ordering detail is easy to miss: the base tint is written when the first ingredient creates the default stew, then overwritten in the same coroutine step by <code>AddIngredient</code> and <code>UpdateLiquidContainer()</code>. A patch that colours the first write loses.</p>
+<div class="admonition trap">
+<p class="admonition-title">A potion or stew comes out white or nearly black</p>
+<p><strong>Cause.</strong> Colour channels are Unity floats from 0 to 1 on all four channels. A value such as (9, 170, 9) spawns without error and clamps to white on the client. Separately, a tint only darkens and is multiplied by the look, and a pot shows the look's depth colour.</p>
+<p><strong>Rule.</strong> Divide the whole RGB triplet by 255, never channel by channel, and never write an alpha of 255. Give dye liquids a neutral look.</p>
+<p><strong>Check.</strong> Pour the liquid into a bottle and into a bowl and compare them.</p>
+</div>
+<h2 id="liquids-in-pots">Liquids in pots<a class="anchor" href="#liquids-in-pots" title="Permanent link">#</a></h2>
+<ul>
+<li>Pots accept any liquid type by code (<code>IsRejectingMoreLiquid</code> is a dead flag).</li>
+<li>A player's pour only goes into a container with a strictly lower <code>containerPriority</code>, which is prefab data.</li>
+<li><code>FillLiquidIntoContainer(..., isForced: true)</code> skips <code>CanAddTo</code>, but the target must be empty or hold the same content.</li>
+<li>The pot's base liquid is saved (32 bits) and never synced. All 15 vanilla stews accept only Water (44872).</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">A pot filled from a custom liquid gets stuck</p>
+<p><strong>Cause.</strong> A custom (by value) liquid has a null <code>Liquid</code>. The only caller of <code>SetBaseLiquid</code> passes <code>ContainedLiquid.Liquid</code>, so the base stays null, and the first ingredient's <code>CreateDefaultStew</code> dereferences it.</p>
+<p><strong>Rule.</strong> Postfix private <code>CookingPot.StartWarmingUpStage(bool)</code> and set <code>stewLiquidBase</code> to a server-only <code>LiquidDefinition</code> numbered like Water 44872, so the pot's save reloads as Water. Do not patch <code>SetBaseLiquid</code> itself: its body is 18 bytes of IL, inside Mono's 20-byte inlining limit, so a patch may never run.</p>
+<p><strong>Check.</strong> Fill a pot from your liquid, add four ingredients, and confirm it stews.</p>
+</div>
+<h2 id="what-a-pot-remembers">What a pot remembers<a class="anchor" href="#what-a-pot-remembers" title="Permanent link">#</a></h2>
+<p>Very little:</p>
+<ul>
+<li>Vanilla <code>CookingPot.Load</code> is written backwards (<code>data.currentStage = currentStage</code>), so a reloaded pot always starts at Preparation.</li>
+<li><code>currentRecipe</code> is transient. Nothing recipe shaped survives a restart except the baked liquid.</li>
+<li>A chunk unload (everyone walks away) is a save, a destroy and a reload, so pots forget their recipe far more often than at restarts.</li>
+<li><code>StewManager.Load</code> throws on a cookable that no longer exists, and that pot fails to load.</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">Pots forget their stew</p>
+<p><strong>Cause.</strong> The backwards stage restore and the transient recipe, triggered by every chunk unload as well as by restarts.</p>
+<p><strong>Rule.</strong> Do not assume a pot keeps a recipe. If you need it, restore it yourself on load. The cooking library does this for every pot holding a stew, vanilla stews too.</p>
+<p><strong>Check.</strong> Start a stew, walk far enough away for the chunk to unload, come back, and look at the stage and colour.</p>
+</div>
+<p>A mod cannot add a saved component: the saving system scans only the game's assembly. Carry state in a structure the game already saves, such as a Tag marker effect inside a liquid.</p>
+<h2 id="what-runs-on-the-server">What runs on the server<a class="anchor" href="#what-runs-on-the-server" title="Permanent link">#</a></h2>
+<p>Recipe matching, effect math, the stew liquid, pot state and the random recipe page roll are all server side. That is why injected recipes work for completely unmodded clients, verified live in mid 2026 with a real pot: the ingredients were decoded correctly and drinking applied stat changes matching the authored effects.</p>
+<p>What needs a client mod: a new stew name or model, journal pages for new recipes, new liquid definitions, and new effect subclasses. The buff glow is drawn only on clients.</p>
+<p>The game never awards cooking experience. <code>ProgressionSettings.GainStewingExperience</code> has no caller, the Cooking skill tree ships disabled with 0 slots, and <code>GainExperience</code> drops XP for a disabled tree. The server's <code>CookingXPX</code> in <code>ServerConfiguration.json</code> is the native multiplier, should a mod ever wire the call. See <a href="skills-and-progression.html">skills and progression</a> for what the Cooking path offers a custom tree.</p>
+<h2 id="names-copy-them-from-a-live-dump">Names: copy them from a live dump<a class="anchor" href="#names-copy-them-from-a-live-dump" title="Permanent link">#</a></h2>
+<div class="admonition trap">
+<p class="admonition-title">A correctly named item, look or effect is not found</p>
+<p><strong>Cause.</strong> <code>HashedGeneralValue&lt;T&gt;.Get(string)</code> strips spaces but never lowercases its input, while its internal dictionary is keyed lowercase. <code>PrefabManager.GetPrefab(string)</code> has the mirror bug: it lowercases its own names but not yours. And the game's own asset spelling can be wrong: the luminosity effect is <code>Luminosiy indirect effect</code>, missing a "t".</p>
+<p><strong>Rule.</strong> Build your own normalised dictionary (lowercase, strip spaces, underscores, dashes and apostrophes) by enumerating <code>.All</code> and <code>PrefabManager.AllPrefabs</code>. <code>AllPrefabs</code> is empty until <code>PrefabManager.PrepareSpawnSetups()</code> has run once. Copy every name from a live dump, never from decompiled code or memory.</p>
+<p><strong>Check.</strong> Look the same name up in two casings and get the same object.</p>
+</div>
+<p>An asset's display name is data, not code. The decompile tells you the C# structure; only a dump of the running game tells you the strings. A dump stamps a time but not the game build, so record the build string yourself (it is in the client's <code>unity-log.csv</code>). More naming rules are on <a href="../server/item-names.html">item naming</a>.</p>
+<h2 id="injecting-recipes-yourself-or-using-the-library">Injecting recipes yourself or using the library<a class="anchor" href="#injecting-recipes-yourself-or-using-the-library" title="Permanent link">#</a></h2>
+<p>If you inject recipes yourself, a few choices work well. Give injected recipes hashes above 65535: the recipe's own hash never crosses the wire, so collisions only matter locally. Let a recipe name its look as a vanilla recipe name, a stew prefab name or a raw hash, and a slot as one item, a list of items or a vanilla category. Start in an announce-only mode that reports matches without changing any pot. And write a dump command early that lists every recipe, category, cookable, effect and liquid with exact names, plus the live <code>CookingSettings</code>, so every name in your data is copied from it.</p>
+<p>The public route is <a class="mod-link" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CookingLib</a>, which wraps every seam on this page (the page guard, the null base fix, the tint seam, the pot reload fix, detached cookables) behind a small API. Start with <a href="cooking-library.html">the cooking library</a>.</p>
+<h2 id="related-pages">Related pages<a class="anchor" href="#related-pages" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="cooking-library.html">The cooking library</a>: the API, examples and versions.</li>
+<li><a href="liquids-and-effects.html">Liquids, drinks and buff visuals</a>: the drink path, effect names and wire limits.</li>
+<li><a href="fishing-food-survival.html">Fishing, food and survival</a>: food items, thirst and eating anything.</li>
+<li><a href="books-and-boards.html">Books, pages and info boards</a>: recipe pages and the page providers.</li>
+<li><a href="save-strings.html">Save strings</a>: hand-authored potions on the same custom liquid path.</li>
+</ul>
+    </article>
+    <nav class="pager"><a class="prev" href="hats-and-cosmetics.html"><span>Previous</span>Hats and cosmetics</a><a class="next" href="cooking-library.html"><span>Next</span>The cooking library</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/systems/cooking.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#what-cooking-means-in-this-game">What &quot;cooking&quot; means in this game</a></li><li><a href="#the-recipe-registry">The recipe registry</a></li><li><a href="#slots-and-ingredients">Slots and ingredients</a><ul><li><a href="#what-makes-an-item-an-ingredient">What makes an item an ingredient</a></li></ul></li><li><a href="#how-a-pot-picks-a-recipe">How a pot picks a recipe</a></li><li><a href="#where-a-stews-effects-come-from">Where a stew&#x27;s effects come from</a><ul><li><a href="#effect-limits-on-the-wire">Effect limits on the wire</a></li></ul></li><li><a href="#a-custom-recipe-borrows-a-look">A custom recipe borrows a look</a></li><li><a href="#colour-tints-and-look-depth-colours">Colour: tints and look depth colours</a></li><li><a href="#liquids-in-pots">Liquids in pots</a></li><li><a href="#what-a-pot-remembers">What a pot remembers</a></li><li><a href="#what-runs-on-the-server">What runs on the server</a></li><li><a href="#names-copy-them-from-a-live-dump">Names: copy them from a live dump</a></li><li><a href="#injecting-recipes-yourself-or-using-the-library">Injecting recipes yourself or using the library</a></li><li><a href="#related-pages">Related pages</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom Recipes API · Port case studies · ATT Modding Handbook</title>
+<meta name="description" content="Porting a recipe API library that other mods depend on.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../../index.html">Home</a></li><li><details><summary><a class="sec" href="../../start/index.html">Start here</a></summary><ul><li><a class="" href="../../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../../start/first-hour.html">Your first hour</a></li><li><a class="" href="../../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../../server/index.html">Server mods</a></summary><ul><li><a class="" href="../../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../../server/chunks.html">The chunk grid</a></li><li><a class="" href="../../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../../server/item-names.html">Item naming</a></li><li><a class="" href="../../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../../client/index.html">Client mods</a></summary><ul><li><a class="" href="../../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../../systems/save-strings.html">Save strings</a></li><li><a class="" href="../../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details open><summary><a class="sec" href="../index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../step-by-step.html">A port, step by step</a></li><li><a class="" href="../translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../toolkit.html">The porting toolkit</a></li><li><a class="" href="../publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../checklist.html">Port review checklist</a></li><li><details open><summary><a class="sec" href="index.html">Port case studies</a></summary><ul><li><a class="" href="customrecipesapi.html" aria-current="page">Custom Recipes API</a></li><li><a class="" href="metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="stingerreadded.html">Stinger Readded</a></li><li><a class="" href="customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="synclib.html">SyncLib</a></li><li><a class="" href="skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="repairshop.html">Repair Shop</a></li><li><a class="" href="portalgun.html">Portal Gun</a></li><li><a class="" href="satchel.html">Satchel</a></li><li><a class="" href="gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../../integration/event-feed.html">The event feed</a></li><li><a class="" href="../../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../../integration/security-posture.html">Security posture</a></li><li><a class="" href="../../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../../testing/index.html">Testing</a></summary><ul><li><a class="" href="../../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../../traps/index.html">Traps</a></summary><ul><li><a class="" href="../../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../../traps/console.html">Console and commands</a></li><li><a class="" href="../../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../../reference/index.html">Reference</a></summary><ul><li><a class="" href="../../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../../reference/ports.html">Network ports</a></li><li><a class="" href="../../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../../index.html">Home</a> <span class="sep">/</span> <a href="../index.html">Porting PC mods to Quest</a> <span class="sep">/</span> <a href="index.html">Port case studies</a></div>
+    <article class="doc">
+      <h1>Custom Recipes API</h1>
+      <p class="lead">Porting a recipe API library that other mods depend on.</p>
+      <p><a class="mod-link" href="https://github.com/CG-Nik/CustomRecipesAPI" title="CustomRecipesAPI by CG-Nik" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CustomRecipesAPI</a> by CG-Nik is a library: on its own it adds nothing a player sees, and other mods call it to add moulds, smelting recipes and chisel shapes. That makes it the first thing to port before any of its dependants can reach a headset, and it sets the hardest rule a library port has: the Quest build must offer exactly the PC API, or every dependant needs a port of its own changes on top. This page covers how <a class="mod-link" href="https://github.com/TownshipHarbor/CustomRecipesAPI" title="CustomRecipesAPI Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CustomRecipesAPI Quest</a> was built from release v10, how it was checked without a headset, and what you can reuse for any library port.</p>
+<p>The general method is on <a href="../step-by-step.html">A port, step by step</a>. The before and after pairs used here are collected on the <a href="../translation-table.html">translation table</a>.</p>
+<h2 id="what-the-pc-library-does">What the PC library does<a class="anchor" href="#what-the-pc-library-does" title="Permanent link">#</a></h2>
+<p>Release v10 (its <code>MelonInfo</code> says <code>1.0.0</code>) runs on the server and on every PC client. It gives dependants:</p>
+<ul>
+<li>A <code>MouldDefinition</code> registry for custom moulds, filled through <code>SetUpMould</code>.</li>
+<li>Smelting recipes (<code>SmeltingRecipe</code>) added to the smelter's unlock list through <code>SmelterUpgrades</code>.</li>
+<li>Chisel shapes (<code>ChiselDefinition</code>) with a book page in the Chiseling page collection (716).</li>
+<li>Extra entries in the press and ore dock filters (<code>PickupDockSettings.IncludedItems</code>): the lists <code>itemsToAddToStandardMouldPress</code>, <code>itemsToAddToHebiosMouldPress</code>, <code>itemsToAddToSmelter</code> and <code>itemsToAddToSmelterAutodock</code> (the last one adds the <code>tags/Smelter Autodock</code> tag to an item).</li>
+<li>Smelter spawn offsets: <code>smelterSpawnPositionOffsets</code> and <code>smelterSpawnRotationOffsets</code>, applied by a Harmony prefix on <code>SpawnHelper.Spawn</code> that walks the call stack to see whether the caller is the smelter's <code>&lt;TrySmelt&gt;d__</code> state machine.</li>
+<li>Four events for ordering: <code>PreSetUpRecipes</code>, <code>SetUpRecipes</code>, <code>PostSetUpRecipes</code> and <code>PostPatches</code>.</li>
+</ul>
+<p>It also exposes <code>VanillaOreAndIngotItems</code>, a <code>Dictionary&lt;int, Item&gt;</code> of the fifteen vanilla ores and ingots keyed by item hash, with the enum <code>VanillaOreAndIngotIndexers</code> naming the keys (<code>CopperOre = 42614</code> through <code>WhiteGoldIngot = 24016</code>: 42614, 42566, 5732, 5698, 4758, 5802, 7204, 17090, 57718, 60398, 24084, 32224, 16422, 30996, 24016), and an enum <code>PageCollectionHashes</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Hash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BlacksmithBasicsCollection</code></td>
+<td>11654</td>
+</tr>
+<tr>
+<td><code>ChiselingCollection</code></td>
+<td>716</td>
+</tr>
+<tr>
+<td><code>EdibleObjectsCollection</code></td>
+<td>17390</td>
+</tr>
+<tr>
+<td><code>GenericCraftingCollection</code></td>
+<td>57634</td>
+</tr>
+<tr>
+<td><code>HuntingBasicsCollection</code></td>
+<td>29810</td>
+</tr>
+<tr>
+<td><code>MiningBasicsCollection</code></td>
+<td>13678</td>
+</tr>
+<tr>
+<td><code>StewIngredientCollection</code></td>
+<td>62188</td>
+</tr>
+<tr>
+<td><code>StewingRecipesCollection</code></td>
+<td>27908</td>
+</tr>
+<tr>
+<td><code>WoodcuttingBasicsCollection</code></td>
+<td>48982</td>
+</tr>
+</tbody>
+</table></div>
+<p>The PC code uses the usual Mono habits: reflection on private fields, <code>new ItemCount()</code> and <code>new PrefabSpawnPosition()</code>, LINQ over <code>Item.All</code> and <code>Resources.FindObjectsOfTypeAll&lt;PickupDockSettings&gt;()</code>, and <code>Resources.Load&lt;PickupTag&gt;(path)</code>.</p>
+<h2 id="the-plan-port-only-what-the-client-runs">The plan: port only what the client runs<a class="anchor" href="#the-plan-port-only-what-the-client-runs" title="Permanent link">#</a></h2>
+<p>A Quest headset is never a server. The server keeps running CG-Nik's own PC DLLs, and the port is player side only. So the first question was which parts of the library a client actually uses:</p>
+<ul>
+<li><strong>The mould registry.</strong> A <code>Mould</code> item syncs over the network as a hash, and the client resolves that hash in its own <code>MouldDefinition</code> registry. Without the entry, the pressed mould has no definition on the headset.</li>
+<li><strong>The press dock filters.</strong> <code>PickupDock.CheckAllowed</code> runs on the client when a player docks an item by hand. If the client's filter lacks the item, the press refuses it locally even though the server would accept it.</li>
+<li><strong>Chisel definitions and the chiseling page collection</strong>, which the client shows.</li>
+</ul>
+<p>Smelting and the <code>SpawnHelper.Spawn</code> patch run only on the server. The Quest build therefore has no Harmony patch at all. That is not a simplification for its own sake: every Harmony patch on Quest is a risk (see <a href="../../quest/harmony-on-quest.html">Harmony on Quest</a>), and a patch on a stack-walking prefix would also depend on state machine names that IL2CPP may change.</p>
+<div class="admonition rule">
+<p class="admonition-title">Size the port by what the client executes</p>
+<p>Read which code paths run on a client and which only on a server before you write anything. Server-only code needs no Quest version, because the server keeps the PC DLL. <code>port_check.py</code> reports server-only paths it can see; see <a href="../toolkit.html">the porting toolkit</a>.</p>
+</div>
+<h2 id="the-layout">The layout<a class="anchor" href="#the-layout" title="Permanent link">#</a></h2>
+<p>The port follows the shape every port of ours uses: one source tree compiled twice. The public repository holds a Quest-only copy of this source, of the kind the kit's <code>publish.py</code> writes (see <a href="../publishing-a-port.html">Publishing a port</a>): the PC twin project, the PC side of each <code>#if QUEST</code>, the test mod and the checker stay in the working folder.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/Core.cs</code></td>
+<td>CG-Nik's v10 public surface, member for member (73 public members).</td>
+</tr>
+<tr>
+<td><code>src/Plat.cs</code></td>
+<td>Most game touches, behind <code>#if QUEST</code>: IL2CPP properties on Quest, reflection in the PC twin.</td>
+</tr>
+<tr>
+<td><code>src/Port.cs</code></td>
+<td>Version, setup timing, counters for the ready line.</td>
+</tr>
+<tr>
+<td><code>quest/</code></td>
+<td><code>net8.0</code> project, <code>DefineConstants QUEST</code>, references <a class="mod-link" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>LemonLoader</a>'s <code>net8</code> folder and the generated <code>Il2CppAssemblies</code>, plus <code>QuestNames.cs</code>.</td>
+</tr>
+<tr>
+<td><code>twin/</code></td>
+<td><code>net472</code> project, <code>DefineConstants TWIN</code>: the same source as a PC client mod, used only for testing on a PC.</td>
+</tr>
+<tr>
+<td><code>test/CraTest/</code></td>
+<td>One test mod source built for PC and for Quest. It calls every API method and prints one <code>crapi</code> line per thing set up.</td>
+</tr>
+<tr>
+<td><code>check/</code></td>
+<td>The <a class="mod-link local" href="../../mods/quest-member-checker.html" title="Quest member checker by Shadow">Quest member checker</a>.</td>
+</tr>
+<tr>
+<td><code>tools/ApiDiff/</code></td>
+<td>Public surface comparison with the PC DLL.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Quest project keeps the assembly name <code>CustomRecipesAPI</code>, so mods that reference the PC DLL resolve the Quest one unchanged. <code>QuestNames.cs</code> adds global usings for <code>Il2Cpp</code>, <code>Il2CppAlta</code>, <code>Il2CppAlta.Blacksmithing</code> and the other game namespaces, plus empty <code>namespace Alta { }</code>, <code>namespace Alta.Blacksmithing { }</code> and so on, so the shared source's <code>using Alta;</code> lines still compile against the wrappers. <code>new_port.py --library</code> writes this shape for you.</p>
+<p>The PC twin refuses to run on a server: if <code>Application.isBatchMode</code> is true or the command line holds <code>/start_server</code>, it logs an error and sets nothing up, because a server must run CG-Nik's DLL.</p>
+<h2 id="every-change-file-by-file">Every change, file by file<a class="anchor" href="#every-change-file-by-file" title="Permanent link">#</a></h2>
+<h3 id="the-assembly-attributes">The assembly attributes<a class="anchor" href="#the-assembly-attributes" title="Permanent link">#</a></h3>
+<p>The author string reads <code>CGNik, ported by Shadow</code>, the version comes from <code>Port.Version</code>, and the game name switches per build:</p>
+<div class="codehilite"><pre><span></span><code><span class="na">[assembly: MelonInfo(typeof(CustomRecipesAPI.Core), &quot;CustomRecipesAPI&quot;, CustomRecipesAPI.Port.Version, &quot;CGNik, ported by Shadow&quot;, null)]</span>
+<span class="cp">#if QUEST</span>
+<span class="na">[assembly: MelonGame(&quot;Alta&quot;, &quot;Att_Quest&quot;)]</span>
+<span class="cp">#else</span>
+<span class="na">[assembly: MelonGame(&quot;Alta&quot;, &quot;A Township Tale&quot;)]</span>
+<span class="cp">#endif</span>
+</code></pre></div>
+
+<p>A Quest build that still names <code>A Township Tale</code> is skipped by the Quest game as incompatible. <code>quest_lint.py</code> reports it as <code>melon-game</code>.</p>
+<h3 id="the-removed-patch-kept-as-an-empty-class">The removed patch, kept as an empty class<a class="anchor" href="#the-removed-patch-kept-as-an-empty-class" title="Permanent link">#</a></h3>
+<p>The <code>SpawnPatch</code> prefix and its patch call are gone from the port, but <code>public class SpawnPatch { }</code> stays as an empty class. It is part of the public surface, and <code>apidiff</code> would report it missing otherwise. Keeping dead members is the price of a byte-compatible API.</p>
+<h3 id="setup-moves-out-of-class-load">Setup moves out of class load<a class="anchor" href="#setup-moves-out-of-class-load" title="Permanent link">#</a></h3>
+<p>On PC, <code>VanillaOreAndIngotItems</code> is filled in a static initialiser with fifteen <code>Item.All.Where(item =&gt; item.Hash == ...).First()</code> calls, which run when the class loads. On Quest the game's tables may not be loaded at that point, and LINQ does not compile over IL2CPP enumerables anyway. The port leaves the dictionary empty at class load and fills it at the start of setup through registry lookups.</p>
+<p>Setup itself runs at <code>OnLateInitializeMelon</code>. If <a class="mod-link" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>LemonLoader</a> never calls late init, <code>Port</code> subscribes to <code>MelonEvents.OnUpdate</code> and runs setup at frame 300 instead. No injected <code>MonoBehaviour</code> and no coroutine is involved, which keeps the port clear of IL2CPP type registration.</p>
+<h3 id="registry-lookups-instead-of-linq">Registry lookups instead of LINQ<a class="anchor" href="#registry-lookups-instead-of-linq" title="Permanent link">#</a></h3>
+<p>Every <code>X.All.Where(...).First()</code> became a lookup in the game's hashed registry. The wrappers expose the private static <code>items</code> dictionary as a property of an <code>Il2CppSystem</code> dictionary type:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">Find</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="kt">uint</span><span class="w"> </span><span class="n">hash</span><span class="p">)</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">HashedGeneralValue</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">HashedGeneralValue</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">.</span><span class="n">CheckItems</span><span class="p">();</span>
+<span class="w">    </span><span class="n">Il2CppSystem</span><span class="p">.</span><span class="n">Collections</span><span class="p">.</span><span class="n">Generic</span><span class="p">.</span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">uint</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HashedGeneralValue</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">.</span><span class="n">items</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">items</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">items</span><span class="p">.</span><span class="n">ContainsKey</span><span class="p">(</span><span class="n">hash</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">items</span><span class="p">[</span><span class="n">hash</span><span class="p">]</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="k">null</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The twin reads the same dictionary through reflection on the private <code>items</code> field. The Axe Head Curve Mould (22952), whose allowed materials every new mould copies, is found this way, and a missing one logs an error instead of throwing.</p>
+<p><code>Resources.FindObjectsOfTypeAll&lt;PickupDockSettings&gt;().Where(...).First()</code> became a loop over the non-generic call with <code>Il2CppType.Of&lt;PickupDockSettings&gt;()</code>, logging a not-found error rather than throwing. <code>Resources.Load&lt;PickupTag&gt;(path)</code> became <code>Resources.Load(path, Il2CppType.Of&lt;PickupTag&gt;())</code> plus <code>TryCast</code>.</p>
+<h3 id="field-writes">Field writes<a class="anchor" href="#field-writes" title="Permanent link">#</a></h3>
+<p>In the wrappers every game field, public or private, is a property, so the reflection writes became plain assignments:</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">#if QUEST</span>
+<span class="w">            </span><span class="n">component</span><span class="p">.</span><span class="n">definition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">definition</span><span class="p">;</span>
+<span class="cp">#else</span>
+<span class="w">            </span><span class="n">Write</span><span class="p">(</span><span class="n">component</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;definition&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">definition</span><span class="p">);</span>
+<span class="cp">#endif</span>
+</code></pre></div>
+
+<p><code>Write</code> in the twin is a <code>FieldInfo.SetValue</code> that walks up the <code>BaseType</code> chain.</p>
+<h3 id="no-new-of-a-game-type">No <code>new</code> of a game type<a class="anchor" href="#no-new-of-a-game-type" title="Permanent link">#</a></h3>
+<p>PC code made <code>new ItemCount()</code> and <code>new PrefabSpawnPosition()</code>. Constructing a game type through its wrapper ends in a native exit on the game's main thread, so the port copies objects the game already made:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>PC</th>
+<th>Quest port</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new ItemCount()</code></td>
+<td><code>MemberwiseClone</code> of smelting recipe 31642's first input</td>
+</tr>
+<tr>
+<td><code>new PrefabSpawnPosition()</code></td>
+<td>clone of chisel definition 46222's first prefab entry</td>
+</tr>
+<tr>
+<td>a new <code>SmeltingRecipe</code></td>
+<td><code>Object.Instantiate</code> of recipe 31642</td>
+</tr>
+<tr>
+<td>a new <code>ChiselDefinition</code></td>
+<td><code>Object.Instantiate</code> of chisel definition 46222</td>
+</tr>
+<tr>
+<td>allowed materials for a mould</td>
+<td>copied from Axe Head Curve Mould 22952</td>
+</tr>
+<tr>
+<td><code>ScriptableObject.CreateInstance&lt;MouldItemComponent&gt;()</code></td>
+<td><code>ScriptableObject.CreateInstance(Il2CppType.Of&lt;MouldItemComponent&gt;())</code> plus <code>TryCast</code></td>
+</tr>
+<tr>
+<td>the Simple Server default upgrades</td>
+<td><code>SmelterUpgrades</code> 5674</td>
+</tr>
+</tbody>
+</table></div>
+<p>The clone helper:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">Clone</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="k">value</span><span class="p">)</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Il2CppSystem</span><span class="p">.</span><span class="n">Object</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Il2CppSystem</span><span class="p">.</span><span class="n">Object</span><span class="w"> </span><span class="n">copy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">value</span><span class="p">.</span><span class="n">MemberwiseClone</span><span class="p">();</span>
+<span class="w">    </span><span class="n">T</span><span class="w"> </span><span class="n">typed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">copy</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">copy</span><span class="p">.</span><span class="n">TryCast</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">typed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">null</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">InvalidOperationException</span><span class="p">(</span><span class="s">&quot;the copy of a &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">typeof</span><span class="p">(</span><span class="n">T</span><span class="p">).</span><span class="n">Name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; came back empty&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">typed</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">ItemCount</span><span class="w"> </span><span class="nf">NewItemCount</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">SmeltingRecipe</span><span class="w"> </span><span class="n">donor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Need</span><span class="o">&lt;</span><span class="n">SmeltingRecipe</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">31642u</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;smelting recipe 31642&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Il2CppReferenceArray</span><span class="o">&lt;</span><span class="n">ItemCount</span><span class="o">&gt;</span><span class="w"> </span><span class="n">input</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">donor</span><span class="p">.</span><span class="n">input</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nf">Clone</span><span class="p">(</span><span class="n">input</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>The generic <code>CreateInstance&lt;T&gt;</code> is avoided because IL2CPP keeps only the generic instances the game itself used. The non-generic overload takes an <code>Il2CppSystem.Type</code>.</p>
+<h3 id="arrays-and-lists">Arrays and lists<a class="anchor" href="#arrays-and-lists" title="Permanent link">#</a></h3>
+<p>Game <code>T[]</code> fields are <code>Il2CppReferenceArray&lt;T&gt;</code> on Quest. Recipe arrays and page arrays are built from <code>Il2CppSystem.Array.CreateInstance</code> and wrapped by pointer, the one array construction the member checker allows:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="n">Il2CppReferenceArray</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Array</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">IList</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">list</span><span class="p">)</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">Il2CppSystem</span><span class="p">.</span><span class="n">Object</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Il2CppSystem</span><span class="p">.</span><span class="n">Array</span><span class="w"> </span><span class="n">made</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Il2CppSystem</span><span class="p">.</span><span class="n">Array</span><span class="p">.</span><span class="n">CreateInstance</span><span class="p">(</span><span class="n">Il2CppType</span><span class="p">.</span><span class="n">Of</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(),</span><span class="w"> </span><span class="n">list</span><span class="p">.</span><span class="n">Count</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Il2CppReferenceArray</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Il2CppReferenceArray</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">made</span><span class="p">.</span><span class="n">Pointer</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">list</span><span class="p">.</span><span class="n">Count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">array</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">list</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">array</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Filter lists are game lists: the port mutates them in place and compares entries by native pointer (<code>a.Pointer == b.Pointer</code>), because <code>Contains</code> on a wrapper list compares managed wrapper objects, not the native objects behind them. <code>AddUnique</code> returns how many items it added (or, for a tag, whether it added it), and the counts feed the ready line.</p>
+<h3 id="one-failing-dependant-does-not-stop-the-others">One failing dependant does not stop the others<a class="anchor" href="#one-failing-dependant-does-not-stop-the-others" title="Permanent link">#</a></h3>
+<p>Raised as a plain multicast delegate, one dependant that throws would stop every subscriber after it. Release v10 already avoids that with a private <code>InvokeEach</code> over <code>GetInvocationList()</code>, which logs the failing subscriber's type and assembly and continues. The port keeps the same behaviour, and it matters more on Quest, where a dependant may be a port with its own unproven parts.</p>
+<h3 id="the-ready-line">The ready line<a class="anchor" href="#the-ready-line" title="Permanent link">#</a></h3>
+<p>Setup ends with one line a headset log can be checked against:</p>
+<div class="codehilite"><pre><span></span><code>ready: N moulds, N smelting recipes, N chisel shapes, N pages added, N filter entries added, setup took X s
+</code></pre></div>
+
+<p>Setup took 4.5 to 6 seconds on the PC twin, all inside the first <code>SetUpMould</code>, once at startup.</p>
+<h2 id="how-it-was-checked">How it was checked<a class="anchor" href="#how-it-was-checked" title="Permanent link">#</a></h2>
+<p>All of this ran without a headset. The build runs, in order:</p>
+<ol>
+<li>A style check.</li>
+<li>The twin build, the Quest build, and both builds of the test mod.</li>
+<li>The <a class="mod-link local" href="../../mods/quest-member-checker.html" title="Quest member checker by Shadow">Quest member checker</a> against the Quest <code>dump.cs</code>, on the library and the test mod together: 43 game and Unity members called, each with native code; no constructed game type; no reflection on game types; no <code>is</code> or <code>as</code> on a wrapper type. In the public kit this is <code>membercheck</code>.</li>
+<li><code>apidiff</code> against CG-Nik's v10 DLL: 73 of 73 public members present, with the <code>Il2CppSystem.</code>, <code>Il2CppAlta.</code> and <code>Il2Cpp.</code> prefixes mapped back.</li>
+<li><code>quest_lint.py</code>: 0 errors.</li>
+</ol>
+<p>Then four runs on a local test server. The server ran CG-Nik's real v10 in every run. The client ran:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Client</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the port's PC twin</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>no mod (stock control)</td>
+<td>failed as it should: the press refuses the handle with <code>NotIncludedItem</code>, and the pressed mould has no definition</td>
+</tr>
+<tr>
+<td>CG-Nik's real PC DLL (the reference)</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>the twin in the Quest scene</td>
+<td>passed</td>
+</tr>
+</tbody>
+</table></div>
+<p>The twin and CG-Nik's DLL printed identical client state, sixteen lines compared line for line. The test press used Mould Press 13362, blank crafted mould 38578 and mould item 32694, and produced mould hash 64911 (an axe head).</p>
+<div class="admonition trap">
+<p class="admonition-title">A PC test client cannot dock an item into the press</p>
+<p><strong>Cause.</strong> A flatscreen hand cannot dock by physics, so the press never sees the item.</p>
+<p><strong>Rule.</strong> Have the test mod drive the client's own check and dock path from code, with the real held item. That exercises the same client-side filter a real hand would. The physical release stays a headset check.</p>
+<p><strong>Check.</strong> The stock control must fail this step with <code>NotIncludedItem</code>. If it passes, the check is not testing the filter.</p>
+</div>
+<p>The stock control is what gives the other runs meaning: it proves that the step fails when the library is absent, so a pass with the twin is the library's doing.</p>
+<p>More on this way of testing is on <a href="../../quest/testing-quest-mods.html">Testing Quest mods</a>.</p>
+<h2 id="what-only-a-headset-can-show">What only a headset can show<a class="anchor" href="#what-only-a-headset-can-show" title="Permanent link">#</a></h2>
+<p>The port has not run on a headset. A headset is needed for: <a class="mod-link" href="https://github.com/LemonLoader/MelonLoader" title="LemonLoader by LemonLoader / LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>LemonLoader</a> loading it, a real hand docking a handle into a press, and the pressed mould's picture. Compare the headset log with the lines the twin printed, line for line.</p>
+<h2 id="more-traps-of-library-ports">More traps of library ports<a class="anchor" href="#more-traps-of-library-ports" title="Permanent link">#</a></h2>
+<p>These hold for any library port that builds game definitions (liquids, effects, recipe pages) on the client. They were found at build time and verified on a local test server with a PC twin; none has run on a headset.</p>
+<ul>
+<li><strong>Prove a copied asset owns its data.</strong> A liquid made by <code>Object.Instantiate</code> of the game's Water (<code>44872</code>) may still share Water's <code>LiquidData</code>; writing to it would change Water for the whole game. Compare the copy's <code>Data</code> with Water's by native pointer and refuse to continue if they are the same. Give every definition you build <code>hideFlags = HideFlags.DontUnloadUnusedAsset</code>, because the game's asset unload cannot see references held by managed code.</li>
+<li><strong>Other donors.</strong> New effect application entries come from <code>existing.Copy()</code> of a game entry; a code effect can stand in as a copy of the game's Inate effect (<code>22728</code>, whose <code>Apply</code> is empty); recipe pages are clones of a game <code>StewRecipe</code> and <code>CookableCollectionDefinition</code>.</li>
+<li><strong>The game's own <code>Item.GetComponent</code>.</strong> It is not Unity's method. On Quest call the non-generic <code>item.GetComponent(Il2CppType.Of&lt;T&gt;(), null)</code> and <code>TryCast</code> the result.</li>
+<li><strong>Stripped helpers.</strong> <code>ColorUtility.ToHtmlStringRGB</code> has no code in the Quest build; format colour text yourself. The <a class="mod-link local" href="../../mods/quest-member-checker.html" title="Quest member checker by Shadow">Quest member checker</a> finds such members.</li>
+<li><strong>Count the files in the build.</strong> A project with <code>EnableDefaultCompileItems</code> false and no <code>&lt;Compile&gt;</code> items compiles nothing and still succeeds.</li>
+<li><strong>The namespaces are <code>Il2CppAlta.*</code>.</strong> <code>Il2Cpp.Alta.*</code> does not exist. Renaming usings is not a port: reflection, collections, delegates, attributes and construction all differ, and about 40 <code>GetField(..., NonPublic)</code> or <code>AccessTools.FieldRefAccess</code> calls on proxies in a fork that only renames usings return null or throw.</li>
+<li><strong>Dump what was built on both sides.</strong> A small probe that prints every liquid, effect, page and food the library built, on the server and on the twin, turns "it looks right" into a line diff.</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">Spawning a bottle gives Command not found, or a bottle already full</p>
+<p><strong>Cause.</strong> The <code>spawn</code> command takes the prefab hash. The medium potion bottle's prefab is <code>23644</code>; <code>37408</code> is its item hash, and passing it gives "Command not found". And bottle 23644 spawns full of Teleport Potion.</p>
+<p><strong>Rule.</strong> Spawn by prefab hash, and empty the bottle before filling it.</p>
+<p><strong>Check.</strong> The fill step reports the new liquid, not a refusal.</p>
+</div>
+<h2 id="what-you-can-reuse">What you can reuse<a class="anchor" href="#what-you-can-reuse" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Port only what the client runs.</strong> Here that removed the only Harmony patch.</li>
+<li><strong>Clone donors, never <code>new</code>.</strong> Pick a stable game object of the same type (a vanilla recipe, a vanilla chisel definition) and copy it. Name the donor's hash in the error message so a missing donor is obvious.</li>
+<li><strong>Keep the API byte-compatible</strong>, down to empty classes, and gate it with <code>apidiff</code> on every build.</li>
+<li><strong>Isolate subscribers</strong> in any event a library raises.</li>
+<li><strong>Drive client checks from code</strong> when a PC test hand cannot do the physical action.</li>
+<li><strong>Run a stock control</strong> next to every positive run.</li>
+</ul>
+<p>For a library that other people will port mods onto, see also <a href="customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a>, which applies the same rules to skills.</p>
+<h2 id="licence-and-permission">Licence and permission<a class="anchor" href="#licence-and-permission" title="Permanent link">#</a></h2>
+<p>CG-Nik's library is MIT licensed, and the port keeps CG-Nik's credit in the <code>MelonInfo</code> author string, the README and the licence. The general rules for publishing someone else's mod as a port are on <a href="../publishing-a-port.html">Publishing a port</a>.</p>
+<h2 id="status">Status<a class="anchor" href="#status" title="Permanent link">#</a></h2>
+<p><a class="mod-link" href="https://github.com/TownshipHarbor/CustomRecipesAPI" title="CustomRecipesAPI Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CustomRecipesAPI Quest</a> 1.0.0 is public source with no release, and it is listed on the Quest download board. It passed every offline check and is verified on a local test server. It has not run on a headset. On its own it changes nothing a player sees. <a class="mod-link" href="https://github.com/TownshipHarbor/MetalHandleMoulds" title="MetalHandleMoulds Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>MetalHandleMoulds Quest</a> is the first dependant ported (see <a href="metalhandlemoulds.html">Metal Handle Moulds</a>).</p>
+    </article>
+    <nav class="pager"><a class="prev" href="index.html"><span>Previous</span>Port case studies</a><a class="next" href="metalhandlemoulds.html"><span>Next</span>Metal Handle Moulds</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/porting/case-studies/customrecipesapi.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#what-the-pc-library-does">What the PC library does</a></li><li><a href="#the-plan-port-only-what-the-client-runs">The plan: port only what the client runs</a></li><li><a href="#the-layout">The layout</a></li><li><a href="#every-change-file-by-file">Every change, file by file</a><ul><li><a href="#the-assembly-attributes">The assembly attributes</a></li><li><a href="#the-removed-patch-kept-as-an-empty-class">The removed patch, kept as an empty class</a></li><li><a href="#setup-moves-out-of-class-load">Setup moves out of class load</a></li><li><a href="#registry-lookups-instead-of-linq">Registry lookups instead of LINQ</a></li><li><a href="#field-writes">Field writes</a></li><li><a href="#no-new-of-a-game-type">No new of a game type</a></li><li><a href="#arrays-and-lists">Arrays and lists</a></li><li><a href="#one-failing-dependant-does-not-stop-the-others">One failing dependant does not stop the others</a></li><li><a href="#the-ready-line">The ready line</a></li></ul></li><li><a href="#how-it-was-checked">How it was checked</a></li><li><a href="#what-only-a-headset-can-show">What only a headset can show</a></li><li><a href="#more-traps-of-library-ports">More traps of library ports</a></li><li><a href="#what-you-can-reuse">What you can reuse</a></li><li><a href="#licence-and-permission">Licence and permission</a></li><li><a href="#status">Status</a></li></ul></nav></aside>
+</div>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

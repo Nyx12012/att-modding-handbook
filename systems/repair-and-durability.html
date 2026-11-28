@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repair and durability · Game systems · ATT Modding Handbook</title>
+<meta name="description" content="Repair boxes, a repair shop and durability by material.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Game systems</a></summary><ul><li><a class="" href="custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="registry-injection.html">Registry injection</a></li><li><a class="" href="save-strings.html">Save strings</a></li><li><a class="" href="object-packs.html">Custom items from templates</a></li><li><a class="" href="models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="cooking.html">Cooking internals</a></li><li><a class="" href="cooking-library.html">The cooking library</a></li><li><a class="" href="liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="repair-and-durability.html" aria-current="page">Repair and durability</a></li><li><a class="" href="containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="skills-and-progression.html">Skills and progression</a></li><li><a class="" href="worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="voice-and-audio.html">Voice and audio</a></li><li><a class="" href="proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Game systems</a></div>
+    <article class="doc">
+      <h1>Repair and durability</h1>
+      <p class="lead">Repair boxes, a repair shop and durability by material.</p>
+      <p>The game has two things called repair that have nothing to do with each other. A repair box is a world station: players put materials into it and it builds something (a bridge, a staircase, any prefab). Durability is the wear on a tool, which the base game never restores. This page covers the native repair box and how a server mod drives it, a third-party repair shop that fixes worn tools for coins, how durability is stored and how to repair an item from code, the dead per-material durability multiplier and the mods that make it work, and how to bind world fixtures such as boxes so they survive a chunk reload.</p>
+<p>Proof levels: the repair box was verified live (a box that ate 3 Flint and built a Lectern, both through the native verb and from mod code). The repair shop's Quest port was verified on a local test server. Durability internals come from reading the decompiled game (research only) unless marked.</p>
+<h2 id="repair-boxes">Repair boxes<a class="anchor" href="#repair-boxes" title="Permanent link">#</a></h2>
+<p>A repair box is the prefab <code>Repair_Box</code> (prefab hash 3458). Its component is <code>RepairBox</code>, component hash 3820454400. Component hashes are 32-bit hashes of the type name; prefab hashes are small numbers. Do not confuse them, and do not confuse either with Item hashes (<a href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a>).</p>
+<p>A box takes up to three input items with counts. When the inputs are paid in, <code>Act()</code> produces the output. Everything is server side and replicates through the box's own sync, so vanilla players use modded boxes with nothing installed. That makes repair boxes the cheapest crafting station a server can add: any recipe, any output, no client mod.</p>
+<h3 id="the-native-console-verb">The native console verb<a class="anchor" href="#the-native-console-verb" title="Permanent link">#</a></h3>
+<p>The game ships <code>repair-box &lt;player&gt; &lt;item&gt; &lt;n&gt; &lt;prefab&gt;</code> in the console module <code>Alta.Console.Commands.RepairBoxModule</code> (it is the module's default verb). It is gated <code>[ServerOnly][PlayOnly][NonSimpleServer("debug_features")]</code>. Whether it shows in <code>help</code> on your server is the answer to whether the gate lets you use it. Verified live: <code>repair-box</code> built a box that took 3 Flint and produced a Lectern (prefab 59986).</p>
+<p>The module is declared <code>[Module("repair-box", ...)]</code> and its default verb has a null command name (<code>[Command(null, "")]</code>), which is why you type no verb word. It has overloads for one, two and three input items, plus overloads that add a trailing local offset for the output; the default output offset is <code>Vector3.forward * 5f</code>. The module also has <code>repair-box list-items</code>. On the gate: <code>NonSimpleServerAttribute.Check</code> returns true unconditionally when <code>NetworkSceneManager.Current.IsSimpleServer</code> is false, so on an ordinary dedicated server the <code>debug_features</code> flag never matters. <code>RequirementsAreMet</code> also gates the <code>help</code> listing, which is why <code>help</code> is a reliable test. Read from the decompiled game, and consistent with the live run above.</p>
+<h3 id="driving-a-box-from-code">Driving a box from code<a class="anchor" href="#driving-a-box-from-code" title="Permanent link">#</a></h3>
+<p>The public setters mean no save-string surgery:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">SetupInput</span><span class="p">(</span><span class="n">Item</span><span class="w"> </span><span class="n">item1</span><span class="p">,</span><span class="w"> </span><span class="kt">uint</span><span class="w"> </span><span class="n">count1</span><span class="p">,</span><span class="w"> </span><span class="n">Item</span><span class="w"> </span><span class="n">item2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="kt">uint</span><span class="w"> </span><span class="n">count2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0u</span><span class="p">,</span><span class="w"> </span><span class="n">Item</span><span class="w"> </span><span class="n">item3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">,</span><span class="w"> </span><span class="kt">uint</span><span class="w"> </span><span class="n">count3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0u</span><span class="p">)</span>
+<span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">SetupOutput</span><span class="p">(</span><span class="n">NetworkPrefab</span><span class="w"> </span><span class="n">spawning</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">spawnPosition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">isRepeatable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">)</span>
+</code></pre></div>
+
+<p><code>spawnPosition</code> is a LOCAL offset; <code>default</code> keeps the prefab's own anchor. <code>Act()</code> is public and server-gated. Item arguments take Items (resolve them by name, see <a href="../server/item-names.html">Item naming</a>), prefab arguments take prefabs. The prefab converter refuses any prefab with <code>CanBeSpawnedThroughCommand == false</code>.</p>
+<p>Steps to add a box from a mod:</p>
+<ol>
+<li>Spawn <code>Repair_Box</code> (3458) where you want it (<a href="../server/spawning.html">Spawning and save strings</a>).</li>
+<li>Call <code>SetupInput</code> with all six arguments. It cannot clear a slot (each slot is guarded by <code>if (item2 != null)</code>), so passing fewer leaves old inputs in place.</li>
+<li>Call <code>SetupOutput(prefab, localOffset, true)</code>. Keep it repeatable.</li>
+<li>If the box ever had a static output, clear its <code>staticHash</code> (see below).</li>
+<li>Counts are 10 bits on the wire: 1023 at most.</li>
+</ol>
+<p>The full surface a box needs, if you wrap it in your own console commands: list boxes, read one box's inputs and outputs, spawn, set the output (prefab, repeatable or not), set the inputs, set a <code>SetPieceData</code> output, set a <code>staticHash</code>, and reset.</p>
+<p>The gaps in the native verb: there is no read verb; it can only spawn, so it cannot re-point a world box or one that survived a restart; there is no reset; it sets only the <code>spawning</code> output; and outputs go through <code>NetworkPrefabConverter</code>, which returns null for <code>CanBeSpawnedThroughCommand == false</code> and dereferences before its null check, so an unknown prefab name comes back as "incorrect parameter types" rather than "not found". Resolve prefabs through <code>PrefabManager</code> yourself.</p>
+<p>To re-point an existing box from code:</p>
+<ol>
+<li>Read the box's current inputs and outputs from its <code>RepairBox</code> component.</li>
+<li>Call <code>SetupOutput(prefab, localOffset, false)</code> for a one-shot box, or <code>true</code> for repeatable.</li>
+<li>Call <code>SetupInput</code> with all six arguments.</li>
+<li>For a world static, load the area first and confirm the static with <code>debug static check-current</code>, then set the box's <code>staticHash</code>.</li>
+</ol>
+<p>Setting the inputs and a static on an existing box is built, not run.</p>
+<h3 id="what-a-box-can-output">What a box can output<a class="anchor" href="#what-a-box-can-output" title="Permanent link">#</a></h3>
+<p><code>Act()</code> checks three outputs in a fixed order:</p>
+<ol>
+<li><code>staticHash</code>: a repairable world static, applied through <code>ModifiableStaticManager.ChangeModifications</code>.</li>
+<li><code>spawning</code>: a prefab (this and the next are tried inside <code>CheckSpawn()</code>).</li>
+<li><code>spawningData</code>: a <code>SetPieceData</code> (a <code>HashedGeneralValue&lt;SetPieceData&gt;</code> with a public <code>DynamicData</code> setter, the same type blueprints move).</li>
+</ol>
+<p>The repairable world statics are the game's own "donate iron, the village gets a bridge" sites. <code>debug static list</code> (in <code>DebuggingCommandModule.StaticCommandSubModule</code>) lists them, alongside <code>check-current</code>, <code>modify &lt;hash&gt; &lt;bool&gt;</code> and <code>fix &lt;hashes...&gt;</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Static</th>
+<th>Hash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blacksmith Stairs</td>
+<td>21316</td>
+</tr>
+<tr>
+<td>Carpentry Bridge</td>
+<td>10984</td>
+</tr>
+<tr>
+<td>Cliff Zone Stairs</td>
+<td>16746</td>
+</tr>
+<tr>
+<td>Field to Town Bridge</td>
+<td>46504</td>
+</tr>
+<tr>
+<td>Forge Shrine Stairs</td>
+<td>48548</td>
+</tr>
+<tr>
+<td>Glade Shortcut</td>
+<td>9046</td>
+</tr>
+<tr>
+<td>Glade Bridge</td>
+<td>59306</td>
+</tr>
+<tr>
+<td>Maze Bridge</td>
+<td>29822</td>
+</tr>
+<tr>
+<td>Mining Shrine Access Bridge</td>
+<td>2518</td>
+</tr>
+<tr>
+<td>Water Well</td>
+<td>43732</td>
+</tr>
+<tr>
+<td>Woodcut Shrine Path</td>
+<td>3692</td>
+</tr>
+<tr>
+<td>Woodcut Shrine Shortcut</td>
+<td>32808</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>check-current</code> dumps <code>ModifiableStaticManager.objectMap</code>. A hash that is absent from the map reads "False", so a static in an unloaded chunk looks broken when it is only not loaded. The list was verified live to match the decompiled game. <code>debug static</code> has no policy gate beyond <code>[ServerOnly][PlayOnly]</code>. For set pieces the game has no console listing: enumerate <code>HashedGeneralValue&lt;SetPieceData&gt;.All</code> from code to see what exists.</p>
+<p>On simple servers, boxes flagged <code>ignoreMaterialOnSimpleServer</code> drop their material requirement (the Mountain Pass bridge takes oak).</p>
+<h3 id="save-data">Save data<a class="anchor" href="#save-data" title="Permanent link">#</a></h3>
+<p>Version 5 of the box's save (<code>RepairBoxSaveData</code>) holds <code>Item[] items</code>, <code>isRepeatable</code>, <code>isDone</code>, the spawn position and rotation, <code>NetworkPrefab spawning</code>, <code>uint staticHash</code>, <code>canBeUndone</code>, <code>SetPieceData spawningData</code> and <code>wasBuiltByDevTool</code>. An empty box is simply <code>isDone = true</code>; there is no separate recipe object.</p>
+<p>Hashes in a box's save string: 63682, a hash an offline string tool choked on in a real empty-box string, is a prefab hash, not a component hash (it sits in the small prefab range, like Lectern 59986 and Flint 39484). The same string also carries the SetPiece component hash 2400796504 beside the <code>RepairBox</code> component. Prefab hashes cannot be resolved offline, because <code>PrefabManager</code> loads them at runtime from <code>Resources.LoadAll&lt;NetworkPrefab&gt;("Network Prefabs")</code>. A hand-written repair box save string is not deliverable either: <a class="mod-link" href="https://github.com/mdingena/att-string-transcoder" title="att-string-transcoder by mdingena" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>att-string-transcoder</a> has no codec for the component. Use the setters.</p>
+<h3 id="box-lifecycle">Box lifecycle<a class="anchor" href="#box-lifecycle" title="Permanent link">#</a></h3>
+<p>The repeatable case was verified live:</p>
+<ul>
+<li>A REPEATABLE box re-opens the instant it finishes (<code>isRepeatable</code> sets <code>isDone=false</code>). It reads <code>done: false</code> forever, accepts items forever and never removes itself, so a reset on it finds the box already open, which is correct. The native verb defaults to repeatable (it passes two arguments).</li>
+<li>A ONE-SHOT box: <code>Repair()</code> hangs <code>RejectDock</code> on all three docks and <code>Finish()</code> sets <code>SaveMode.Ignore</code>. The box vanishes at the NEXT restart, not at the moment it builds.</li>
+<li>Only a <code>staticHash</code> box destroys its own entity, and only on the next load (<code>CheckForStaticContentAlreadyCompleted</code>).</li>
+</ul>
+<p>The one-shot points come from the decompile and have not been run live. The vanilla Water Well box reads 300 Sandstone Stone, 50 Woodcut Wedge and 10 Grass Clump, with the prefab <code>Water Well Dynamic</code> (14364) as its output: a prefab output, not a <code>staticHash</code> (verified live).</p>
+<h3 id="repair-box-traps">Repair box traps<a class="anchor" href="#repair-box-traps" title="Permanent link">#</a></h3>
+<div class="admonition trap">
+<p class="admonition-title">The box ignores the prefab you just set</p>
+<p><strong>Cause.</strong> <code>staticHash</code> is checked first. A leftover static hash silently beats a prefab output.</p>
+<p><strong>Rule.</strong> Clear <code>staticHash</code> whenever you switch a box to a prefab output.</p>
+<p><strong>Check.</strong> Read the field after setup, then pay the box and watch what appears.</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">A completed box is gone after a restart</p>
+<p><strong>Cause.</strong> A non-repeatable box deletes itself from the save on completion (<code>SaveMode.Ignore</code>).</p>
+<p><strong>Rule.</strong> Default to <code>isRepeatable = true</code>.</p>
+<p><strong>Check.</strong> Complete a box, restart, and look for it.</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">The output appears in the wrong place after a reload</p>
+<p><strong>Cause.</strong> <code>SetupOutput</code> takes a LOCAL offset, but the spawn anchor is saved in WORLD space.</p>
+<p><strong>Rule.</strong> Convert before you compare or re-apply a saved anchor. When moving a box, set the output again.</p>
+<p><strong>Check.</strong> Move a box, restart, pay it, and see where the output lands.</p>
+</div>
+<p>The smaller ones:</p>
+<ul>
+<li>Re-running <code>Prepare()</code> leaks dock filters. Unsubscribe the old handler through <code>EventInfo.RemoveEventHandler</code>; a finished one-shot box also carries <code>RejectDock</code>.</li>
+<li>The cost ghost (the preview of what the box wants) is sticky until its dock is emptied: it is spawned only <code>if (!costDock.HasDockedPickup)</code>, so empty the dock when you change the item.</li>
+<li>Clients redraw from <code>sync</code> (SyncA), not from <code>syncDone</code>.</li>
+<li><code>UnRepair()</code> refuses a one-shot box completed by the dev tool until <code>wasCompletedByDevTool</code> is cleared. Its gate is <code>isRepeatable || IsRepairBoxDone</code>, with <code>IsRepairBoxDone = isDone &amp;&amp; !wasCompletedByDevTool</code>.</li>
+<li><code>ISavableFull.LoadSetup</code> rebinds <code>destroying</code> to the first child <code>NetworkPrefab</code>, so a box parented to a chunk spawns its output as <code>SaveMode.Child</code>.</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">A valuable repair box output on a public server</p>
+<p><strong>Cause.</strong> Whether the server checks who may complete a box is not proven. Research only.</p>
+<p><strong>Rule.</strong> Do not put a valuable output behind a repair box on a public server without a server-side check that only a payment of the real inputs completes it. See <a href="../hosting/server-trust.html">Server trust</a>.</p>
+<p><strong>Check.</strong> On a test server, confirm that a box completes only when its inputs are paid.</p>
+</div>
+<p>A repair box also works as a kiosk: take gold coins as the input and spawn the purchase as the output (built, not run).</p>
+<h2 id="the-repair-shop">The repair shop<a class="anchor" href="#the-repair-shop" title="Permanent link">#</a></h2>
+<p><a class="mod-link" href="https://github.com/calebv2/ATT-Repair-Shop-Standalone" title="ATT Repair Shop Standalone by VMan" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>ATT Repair Shop Standalone</a> by VMan (0.2.30) is a repair shop structure where NPC workers repair worn tools for coins. A player puts a worn tool in the intake, reads the quote, pays coins, and collects the repaired item while animated workers do the job. It is a server mod plus a PC client mod with three asset bundles (map, UI, worker props) and seven custom shaders, and the server needs <a class="mod-link" href="https://github.com/MrDuckTheFifth/SyncLib" title="SyncLib by MrDuckTheFifth" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>SyncLib</a> 1.0.4. VMan allows anyone to port his mods.</p>
+<p>How the server builds it, as far as the port had to reproduce it:</p>
+<ul>
+<li>The server key is <code>ATT_RepairShop_Standalone (RepairShop)</code>.</li>
+<li>The shop prefab is assembled at start from parts of the game's own prefabs: the first <code>Smelter</code> in <code>PrefabManager.AllPrefabs</code> donates <code>oreDocks[0]</code>, and the storage, intake, coin and collection docks are copies of that donor with a NEW <code>PickupDock</code> (14 serialized fields copied, the old dock destroyed). It also carries a hidden copy of the native Repair Box 3458.</li>
+<li>Embedded entities are hashed 1 to N in the author's order, and the client binds them BY INDEX.</li>
+<li>The shop's <code>RepairService</code> component has no network serialisation; clients learn the shop's state from a JSON board on entity message 96.</li>
+<li>The client handshake is the console command <code>repairshop ping &lt;nonce&gt;</code>, sent through <code>CommandSync</code>. The server replies with hidden text <code>REPAIR_SHOP_READY_V1|nonce</code> and <code>CLONE_V1|id</code> lines for its worker clones, which are copies of <code>PlayerLikeSpectralGhost</code> (57494).</li>
+<li><a class="mod-link again" href="https://github.com/MrDuckTheFifth/SyncLib" title="SyncLib by MrDuckTheFifth" target="_blank" rel="noopener">SyncLib</a> traffic uses connection message 18 (<a href="../reference/message-numbers.html">Message number registry</a>).</li>
+</ul>
+<p>Placement: the shop has no fixed spot. An admin spawns it with <code>spawn "&lt;player&gt;" ATT_RepairShop_Standalone</code> (the reply carries the <code>Identifier</code>), then moves it with <code>select &lt;id&gt;</code>, <code>select move exact X,Y,Z</code> and <code>select rotate exact 0,R,0</code>. A plain spawn puts the root 2 m ahead at head height; the floor sits 0.31 m above the root, so set Y to the standing player's feet minus about 0.26. The footprint runs from about -4.7 to 13.7 m on local x and -7.2 to 6.7 m on local z, and the plinth hides about 3 m of slope, so look for a flat area around 20 by 15 m. These numbers were measured on release 0.2.30 while testing the port; a later release may differ.</p>
+<div class="admonition trap">
+<p class="admonition-title">A coin payment is refunded before the repair starts</p>
+<p><strong>Cause.</strong> The shop refunds a coin payment after 30 s idle.</p>
+<p><strong>Rule.</strong> Drop the coins and press pay promptly. The pay button needs a press motion (hand in front, then in).</p>
+<p><strong>Check.</strong> Seen on a local test server.</p>
+</div>
+<div class="admonition quest">
+<p class="admonition-title">Repair Shop on a headset</p>
+<p><a class="mod-link" href="https://github.com/TownshipHarbor/RepairShop" title="Repair Shop Quest by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Repair Shop Quest</a> is our port of the client half (0.1.0). The server keeps the author's PC server DLL and <a class="mod-link again" href="https://github.com/MrDuckTheFifth/SyncLib" title="SyncLib by MrDuckTheFifth" target="_blank" rel="noopener">SyncLib</a> 1.0.4. The PC bundles and shaders cannot load on Android, so the port bakes them offline into an embedded pack drawn with the game's own shaders, uses TextMeshPro because Quest strips most <code>TextMesh</code> setters, and rewrites the worker animation without injected MonoBehaviours. Message 18 has only one handler per connection on Quest, so the port's handler runs last and forwards the data to other mods that need it. Verified on a local test server (intake, quote, coins, order accepted, repair done); not run on a headset. The full story is in <a href="../porting/case-studies/repairshop.html">Repair Shop</a>.</p>
+</div>
+<h2 id="how-durability-is-stored">How durability is stored<a class="anchor" href="#how-durability-is-stored" title="Permanent link">#</a></h2>
+<p>Wear lives on <code>DurabilityModule : NetworkEntityBehaviour, ISavable&lt;DurabilityModuleSaveData&gt;</code>. Its private <code>integrity</code> field is a float from 0 to 1 and the ONLY persisted field; <code>Integrity</code> is the public getter and <code>CurrentStage</code> the visual stage.</p>
+<ul>
+<li>A crafted tool wears PER PART. Each part has its own module, attached to the root through <code>attachedModules</code> and <code>AttachedTo</code>, and the root sums the parts' <code>currentDurability</code>. The head can be dead while the handle is pristine.</li>
+<li>Wear per hit is <code>DurabilityGlobalSettings.EvaluateEfectivenessDamage(effectiveness)</code> times <code>DurabilityLostMultiplier</code>. Only the <code>DurabilitySaveEnchantment</code> changes the multiplier, and effectiveness is swing quality times the hand and handle multipliers. There is no material term: a material's damage never changes how fast it wears.</li>
+<li>The wear amount is damage divided by <code>currentDurability</code>, and integrity and <code>currentDurability</code> are both multiplied by (1 minus that amount), so integrity falls linearly by damage over full durability on each hit.</li>
+<li><code>integrity &lt;= 0</code> breaks the item on the next <code>CheckBreak()</code>, which calls <code>Pickup.Break()</code>. Some templates (the Short Sword) have only one entry in <code>DurabilityModule.stageVisuals</code> (threshold 0), so they show no wear until they break.</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">A worn tool reports full durability</p>
+<p><strong>Cause.</strong> You read the root's module. The worn part is a child.</p>
+<p><strong>Rule.</strong> Use <code>GetComponentsInChildren&lt;DurabilityModule&gt;()</code> and report the worst integrity.</p>
+<p><strong>Check.</strong> Inspect a worn crafted axe and compare the root against the per-part breakdown.</p>
+</div>
+<h3 id="repairing-from-code">Repairing from code<a class="anchor" href="#repairing-from-code" title="Permanent link">#</a></h3>
+<p>There is no public repair. <code>AffectDurability(float)</code> can only damage: it returns early on <code>damage &lt;= 0</code>. To repair, copy the sequence the game itself uses in <code>IEntityReplaceHandler.ReplacedWith</code>:</p>
+<ol>
+<li>Set the private <code>integrity</code> field by reflection.</li>
+<li>Call the private <code>ReevaluateRemainingDurabilityFromIntegrity()</code>.</li>
+<li>Call <code>OnDurabilityChanged(hasEffects: false)</code>.</li>
+</ol>
+<p>Do it for every part module of the item, on the server.</p>
+<h3 id="the-restart-repair">The restart repair<a class="anchor" href="#the-restart-repair" title="Permanent link">#</a></h3>
+<p><code>DurabilityModule.Load</code> restores integrity only. On load, <code>Awake</code> first sets <code>currentDurability = baseDurability = settings.Durability</code>, then each saved component loads in order, then <code>InitializeWithChildrenAsServer</code> runs, where <code>PhysicalMaterialPart</code> calls <code>SetMaterial</code> again. Because only integrity comes back, a worn item's absolute durability is recomputed after a restart, and worn items wear slower than they should afterwards. Research only.</p>
+<h2 id="durability-by-material">Durability by material<a class="anchor" href="#durability-by-material" title="Permanent link">#</a></h2>
+<p>Every <code>PhysicalMaterial</code> has a <code>durabilityMultiplier</code>, and the game never uses it. <code>UpdateMaterial</code> multiplies <code>baseDurability</code> by it (and multiplies again on each <code>SetMaterial</code>, so it compounds), but the private <code>ReevaluateRemainingDurabilityFromIntegrity</code> that would copy the result into the live value has no caller. So a Carsi pickaxe wears exactly as fast as a copper one. This was re-read on the decompiled game build 1.7.2.1.</p>
+<p>The values the game ships, which do nothing until a mod uses them:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Multiplier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carsi</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Darksteel, Evinon</td>
+<td>3.5</td>
+</tr>
+<tr>
+<td>Mythril</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Silver, Ash</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Viridium (Orchi Alloy, 16222), White Gold, Aluminium</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>Redwood, Walnut</td>
+<td>1.4</td>
+</tr>
+<tr>
+<td>Iron, Brass, Oak, Birch, leather, canvas, rope</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Red Iron</td>
+<td>0.85</td>
+</tr>
+<tr>
+<td>Tin</td>
+<td>0.8</td>
+</tr>
+<tr>
+<td>Copper</td>
+<td>0.7</td>
+</tr>
+<tr>
+<td>Gold</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="making-it-work">Making it work<a class="anchor" href="#making-it-work" title="Permanent link">#</a></h3>
+<p>Per-material durability needs a postfix on <code>PhysicalMaterialPart.SetMaterial</code> or <code>DurabilityModule.UpdateMaterial</code> that writes the real value, plus the load fix. The working version patches three methods: <code>DurabilityModule.UpdateMaterial</code>, the explicit-interface <code>ISavable&lt;DurabilityModuleSaveData&gt;.Load</code>, and <code>Alta.Networking.IEntityReplaceHandler.ReplacedWith</code>. Each sets <code>baseDurability</code> to <code>DurabilitySettings.Durability</code> times the product of the opted-in part multipliers (only parts whose <code>durabilityModule</code> is this module), calls the private <code>ReevaluateRemainingDurabilityFromIntegrity</code>, and pushes the change to <code>AttachedTo.currentDurability</code>. Chance-based durability settings (<code>IsChanceBasedDurability</code>) are skipped.</p>
+<p>Two public mods touch this:</p>
+<ul>
+<li><a class="mod-link" href="https://github.com/Circl-NoE/ATTMateriaLib" title="MateriaLib by Circl-NoE" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>MateriaLib</a> 1.3.0 by Circl-NoE carries the fix. We contributed the fix upstream: per-material opt-in through <code>LibMaterial.useDurabilityMultiplier</code> (default false), and setup events that invoke each subscriber in its own try/catch so one failing subscriber does not stop the others. Modules are tracked in a pruned <code>HashSet&lt;DurabilityModule&gt;</code>; a <code>ConditionalWeakTable</code> was avoided on Unity's Boehm garbage collector. Installed on client and server.</li>
+<li><a class="mod-link" href="https://github.com/CG-Nik/ViridiumBuff" title="ViridiumBuff by CG-Nik" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>ViridiumBuff</a> by CG-Nik (server only) raises Viridium's <code>damageMultiplier</code> from 1.75 to 2 and <code>durabilityMultiplier</code> from 1.5 to 4.5 by reflection. A <code>durabilityMultiplier</code> counts only where a fix like the one above reads it, so pair it with <a class="mod-link again" href="https://github.com/Circl-NoE/ATTMateriaLib" title="MateriaLib by Circl-NoE" target="_blank" rel="noopener">MateriaLib</a>: wrapping Viridium in a <code>LibMaterial</code> with the opt-in makes the value apply. Note what that means: since the game ignores the shipped 1.5, Viridium wears like any other metal today, and 4.5 makes it 4.5 times tougher than it is now.</li>
+</ul>
+<p>Because wear is computed on the server, the fix also works as a server-only drop-in with no client install (built, not run). Points for such a mod:</p>
+<ul>
+<li>Use the same math as <a class="mod-link again" href="https://github.com/Circl-NoE/ATTMateriaLib" title="MateriaLib by Circl-NoE" target="_blank" rel="noopener">MateriaLib</a> (the product of part factors), so running both is safe.</li>
+<li>Bind the private members by reflection with a bind check (<code>durabilitySettings</code>, <code>baseDurability</code>, <code>currentDurability</code>, <code>ReevaluateRemainingDurabilityFromIntegrity</code>, <code>PhysicalMaterialPart.durabilityModule</code>), switch off with an error on an unexpected game version, and log when not all three patches went in.</li>
+<li>Run only on a server: <code>ApplicationManager.IsHeadless || CommandLineArguments.Contains(CommandLineArguments.StartServerArgument)</code>.</li>
+<li>Write a material's field only when the configured value differs from the game value, so another mod's change still wins at default.</li>
+<li>Items keep their wear, and uninstalling returns to normal speed.</li>
+</ul>
+<p>Opting a vanilla material in through <a class="mod-link again" href="https://github.com/Circl-NoE/ATTMateriaLib" title="MateriaLib by Circl-NoE" target="_blank" rel="noopener">MateriaLib</a>:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">PhysicalMaterial</span><span class="w"> </span><span class="n">pm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HashedGeneralValue</span><span class="o">&lt;</span><span class="n">PhysicalMaterial</span><span class="o">&gt;</span><span class="p">.</span><span class="n">Get</span><span class="p">(</span><span class="n">hash</span><span class="p">);</span>
+<span class="n">LibMaterial</span><span class="w"> </span><span class="n">lib</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">LibMaterial</span><span class="p">(</span><span class="n">pm</span><span class="p">);</span>
+<span class="n">lib</span><span class="p">.</span><span class="n">addToList</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="n">lib</span><span class="p">.</span><span class="n">useDurabilityMultiplier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="n">LibMaterial</span><span class="p">.</span><span class="n">NewMaterials</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="n">lib</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Do it before items spawn (for example in <code>OnLateInitializeMelon</code> on the server). <code>GetMultiplier</code> reads <code>NewMaterials</code> on every <code>UpdateMaterial</code>, so timing only has to beat item spawns. Target net48 and add <code>[assembly: MelonAdditionalDependencies("MateriaLib")]</code>. To change the value as well, set the private <code>durabilityMultiplier</code> field by reflection first; for a material of your own, pass it in <code>MaterialConfig.DurabilityMultiplier</code> through <code>Configure</code>.</p>
+<p>To opt all 19 base-game metals and woods in at once, these are their <code>PhysicalMaterial</code> hashes: the metals 20178, 11420, 24094, 20186, 55232, 31502, 56394, 1, 31174, 31468, 28618, 54964, 16222 and 24028, and the woods 19966, 37260, 24722, 10962 and 15500. Leather, canvas and rope are all 1 in the game and need nothing. The released <a class="mod-link again" href="https://github.com/Circl-NoE/ATTMateriaLib" title="MateriaLib by Circl-NoE" target="_blank" rel="noopener">MateriaLib</a> has no switch for this: opt each one in as above.</p>
+<div class="admonition trap">
+<p class="admonition-title">Two scaled parts on one item give a huge multiplier</p>
+<p><strong>Cause.</strong> <a class="mod-link again" href="https://github.com/Circl-NoE/ATTMateriaLib" title="MateriaLib by Circl-NoE" target="_blank" rel="noopener">MateriaLib</a> MULTIPLIES the factors of every scaled part on a module. Two Viridium parts at 4.5 on one module give about 20 times. A mod can AVERAGE the factors instead. Which is right is not settled.</p>
+<p><strong>Rule.</strong> Do not mix a product scheme and a mean scheme on one server. Expect stacking when you set high multipliers.</p>
+<p><strong>Check.</strong> Log once per item when more than one scaled part shares a module.</p>
+</div>
+<p>The other material libraries and new metals are covered on <a href="smelting-and-metals.html#libraries-by-other-authors">Smelting, moulds and metals</a>.</p>
+<h2 id="fixtures-bound-by-hash-and-position">Fixtures bound by hash and position<a class="anchor" href="#fixtures-bound-by-hash-and-position" title="Permanent link">#</a></h2>
+<p>Repair boxes, crafting boxes and other designated stations are world objects a mod has to find again later. Entity ids churn across chunk unload and reload, so never store an id.</p>
+<div class="admonition rule">
+<p class="admonition-title">Bind a fixture by prefab hash plus position</p>
+<p>Store the prefab hash and the last known position. To resolve, take the nearest entity with the same prefab hash within about 2 m. Re-save the position whenever an editor moves the object, or the next reload searches the wrong place and the binding is silently lost.</p>
+</div>
+<p>For objects that every world should have once, <a class="mod-link" href="https://github.com/Nyx12012/FixtureLib" title="FixtureLib by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>FixtureLib</a> (ours, server only, public release) spawns a captured save string as a chunk fixture on fresh chunks and, optionally, on existing worlds, and records what it placed. Capture with <code>fixture capture &lt;id&gt; &lt;name&gt;</code>, embed the <code>.fixture</code> file in your mod, and call <code>FixtureLib.Fixtures.AddResources(typeof(YourMod).Assembly, "yourmod")</code> in <code>OnInitializeMelon</code>. Verified on a local test server. The full API, the placed list and its traps are on <a href="containers-and-fixtures.html">Containers, fixtures and teleporters</a>.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="smelting-and-metals.html"><span>Previous</span>Smelting, moulds and metals</a><a class="next" href="containers-and-fixtures.html"><span>Next</span>Containers, fixtures and teleporters</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/systems/repair-and-durability.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#repair-boxes">Repair boxes</a><ul><li><a href="#the-native-console-verb">The native console verb</a></li><li><a href="#driving-a-box-from-code">Driving a box from code</a></li><li><a href="#what-a-box-can-output">What a box can output</a></li><li><a href="#save-data">Save data</a></li><li><a href="#box-lifecycle">Box lifecycle</a></li><li><a href="#repair-box-traps">Repair box traps</a></li></ul></li><li><a href="#the-repair-shop">The repair shop</a></li><li><a href="#how-durability-is-stored">How durability is stored</a><ul><li><a href="#repairing-from-code">Repairing from code</a></li><li><a href="#the-restart-repair">The restart repair</a></li></ul></li><li><a href="#durability-by-material">Durability by material</a><ul><li><a href="#making-it-work">Making it work</a></li></ul></li><li><a href="#fixtures-bound-by-hash-and-position">Fixtures bound by hash and position</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

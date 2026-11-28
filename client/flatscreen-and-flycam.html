@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flatscreen play and the flycam · Client mods · ATT Modding Handbook</title>
+<meta name="description" content="Running the VR game on a monitor for development and testing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Client mods</a></summary><ul><li><a class="" href="melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="tablet-pages.html">Tablet pages</a></li><li><a class="" href="main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="flatscreen-and-flycam.html" aria-current="page">Flatscreen play and the flycam</a></li><li><a class="" href="in-game-editors.html">In-game editors</a></li><li><a class="" href="movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Client mods</a></div>
+    <article class="doc">
+      <h1>Flatscreen play and the flycam</h1>
+      <p class="lead">Running the VR game on a monitor for development and testing.</p>
+      <p>A Township Tale is a VR game, but most mod development does not need a headset on your face. This page covers the two ways to run the PC client on a monitor: the game's own <code>/fly</code> flag, which gives a noclip spectator camera, and <a class="mod-link local" href="../mods/flatscreenattmod.html" title="FlatscreenATTMod by Foxydemon88">FlatscreenATTMod</a>, which keeps the normal VR player and feeds it keyboard and mouse input. It then covers what works without a headset, how hands are driven from the keyboard, and what to know when a flatscreen client is the player in your own tests against a local server.</p>
+<p>Pick by what you need. Use <code>/fly</code> to look at a world, fly around a build or read logs while a scene runs. Use the flatscreen mod when you need a real character: one that saves, grabs, eats, takes damage and counts as a player to server mods.</p>
+<h2 id="the-native-flycam-fly">The native flycam: <code>/fly</code><a class="anchor" href="#the-native-flycam-fly" title="Permanent link">#</a></h2>
+<p><code>/fly</code> is a client command line flag and it is self-sufficient. It flips two switches at once:</p>
+<ul>
+<li><code>PlayerModeUtilities.PlayerMode</code> becomes <code>PlayerMode.Fly</code>.</li>
+<li><code>XRUtility.GetCommandXRMode()</code> returns <code>TownshipXRMode.NoVR</code>. The <code>/fly</code> check is the first branch, evaluated before <code>-vrmode</code>, so you do not need a second argument.</li>
+</ul>
+<p>Verified live: the client rendered flatscreen, SteamVR never started, the log held zero <code>[XR Management]</code> lines, login worked and the connection to the server came up (<code>Successfully connected to server.</code>).</p>
+<p><code>CommandLineArguments.Contains</code> lowercases both sides, so flags are case-insensitive, but they are whole-argument matches. The flags that matter for modding are <code>/console</code>, <code>/join_server</code>, <code>/wipe</code>, <code>/mods_path</code>, <code>/remote_console</code>, <code>/app_data_path</code>, <code>-vrmode</code> (or <code>/vrmode</code>), <code>/autocam</code> and <code>/fly</code>. <code>Alta.CommandLine.dll</code> holds about 35 flag literals in total. To list them for your build:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">ilspycmd</span> <span class="n">Alta</span><span class="p">.</span><span class="n">CommandLine</span><span class="p">.</span><span class="n">dll</span> <span class="p">|</span> <span class="nb">Select-String</span> <span class="n">-Pattern</span> <span class="s1">&#39;&quot;/[a-z_]+&quot;&#39;</span> <span class="n">-AllMatches</span>
+</code></pre></div>
+
+<p><code>/vrmode</code> only recognises valve and openvr. Anything else falls through to OpenXR, which on a SteamVR machine starts SteamVR anyway.</p>
+<h3 id="what-the-flycam-cannot-do">What the flycam cannot do<a class="anchor" href="#what-the-flycam-cannot-do" title="Permanent link">#</a></h3>
+<p>The flycam is a spectator, not a character. The game declares <code>forbiddenSaveModes = { AutoCam, Fly }</code>, so a Fly client has no player save and skips character creation. It has no collision and no hands, and it spawns at the SpawnPoint. One account cannot be in VR and in Fly at the same time.</p>
+<p>Under the hood the stack is <code>FlyCamPlayer : PlayerController</code>, <code>FlyCamLocomotionController</code>, <code>FlyCamInput</code> and <code>FlyCamHands</code>. On the server a Fly player gets a <code>FlyCamPlayer</code> body, and that body drives chunk streaming, so a flycam does load the world around it. The stack drives a separate spectator entity, not a normal player.</p>
+<p>From the decompile, the rest of the set is <code>FlyCamHands : ControllerExtension</code>, <code>FlyCamInputController : DeviceInputController</code> and <code>FlyCamDeviceController</code>, and <code>FlyCamInput</code> wraps a bound <code>InputActionAsset</code> (WASD, mouse look, Q and E for height, Shift and Ctrl for speed, left and right mouse button for the left and right hand grab).</p>
+<h3 id="joining-a-community-server-with-fly">Joining a community server with <code>/fly</code><a class="anchor" href="#joining-a-community-server-with-fly" title="Permanent link">#</a></h3>
+<p>Community servers run <a class="mod-link" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernLib</a>, and <a class="mod-link again" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener">TavernLib</a> has a Harmony prefix named <code>FlyCamFilter</code> on the join message. It refuses a join from a client in Fly, AutoCam or an unassigned player mode with the reason "Bizarre mode detected." (the server log says "User kicked for bizarre mode"). The client retries three times and falls back to the main menu.</p>
+<p>On <a class="mod-link again" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener">TavernLib</a> 1.5.2 the filter admits Fly for accounts whose <code>users.json</code> role is <code>fly</code>, <code>moderator</code> or <code>owner</code>. It does not accept <code>admin</code> or <code>mod</code>. Keys are lower-case and the file is re-read on every join, so no restart is needed. A fresh server only gets the account's entry on its first launcher handshake: launch once (refused), add the role, relaunch. With the role in place a Fly join on a stock <a class="mod-link again" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener">TavernLib</a> server worked live. See <a href="../server/roles-and-permissions.html">roles and permissions</a> for the role model.</p>
+<div class="admonition trap">
+<p class="admonition-title">The menu says the headset is not found</p>
+<p><strong>Cause.</strong> That screen is the main menu's idle device gate. You land there because the join failed, usually because <code>FlyCamFilter</code> refused the Fly mode.</p>
+<p><strong>Rule.</strong> Treat it as a symptom. Read the server log for the refusal reason before you debug the client.</p>
+<p><strong>Check.</strong> The server log shows "User kicked for bizarre mode" at the moment of the failed join.</p>
+</div>
+<div class="admonition rule">
+<p class="admonition-title">Do not patch someone else's security control on a live server</p>
+<p><code>FlyCamFilter</code> is a deliberate anti-cheat control in another team's assembly. Disabling it lets any client join in noclip. Grant the <code>fly</code> role to the accounts that need it instead. The filter alone does not make movement trustworthy: a server that really needs to stop noclip has to validate movement with a server-side check (see <a href="../hosting/server-trust.html">server trust</a>).</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">A hand-made launch script leaks your login</p>
+<p><strong>Cause.</strong> The launcher starts the game with your auth tokens on the command line. Its window does not let you edit the arguments, so the usual way to add <code>/fly</code> is to copy the real command line from the running process into a script. That script now contains live tokens. The game's own log masks tokens as <code>*</code>, but your script does not.</p>
+<p><strong>Rule.</strong> Keep such scripts out of every repository and every zip you hand out.</p>
+<p><strong>Check.</strong> Search the script for the token arguments before you share anything near it.</p>
+</div>
+<h2 id="the-flatscreen-mod-a-real-character-on-a-monitor">The flatscreen mod: a real character on a monitor<a class="anchor" href="#the-flatscreen-mod-a-real-character-on-a-monitor" title="Permanent link">#</a></h2>
+<p><a class="mod-link local" href="../mods/flatscreenattmod.html" title="FlatscreenATTMod by Foxydemon88">FlatscreenATTMod</a> is a community mod by Foxydemon88; its public release is 1.4.0. The rest of this section is not a description of that release. It is a design to copy if you write a flatscreen input mod, verified live at the main menu.</p>
+<h3 id="how-it-works">How it works<a class="anchor" href="#how-it-works" title="Permanent link">#</a></h3>
+<p>Rather than overriding the game's input every frame (for example through <code>SendInputTo</code>), install your own controller in the slot the game already has for input devices:</p>
+<div class="codehilite"><pre><span></span><code><span class="na">[HarmonyPatch(typeof(PlayerInput), &quot;SetPlatformController&quot;)]</span>
+<span class="n">pi</span><span class="p">.</span><span class="n">SetPlatformController</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">MyDesktopController</span><span class="p">(</span><span class="n">pi</span><span class="p">,</span><span class="w"> </span><span class="n">original</span><span class="p">,</span><span class="w"> </span><span class="n">frame</span><span class="p">));</span>
+<span class="n">s</span><span class="p">.</span><span class="n">SmoothLocomotion</span><span class="p">.</span><span class="n">SetEnableController</span><span class="p">(</span><span class="k">true</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Your controller (here <code>MyDesktopController</code>) is a <code>DeviceInputController</code>, the same base the game's own FlyCam controller uses, so the game does edge detection on the buttons. A postfix on <code>PlayerInput.SetPlatformController</code> re-wraps whenever the game assigns a new controller. Stick walking needs <code>SmoothLocomotion.SetEnableController(true)</code>; <code>IsProvidingPosition</code> is hard-coded true, so no headset pose is required. One-shot buttons are consume-on-read inside <code>PopulateInput</code>.</p>
+<p>Linking the game assemblies directly, instead of reaching everything through reflection, leaves only a few private members for <code>AccessTools</code>: <code>ControllerAction.OnActionStarted</code> and <code>OnActionEnded</code> (the quick access pulse), <code>ServerSelectionMenu.boards</code>, <code>ServerBoard.lastFilteredServers</code> and <code>lastReceivedServers</code>, and <code>QuickAccessMenuController.quickAccessMenus</code>.</p>
+<p>Sleep when a headset is present: check <code>XRSettings.isDeviceActive</code> and whether an XR display subsystem is running. <code>XRDevice.isPresent</code> is an obsolete-as-error member on this Unity version, so it cannot be used. Give the player a config setting that forces flatscreen and overrides the check.</p>
+<h3 id="controls">Controls<a class="anchor" href="#controls" title="Permanent link">#</a></h3>
+<p>A layout that covers what a player does. Make every default rebindable, and map a gamepad too.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mouse</td>
+<td>Look</td>
+</tr>
+<tr>
+<td>W A S D, Shift</td>
+<td>Walk, run</td>
+</tr>
+<tr>
+<td>R / F</td>
+<td>Raise or lower eye height</td>
+</tr>
+<tr>
+<td>Q / E</td>
+<td>Select left or right hand (the selected hand follows the crosshair)</td>
+</tr>
+<tr>
+<td>Mouse wheel</td>
+<td>Hand distance</td>
+</tr>
+<tr>
+<td>Click</td>
+<td>Grab (toggle or hold)</td>
+</tr>
+<tr>
+<td>Alt</td>
+<td>Assist pose, or direct grab at the crosshair</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Teleport</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Reach for the bag</td>
+</tr>
+<tr>
+<td>V</td>
+<td>Third person</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Quick access wheel</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Hand to hand</td>
+</tr>
+<tr>
+<td>P / G</td>
+<td>Photo / point</td>
+</tr>
+<tr>
+<td>C or middle mouse</td>
+<td>Swing</td>
+</tr>
+<tr>
+<td>Tab</td>
+<td>Game menu</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>Mod menu (F7 belongs to <a class="mod-link" href="https://github.com/sinai-dev/UnityExplorer" title="UnityExplorer by sinai-dev" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>UnityExplorer</a>)</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Debug overlay</td>
+</tr>
+</tbody>
+</table></div>
+<p>Direct grabs call <code>Interactor.StartInteract(target, false, false, true)</code> after <code>ResetTimeout</code>; without the reset, <code>HasTimedOut</code> blocks the interaction.</p>
+<h3 id="camera-and-keyboard-traps">Camera and keyboard traps<a class="anchor" href="#camera-and-keyboard-traps" title="Permanent link">#</a></h3>
+<div class="admonition trap">
+<p class="admonition-title">The flatscreen camera sits at the floor</p>
+<p><strong>Cause.</strong> <code>VRTrackedDevice.UpdatePosition</code> only writes the camera when a headset pose exists. A camera parented under the rig therefore stays at the rig origin, which is the floor.</p>
+<p><strong>Rule.</strong> Write the camera in world space at the rig root plus the eye height every frame.</p>
+<p><strong>Check.</strong> At the main menu the view is at standing height and R/F move it.</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">Holding Ctrl+Q quits to the menu</p>
+<p><strong>Cause.</strong> <code>GameModeManager.CheckQuitKeyDuration</code> treats Ctrl+Q held for 5 seconds as quit to menu (<code>quitKeys</code>). On a keyboard, Ctrl is combat and Q is select left hand, so normal play triggers it. Z is the game's camera stabiliser toggle (<code>CameraStabelizer.StabelizeCamera</code>, the spelling is the game's).</p>
+<p><strong>Rule.</strong> Patch both inert while a flatscreen mod is active.</p>
+<p><strong>Check.</strong> Hold Ctrl+Q for 6 seconds in a world and stay in it.</p>
+</div>
+<p>A HUD box with fixed size clips its text (size a <code>TextBox</code> from its content), and Esc must not lock the user out of the mouse (let Esc toggle capture, and a click re-capture).</p>
+<div class="admonition trap">
+<p class="admonition-title">Forcing one camera kills every other camera</p>
+<p><strong>Cause.</strong> A flatscreen tool that forces its camera by disabling every other camera in the scene, and never restores them, leaves a freecam or editor camera opened afterwards dark.</p>
+<p><strong>Rule.</strong> If several tools want the desktop view, give one owner the decision (a small camera director), and restore what you disable.</p>
+<p><strong>Check.</strong> Open an editor camera while the flatscreen mod runs and see that both render.</p>
+</div>
+<h2 id="what-works-without-a-headset">What works without a headset<a class="anchor" href="#what-works-without-a-headset" title="Permanent link">#</a></h2>
+<p>Verified on a local test server with a flatscreen client: walking, running, eye height, single-hand grabs at the crosshair, docking to the belt and bag, eating and drinking, the quick access wheel, swinging a held weapon, teleport, the game menu and joining a dedicated server with a saved character.</p>
+<p>Needs a headset: two-handed articulated tasks, gestures, finger poses and true six-degree-of-freedom hand motion (hand velocity, for example). Climbing is a best-effort emulation. If a headset is connected and the mod is forced to flatscreen, the FOV cannot be changed.</p>
+<p>The flycam (<code>/fly</code>) has no hands at all, so nothing in the second list and little of the first.</p>
+<div class="admonition note">
+<p class="admonition-title">Input on this build</p>
+<p>Legacy <code>UnityEngine.Input</code> throws on this game because input handling is switched to the Input System package. Any flatscreen tool you write reads keys through <code>UnityEngine.InputSystem.Keyboard.current[Key.F1].wasPressedThisFrame</code> and <code>Mouse.current</code>. See <a href="vr-input-and-hands.html">VR input, hands and movement</a>.</p>
+</div>
+<h2 id="driving-hands-from-the-keyboard">Driving hands from the keyboard<a class="anchor" href="#driving-hands-from-the-keyboard" title="Permanent link">#</a></h2>
+<p>The selected hand follows the crosshair, reach-limited, and the mouse wheel sets its distance. Measured on a local test server:</p>
+<ul>
+<li>The flatscreen hand reaches about 0.45 to 0.5 m from the head, and no lower than about 0.55 m below it. Floor items and low chest lid handles are out of reach standing up.</li>
+<li>Crouching (lowering the eye height with R/F) makes a real floor pick-up work without moving the item.</li>
+<li>Grip only grabs on an open-to-closed change near the item. Holding the button closed and sweeping the hand onto an item does nothing.</li>
+<li>A held sword's blade runs along the back of the fist, about 90 degrees up from the hand's aim direction. To chop something, put it about 0.7 m from the hand and sweep the aim downward in quick small steps; slow steps let the item fall before the grip closes.</li>
+<li>A downed player's hands get <code>Interactor.overrideChannels = DownedCharacter</code> and every grab fails until they get up. When they do, the game's <code>DownedState</code> saves, destroys and respawns hand items, so held items come back under new entity ids.</li>
+<li>The flatscreen camera keeps its own world yaw and ignores <code>LocomotionController.RotateTo</code>. A mod that turns the player (a portal, a teleport that sets facing) cannot be judged from a flatscreen client.</li>
+</ul>
+<p>When a hand cannot reach, move the thing instead: the stock console <code>select &lt;id&gt;</code> then <code>select move up 0.55</code> or <code>select move exact x,y,z</code> brings any entity into reach. Moving a placed crate this way breaks its saved position match, so do it only on scratch worlds.</p>
+<h2 id="testing-with-a-flatscreen-client-on-a-local-server">Testing with a flatscreen client on a local server<a class="anchor" href="#testing-with-a-flatscreen-client-on-a-local-server" title="Permanent link">#</a></h2>
+<p>A flatscreen client against a local dedicated server is enough to check most of what a player does. The client-side facts that matter:</p>
+<ul>
+<li>Point the <code>XR_RUNTIME_JSON</code> environment variable at a runtime file that does not exist. SteamVR then never starts, even on a machine with a headset plugged in.</li>
+<li>Use <code>/fly</code> only for observation. <code>FlyCamFilter</code> refuses it on <a class="mod-link" href="https://github.com/ModdingTavern/TavernLib" title="TavernLib by ModdingTavern team" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>TavernLib</a> servers unless the account holds a Fly-capable role, and a Fly client has no save or hands, so it cannot test anything a player does.</li>
+<li>Give each game its own <a class="mod-link" href="https://github.com/LavaGang/MelonLoader" title="MelonLoader by LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>MelonLoader</a> folder with <code>--melonloader.basedir &lt;profile&gt;</code> (<a class="mod-link again" href="https://github.com/LavaGang/MelonLoader" title="MelonLoader by LavaGang" target="_blank" rel="noopener">MelonLoader</a> 0.7.3 honours it): its own <code>Mods</code>, <code>UserData</code> and <code>Latest.log</code>, and the game folder is never written. Add <code>-logFile</code> so Unity's <code>Player.log</code> stays untouched.</li>
+<li><code>--melonloader.basedir</code> moves only <a class="mod-link again" href="https://github.com/LavaGang/MelonLoader" title="MelonLoader by LavaGang" target="_blank" rel="noopener">MelonLoader</a>'s own folders. A mod that builds its data path from <code>Application.dataPath</code> still writes the real game folder's <code>UserData</code>. Use <code>MelonLoader.Utils.MelonEnvironment.UserDataDirectory</code> in your mod.</li>
+<li>A fresh world puts the player in the customization room. The room's handlers live on <code>Cosmetic House(Clone)</code> (its <code>ExitCustomizationRoom()</code> leaves it); <code>FindObjectOfType</code> returns the menu's <code>Cosmetic Interface</code> first, which has no handlers.</li>
+</ul>
+<div class="admonition trap">
+<p class="admonition-title">An idle test client freezes after about ten minutes</p>
+<p><strong>Cause.</strong> The server kicks an idle player for being AFK about 10.5 minutes after the join. The client keeps saying it is playing and its world just freezes, so it reads as "the server lost the player". A look plus a short walk does not reset the timer; only a server-side position change or a tool hit does.</p>
+<p><strong>Rule.</strong> On scratch worlds run <code>settings changesetting server HasAFKTimer false</code> then <code>settings save</code> before long sessions.</p>
+<p><strong>Check.</strong> The server's game log has a "kicked for: 'being AFK'" line, and <code>player list</code> returns an empty result.</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">Damage reads zero right after a join</p>
+<p><strong>Cause.</strong> Every join and respawn grants a few seconds of spawn protection (<code>PlayerHealth.isInvincibleToImpacts</code>), applied on the server.</p>
+<p><strong>Rule.</strong> Wait out the protection before any damage test.</p>
+<p><strong>Check.</strong> Repeat the hit a few seconds later and the number moves.</p>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">Starting a second client leaks the first</p>
+<p><strong>Cause.</strong> Launching a new client while one runs leaves the old process alive.</p>
+<p><strong>Rule.</strong> Stop the running client first, then start the next one.</p>
+<p><strong>Check.</strong> Only one game process is listed after the restart.</p>
+</div>
+<p>A client restart also truncates <code>Latest.log</code>, so copy it first if you need the earlier lines.</p>
+<h2 id="flatscreen-windows-inside-a-vr-session">Flatscreen windows inside a VR session<a class="anchor" href="#flatscreen-windows-inside-a-vr-session" title="Permanent link">#</a></h2>
+<p>You can also keep the headset on and add a desktop view for a tool. In VR the desktop window mirrors the left eye (<code>gameViewRenderMode = LeftEye</code>), so a tool has two working options:</p>
+<ul>
+<li>A detached <code>Camera</code> with <code>stereoTargetEye = None</code>, <code>targetDisplay</code> 0 and a high depth, which paints over the mirror while the headset renders its own pass. The in-game prefab editor works this way; see <a href="in-game-editors.html">in-game editors</a>. <code>XRSettings.showDeviceView</code> and <code>targetDisplay</code> routing to display 2 were tried and are no-ops or footguns.</li>
+<li>An IMGUI window, which draws on the desktop view only.</li>
+</ul>
+<p><code>Camera.main</code> is null in every mode, flycam included, because nothing is tagged <code>MainCamera</code>. Resolve the eye camera from <code>PlayerController.Current.Camera</code>.</p>
+<h3 id="unityexplorer-on-a-monitor">UnityExplorer on a monitor<a class="anchor" href="#unityexplorer-on-a-monitor" title="Permanent link">#</a></h3>
+<p><a class="mod-link" href="https://github.com/sinai-dev/UnityExplorer" title="UnityExplorer by sinai-dev" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>UnityExplorer</a> is the usual runtime inspector. On a flatscreen client: F7 frees the cursor, but the mouse still turns the camera. Backspace in one of its text fields leaves the cursor unlocked for the session. Its Object Search can return nothing even with an empty name filter: keep "Searching for" on UnityObject, or use the C# Console tab, where <code>GameObject.Find("...").SetActive(false)</code> worked when the search did not. In VR its overlay is visible but cannot be clicked, because the game's VR input module eats the mouse, so probes that run inside a headset session must not need a click. See <a href="../setup/runtime-probes.html">runtime probes</a>.</p>
+<h2 id="a-flycam-that-asks-the-server-flycambomb">A flycam that asks the server: FlycamBomb<a class="anchor" href="#a-flycam-that-asks-the-server-flycambomb" title="Permanent link">#</a></h2>
+<p><a class="mod-link local" href="../mods/flycambomb.html" title="FlycamBomb by TheRavenSeb">FlycamBomb</a> by TheRavenSeb is a small public example of a flycam client talking to a server half. It shows two rules worth knowing.</p>
+<p>A client cannot spawn. A player's game uses <code>ClientSpawnManager</code>, and <code>SpawnInternal</code> logs "Cant spawn as client" and returns null. So the client sends the flycam position as a UTF8 <code>x,y,z</code> string on a custom message, and the server reads the sender from <code>connection.Player</code>, queues the request, then in <code>OnUpdate</code> spawns Dynamite (<code>31326</code>) with <code>SpawnHelper.Spawn</code> and calls <code>Fuse.TryLight()</code>.</p>
+<p>The DLL is one file for both sides, and it detects the server by looking for <code>/start_server</code> in <code>Environment.GetCommandLineArgs()</code>, not by <code>ApplicationManager.IsHeadless</code>. The launcher's "show game" option starts a server without <code>-batchmode</code> or <code>-nographics</code>, so <code>IsHeadless</code> is false on a real server.</p>
+<p>Message number 31 is shared by several mods; a new mod picks a free number from the <a href="../reference/message-numbers.html">message number registry</a>. A server half like this must check who is asking and how often before it spawns anything. Built, not run. See <a href="../server/custom-messages.html">custom network messages</a> for the message pattern.</p>
+<h2 id="related-pages">Related pages<a class="anchor" href="#related-pages" title="Permanent link">#</a></h2>
+<ul>
+<li><a href="vr-input-and-hands.html">VR input, hands and movement</a></li>
+<li><a href="../traps/client-mods-and-vr.html">Client mods and VR traps</a></li>
+<li><a href="../server/tavernlib.html">TavernLib</a></li>
+</ul>
+    </article>
+    <nav class="pager"><a class="prev" href="procedural-art-and-vfx.html"><span>Previous</span>Procedural art and effects</a><a class="next" href="in-game-editors.html"><span>Next</span>In-game editors</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/client/flatscreen-and-flycam.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#the-native-flycam-fly">The native flycam: /fly</a><ul><li><a href="#what-the-flycam-cannot-do">What the flycam cannot do</a></li><li><a href="#joining-a-community-server-with-fly">Joining a community server with /fly</a></li></ul></li><li><a href="#the-flatscreen-mod-a-real-character-on-a-monitor">The flatscreen mod: a real character on a monitor</a><ul><li><a href="#how-it-works">How it works</a></li><li><a href="#controls">Controls</a></li><li><a href="#camera-and-keyboard-traps">Camera and keyboard traps</a></li></ul></li><li><a href="#what-works-without-a-headset">What works without a headset</a></li><li><a href="#driving-hands-from-the-keyboard">Driving hands from the keyboard</a></li><li><a href="#testing-with-a-flatscreen-client-on-a-local-server">Testing with a flatscreen client on a local server</a></li><li><a href="#flatscreen-windows-inside-a-vr-session">Flatscreen windows inside a VR session</a><ul><li><a href="#unityexplorer-on-a-monitor">UnityExplorer on a monitor</a></li></ul></li><li><a href="#a-flycam-that-asks-the-server-flycambomb">A flycam that asks the server: FlycamBomb</a></li><li><a href="#related-pages">Related pages</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

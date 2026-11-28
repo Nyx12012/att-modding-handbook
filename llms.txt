@@ -1,0 +1,190 @@
+# A Township Tale modding docs
+
+Plain text index of every page.
+
+- ATT Modding Handbook (index.html): What we know about modding A Township Tale on PC and on Meta Quest, written down so nobody has to learn it twice.
+- Start here (start/index.html): How the game is built, which surface to mod, and the ecosystem around it.
+- How the game is built (start/how-the-game-is-built.html): The runtime facts everything else assumes, on PC, on the dedicated server and on Quest.
+- Pick the right surface (start/pick-your-surface.html): Server mod, client mod, launcher addon, outside program or Quest mod: where a feature belongs.
+- The modding ecosystem (start/ecosystem.html): The libraries everyone builds on, who maintains them and where mods are published.
+- Your first hour (start/first-hour.html): From nothing to a mod that loads and logs on a local server.
+- Glossary (start/glossary.html): The terms this handbook uses, one line each.
+- Toolchain (setup/index.html): Building, reverse engineering and releasing mods on PC.
+- Build environment for PC mods (setup/pc-environment.html): The compiler, the references and the project file for a net35 mod.
+- Reverse engineering the game (setup/reverse-engineering.html): Decompiling, searching and reading the game without fooling yourself.
+- Runtime probes and a game reference index (setup/runtime-probes.html): Finding out what static reading cannot show, and keeping the answers.
+- Project layout for one, two and three targets (setup/project-layout.html): How to lay out a mod that has a server half, a PC client half and a Quest build.
+- Packaging and releasing a mod (setup/packaging-and-release.html): What goes in the zip, the README and the release, and the mistakes that reach users.
+- Server mods (server/index.html): The authoritative side: TavernLib, the console, players, entities, items and the world.
+- TavernLib (server/tavernlib.html): The library every community server runs, what it gives a mod and what changed between versions.
+- Anatomy of a server mod (server/server-mod-anatomy.html): What a server mod is, when its code runs and where Unity-touching patches must go.
+- Modules and console commands (server/modules-and-commands.html): Declaring a module and its commands so the console finds them.
+- The console argument binder (server/console-binder.html): How the console turns text into typed arguments, and how it fails silently.
+- The result envelope and silent no-ops (server/result-envelope.html): Reading a command result correctly, and the cases where success means nothing happened.
+- Stock command catalogue (server/command-catalogue.html): The commands a stock server exposes, grouped by module.
+- Players, connections and identity (server/players-and-identity.html): Who a player is on the server, which identity fields can be trusted and how to resolve a user.
+- Roles and permissions (server/roles-and-permissions.html): The role model a stock server has and how a mod checks it.
+- Messaging players from the server (server/messaging-players.html): Every way a server can put words in front of a player.
+- Entities, prefabs and hashes (server/entities-and-prefabs.html): Finding things in the world and identifying them in a way that survives a restart.
+- Spawning and save strings (server/spawning.html): Creating items and structures from code and from text.
+- The chunk grid (server/chunks.html): How the world is divided, and the split between a player's chunk and their body's chunk.
+- Items, containers and inventory (server/items-and-containers.html): Reading and changing what a player or a chest holds.
+- Item naming (server/item-names.html): One item, three spellings: resolving names without guessing.
+- Stats, health and buffs (server/stats-health-buffs.html): The stat model, damage, healing, teleport and timed effects.
+- Custom network messages (server/custom-messages.html): Sending your own messages between a server mod and a client mod.
+- Designing a two-sided mod (server/two-sided-mods.html): A server half and an optional client half that stay honest with each other.
+- Config and migration (server/config-and-migration.html): Loading config, merging defaults and shipping a changed default to servers that already exist.
+- Persistence, dry runs and undo (server/persistence-and-safety.html): Keeping state across restarts and making destructive features safe to ship.
+- Organising a large server mod (server/large-mod-architecture.html): How to structure a server mod that has grown past a handful of features, and the rules that keep it working.
+- Client mods (client/index.html): The PC client: MelonLoader, Harmony, VR input, in-game UI, visuals and performance.
+- MelonLoader on this game (client/melonloader-on-att.html): The shape of a client mod and when each callback fires.
+- Harmony patterns that work (client/harmony-patterns.html): Patching the Mono build: what is reliable, what silently fails.
+- VR input, hands and movement (client/vr-input-and-hands.html): Reading the controllers and working with the player's hands and body.
+- In-game UI surfaces (client/ui-surfaces.html): Every place a mod can put an interface in front of a VR player.
+- Quick access bubbles (client/quick-access-bubbles.html): Adding your own bubbles to the player's quick access menu.
+- Tablet pages (client/tablet-pages.html): Adding pages, buttons and lists to the in-game tablet.
+- Main menu and boards (client/main-menu-and-boards.html): Building server browsers, settings boards and a mods board in the main menu.
+- Friends, chat and cross-server identity (client/social-and-chat.html): Social features built on stock servers.
+- HUD, map overlays and nameplates (client/hud-and-overlays.html): Putting persistent information in a VR player's view.
+- Graphics levers and performance (client/graphics-and-performance.html): What really costs frames on this game and which levers move them.
+- Lighting, post-processing and recolour (client/lighting-post-recolour.html): Changing how the world looks without shipping assets.
+- Procedural art and effects (client/procedural-art-and-vfx.html): Drawing textures and effects in code so a mod ships no art.
+- Flatscreen play and the flycam (client/flatscreen-and-flycam.html): Running the VR game on a monitor for development and testing.
+- In-game editors (client/in-game-editors.html): How to build a prefab editor and an effects preview that run inside the game.
+- Movement experiments: scale, swimming and solo play (client/movement-experiments.html): Techniques for changing player size, swimming, solo play and colour assistance from a client mod, and the traps behind each.
+- Game systems (systems/index.html): How the game's own systems work and how to extend each of them.
+- What a server can and cannot add (systems/custom-content-limits.html): The hard wall on custom art, its exceptions, and what needs a client mod.
+- Registry injection (systems/registry-injection.html): Adding entries to the game's own registries, and why that alone is not enough.
+- Save strings (systems/save-strings.html): The text format behind every object, and how to write, check and replace it by hand.
+- Custom items from templates (systems/object-packs.html): How to turn a model and a data file into a real item by copying a shipped template.
+- From a Blender model to an item (systems/models-from-blender.html): The route a model takes from a 3D file to something you can hold.
+- Hats and cosmetics (systems/hats-and-cosmetics.html): Wearables, the outfit stream and why custom cosmetic hashes go wrong.
+- Cooking internals (systems/cooking.html): How stews, cauldrons and ingredients work underneath.
+- The cooking library (systems/cooking-library.html): Recipes as an API: adding stews and liquids from a mod.
+- Liquids, drinks and buff visuals (systems/liquids-and-effects.html): What happens when a player drinks, and how effects are shown.
+- Crafting and recipes (systems/crafting-and-recipes.html): The crafting deck, connection slots, the chisel, the recipe API by another author, and server-side container crafting and build copying.
+- Smelting, moulds and metals (systems/smelting-and-metals.html): Smelters, fuel, moulds and adding a new metal.
+- Repair and durability (systems/repair-and-durability.html): Repair boxes, a repair shop and durability by material.
+- Containers, fixtures and teleporters (systems/containers-and-fixtures.html): Chests, bags, docks and world fixtures a mod can rely on.
+- Books, pages and info boards (systems/books-and-boards.html): Written content in the world.
+- Skills and progression (systems/skills-and-progression.html): The skill system, its capacity limits and adding trees and pages.
+- Worlds and scenes (systems/worlds-and-scenes.html): Scenes, scene indices and what forcing a scene does to a save.
+- Caves, domains and custom worlds (systems/caves-domains-islands.html): Generated layers, instanced spaces and placing whole structures.
+- NPCs and enemies (systems/npcs-and-enemies.html): Spawning creatures and giving characters jobs, homes and paths.
+- Weapons and projectiles (systems/weapons-and-projectiles.html): How held items get a trigger, land hits on the server, move parts in sync and carry melee damage.
+- Vehicles and networked physics (systems/vehicles-and-physics.html): Driving a large object with a player riding it, and what that shows about rigidbodies over the network.
+- Fishing, food and survival (systems/fishing-food-survival.html): How to build a fishing loop, add new foods, add a thirst stat and make any item edible.
+- Building a wave survival mode (systems/wave-modes.html): How to build round-based enemies, points and props from game creatures, without Unity.
+- Voice and audio (systems/voice-and-audio.html): Why voice is missing on community servers and every route that was tried.
+- Case study: proximity voice (systems/proximity-voice.html): The voice system that works: architecture, ports, codec and launcher integration.
+- Magic and large systems (systems/magic/index.html): What the game gives a mod that adds magic or any other large two-sided system, and where each part is documented.
+- Circles and procedural art (systems/magic/circles-and-procedural-art.html): Painting circle art in code, the glow shaders the build already has, and pinning visuals to the hand bones.
+- Speech recognition input (systems/magic/incantation-and-voice.html): Why speech recognition cannot run inside the game process, and how a helper process gets spoken words into a mod.
+- Server effects and custom stats (systems/magic/spells-and-effects.html): The game APIs behind server-side effects, custom stats built on the native stat system, per-player save records, and the traps of each.
+- Custom skill trees and shrines (systems/magic/skill-tree-and-shrine.html): Injecting a custom tree into native progression and pointing a native shrine at it.
+- Mixed servers (systems/magic/mixed-servers.html): Requiring a two-sided mod at the join, and what a client without it does with custom stats, liquids, pages and slots.
+- Quest mods (quest/index.html): Modding the Meta Quest build: IL2CPP, setup, rules, assets, delivery and testing.
+- The Quest build (quest/the-quest-build.html): What is different about the game on a headset.
+- Setting up for Quest modding (quest/setup.html): The loader, the interop assemblies, adb and the folders on the headset.
+- Your first Quest mod (quest/first-quest-mod.html): A minimal mod that loads on the headset and proves it.
+- IL2CPP rules for this game (quest/il2cpp-rules.html): The rules a Quest mod must follow, each with the failure it prevents.
+- Harmony on Quest (quest/harmony-on-quest.html): What can be patched on IL2CPP and what silently cannot.
+- Assets on Quest (quest/assets-on-quest.html): Bundles, shaders, textures and keeping them loaded.
+- Joining community servers from Quest (quest/joining-community-servers.html): What a headset can join, what the server sees when it does, and how to host for headsets.
+- Delivering mods: the board and the catalog (quest/mods-board.html): How Quest players get mods without a PC.
+- Headset operations with adb (quest/headset-operations.html): Backing up, pushing files, reading logs and recovering a headset.
+- PC content on Quest (quest/pc-content-on-quest.html): Giving Quest players the creatures, items and areas the Quest build lacks.
+- Case study: the forest and the overworld on Quest (quest/forest-and-overworld.html): Delivering whole scenes to a headset.
+- Performance on Quest (quest/performance-on-quest.html): What costs frames on a headset and the fixes that worked.
+- Testing Quest mods (quest/testing-quest-mods.html): Proving a Quest build before it reaches a headset, and what only a headset can show.
+- Quest trap list (quest/quest-traps.html): Every Quest-specific trap in one place.
+- Porting PC mods to Quest (porting/index.html): What a port is, what needs one and how big it will be.
+- A port, step by step (porting/step-by-step.html): The method we use for every port, from the first scan to a headset run.
+- Mono to IL2CPP translation table (porting/translation-table.html): Before and after pairs for every pattern we have had to translate.
+- The porting toolkit (porting/toolkit.html): Nine tools that size a port, scaffold it, check the Quest build without a headset and publish it.
+- Publishing a port (porting/publishing-a-port.html): Permission, licences, repository layout and releases for a port of someone else's mod.
+- Port review checklist (porting/checklist.html): A list to run before calling a port done.
+- Port case studies (porting/case-studies/index.html): Real ports of PC mods to the Quest build and what each one taught.
+- Custom Recipes API (porting/case-studies/customrecipesapi.html): Porting a recipe API library that other mods depend on.
+- Metal Handle Moulds (porting/case-studies/metalhandlemoulds.html): Porting a content mod that sits on a ported library.
+- Stinger Readded (porting/case-studies/stingerreadded.html): Porting a weapon mod and splitting out its libraries.
+- Custom Skills API and Hand On Side (porting/case-studies/customskillsapi-and-handonside.html): Two small libraries split out of a larger port.
+- SyncLib (porting/case-studies/synclib.html): Porting the sync library other mods use to talk between halves.
+- Skill Tree Pages (porting/case-studies/skilltreepages.html): Porting a UI mod that adds pages to the skill tree.
+- Repair Shop (porting/case-studies/repairshop.html): Porting a mod with workers, baked art and its own network message.
+- Portal Gun (porting/case-studies/portalgun.html): Porting a physics gadget with assets and masks.
+- Satchel (porting/case-studies/satchel.html): Porting an inventory mod and the patch that could not be made.
+- Gourd Hoops (porting/case-studies/gourdhoops.html): A small dock rule change with a server half, two client builds, and testing a hand action without a headset.
+- Hydrate or Dierate (porting/case-studies/hydrateordierate.html): Porting a survival mod with its own message type, and what its client half needs on Quest.
+- Armor on Quest (porting/case-studies/armor.html): How wearable armour reached Quest players, and the porting techniques a worn-item mod needs.
+- Launcher and tools (launcher/index.html): TavernLauncher, TavernKeeper addons in Python, modpacks and editor tooling.
+- TavernLauncher and TavernKeeper (launcher/launcher-overview.html): What the launcher does for players and server owners, and where addons fit.
+- Launcher versions and what broke (launcher/launcher-versions.html): The compatibility history from 1.8.1 on.
+- Writing a launcher addon (launcher/writing-addons.html): A Python addon from manifest to window.
+- Addon traps (launcher/addon-traps.html): Window lifecycle, toolkit crashes and other things that bite addon authors.
+- Addon catalogue (launcher/addon-catalogue.html): The public launcher addons and upstream launcher work, with what each does, the hook it uses and how far it is proven.
+- Modpacks and profiles (launcher/modpacks.html): Switching sets of mods, and the rule that a server only adds mods.
+- Editor tooling (launcher/editor-tooling.html): How to build editor diagnostics for ATT mod code and a local save string editor, and what building them taught.
+- Outside the game (integration/index.html): Talking to a server from other programs: the console, the event feed, bots and panels.
+- Reaching the console (integration/console-transports.html): The web server, its ports and the HTTP and websocket transports.
+- Auth and tokens (integration/auth-and-tokens.html): How a console client proves who it is, in concept.
+- The event feed (integration/event-feed.html): Subscribing to what happens on a server.
+- The game channel link (integration/game-channel.html): A custom message type for richer two-way traffic between the game and another process.
+- Client libraries (integration/client-libraries.html): The JavaScript and Python libraries for the console, and others like them.
+- Security posture (integration/security-posture.html): What is closed, what is deliberately open and what an operator must check.
+- Discord bots (integration/discord-bots.html): A bot that drives a server through the console.
+- In-game bots (integration/in-game-bots.html): Giving a bot a body: a tablet menu, menus drawn on the client, a shared room in the sky and crowds of fake players.
+- Web admin panels (integration/admin-panels.html): Sessions, operations and preview then commit.
+- Webhooks from inside the server (integration/webhooks-from-the-server.html): Posting to a web service from a net35 server mod.
+- Hosting and operations (hosting/index.html): Running a community server, deploying mods, fixing joins, performance and trust.
+- Running a community server (hosting/running-a-server.html): The dedicated server, its ports, containers and the files that matter.
+- The join path and server config (hosting/join-path-and-config.html): The ports, the config files and the failure messages behind a join to a community server.
+- Join triage (hosting/join-triage.html): Diagnosing a failed join in order, from the cheapest check.
+- Deploying mods to a live server (hosting/deploying-mods.html): Replacing a DLL without corrupting a running server.
+- Server performance (hosting/server-performance.html): What the stock server does, the costs measured on busy servers, how a server mod can cut them, the client send fix and why multicore is out.
+- Server trust (hosting/server-trust.html): What a server must check for itself, how to write a guard that does it, and what the public guards cover.
+- Version compatibility for server owners (hosting/version-compatibility.html): What to check before updating the game, the server library, the launcher or a mod.
+- Testing (testing/index.html): Offline check suites, and the rules that keep any test of a mod honest.
+- Offline check suites (testing/offline-suites.html): Tests that run without the game and still catch real bugs.
+- Traps (traps/index.html): Hundreds of things that look like they work and do not, each with the cause, the rule and a check.
+- Symptom index (traps/symptom-index.html): Every trap and dead end in the handbook by its heading, on one page.
+- Console and commands (traps/console.html): Traps in sending, binding and reading console commands.
+- Items, entities and the world (traps/items-entities-world.html): Traps in finding, naming and changing things in the world.
+- Stats, health and buffs (traps/stats-health-buffs.html): Traps in the stat model and timed effects.
+- Progression and registries (traps/progression-and-registries.html): Traps in injected game data, skills and progression.
+- Config and migration (traps/config-and-migration.html): Traps in defaults, merges and migrations.
+- Client mods and VR (traps/client-mods-and-vr.html): Traps in client code, input, UI and rendering.
+- Build, reverse engineering and file scanning (traps/build-and-reverse-engineering.html): Traps in compiling, decompiling and searching.
+- Tests and verification (traps/tests-and-verification.html): Traps in tests and in proving a change.
+- Deploy, hosting and operations (traps/deploy-and-hosting.html): Traps in running and updating a live server.
+- Launcher addons (traps/launcher-addons.html): Traps in Python addons for the launcher.
+- Networking and integration (traps/networking-and-integration.html): Traps between the game and other programs.
+- Two-step writes and admin surfaces (traps/admin-surfaces.html): Traps in preview then commit flows and panels.
+- Measurement, voice and client actions (traps/measurement-and-voice.html): Traps in measuring, audio and speech input, and the feedback and authority of client actions.
+- Dead ends (traps/dead-ends/index.html): Approaches that were tried and provably do not work, with the mechanism and the alternative.
+- Client dead ends (traps/dead-ends/client.html): Art, input, performance and voice approaches that do not work.
+- Server and content dead ends (traps/dead-ends/server-and-content.html): Registry injection, authority, stats and console approaches that do not work.
+- Platform and networking dead ends (traps/dead-ends/platform-and-networking.html): Harmony, auth, ports and joining approaches that do not work.
+- Progression dead ends (traps/dead-ends/progression-and-magic.html): What failed while building a custom progression system.
+- Tooling and process dead ends (traps/dead-ends/tooling-and-process.html): Config, deploy, reverse engineering, bots and launcher approaches that do not work, and the ones that only look dead.
+- Mod catalog (mods/index.html): Every public mod, library, addon and tool this handbook draws on, ours and other authors', with links to their repositories.
+- Lessons and studies (history/index.html): Method lessons that apply to any closed source game, and the feasibility studies with their verdicts.
+- Working habits that paid off (history/lessons.html): Method lessons and engineering rules, each with its reason, most of them not about this game at all.
+- Feasibility studies (history/studies/index.html): Questions examined in depth, with verdicts.
+- Custom models and textures (history/studies/custom-models-and-textures.html): Can a server give players new art? The study and the verdict.
+- A modpack-scale overhaul (history/studies/overhaul-modpack.html): Could the game carry a large overhaul built from public mods? System by system.
+- A multicore server (history/studies/server-multicore.html): Why the dedicated server cannot use more cores.
+- Mixed servers and any-connect crafting (history/studies/mixed-and-any-connect.html): Two studies on relaxing what the game enforces.
+- Client libraries, shared channels and hot loading (history/studies/client-apis-and-dev-links.html): What the game allows for a Quest library that server mods drive, a shared message channel, server-described scenes and hot-loaded builds.
+- Ideas backlog (history/studies/ideas-backlog.html): Everything else that was thought through and not built.
+- AI skill pack (ai/index.html): A skill and a single-file guide that give an AI assistant what it needs to write ATT mods.
+- Using the AI skill pack (ai/using-the-skill.html): Installing the pack in the assistant you use, and working with it so the result is real code.
+- Prompts that work (ai/prompts.html): Prompts for the common modding jobs, and the habits that make an assistant's answer checkable.
+- Files and volumes (ai/volumes.html): Every file of the AI pack, how large it is and what it holds.
+- Reference (reference/index.html): Versions, ports, message numbers, hash ranges and data files.
+- Runtime and version matrix (reference/runtime-and-versions.html): Which game builds, loaders, libraries and launchers are known to work together.
+- Network ports (reference/ports.html): Every port the game, the server and the tools use.
+- Message number registry (reference/message-numbers.html): Custom network message numbers claimed by known mods.
+- Hash registry (reference/hash-ranges.html): Custom item, prefab and skill hashes claimed by known mods.
+- Prefab and component data (reference/prefab-data.html): Where prefab names, hashes and component ids come from and how to query them.
+- Site map (reference/site-map.html): Every page in the handbook on one page.

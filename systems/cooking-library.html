@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cooking library · Game systems · ATT Modding Handbook</title>
+<meta name="description" content="Recipes as an API: adding stews and liquids from a mod.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Game systems</a></summary><ul><li><a class="" href="custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="registry-injection.html">Registry injection</a></li><li><a class="" href="save-strings.html">Save strings</a></li><li><a class="" href="object-packs.html">Custom items from templates</a></li><li><a class="" href="models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="cooking.html">Cooking internals</a></li><li><a class="" href="cooking-library.html" aria-current="page">The cooking library</a></li><li><a class="" href="liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="repair-and-durability.html">Repair and durability</a></li><li><a class="" href="containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="skills-and-progression.html">Skills and progression</a></li><li><a class="" href="worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="voice-and-audio.html">Voice and audio</a></li><li><a class="" href="proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details><summary><a class="sec" href="../reference/index.html">Reference</a></summary><ul><li><a class="" href="../reference/runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="../reference/ports.html">Network ports</a></li><li><a class="" href="../reference/message-numbers.html">Message number registry</a></li><li><a class="" href="../reference/hash-ranges.html">Hash registry</a></li><li><a class="" href="../reference/prefab-data.html">Prefab and component data</a></li><li><a class="" href="../reference/site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Game systems</a></div>
+    <article class="doc">
+      <h1>The cooking library</h1>
+      <p class="lead">Recipes as an API: adding stews and liquids from a mod.</p>
+      <p><a class="mod-link" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CookingLib</a> is a public <a class="mod-link" href="https://github.com/LavaGang/MelonLoader" title="MelonLoader by LavaGang" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>MelonLoader</a> library by Shadow that turns the game's stew pot into an API. Other mods call it to add liquids, effects, stew recipes, infusions, stew ingredients made from non-food items, foods, roasting rules and pot rules, to change the game's own recipes, ingredients, garnishes, stews, foods and liquids, and to hear when players cook, drink and eat. On its own it adds no content, with one exception: it keeps stews in pots across restarts.</p>
+<p>This page is the reference for using it: install, who needs what, the registration hooks, every API class with its spec fields and limits, a complete example, how to prove it worked, versions, the Quest build, and two related mods. How the pot works underneath is on <a href="cooking.html">cooking internals</a>; drinking and effect durations are on <a href="liquids-and-effects.html">liquids, drinks and buff visuals</a>.</p>
+<h2 id="install-and-who-needs-it">Install and who needs it<a class="anchor" href="#install-and-who-needs-it" title="Permanent link">#</a></h2>
+<p>It is one DLL for both sides (client code lives in its own folder inside the same assembly). Put <code>CookingLib.dll</code> in the server's <code>Mods</code> folder; keep <code>CookingLib.xml</code> next to it when you build against it, for tooltips. Players need it only for some kinds of content:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>A mod adds</th>
+<th>Server needs</th>
+<th>Players need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server-only liquids and effects, stew recipes, infusions, cookables, pot rules, roasting rules, stew stage changes</td>
+<td><a class="mod-link" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CookingLib</a> and the mod</td>
+<td>nothing, vanilla players can join</td>
+</tr>
+<tr>
+<td>Items made edible</td>
+<td><a class="mod-link again" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener">CookingLib</a> and the mod</td>
+<td>nothing; with both they also hear the crunch</td>
+</tr>
+<tr>
+<td>Shared liquids and shared effects</td>
+<td><a class="mod-link again" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener">CookingLib</a> and the mod</td>
+<td><a class="mod-link again" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener">CookingLib</a> and the mod</td>
+</tr>
+<tr>
+<td>Shared recipes</td>
+<td><a class="mod-link again" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener">CookingLib</a> and the mod</td>
+<td>nothing while <code>SharedRecipePages</code> is off; with it on, <a class="mod-link again" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener">CookingLib</a> and the mod</td>
+</tr>
+<tr>
+<td>Changes to game recipes, ingredients, garnishes, foods and liquids</td>
+<td><a class="mod-link again" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener">CookingLib</a> and the mod</td>
+<td>nothing; with both they also see the new journal pages</td>
+</tr>
+</tbody>
+</table></div>
+<p>The design rule behind the table: anything that reaches a client only as a liquid's value (colour, look number, effect numbers) is server-only safe, and anything that needs a new definition on the client needs the mod there. The reasons are on <a href="liquids-and-effects.html#what-a-liquid-looks-like-on-the-wire">liquids, drinks and buff visuals</a>.</p>
+<h2 id="registration-hooks">Registration hooks<a class="anchor" href="#registration-hooks" title="Permanent link">#</a></h2>
+<p>Subscribe in <code>OnInitializeMelon</code>. There are three events on <code>CookingLib.Main</code>:</p>
+<ul>
+<li><code>Main.PreSetup</code>: register effects here, and only here. Liquids and pages are built at <code>Setup</code>, so effects must exist first.</li>
+<li><code>Main.Setup</code>: everything else (liquids, recipes, cookables, edibles, roasting, infusions, game changes).</li>
+<li><code>Main.PostSetup</code>: fires once every mod has registered. Read <code>Liquids.All</code> after this.</li>
+</ul>
+<p>Registering never throws. Each call returns an object with an <code>Error</code>; check it, or read <code>cookinglib status</code>. Ids are written <code>author.thing</code> and must never be renamed once a world has used them.</p>
+<h2 id="a-complete-example">A complete example<a class="anchor" href="#a-complete-example" title="Permanent link">#</a></h2>
+<p>A server-only mod that turns Iron Ore into a stew ingredient and adds a 4-slot ore stew that gives a 5-minute protection buff. Vanilla players can join, cook and drink it.</p>
+<div class="codehilite"><pre><span></span><code><span class="k">using</span><span class="w"> </span><span class="nn">System.Collections.Generic</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">CookingLib</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">MelonLoader</span><span class="p">;</span>
+
+<span class="na">[assembly: MelonInfo(typeof(OreStew.Mod), &quot;OreStew&quot;, &quot;1.0.0&quot;, &quot;you&quot;)]</span>
+<span class="na">[assembly: MelonGame(&quot;Alta&quot;, &quot;A Township Tale&quot;)]</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">OreStew</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Mod</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MelonMod</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">public</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnInitializeMelon</span><span class="p">()</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">CookingLib</span><span class="p">.</span><span class="n">Main</span><span class="p">.</span><span class="n">PreSetup</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">Effects</span><span class="p">.</span><span class="n">RegisterServerOnly</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">CustomEffectSpec</span>
+<span class="w">                </span><span class="p">{</span><span class="w"> </span><span class="n">Id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;you.ironskin&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Template</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Damage Protection Indirect effect&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Seconds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">300</span><span class="w"> </span><span class="p">});</span>
+<span class="w">            </span><span class="n">CookingLib</span><span class="p">.</span><span class="n">Main</span><span class="p">.</span><span class="n">Setup</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">Setup</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Setup</span><span class="p">()</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Cookables</span><span class="p">.</span><span class="n">Register</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">CookableSpec</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;you.ironore&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Iron Ore&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="n">Effects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">EffectSpec</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EffectSpec</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Damage&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Strength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">Chunk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;MushroomBrown Burnt Chunk Visual&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">SoakSeconds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2f</span><span class="w"> </span><span class="p">});</span>
+
+<span class="w">            </span><span class="n">StewRecipes</span><span class="p">.</span><span class="n">Register</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">StewRecipeSpec</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;you.orestew&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="n">Look</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Vegetable Ragu&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="n">Slots</span><span class="w"> </span><span class="o">=</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">new</span><span class="w"> </span><span class="n">SlotSpec</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;Iron Ore&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="k">new</span><span class="w"> </span><span class="n">SlotSpec</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;Iron Ore&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="k">new</span><span class="w"> </span><span class="n">SlotSpec</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;Carrot Full Ripe&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Carrot Full Cooked&quot;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                    </span><span class="k">new</span><span class="w"> </span><span class="n">SlotSpec</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;Vegetables Category&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                </span><span class="p">},</span>
+<span class="w">                </span><span class="n">ExtraEffects</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EffectSpec</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Effect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;you.ironskin&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Strength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1f</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">                </span><span class="n">Shade</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;#8A5A2B&quot;</span>
+<span class="w">            </span><span class="p">});</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Points worth copying: exactly 4 slots (the pot's ingredient count), both spellings of the carrot, a <code>Look</code> borrowed from a vanilla recipe, and gentle strengths (the game's own potions use about 2).</p>
+<h2 id="liquids">Liquids<a class="anchor" href="#liquids" title="Permanent link">#</a></h2>
+<ul>
+<li><code>Liquids.RegisterServerOnly(spec)</code>: a liquid only the server knows. Players receive it by value, so vanilla players see and drink it. It can be a stew base.</li>
+<li><code>Liquids.RegisterShared(number, spec)</code>: a real <code>LiquidDefinition</code> under a number from 1 to 65535 that no other mod uses. The server and every player need <a class="mod-link" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CookingLib</a> and your mod, and both sides must register it.</li>
+<li><code>Liquids.Fill(container, id, amount)</code>: pours into an empty container or one holding the same liquid. Server only.</li>
+<li><code>Liquids.Find(container.ContainedLiquid)</code>: the registered liquid a container holds, or null (null for vanilla liquids and stews). Server-only liquids match by value, so this still works after a restart.</li>
+<li><code>Liquids.Identify(...)</code>: returns a <code>LiquidInfo</code> whose <code>Kind</code> is <code>Vanilla</code>, <code>Shared</code>, <code>ServerOnly</code>, <code>Stew</code> or <code>Custom</code>. For a stew it also gives <code>Recipe</code>, <code>Stage</code> and <code>Ingredients</code>, but only until the stew goes through a save; after that it is a <code>Stew</code> with no name, as the game itself forgets it.</li>
+<li><code>Liquids.All</code> includes refused liquids; skip any with an <code>Error</code>.</li>
+</ul>
+<p><code>LiquidSpec</code> fields: <code>Id</code>, <code>Name</code>, <code>Look</code> (a liquid visual name such as <code>Water Liquid Visual Data</code> or <code>Default Stew Raw Liquid Visual Data</code>), <code>Color</code> (default white) or <code>Shade</code>, <code>Effects</code>, <code>Chunks</code>, <code>ConsumableThroughSkin</code> (default false), <code>SplashStrength</code> (default 1), <code>ColorsStews</code>, <code>CountsAsWater</code>, and <code>Thirst</code>.</p>
+<p>Server-only liquids add an internal entry named <code>cookinglib &lt;id&gt;</code> with a number above 65535 to the game's liquid list, so a pot can save a server-only base across a restart. Skip those entries if you walk that list. <code>LibLiquid.Definition</code> is null for server-only liquids (a breaking change in 0.2): key them by <code>Id</code>.</p>
+<p><code>LiquidSpec.Thirst</code> (a nullable float, minus 100 to 100, where 100 is a full thirst bar) is only stored. It exists for thirst mods such as <a class="mod-link local" href="../mods/hydrate-or-diedrate-quest.html" title="Hydrate or Diedrate Quest by TheRavenSeb">Hydrate or Diedrate Quest</a>; the field was contributed by that mod's author, TheRavenSeb. See <a href="liquids-and-effects.html#hydration-and-hunger-mods">liquids, drinks and buff visuals</a> for how a thirst mod reads it.</p>
+<h2 id="effects">Effects<a class="anchor" href="#effects" title="Permanent link">#</a></h2>
+<p>Effects are named by number, then exact game name, then alias. The aliases are stable in every later version:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Alias</th>
+<th>Game effect (number)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Speed</td>
+<td>Speed Indirect Effect (6764)</td>
+</tr>
+<tr>
+<td>Damage</td>
+<td>Damage Indirect effect (654)</td>
+</tr>
+<tr>
+<td>Protection, Damage Protection</td>
+<td>Damage Protection Indirect effect (64858)</td>
+</tr>
+<tr>
+<td>Glow, Luminosity, Luminosity Indirect Effect</td>
+<td>Luminosiy indirect effect (65294)</td>
+</tr>
+<tr>
+<td>Heal</td>
+<td>Heal (48456)</td>
+</tr>
+<tr>
+<td>Feed</td>
+<td>Feed (3280)</td>
+</tr>
+<tr>
+<td>Nourish</td>
+<td>Nourish (20046)</td>
+</tr>
+<tr>
+<td>Poison</td>
+<td>Poison over Time (29250)</td>
+</tr>
+<tr>
+<td>Reveal</td>
+<td>Reveal Effect (62720)</td>
+</tr>
+<tr>
+<td>TeleportHome</td>
+<td>Teleport Home (44252)</td>
+</tr>
+<tr>
+<td>TeleportRespawn</td>
+<td>Teleport Original Respawn (27214)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A name that matches nothing is refused with up to 3 close names, or every name when there are 20 or fewer.</p>
+<p><code>EffectSpec</code> (an effect applied at a strength) takes <code>Effect</code>, <code>Strength</code> (minus 100 to 100; players see at most 100, the server applies the full value), and two timing knobs:</p>
+<ul>
+<li><code>OverSeconds</code> (1 to 3600): gives Heal or Nourish out over that many seconds instead of at once. Only on liquids, foods and game liquids; stews refuse it, because a stew applies everything at once.</li>
+<li><code>Seconds</code> (1 to 86400) on a buff: makes a server-only copy of that buff with that length instead of the vanilla 900 seconds. The same buff and length always give the same copy, so stews add them up. Shared liquids cannot use it.</li>
+</ul>
+<p>Heal, Feed and Nourish are instant. Speed, Damage, Damage Protection and Luminosity are buffs: strength sets the size, not the length, each sip starts a new buff, and buffs on the same stat add up. Death ends every buff; a running buff survives logout and restart.</p>
+<h3 id="new-effects">New effects<a class="anchor" href="#new-effects" title="Permanent link">#</a></h3>
+<p><code>Effects.RegisterServerOnly(CustomEffectSpec)</code> and <code>Effects.RegisterShared(number, spec)</code>, from <code>PreSetup</code> only:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Spec</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buff</td>
+<td><code>Template</code> a game buff, then <code>Stat</code>, <code>BaseValue</code>, <code>Seconds</code></td>
+<td>adds to a stat for a while</td>
+</tr>
+<tr>
+<td>Change</td>
+<td><code>Template</code> a stat change such as <code>Heal</code>, then <code>Stat</code></td>
+<td>adds its strength to a stat at once</td>
+</tr>
+<tr>
+<td>Teleport</td>
+<td><code>Template</code> a teleport such as <code>TeleportHome</code>, then <code>Destination</code>, <code>Chance</code></td>
+<td>sends the player to a spawn area; strength is the chance</td>
+</tr>
+<tr>
+<td>Tag</td>
+<td><code>Template = "Inate"</code></td>
+<td>does nothing; drink and eat events can look for it</td>
+</tr>
+<tr>
+<td>Code</td>
+<td><code>Handler = hit =&gt; ...</code> alone</td>
+<td>runs your code on the server</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fields left null keep the template's. A code effect's handler runs from the next frame, once per sip, bite or splash, with one frame's hits on one player merged (<code>Strength</code> is their sum, <code>Hits</code> the count). A handler that throws is logged and the game carries on. Data effects copy a game effect with <code>Object.Instantiate</code>, because a fresh <code>CreateInstance</code> has a null curve that throws. <code>Glyph</code> names a game glyph; an effect on a journal page needs one.</p>
+<p>How the numbers work:</p>
+<ul>
+<li>Server-only effects get numbers that are multiples of 65536. On the 16-bit wire they mask to 0, which clients read as "no effect" with no log line, and a filter on <code>LiquidData.SerializeEffectsArray</code> removes them from what clients receive anyway.</li>
+<li>Shared effects take 1 to 65535; pick from 50000 to 59999. Players without the mod log one <code>Missing hash</code> error each time a liquid carrying it reaches them, and play on.</li>
+<li>Saves keep effect numbers forever. The server books them in <code>UserData\CookingLib-effects.txt</code> and stands an empty placeholder (a new <code>InateEffect</code>) in for any effect whose mod is gone, so saved liquids drink as nothing instead of breaking. Put the mod back and they work again.</li>
+</ul>
+<p>Refused: a buff that scales its length by strength, a buff on a stat that is not plain at no buff, a server-only change to fullness (players judge fullness with their own copy; use Feed), and anything registered after <code>PreSetup</code>. <code>cookinglib stats &lt;player&gt;</code> shows each stat with its buffs and time left. Verified live.</p>
+<h2 id="stew-recipes">Stew recipes<a class="anchor" href="#stew-recipes" title="Permanent link">#</a></h2>
+<p><code>StewRecipes.Register(StewRecipeSpec)</code> adds a recipe. Fields: <code>Id</code>, <code>Look</code> (a vanilla recipe or stew prefab name to borrow), <code>Slots</code> (<code>SlotSpec</code> with <code>Items</code>, <code>Category</code> or <code>Glyph</code>), <code>BaseLiquids</code> (registered or vanilla liquids; starts as Water, assign a new list to replace), <code>ExtraEffects</code>, <code>EffectModifiers</code>, <code>Tint</code> or <code>Shade</code>, <code>ResultLiquid</code> (the pot holds a liquid instead of the stew), <code>StageResults</code> (per <code>StewStage</code>: Raw, Cooked, Burnt; an empty string keeps the stew at that stage), and <code>IgnoresDyes</code>.</p>
+<ul>
+<li>Extra effects scale with the stage: about 0.3 at Raw, full at Cooked, nothing at Burnt. An <code>EffectModifiers</code> entry multiplies the stew's whole total for that effect, scaled by stage the same way.</li>
+<li>Recipe numbers are an FNV hash of the id, in 65536 to <code>int.MaxValue</code>.</li>
+<li>Server-only recipes never appear on recipe pages. Recipes refuse to build if the page guard patch failed to apply.</li>
+<li>A recipe whose slot count differs from the pot's ingredient count still registers; the log and <code>status</code> say no pot can normally make it.</li>
+<li><code>StageResults = { { StewStage.Burnt, "you.ash" } }</code> keeps the stew at Raw and Cooked and turns it into <code>you.ash</code> when it burns.</li>
+</ul>
+<h3 id="shared-recipes-and-journal-pages">Shared recipes and journal pages<a class="anchor" href="#shared-recipes-and-journal-pages" title="Permanent link">#</a></h3>
+<p><code>StewRecipes.RegisterShared(number, spec)</code> adds a recipe that can have a journal page. Register it on the server and on players' machines with the same number and spec. The number (1 to 65535, pick from 64000 to 65535) is yours forever in every world it runs in: unlocked pages and papers on the ground keep it.</p>
+<p>The page only shows when the server sets this in <code>UserData\MelonPreferences.cfg</code>, read at boot:</p>
+<div class="codehilite"><pre><span></span><code>[CookingLib]
+SharedRecipePages = true
+</code></pre></div>
+
+<p>Off (the default), the recipe cooks like a server-only one and vanilla players can join. On, the page drops as loot and is listed in the Stewing Recipes book, and every player needs <a class="mod-link" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CookingLib</a> and your mod; a vanilla player who finds the page sees a blank sheet and logs errors, though their stews still cook. Treat turning it on as one way for a world. A page holds 4 slots and 3 effects (extras and modifiers together), and every effect needs a glyph. <code>StewRecipes.UnlockPage(id)</code> or <code>cookinglib unlock &lt;id&gt;</code> unlocks a page for the whole world; it can reply <code>unlock failed</code> while the world's pages are still loading.</p>
+<h2 id="any-item-as-a-stew-ingredient">Any item as a stew ingredient<a class="anchor" href="#any-item-as-a-stew-ingredient" title="Permanent link">#</a></h2>
+<p><code>Cookables.Register(CookableSpec)</code> makes a non-food item into a stew ingredient, server only. Fields: <code>Id</code>, <code>Item</code>, <code>Effects</code>, <code>Chunk</code>, <code>Category</code>, <code>SoakSeconds</code> (0 to 60), <code>Materials</code> (physical material names from the dump, so only those dissolve, such as oak wedges), <code>PushOutWhenLocked</code> (default true). Call it from <code>Setup</code>.</p>
+<p>The item dissolves once it has rested <code>SoakSeconds</code> in liquid hot enough to stew with nobody holding it. Verified: ore sinks and dissolves; <code>SoakSeconds</code> 2 matches a carrot at about 3.6 seconds; a wedge floats and lies across the top and only stews if lowered into the pot's middle (a 0.15 m sphere where the game checks for ingredients). A pot keeps its cookables across a restart and an area unloading.</p>
+<p>Refused: a food or garnish (use <code>VanillaIngredients.Modify</code>), an item with no pickup or networked body at its root, an item that holds others, a crafting part, and anything registered after the world is up.</p>
+<h2 id="infusions">Infusions<a class="anchor" href="#infusions" title="Permanent link">#</a></h2>
+<p><code>Infusions.Register(InfusionSpec { Id, Item, InputLiquids, OutputLiquid, ConsumeItem })</code>: an item dropped into a liquid turns the whole container into another liquid. <code>InputLiquids</code> starts as Water (assign a new list to replace it) and <code>ConsumeItem</code> defaults to true. Coal into water making black dye was verified live. Endless sources (the Concoction Crate, prefab 23304, flagged <code>isInfiniteSource</code>) and rivers and lakes (<code>StaticLiquidContainer</code>, whose <code>SetContent</code> does nothing) are skipped; 0.1.0 silently ate the item on a river, and a crate it converted keeps its new liquid because the content is saved. An infusion in a pot with no ingredients changes the pot's base too.</p>
+<h2 id="dyes-and-colour">Dyes and colour<a class="anchor" href="#dyes-and-colour" title="Permanent link">#</a></h2>
+<ul>
+<li><code>ColorsStews</code> on a liquid makes every stew cooked on it take the liquid's colour at every stage, replacing a recipe's <code>Tint</code> unless the recipe sets <code>IgnoresDyes</code>. A <code>ResultLiquid</code> is never recoloured.</li>
+<li><code>CountsAsWater</code> lets the game's Water recipes match a pot of that liquid.</li>
+<li><code>Shade</code> takes the colour players should see (<code>#RRGGBB</code> or a name such as <code>teal</code>) and works out the tint from the look. With no <code>Look</code> it picks Default Stew Raw, or a brighter look when the colour needs one. On recipes it is worked out per stage, so a stew keeps one colour from Raw to Burnt as far as each look allows.</li>
+<li><code>Colors.Parse</code> (Unity's <code>ColorUtility.TryParseHtmlString</code>), <code>Colors.OfLook</code>, <code>Colors.OfLiquid</code>, and console <code>cookinglib color &lt;colour&gt; [look]</code>.</li>
+<li>Use <code>Shade</code> or <code>Color</code>/<code>Tint</code>, not both. Colours are 0 to 1 per channel.</li>
+</ul>
+<p>Verified on a local test server: a bottle shows the tint, a bowl or pot shows the look's untinted depth colour through it. <a class="mod-link" href="https://github.com/CG-Nik/DyeingAPI" title="DyeingAPI by CG-Nik" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>DyeingAPI</a> v7 by CG-Nik is reported to match custom liquids by colour, stews included (research only). Which colour an item takes when dipped into a stew recoloured by a <a class="mod-link" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CookingLib</a> dye has not been tested; the README asks for reports.</p>
+<h2 id="pot-rules">Pot rules<a class="anchor" href="#pot-rules" title="Permanent link">#</a></h2>
+<p><code>PotRules.Set(PotRulesSpec)</code> changes every cooking pot, server only, not saved, applied again each start. <code>PotRules.Remove(id)</code> restores the game's values.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Game</th>
+<th>Allowed</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ingredients</code></td>
+<td>4</td>
+<td>1 to 16</td>
+<td>how many ingredients lock a pot and pick its stew</td>
+</tr>
+<tr>
+<td><code>Garnishes</code></td>
+<td>3</td>
+<td>0 to 16</td>
+<td>how many garnishes a stew takes</td>
+</tr>
+<tr>
+<td><code>StewingTemperature</code></td>
+<td>80</td>
+<td>above 23, below 100</td>
+<td>how hot water and ingredients must be</td>
+</tr>
+<tr>
+<td><code>GlobalEffects</code></td>
+<td>Feed 3</td>
+<td>game effects, no <code>OverSeconds</code></td>
+<td>effects every stew gets; empty gives none</td>
+</tr>
+<tr>
+<td><code>NoRecipeStew</code></td>
+<td>Non Recipe Raw Stew</td>
+<td>a Raw stew prefab, not the default stew</td>
+<td>the stew a pot locks on with no match</td>
+</tr>
+<tr>
+<td><code>RejectionForce</code></td>
+<td>300</td>
+<td>0 to 1000</td>
+<td>push on an ingredient dropped into a locked pot</td>
+</tr>
+</tbody>
+</table></div>
+<p>Any <code>Ingredients</code> other than 4 stops every game recipe, since all have 4 slots. Water sits at air temperature (about 23), so a pot set lower stews with no fire. Vanilla players still hear boiling start at 80. Feed decides who can drink a stew: a player it would overfill is refused, and <code>status</code> prints the most Feed a full pot can carry. The default stew is refused as <code>NoRecipeStew</code> because a pot locked on it would take ingredients again after a reload. Whether an ingredient rests in a locked pot at <code>RejectionForce</code> 0 is untested, and with a raised ingredient count the first stew may cook before the last ingredient goes in.</p>
+<h2 id="pots-after-a-restart">Pots after a restart<a class="anchor" href="#pots-after-a-restart" title="Permanent link">#</a></h2>
+<p>With <a class="mod-link" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CookingLib</a> on the server, every pot holding a stew resumes where it was, vanilla stews too: colour, effects, recipe or result liquid, and the lock come back, and it keeps cooking. A pot short of ingredients keeps the ones it has. <code>StewEvents.StageChanged</code> fires for later stages; <code>Made</code> does not fire for the reload. A pot whose base liquid's mod was removed carries on with Water. Players need nothing.</p>
+<h2 id="changing-the-games-own-cooking">Changing the game's own cooking<a class="anchor" href="#changing-the-games-own-cooking" title="Permanent link">#</a></h2>
+<p>Each of these has <code>Revert(id)</code>, saves nothing, and is claim based: when two mods change the same thing, the first wins, the same value agrees, and a different value is refused whole with an <code>Error</code> naming the mod that holds it.</p>
+<ul>
+<li><code>VanillaRecipes.Modify(VanillaRecipeSpec { Id, Recipe, ExtraEffects, EffectModifiers, Tint, IgnoresDyes, ResultLiquid, BaseLiquids, StageResults })</code> and <code>VanillaRecipes.Disable(id, recipe)</code>. Effects are written as given, with no added x1 modifier.</li>
+<li><code>VanillaIngredients.Modify(IngredientSpec { Id, Item, Effects, Chunk, Category })</code>: what a game food adds to a stew. Eating it raw is unchanged. <code>""</code> clears <code>Chunk</code> or <code>Category</code>.</li>
+<li><code>VanillaGarnishes.Modify(GarnishSpec { Id, Item, Effects, Multipliers, Chunk })</code>: Salt or a Garlic stage. Multipliers are 0 to 10 each and stack per garnish, so two Salts at Protection x2 give x4.</li>
+<li><code>VanillaStews.Modify(StewSpec { Id, Stew, Ingredients, BaseLiquid, Extras, Tint, Shade })</code>: one stew stage prefab (there are 54, such as <code>Pumpkin Recipe Cooked Stew</code>). Multipliers 0 to 10.</li>
+<li><code>VanillaLiquids.Modify(VanillaLiquidSpec)</code>: effects of a game liquid such as Health Potion. Applies right after <code>PostSetup</code>; later calls are refused. Water is refused unless <code>AllowWater</code> is set.</li>
+<li><code>Edibles.Register(EdibleSpec { Id, Item, Effects, LikeFood, Bites, BiteSeconds })</code>: changes a game food, or makes a non-food edible. <code>Bites</code> 1 to 20, <code>BiteSeconds</code> 0.05 to 10. <code>Edibles.CanEat</code> is a server gate asked before anyone eats anything; return false to refuse (the item crunches and stays). A made-edible item stays edible until restart even after <code>Revert</code>.</li>
+</ul>
+<p>Changes that touch journal pages (recipe extras and modifiers, ingredient effects, garnish effects, food effects) are set from <code>Setup</code> on the server and on players' machines. Recipe extras and modifiers, ingredient effects and garnish effects are refused after <code>Setup</code>; a change to a game food made later applies at once, and books show its old food page until they reload. Vanilla players get the new values but the game's own pages. Feed stays the game's on foods and game liquids, because a vanilla client judges fullness from its own copy; raise Nourish instead. Feed may change on stews, since stews reach players by value. A page shows 3 effects; more is refused.</p>
+<h2 id="roasting">Roasting<a class="anchor" href="#roasting" title="Permanent link">#</a></h2>
+<p><code>Roasting.Register(RoastingSpec { Id, Item, CookedInto, BurntInto, CookSpeed, BurnSpeed })</code>, server only. <code>CookedInto</code> and <code>BurntInto</code> take any prefab with a <code>Pickup</code>, or <code>Roasting.Nothing</code> to make the item vanish. Speeds are 0 to 100 (4 is four times as fast, 0 never). If the swap fails, the rule turns off and the item roasts as in the game. Roasting at a rule's speed was only seen at forge heat; campfire behaviour is unconfirmed.</p>
+<h2 id="events">Events<a class="anchor" href="#events" title="Permanent link">#</a></h2>
+<p>All server only, read-only copies, handlers run on the main thread from the next frame, and a throwing handler is logged while the others still run.</p>
+<ul>
+<li><code>StewEvents.Made</code>: a pot locked its stew. <code>Outcome</code> is <code>Recipe</code>, <code>NoRecipe</code> or <code>Unfinished</code>; also <code>IsRecheck</code>, <code>Recipe</code>, <code>BaseLiquid</code>, <code>StewLook</code>, <code>Content</code>, <code>Ingredients</code>, <code>Garnishes</code>, <code>AddedBy</code>, <code>Cooks</code>, <code>CarriedOver</code>, <code>PotId</code>, <code>Position</code>, <code>IsAwardingExperienceStage</code>.</li>
+<li><code>StewEvents.StageChanged</code>: <code>Cooked</code>, <code>Burnt</code> or <code>BurntAway</code>.</li>
+<li><code>Drinks.Drank</code>: <code>Units</code>, <code>MouthSize</code>, <code>Liquid</code>, <code>UserId</code>, <code>UserName</code>. The game applies effects once per drink whatever <code>Units</code> is.</li>
+<li><code>Drinks.Ate</code>: <code>Item</code>, <code>Effects</code>, <code>Edible</code>.</li>
+<li><code>Drinks.CanDrink</code>: a gate. Return false and a pour spills, a cup at the lips stays full. Unlike the events it runs at once, for every particle of a pour, so keep it quick.</li>
+<li><code>StewEvents.Error</code> and <code>Drinks.Error</code> say why events are off (on players' machines they always are).</li>
+<li><code>Roasting.Roasted</code>: every roast, the game's too, never stews. <code>LastHolder</code> is not proof that player lit the fire.</li>
+</ul>
+<p><code>Cooks</code> and <code>IsAwardingExperienceStage</code> are exactly the inputs the game's unwired <code>GainStewingExperience</code> takes, for a skills mod that wants cooking XP. <a class="mod-link" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CookingLib</a> itself adds no XP knob.</p>
+<h2 id="console-and-proving-it-worked">Console and proving it worked<a class="anchor" href="#console-and-proving-it-worked" title="Permanent link">#</a></h2>
+<ul>
+<li><code>cookinglib status</code>: what registered, what was refused and why, pot rules, roasting rules, shared pages, game changes with the value each replaced, pots resumed, and whether events and dyes are on. Read this first after every change.</li>
+<li><code>cookinglib dump</code>: writes <code>UserData\CookingLib-dump.txt</code> with every name the specs accept. Copy names from here.</li>
+<li><code>cookinglib foods</code> writes live values to <code>UserData\CookingLib-foods.tsv</code>; <code>cookinglib foods mix &lt;stage&gt; &lt;item&gt;, ... [+ &lt;garnish&gt;, ...]</code> runs the game's stew math on Water.</li>
+<li><code>cookinglib pots</code>, <code>cookinglib unlock &lt;id&gt;</code>, <code>cookinglib stats &lt;player&gt;</code>, <code>cookinglib color</code>.</li>
+</ul>
+<div class="admonition verify">
+<p class="admonition-title">Prove a new recipe</p>
+<ol>
+<li>Start the server, run <code>cookinglib status</code>, and confirm your ids registered with no <code>Error</code>.</li>
+<li>Cook the exact combination in a real pot and look for the <code>Made</code> outcome <code>Recipe</code> (log it from <code>StewEvents.Made</code>).</li>
+<li>Drink it and check <code>cookinglib stats &lt;player&gt;</code> for the buff and its time left.</li>
+<li>Restart the server mid-stew and confirm the pot resumes with its colour.</li>
+<li>Join with a vanilla client and repeat steps 2 and 3. A flatscreen client is enough for server-only content.</li>
+</ol>
+</div>
+<div class="admonition trap">
+<p class="admonition-title">Uninstalling CookingLib breaks pots that hold a cookable</p>
+<p><strong>Cause.</strong> The detached ingredient only exists while the library runs; a pot saving a removed cookable fails its next save.</p>
+<p><strong>Rule.</strong> Empty pots that hold cookables before removing <a class="mod-link" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CookingLib</a>. Removing it also leaves a pot holding a server-only base stuck until emptied, and removing a mod with shared pages turns its papers into Wooden Bag pages at the next save, for good.</p>
+<p><strong>Check.</strong> <code>cookinglib pots</code> lists every loaded pot with its ingredients.</p>
+</div>
+<h2 id="versions">Versions<a class="anchor" href="#versions" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Status</th>
+<th>What it added</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1.0</td>
+<td>verified live</td>
+<td>liquids, recipes, infusions</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>built, not run as its own release; its features are verified with 0.2.1</td>
+<td>pot reload, pot rules, game recipe, ingredient, food and liquid changes, roasting, shared recipes and pages, events, <code>Identify</code>, <code>OverSeconds</code>, dyes, aliases, claims</td>
+</tr>
+<tr>
+<td>0.2.1</td>
+<td>verified on a local test server</td>
+<td>garnish and stew stage changes, <code>NoRecipeStew</code>, <code>RejectionForce</code></td>
+</tr>
+<tr>
+<td>0.3.0</td>
+<td>released (tag <code>V0.3.0</code>); verified on a local test server</td>
+<td>new effects, effect booking, <code>Seconds</code>, cookables, non-food edibles, <code>CanEat</code>, <code>StageResults</code>, <code>Shade</code> and <code>Colors</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Known untested areas: two players adding to one stew, how colours feel in a headset, and Quest players on a <a class="mod-link" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CookingLib</a> server. Building from source is <code>dotnet build</code> against the game's Managed DLLs.</p>
+<p>Implementation notes for the curious, all on the server: a guard prefix on <code>StewRecipePageProvider.GetRandom</code>; a postfix on <code>CookingPot.InitializeAsServer</code> that subscribes to the pot volume's <code>IngredientAdded</code> event; a prefix and postfix on <code>StewManager</code>'s <code>ISavable&lt;..&gt;.Load</code>; one <code>AddPage(int, uint)</code> prefix for page providers 6 (ingredient) and 5 (edible); and an <code>OnUpdate</code> tick that converts cookables by calling the game's own <code>StartStewing</code>, <code>CheckForRecipe</code>, <code>UpdateLiquidContainer</code> and <code>FadeOutEntity</code>. The game's <code>ISavable&lt;T&gt;</code> interface has no namespace: a type-name lookup under <code>Alta.Saving</code> returns null, so look it up as a global-namespace type.</p>
+<p>Three more seams, from the library's current public source (0.3.0): pot resume is a prefix (<code>PotReloadPatch</code>) on the game's private <code>CookingPot.LoadAtCurrentStage</code>, which restores the base, recipe and lock before the game reloads the stage; roasting rules (<code>RoastPatch</code>) are a prefix on <code>Cookable.InitializeAsServer(SpawnData)</code> for the speeds and a prefix plus postfix on the private <code>Cookable.SpawnCookedVersion</code> and <code>Cookable.SwapToBurntVersion</code> for the swaps, with a finalizer on both that unhooks the swap and, when the original throws on a swap a rule controls, reports the failure instead of rethrowing; and a code effect is an internal sealed <code>CookingLibEffect : EffectDefinition</code> whose override of the abstract <code>Apply(EffectHandler, float)</code> only queues the hit for your handler. The eat patch reads <code>__runOriginal</code> in a postfix so it skips meals another prefix cancelled; that Harmony parameter works in a postfix on the game's Mono build (verified on a local test server).</p>
+<h2 id="the-quest-build">The Quest build<a class="anchor" href="#the-quest-build" title="Permanent link">#</a></h2>
+<p><a class="mod-link" href="https://github.com/Nyx12012/CookingLib" title="CookingLib by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CookingLib</a> has no released Quest build; <a class="mod-link" href="https://github.com/TheRavenSeb/CookingLIb_Quest" title="CookingLIb_Quest by TheRavenSeb" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CookingLIb_Quest</a> by TheRavenSeb is a Quest port with public source and no release. A headset only ever needs the client half of a library like this one (the Quest is never a server, so server calls are inert, as on a PC client), and that half carries shared liquids, shared effects, recipe pages and foods. How to write it so it runs under IL2CPP:</p>
+<ul>
+<li>Use no Harmony and never construct a game type. Clone Water 44872 for a shared liquid, copy effects with <code>existing.Copy()</code>, clone a game <code>StewRecipe</code> and <code>CookableCollectionDefinition</code> for a page, and make code effects as copies of Inate 22728.</li>
+<li>Run setup at <code>OnLateInitializeMelon</code>, with a fallback at frame 300.</li>
+<li>Keep the public surface identical to the PC DLL member for member, and check it with a <a class="mod-link" href="https://github.com/jbevain/cecil" title="Mono.Cecil by jbevain" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Mono.Cecil</a> diff, so mods written against the PC library compile for Quest unchanged.</li>
+<li><code>Item.GetComponent</code> is not Unity's on Quest, and <code>ColorUtility.ToHtmlStringRGB</code> has no code there.</li>
+</ul>
+<p>A PC twin, the same port source built for PC, lets you test the logic on a PC server before you check it on a headset (see <a href="../porting/toolkit.html">the porting toolkit</a>).</p>
+<h2 id="related-mods">Related mods<a class="anchor" href="#related-mods" title="Permanent link">#</a></h2>
+<h3 id="steadycauldron">SteadyCauldron<a class="anchor" href="#steadycauldron" title="Permanent link">#</a></h3>
+<p><a class="mod-link" href="https://github.com/Nyx12012/-Server-Mod-SteadyCauldron" title="SteadyCauldron by Shadow" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>SteadyCauldron</a> by Shadow, from an idea and concept art by Hazy, makes a set-down cauldron stand upright and stay put, server only, with no Harmony. Every 2 seconds it scans root entities whose <code>Prefab.Hash</code> is in its <code>items</code> list (<code>UserData\SteadyCauldron.txt</code>, default 45082, the Cauldron Medium prefab; the README calls these item hashes). When a pot is released at or below the throw speed (4), or has rested 0.5 seconds, it raycasts down from 3 cm above the bottom (so ingredients inside never count as ground), stands the pot upright with <code>Quaternion.FromToRotation(t.up, Vector3.up)</code>, sets the bottom 5 mm above ground, and sets the synced <code>Rigidbody.isKinematic</code>. It then calls <code>WakeUp()</code> every frame for 4 seconds so the flag keeps being sent.</p>
+<p>Why 4 seconds: the releasing player's game ignores the server for about 1 second (<code>LerpAuthorityFromClient(-0.1f, 10f)</code> in <code>Pickup.FinishInteraction</code>), so they may see a wobble and then the pot pop upright. <code>NetworkRigidbody</code> sends and saves <code>isKinematic</code>, and <code>PrepareForWrite</code> resends on a flip; clients apply it only when <code>lerp &gt; 0</code>. <code>Pickup.Interact</code> clears kinematic on grab, and <code>MultiHandPickup.Interact</code> keeps a frozen two-hand item frozen while only one hand holds it, so two hands lift it.</p>
+<p>Verified live on the build before 1.0.0: twelve snaps all onto terrain, an upside-down pot (tilt 176 degrees) stood upright, a thrown pot froze once at rest. 1.0.0 only tidied a log line and has not been run live itself. Restart persistence follows from the game saving <code>isKinematic</code> but was not separately checked, and a pot over a fire while frozen is untested. The planting ghost outline a player might expect is client side; a server mod cannot draw it. The freeze technique is covered with fixtures on <a href="containers-and-fixtures.html">containers, fixtures and teleporters</a>.</p>
+<h3 id="easycook">Easycook<a class="anchor" href="#easycook" title="Permanent link">#</a></h3>
+<p><a class="mod-link" href="https://github.com/calebv2/Cooking-made-easy" title="Easycook by VMan" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Easycook</a> by VMan turns raw food into cooked food in the smelter. It registers one <code>SmeltingRecipe</code> per cookable (the raw prefab to its <code>cookedVersion</code> prefab, one to one) into every <code>SmelterUpgrades</code>, adds the raw items to <a class="mod-link" href="https://github.com/CG-Nik/CustomRecipesAPI" title="CustomRecipesAPI by CG-Nik" target="_blank" rel="noopener"><svg class="gh" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>CustomRecipesAPI</a>'s list of smelter inputs, and postfixes <code>Smelter.Initialize</code> to widen the forge's output dock filters.</p>
+<p>Two general facts about smelter cooking. By the game's code, smelting runs on the server only: <code>Smelter.CheckSmelt</code> returns unless on the server, the smelter sends players only icon and effect state, no <code>SmeltingRecipe</code> ever reaches a client, and the ore and fuel docks are drop-in only (<code>AutomaticDockArea</code>, which checks the server's filter). So a mod that only adds smelting recipes and widens those docks should need nothing on the client. This is research only; the one-step test is a vanilla client dropping raw food and coal into the hopper. And keep smelting recipe hashes below 2^31: <a href="smelting-and-metals.html">smelting, moulds and metals</a> explains how a larger one can lose a mid-smelt save.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="cooking.html"><span>Previous</span>Cooking internals</a><a class="next" href="liquids-and-effects.html"><span>Next</span>Liquids, drinks and buff visuals</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/systems/cooking-library.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#install-and-who-needs-it">Install and who needs it</a></li><li><a href="#registration-hooks">Registration hooks</a></li><li><a href="#a-complete-example">A complete example</a></li><li><a href="#liquids">Liquids</a></li><li><a href="#effects">Effects</a><ul><li><a href="#new-effects">New effects</a></li></ul></li><li><a href="#stew-recipes">Stew recipes</a><ul><li><a href="#shared-recipes-and-journal-pages">Shared recipes and journal pages</a></li></ul></li><li><a href="#any-item-as-a-stew-ingredient">Any item as a stew ingredient</a></li><li><a href="#infusions">Infusions</a></li><li><a href="#dyes-and-colour">Dyes and colour</a></li><li><a href="#pot-rules">Pot rules</a></li><li><a href="#pots-after-a-restart">Pots after a restart</a></li><li><a href="#changing-the-games-own-cooking">Changing the game&#x27;s own cooking</a></li><li><a href="#roasting">Roasting</a></li><li><a href="#events">Events</a></li><li><a href="#console-and-proving-it-worked">Console and proving it worked</a></li><li><a href="#versions">Versions</a></li><li><a href="#the-quest-build">The Quest build</a></li><li><a href="#related-mods">Related mods</a><ul><li><a href="#steadycauldron">SteadyCauldron</a></li><li><a href="#easycook">Easycook</a></li></ul></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
