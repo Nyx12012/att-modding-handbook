@@ -4064,7 +4064,7 @@ These hold for every call on this page.
 
 - **Check authority yourself.** Almost everything that changes world state is server only. Some game methods guard themselves (`HealthObject.ReceiveDamage` returns at once when not on the server), some are gated only on the console command that calls them, and a few live helpers carry no guard at all. Test `NetworkSceneManager.IsServer` (or `Alta.Networking.Socket.Current.IsServer`) before you touch anything shared.
 - **Stay on the main thread.** Unity and game objects are main thread only. Console commands are handed to the main thread by the game, but code after an `await` can resume on a pool thread, and HTTP or socket handlers are never on it. Post the work back to a queue you drain in `OnUpdate`. Docks in particular misbehave silently off the main thread: nothing throws.
-- **Mind the namespaces.** `Player`, `PlayerController`, `PlayerCharacter` and `PlayerCommunicationManager` are in the global namespace, not under `Alta.*`. `IPlayer` lives in `Alta.Networking.Scripts.Player`. `Player.Current` and `Connection.Player` are typed `IPlayer`, not `Player`: cast to `Player` when you need members such as `StateManager`.
+- **Mind the namespaces.** `Player`, `PlayerController` and `PlayerCommunicationManager` are in the global namespace, not under `Alta.*`. `PlayerCharacter` is the exception: it is `Alta.Character.PlayerCharacter`. `IPlayer` lives in `Alta.Networking.Scripts.Player`. `Player.Current` and `Connection.Player` are typed `IPlayer`, not `Player`: cast to `Player` when you need members such as `StateManager`.
 - **Register late.** Game types, the console command collection and networking do not exist at mod init. Do your setup from `MelonEvents.OnApplicationLateStart` or later (see Anatomy of a server mod (see `server/server-mod-anatomy.md`)).
 
 ## The player object and the connection
@@ -4969,7 +4969,7 @@ if (r != PickupDock.AllowedResult.Ok)
 >
 > **Check.** Give an item to a full belt and count the floor afterwards.
 
-To ask "would this dock accept this item?" without spawning anything, call `CheckAllowed(Item)` with the prefab's item, reachable as `prefab.Entity.CommonPickup.Item`. That makes a give dry run real. The other overload, `CheckAllowed(Interactor, Pickup, int, out PickupDock finalDock)`, can reassign the destination: render `finalDock` in any preview, not the dock you asked about.
+To test an item type against a dock without spawning anything, call `CheckAllowed(Item)` with the prefab's item, reachable as `prefab.Entity.CommonPickup.Item`. It compares the type with what is docked, or on an empty dock with the dock settings' lists, and nothing else: it skips the stack limit, the crafted item rules, the size limits and the dock filters, so `Ok` from it can still end in a refusal. The other overload, `CheckAllowed(Interactor, Pickup, int, out PickupDock finalDock)`, can reassign the destination: render `finalDock` in any preview, not the dock you asked about.
 
 For a stack straight into a dock, the game also has `SpawnHelper.SpawnDocked`, with two overloads: `(Item, int, SpawnData, PickupDock, Chunk, Action<Pickup>)` and `(uint, int, SpawnData, PickupDock, Chunk, Action<Pickup>)`. The `Action<Pickup>` can be left out: `SpawnDocked(item, count, SpawnData.Default, dock, null)` returns a `bool`. Re-read the dock afterwards rather than trusting that return value. Returning goods to a shelf this way is verified on a local test server. A `DockFilter` you put on a dock refuses the server's own `SpawnDocked` too.
 
@@ -5332,7 +5332,7 @@ For finding entities and prefab hashes see Entities, prefabs and hashes (see `se
 
 ## The types
 
-Namespaces matter here. `Pickup`, `Controller`, `Interactor`, `PlayerController` and `PlayerCharacter` live in the global namespace. `PickupDock`, `DockArray`, `Item` and `PersonalChunk` live in `Alta.Inventory`.
+Namespaces matter here. `Pickup`, `Controller`, `Interactor`, `PlayerController` and `PickupDockGroup` live in the global namespace. `PlayerCharacter` lives in `Alta.Character`. `PickupDock`, `DockArray`, `Item` and `PersonalChunk` live in `Alta.Inventory`.
 
 ### PickupDock: one slot
 
@@ -5344,25 +5344,26 @@ Namespaces matter here. `Pickup`, `Controller`, `Interactor`, `PlayerController`
 | `DockedPickup` | the `Pickup` in the slot |
 | `QuantityStored` | stack count |
 | `dockedType` | public field, lowercase `d`: the `Item` type in the slot |
-| events `ItemDocked`, `ItemUndocked`, `QuantityChanged`, `UpdateContent` | fire on every change |
+| events `ItemDocked`, `ItemUndocked`, `QuantityChanged` | fire when an item is docked, when one is taken out and when the count changes |
+| event `UpdateContent` | fires only when a part is attached to the item sitting in the slot |
 
 The events are what a watched container (a crafting box, a donation chest, a shop stall) binds to. They fire in bursts for one physical action, so anything that reacts to them needs a debounce. For a crafting container, 0.3 s of debounce and a 2 s per-container cooldown work.
 
 ### DockArray: a group of slots
 
-`Alta.Inventory.DockArray` has three views:
+`Alta.Inventory.DockArray` has two views, both an `IEnumerable<PickupDock>`, and the player's own docks use a different type:
 
 - `Docks`: this container's own docks.
-- `TotalDocks`: recursive, it also reaches docks inside containers docked in this one.
-- `Components`: the form used for the player's `BeltDocks` and `BackDocks`.
+- `TotalDocks`: this container's own docks, then the docks of parts attached to it that carry docks of their own, such as a side pouch on a bag. A pouch or bag docked in one of the slots is not included.
+- The player's `BeltDocks` and `BackDocks` are not a `DockArray`. They are a `PickupDockGroup`, and its `Components` is a `List<PickupDock>`.
 
 > **Trap: An item moved into a bag slot falls on the floor**
 >
-> **Cause.** The code indexed `TotalDocks` to address "slot N inside this bag". `TotalDocks` is recursive, so index N landed on a dock belonging to a container nested inside the bag, which refused the item and dropped it.
+> **Cause.** The code indexed `TotalDocks` to address "slot N inside this bag". `TotalDocks` lists the bag's own docks first and then the docks of parts attached to the bag, such as side pouches, so an index past the bag's own docks addresses a dock on an attachment, which can refuse the item and leave it on the floor.
 >
-> **Rule.** Index with `Docks`. Use `TotalDocks` only when you really want everything nested, for example pricing the whole contents of a pouch.
+> **Rule.** Index with `Docks`. Use `TotalDocks` only when you also want the docks of attached parts, for example every slot of a bag with its side pouches. Neither view reaches inside a container docked in a slot: read that item's own `SubDocks`.
 >
-> **Check.** Address a slot in a bag that holds a pouch and confirm the item lands in the bag, not the pouch and not the floor.
+> **Check.** Address a slot in a bag that has a side pouch attached and confirm the item lands in the bag, not the pouch and not the floor.
 
 ### Pickup: the item itself
 
@@ -5397,9 +5398,9 @@ void ReadPlayer(Player player)
 
     PlayerCharacter character = player.PlayerCharacter;
     if (character == null) return;
-    PickupDock[] belt = character.BeltDocks.Components;
-    PickupDock[] back = character.BackDocks.Components;
-    for (int i = 0; i < belt.Length; i++)
+    List<PickupDock> belt = character.BeltDocks.Components;
+    List<PickupDock> back = character.BackDocks.Components;
+    for (int i = 0; i < belt.Count; i++)
     {
         Pickup p = belt[i].HasDockedPickup ? belt[i].DockedPickup : null;
     }
@@ -5415,15 +5416,15 @@ void ReadPlayer(Player player)
 
 > **Trap: A worn bag reports one slot**
 >
-> **Cause.** `BackDocks` is a single dock, the peg. A worn bag's whole capacity lives in that bag's own `SubDocks`. A worn Hoarder Bag was observed live as `bag:0` with 26 contiguous sub-slots (`bag:0.0` to `bag:0.25`). Every plausible constant (4, 8, 16, 20) was wrong.
+> **Cause.** `BackDocks` is a single dock, the peg. A worn bag's capacity lives in the bag, not on the player: the bag's own `SubDocks` (18 docks on a Hoarder Bag) plus, through `SubDocks.TotalDocks`, the docks of parts attached to it, such as side pouches. A worn Hoarder Bag was observed live as `bag:0` with 26 contiguous sub-slots (`bag:0.0` to `bag:0.25`). Every plausible constant (4, 8, 16, 20) was wrong.
 >
 > **Rule.** Never hardcode a container size. Drive every layout from what you enumerate.
 >
-> **Check.** Enumerate the worn bag's `SubDocks.Docks` and print its length before you lay out anything.
+> **Check.** Print the worn bag's `SubDocks.Count` (its own docks) and `SubDocks.TotalCount` (with the docks of attached parts) before you lay out anything.
 
 ## Chests and lockboxes
 
-A chest is `Chest : LockableHinge`, holding its contents in a serialized `AutomaticDockArea[] autoDocks`, each with a private `PickupDock[] Docks`. Do not fight the private fields. Enumerate the docks on the chest entity instead:
+A chest is `Chest : LockableHinge`, holding its contents in a private serialized `AutomaticDockArea[] autoDocks`. Each area exposes its docks as the public property `PickupDock[] Docks` (the private field behind it is the lower-case `docks`), but the chest's own array is private. Do not fight the private field. Enumerate the docks on the chest entity instead:
 
 ```csharp
 PickupDock[] docks = chestEntity.GetComponentsInChildren<PickupDock>(true);
@@ -5493,7 +5494,7 @@ public AllowedResult CheckAllowed(Item item);
 public AllowedResult CheckAllowed(Interactor i, Pickup p, int qty, out PickupDock finalDock);
 ```
 
-The `Item` overload answers "would this dock accept this item?" without spawning anything. The `Item` for a prefab is `prefab.Entity.CommonPickup.Item`. That is what makes a give dry run real rather than cosmetic.
+The `Item` overload needs no spawned item, but it is only the first step of the real test. On an occupied dock it compares the item with what is already docked; on an empty one it reads the dock settings' three lists (`IncludedItems`, `ExcludedTags`, `IncludedTags`). It skips the stack limit, the crafted item rules, the size limits and the dock filters, so it can answer `Ok` for a dock that then refuses the real item, such as a slot whose stack is already full. It also answers `WrongItem` for an occupied dock whose settings pass items on to carried docks (the player's back slot), where the other overload can redirect the item into the worn bag. The `Item` for a prefab is `prefab.Entity.CommonPickup.Item`. Use it to say the item type fits, and still handle a refusal from `DockInto`.
 
 > **Trap: A preview shows the item landing in the slot you asked for, and it lands elsewhere**
 >
@@ -13279,23 +13280,23 @@ Everything that holds an item holds it in a `PickupDock`. A dock is one slot. It
 - `HasDockedPickup`, `DockedPickup`, `QuantityStored`, and the public field `dockedType` (the `Item` in the slot).
 - Events `ItemDocked`, `ItemUndocked`, `QuantityChanged`, `UpdateContent`.
 - Consumers: `DestroyAmount(int)`, `UndockQuantity(int, out Pickup)`, `UndockMaximum(out Pickup, int max = int.MaxValue)` (returns bool) and `UndockAll(Interactor = null, Transform = null)` (returns the `Pickup` it took out, a pouch when the dock held more than one). `ClearDocked()` consumes nothing: it only sets `DockedPickup` to null.
-- Dry runs: `CheckAllowed(Item)` (no spawn, just "would this fit") and `CheckAllowed(Interactor, Pickup, int, out PickupDock finalDock)`, which can reassign the destination to a different dock.
+- Dry runs: `CheckAllowed(Item)` (no spawn, but only a first test: it compares the item with what is docked, or on an empty dock with the settings' three lists, and skips the stack limit, the crafted item rules, the size limits and the dock filters, so `Ok` from it is not a promise) and `CheckAllowed(Interactor, Pickup, int, out PickupDock finalDock)`, the full test, which can reassign the destination to a different dock.
 
 `DestroyAmount(int)` is the game's own crafting consume. It replicates to unmodded players, so it is the right way to eat items from a slot.
 
-Groups of docks come as a `DockArray` with three views:
+Groups of docks come as a `DockArray` with two views, and the player's own docks use a different type:
 
 - `Docks`: this container's own docks.
-- `TotalDocks`: recursive, reaching docks inside containers that sit in this one.
-- `Components`: the form used by the player's `BeltDocks` and `BackDocks`.
+- `TotalDocks`: the container's own docks, then the docks of parts attached to it that carry docks of their own, such as a side pouch on a bag. A pouch or bag sitting in one of the slots is not included.
+- The player's `BeltDocks` and `BackDocks` are not a `DockArray`. They are a `PickupDockGroup`, and its `Components` is a `List<PickupDock>`.
 
 > **Trap: Slot N of a bag drops the item on the floor**
 >
-> **Cause.** Indexing `TotalDocks` to address "slot N of this bag" lands on docks that belong to a pouch inside the bag. That dock cannot take the item, so the give fails and the item drops.
+> **Cause.** `TotalDocks` lists the bag's own docks first and then the docks of parts attached to the bag, such as side pouches, so using it to address "slot N of this bag" can land on a dock that belongs to an attachment. If that dock does not take the item, the give fails and the item drops.
 >
-> **Rule.** Index with `Docks`. Use `TotalDocks` only when you want everything nested, such as pricing a pouch's whole contents.
+> **Rule.** Index with `Docks`. Use `TotalDocks` only when you also want the docks of attached parts, such as every slot of a bag with its side pouches. Neither view reaches inside a container that sits in a slot: read that item's own `SubDocks`.
 >
-> **Check.** Give into the last slot of a bag that holds a pouch and confirm the item lands in the bag.
+> **Check.** Give into the last slot of a bag that has a side pouch attached and confirm the item lands in the bag.
 
 A `Pickup` exposes `SubDocks` (the docks it carries, if it is a container), `IsCrafted`, `Item`, `Dock` (non-null when docked) and `DurabilityModule`. Docking from code is `Pickup.DockInto(Interactor interactor, PickupDock dock, int quantity, bool isInstantMovementForced = false)`. Pass `interactor` as null on the server. With `quantity > 0` the call runs `CheckAllowed` and the server aborts on anything but `Ok`; `quantity: 0` skips the check.
 
@@ -13326,7 +13327,7 @@ if (r != PickupDock.AllowedResult.Ok)
 
 - Hands: `Controller.Interactor.InteractingWith as Pickup`.
 - Belt: `PlayerCharacter.BeltDocks`, four docks.
-- Back: `PlayerCharacter.BackDocks`, ONE dock, the peg the backpack hangs on. A worn bag's capacity lives entirely in that bag's `SubDocks`.
+- Back: `PlayerCharacter.BackDocks`, ONE dock, the peg the backpack hangs on. A worn bag's capacity lives in the bag, not on the player: the bag's `SubDocks`, plus the docks of parts attached to it, such as side pouches, which `SubDocks.TotalDocks` adds. One exception read from the game's files: the roll dock on the plain Bag (35324) is not in its `SubDocks`, so a walk of `SubDocks` misses it while `GetComponentsInChildren<PickupDock>` on the bag finds it.
 
 > **Rule: Never hardcode a container's size**
 >
@@ -13344,7 +13345,7 @@ If you expose slots to admins as text, use a grammar that separates the peg from
 
 ### Chests
 
-`Chest : LockableHinge` keeps its contents in a serialized `AutomaticDockArea[] autoDocks`, each with private `PickupDock[] Docks`. Do not fight the private fields: enumerate `entity.GetComponentsInChildren<PickupDock>(true)` on the chest entity.
+`Chest : LockableHinge` keeps its contents in a private serialized `AutomaticDockArea[] autoDocks`. Each area has a public `PickupDock[] Docks` property (over the private field `docks`), but the chest's array is private. Do not fight the private field: enumerate `entity.GetComponentsInChildren<PickupDock>(true)` on the chest entity.
 
 The full name is `Alta.Inventory.Chest`. On Storage Chest 63826 the root carries `NetworkEntity`, `NetworkPrefab`, `LODGroup`, `Chest`, `Animator`, `CurveElevation`, `PickupDockGroup`, `AdditionalStaticContent` and `Surface`. `SetLocked(bool)` sets the lid hinge limit (locked -2 degrees, open -150), syncs it to players in range and is meant to pop the lid with an impulse on unlock; in a live test the lid did not pop and had to be lifted (see building a wave survival mode (see `systems/wave-modes.md`)). Chunk entities save with their position (`NetworkPrefab.SaveMode` defaults to `Base`) but entity ids do not persist, so a mod that remembers a chest binds by prefab plus position, within 0.5 m. Read from the decompile; the lock was used live.
 
@@ -32944,11 +32945,11 @@ Where the record says how a trap was proven (seen live, read from a decompile on
 
 **Symptom.** Indexing a container's sub-slots drops items on the floor or targets the wrong dock entirely.
 
-**Cause.** `DockArray.TotalDocks` is recursive: it reaches docks belonging to containers inside this one, which cannot accept the item.
+**Cause.** `DockArray.TotalDocks` lists more than the container's own slots: after them come the docks of parts attached to it, such as a side pouch on a bag, and such a dock may not accept the item.
 
-**Rule.** Use `DockArray.Docks` when indexing a specific slot. Use `TotalDocks` only when you really want everything nested (for example pricing a pouch by its contents).
+**Rule.** Use `DockArray.Docks` when indexing a specific slot. Use `TotalDocks` only when you also want the docks of attached parts (for example every slot of a bag with its side pouches). Neither view reaches inside a container docked in a slot.
 
-**Check.** Index `TotalDocks[n]` on a bag containing a pouch and watch the target dock be wrong.
+**Check.** On a bag with a side pouch attached, take an entry of `TotalDocks` past the bag's own `Count` and watch the target dock be the pouch's.
 
 ### A container capture records more rows than there are items
 
@@ -33048,7 +33049,7 @@ Where the record says how a trap was proven (seen live, read from a decompile on
 
 **Cause.** Chunking it into the world first leaves a loose item for the frames before it docks. `DockInto` sets `ChunkingParent = dock.Entity`, so the dock supplies chunking anyway.
 
-**Rule.** Spawn unchunked, then dock: `SpawnHelper.SpawnUnchunked(prefab, SpawnData.Default)` and **then** `DockInto`. `CheckAllowed(Item)` takes an `Item` (reachable as `prefab.Entity.CommonPickup.Item`), so a give dry run is answerable without spawning anything at all.
+**Rule.** Spawn unchunked, then dock: `SpawnHelper.SpawnUnchunked(prefab, SpawnData.Default)` and **then** `DockInto`. `CheckAllowed(Item)` takes an `Item` (reachable as `prefab.Entity.CommonPickup.Item`), so a give dry run can test the item type without spawning anything. It skips the stack limit, the crafted item rules, the size limits and the dock filters, so `Ok` from it is not final.
 
 **Check.** Compare the two orders while watching the world.
 
@@ -38911,7 +38912,7 @@ Versions, ports, message numbers, hash ranges and data files.
 
 Lookup tables. Runtime and version matrix (see `reference/runtime-and-versions.md`) lists versions that are known to work together, Network ports (see `reference/ports.md`) every port, and Prefab and component data (see `reference/prefab-data.md`) where prefab names, hashes and component ids come from and how to query them. The rest are the registries of numbers that mods must not share.
 
-Item codes and item hashes (see `reference/item-numbers.md`) explains the two numbers every item carries and how to place a number you do not recognise. The numbers themselves are on the prefab list (see `reference/prefab-list.md`), which has every item code, and the item list (see `reference/item-list.md`), which has every item hash. Both pages have a filter box and come as files. Item details (see `reference/item-details.md`) has the weight, stack size, tags, durability, material and decay time of every item, durability and decay classes (see `reference/item-classes.md`) says what those numbers do, and physical materials (see `reference/physical-materials.md`) lists every material with every number the game stores on it.
+Item codes and item hashes (see `reference/item-numbers.md`) explains the two numbers every item carries and how to place a number you do not recognise. The numbers themselves are on the prefab list (see `reference/prefab-list.md`), which has every item code, and the item list (see `reference/item-list.md`), which has every item hash. Both pages have a filter box and come as files. Item details (see `reference/item-details.md`) has the weight, stack size, tags, durability, material and decay time of every item, durability and decay classes (see `reference/item-classes.md`) says what those numbers do, and physical materials (see `reference/physical-materials.md`) lists every material with every number the game stores on it. Docks (see `reference/docks.md`) says what each belt slot, bag pocket, chest shelf and station slot accepts and how much it holds.
 
 Message number registry (see `reference/message-numbers.md`) and Hash registry (see `reference/hash-ranges.md`) are the two to check before you pick a number. A custom message number that collides breaks both mods, and a hash that has reached a save is permanent. Each page also says how to pick a number nobody else uses.
 
@@ -39736,9 +39737,10 @@ From the console, `spawn list` and `spawn find <text>` list the prefabs the cons
 | [att-prefabs.csv](/downloads/att-prefabs.csv) | every prefab: item code, name, command flag, item hash, durability class, material, roll table and decay class |
 | [att-items.csv](/downloads/att-items.csv) | every item: item hash, name, item code, stack size, prefab name, weight, size, rarity, loot category, tags, durability, material, decay and notes |
 | [att-materials.csv](/downloads/att-materials.csv) | every physical material with every number the game stores on it |
+| [att-docks.csv](/downloads/att-docks.csv) | every dock settings asset with the tags and items it accepts, its limits and its switches |
 | [att-items.json](/downloads/att-items.json) | all of it in one file, with the class tables, the roll tables, each item's components and each prefab's root components, and the game build it was read from |
 
-The files hold names, numbers, tags and flags. What the columns mean is on item details (see `reference/item-details.md`), durability and decay classes (see `reference/item-classes.md`) and physical materials (see `reference/physical-materials.md`).
+The files hold names, numbers, tags and flags. What the columns mean is on item details (see `reference/item-details.md`), durability and decay classes (see `reference/item-classes.md`), physical materials (see `reference/physical-materials.md`) and docks (see `reference/docks.md`).
 
 
 ---
@@ -41816,10 +41818,10 @@ All 456 items of the PC build with their weight, stack size, size, rarity, tags,
 Every entry in the `Item` registry of PC build 1.7.2.1.42203 with what the game stores on it. Weight, stack, size, rarity and tags come from the `Item` asset, read from the running game on a client and on a dedicated server. Durability, material and decay belong to the prefab that carries the item and were read from the game's files, as were the numbers in the notes. What each value does is read from the game's code and files, not measured in play (research only).
 
 - **Weight** is `Item.Weight`, the carry weight. A pickup weighs this times its material's weight multiplier, plus everything crafted onto it and everything docked in it. The server adds up what a player holds and carries, and the total slows walking, teleporting and climbing. Melee damage does not read it.
-- **Stack** is `dockedStackSize`, how many make one stack, for the 259 items with `isStackable`. A dock holds that many times its own stack limit.
+- **Stack** is `dockedStackSize`, how many make one stack, for the 259 items with `isStackable`. A dock holds that many times its own stack limit, and some docks have none; the limits are on docks (see `reference/docks.md`).
 - **Size** is `Item.Size`, the crafting size. An assembled tool's size is the sum of its parts, and a dock can refuse a tool that is smaller or larger than its settings allow. `-1` counts as 0.
 - **Rarity** is `lootValue`. It tints the bubble of a dock that shows rarity, and an assembled tool takes the highest rarity among its parts. Loot rolls do not read it.
-- **Tags** are `PickupTag` labels. They mean nothing in code by themselves: assets list the tags they match. Each dock's settings list the tags it accepts, refuses, shrinks or keeps physical, a pickup area such as a fire's fuel area lists the tags it takes in, the bow draw skills list the tag of the items they work with, and an arrow only sticks into another pickup whose item is tagged `Embeddable Surface`. `Stackable` is such a label too; what lets an item stack is `isStackable`. The 40 tags are counted on durability and decay classes (see `reference/item-classes.md`).
+- **Tags** are `PickupTag` labels. They mean nothing in code by themselves: assets list the tags they match. Each dock's settings list the tags it accepts, refuses, shrinks or keeps physical (see docks (see `reference/docks.md`)), a pickup area such as a fire's fuel area lists the tags it takes in, the bow draw skills list the tag of the items they work with, and an arrow only sticks into another pickup whose item is tagged `Embeddable Surface`. `Stackable` is such a label too; what lets an item stack is `isStackable`. The 40 tags are counted on durability and decay classes (see `reference/item-classes.md`).
 - **Durability** is the durability class of the item's prefab with its number: a pool of damage points, or a break chance on `High Chance`.
 - **Material** is the material on the prefab's own material part. `rolled metal` or `rolled leather` in front means a spawn that generates, as a console `spawn` does, rolls the material from that table; `parts:` lists child parts. The numbers of each material are on physical materials (see `reference/physical-materials.md`).
 - **Decay** is the decay class of the item's prefab with its time: how long the item lies loose before the server removes it.
@@ -42733,4 +42735,225 @@ An ingot is an item with an `Ingot` component. **Material** is the metal a cast 
 |---|---|
 | [att-materials.csv](/downloads/att-materials.csv) | every material with every number on this page, under the game's own field names |
 | [att-items.json](/downloads/att-items.json) | the same under `materials`, the roll tables under `material_rolls`, and every prefab and item |
+
+
+---
+
+# Docks: what each slot accepts
+
+File: `reference/docks.md`
+
+The 67 dock settings that the prefabs of the PC build use, with the tags and items each accepts, its stack limit and size limits, and the docks every prefab carries.
+
+A dock is a slot that holds items: a belt slot, a bag pocket, a chest shelf, the fuel slot of a smelter. What a dock takes is not written on the dock. Each dock points at a dock settings asset (`PickupDockSettings`), and many docks share one: all twelve slots of a storage chest use `Standard Storage Dock`. The game's prefabs use 67 of these assets, on 381 docks across 100 prefabs. This page lists all 67 for PC build 1.7.2.1.42203, read from the game's files. The build holds two more, `Main Menu Talem Deposit Dock` and `Main Menu Talem Withdrawn Dock`, used only by the store ATM of the main menu scene. That ATM is not a prefab, so they are not listed. What each value does is read from the game's code and files, not measured in play (research only).
+
+A dock holds one real pickup and a count. An item gets in only if every part below lets it. The code runs the tests in another order (a lit fuse, the hand and the filters that stations put on a dock come first, then part 1 or 2, then the `no crafted items` switch and the size), and the result it returns names the first test that failed:
+
+1. **An occupied dock takes only more of the same thing.** The item must be the docked item and must be stackable, and the three lists below are not read at all. The two must also match in material, liquid content and wear stage, an assembled item only stacks if its item allows stacking when crafted (five do: Arrow Shaft, Arrow Shaft Training, Hebios Handle Kunai, Metal Wall Hook and Wooden Stake) and then only onto the same build, and the new total must fit the stack limit.
+2. **An empty dock reads its lists.** An item under **Always accepts** gets in. Otherwise an item with a tag under **Refuses** is refused, and an item with a tag under **Accepts** gets in. Anything else is refused.
+3. **Then the other rules apply.** A dock marked `no hand docking` refuses a hand, one marked `no crafted items` refuses an assembled tool, and the crafting size must lie inside **Size**. A lit fuse only enters a dock marked `takes lit fuses`. Stations, the trade deck and other components add their own filters on top. A slot on a player also refuses another player's hand while either of the two is in combat.
+
+Only the server refuses. A client runs the same test to decide whether to show the slot as a target. Code that docks an item itself passes no hand, so the hand rule does not apply to it. The server still runs the rest of the test when the call carries a count, but an empty dock takes whatever count it is given, even for an item that does not stack, so cap the count yourself; see items, containers and inventory (see `server/items-and-containers.md`).
+
+- **Accepts** is `includedTags`, **Refuses** is `excludedTags` and **Always accepts** is `includedItems`. The tags each item carries are on item details (see `reference/item-details.md`).
+- **Stacks** is `maxContainedStacks`. A dock holds the item's stack size times this number, and `no limit` is a stored -1. The limit is tested when something is added to an occupied dock, so the first thing docked into an empty dock is not held to it.
+- **Size** is `minimumCraftingSize` to `maximumCraftingSize`, the crafting sizes the dock takes, where an assembled tool's size is the sum of its parts. Blank means no limit either way.
+- **Notes** lists the switches that change what goes in or out:
+    - `one item only` is `isStackingDisabled`: once occupied the dock refuses everything. A pouch is not emptied into it: the pouch itself is tested against the lists, and of the one item only settings just `Slingshot Dock Settings` takes the pouch item.
+    - `no crafted items` is `isAllowingCraftedItems` switched off.
+    - `no hand docking` is `isHandDockingAllowed` switched off: a hand cannot put anything in, other code still can.
+    - `not grabbable` is `isGrabbable` switched off: the dock does not become a hand target when it is filled, so a hand cannot take the content out through the dock. A `PickupContainer` on the same object can still hand it out where a hand finds that component before the dock, as on the three page slots that use `Pages Dock`.
+    - `docks on hover` is `isDockingAutomatic`: a held item docks as soon as it is over the slot.
+    - `passes to carried docks` is `isAllowingSubDocking`: when the slot is occupied, the item is offered to the docks of the item sitting in it, which is how you drop something into a worn bag.
+    - `takes lit fuses` is `isAcceptingTransientPickups`.
+    - `opens containers` is `allowContainerInteraction`: the content of a quiver sitting in the slot can be taken out. Only the quiver's dock asks for this switch, so it does not decide whether a bag's slots can be reached.
+    - `tints by rarity` is `isTintingWithValue`: the slot's bubble takes the rarity colour of what it holds.
+- **Docks** and **Prefabs** count the docks that use the settings and the prefabs they sit on.
+
+Two settings do nothing: no code reads `isActiveInEquipmentMode` or `isAllowingCumbersomeItems`. Two more are off on all 67 assets, `isMultiStackingAllowed` and `isStackingEnforced`. Lights and fire are not acceptance rules: a glowing or burning item is accepted, and the dock then switches the light off or puts the fire out unless its settings say otherwise. Those lists, the tags a dock shrinks or keeps physical and every other stored switch are in the files.
+
+The settings as a file: [att-docks.csv](/downloads/att-docks.csv). Everything in one file: [att-items.json](/downloads/att-items.json), under `dock_settings` and under `docks` on each prefab.
+
+## Dock settings
+
+| Dock settings | Accepts | Refuses | Always accepts | Stacks | Size | Notes | Docks | Prefabs |
+|---|---|---|---|---|---|---|---|---|
+| Assembly Deck Dock |  |  | Bag, Barrel Bag, Timber Bag, Ore Bag, Hoarder Bag, Forage Basket Bag | 1 |  | one item only | 1 | 1 |
+| Back Slot | Back, Tool Handle |  |  | 1 | 4 and up | passes to carried docks; opens containers | 1 | 1 |
+| Bag Attachment Tool Accessory Dock | Lantern |  |  | 1 | 0 to 8 | one item only; opens containers | 2 | 2 |
+| Belt Front | Small, Medium Tool |  |  | 1 | 0 to 1 |  | 2 | 1 |
+| Belt Side | Small, Medium Tool, Tool |  |  | 1 | 0 to 8 | opens containers | 2 | 1 |
+| Bow Arrow Dock | Arrow |  |  | 1 |  | one item only; docks on hover | 3 | 3 |
+| Carpentry Builder Dock |  |  | Woodcut Wedge | no limit |  | no hand docking; not grabbable | 1 | 1 |
+| Coin Press Input |  |  | Gold Ingot | 1 |  | one item only; no crafted items | 1 | 1 |
+| Communal Box Storage Dock | Ore, Ingot |  |  | no limit |  | tints by rarity | 1 | 1 |
+| Communal Stick Rack Storage Dock |  |  | Stick | no limit |  | tints by rarity | 1 | 1 |
+| Communal Wood Rack Storage Dock |  |  | Woodcut Wedge | no limit |  | tints by rarity | 1 | 1 |
+| Cost Dock | All, Back |  |  | no limit |  | no hand docking; not grabbable | 20 | 7 |
+| Crystal Gem Fuel Dock |  |  | Crystal Gem Blue | no limit |  | no crafted items; no hand docking; not grabbable | 1 | 1 |
+| Food Tool Hook | Cooking Utensil |  |  | 1 |  | tints by rarity | 1 | 1 |
+| Forage Storage Dock | Cookable, Forage |  |  | 4 |  | tints by rarity | 7 | 2 |
+| Forged Items | Medium Tool, Tool |  |  | 1 |  |  | 1 | 1 |
+| Fuel Dock | Fuel |  |  | 20 |  | no crafted items; no hand docking; not grabbable | 2 | 2 |
+| Handheld Fuel Dock | Fuel |  |  | 3 |  | no crafted items; not grabbable | 2 | 2 |
+| Hangable Dock | Hangable |  |  | 1 |  |  | 3 | 3 |
+| Hoarder Storage Dock | All |  |  | 1 |  | tints by rarity | 16 | 1 |
+| Ingot Pickup Dock | Ore, Ingot, Smelter Autodock |  |  | 5 |  | no hand docking | 8 | 2 |
+| Ingredient Spawner Dock |  |  | Paper, Duplicate Paper | 1 |  | one item only | 1 | 1 |
+| Large Roll Dock | Large Roll |  |  | 1 |  |  | 3 | 2 |
+| Lockbox Bag Dock | Bag |  |  | 1 |  | one item only | 1 | 1 |
+| Lockbox Standard Dock | All |  |  | 3 |  | tints by rarity | 6 | 1 |
+| MRK Pedestal Gem | Smelter Recipe Unlock |  |  | 1 |  | one item only | 3 | 3 |
+| MRK Pedestal Puzzle 01 Dock |  |  | MRK Puzzle Core 01 | 1 |  | one item only; not grabbable | 4 | 4 |
+| MRK Pedestal Puzzle 02 Dock |  |  | MRK Puzzle Core 02 | 1 |  | one item only; not grabbable | 1 | 1 |
+| MRK Pedestal Puzzle Initial 01 Dock |  |  | MRK Puzzle Core 01 | 1 |  | one item only; no hand docking | 1 | 1 |
+| MRK Pedestal Puzzle Initial 02 Dock |  |  | MRK Puzzle Core 02 | 1 |  | one item only; no hand docking | 1 | 1 |
+| MRK Startfire Core Trial Activation Dock | All, Back |  | Coal, MRK Molten Core | no limit |  | not grabbable | 1 | 1 |
+| Mould Dock Hebios | Mould Hebios |  |  | 1 |  | one item only | 1 | 1 |
+| Mould Dock Smelter | Mould, Mould Hebios |  |  | 1 |  | one item only | 9 | 2 |
+| Mould Dock Standard | Mould |  |  | 1 |  | one item only | 1 | 1 |
+| Mould Press Input Dock Hebios | Weapon Part Hebios |  |  | 1 |  | one item only; no crafted items; tints by rarity | 1 | 1 |
+| Mould Press Input Dock Standard | Weapon Part Standard | Weapon Part Hebios |  | 1 |  | one item only; no crafted items; tints by rarity | 1 | 1 |
+| Net Dock | All, Bag, Critter |  |  | 1 |  |  | 1 | 1 |
+| Ore Dock | Ore, Ingot |  |  | no limit |  | no hand docking; not grabbable | 2 | 1 |
+| Ore Pickup Dock | Ore, Ingot |  |  | 3 |  | no hand docking | 3 | 1 |
+| Ore Storage Dock | Ore, Ingot |  | Crystal Gem Blue, Crystal Shard Blue, Stone, Sandstone Stone | 3 |  | tints by rarity | 6 | 2 |
+| Pages Dock |  |  | Paper, Duplicate Paper | 1 |  | one item only; not grabbable | 3 | 3 |
+| Potion Hoops |  | Small, Small | Potion Medium | 1 |  | one item only; opens containers | 3 | 1 |
+| Pouch | All |  |  | 1 |  |  | 2 | 2 |
+| Pouch Training | Training Resource |  |  | 1 |  | no hand docking; not grabbable | 1 | 1 |
+| Powered Respawn Shrine Fuel Dock |  |  | Crystal Gem Blue | no limit |  | no crafted items; no hand docking; not grabbable | 1 | 1 |
+| Quiver Arrow Dock | Arrow | Training Resource |  | 3 |  |  | 1 | 1 |
+| Read Only Money Dock | Currency |  |  | no limit |  | no hand docking; not grabbable | 3 | 2 |
+| Repair Dock | All |  |  | no limit |  | no hand docking; not grabbable | 15 | 5 |
+| Shelf Storage | All |  |  | 3 |  | tints by rarity | 96 | 13 |
+| Slingshot Dock Settings | Projectile |  |  | 1 |  | one item only; docks on hover; takes lit fuses | 1 | 1 |
+| Smelter Recipe Unlock Dock Gem1 |  |  | Smelter Gem 1 | 1 |  | no crafted items; not grabbable | 1 | 1 |
+| Smelter Recipe Unlock Dock Gem2 |  |  | Smelter Gem 2 | 1 |  | no crafted items; not grabbable | 1 | 1 |
+| Smelter Recipe Unlock Dock Gem3 |  |  | Smelter Gem 3 | 1 |  | no crafted items; not grabbable | 1 | 1 |
+| Snowman Quest Carrot Nose Dock Settings |  |  | Carrot Full Ripe | 1 |  | one item only; no crafted items; not grabbable; docks on hover | 4 | 4 |
+| Standard Storage Dock | All |  |  | 2 |  | tints by rarity | 53 | 8 |
+| Stock Dock | All, Back | Currency |  | 3 |  | tints by rarity | 1 | 1 |
+| Storage Chest Dock | All |  |  | 3 |  | tints by rarity | 36 | 3 |
+| Take Only Currency Dock | Currency |  |  | no limit |  | no crafted items; no hand docking; tints by rarity | 5 | 4 |
+| Take Only Dock | All, Back |  |  | no limit |  | no hand docking; tints by rarity | 9 | 1 |
+| Tool End Accessory | Lantern |  |  | 1 | 0 to 8 | one item only; opens containers | 5 | 5 |
+| Tool Non Physical | Medium Tool, Tool, Short | Small |  | 1 |  | opens containers | 1 | 1 |
+| Tool Physical | Medium Tool, Tool | Small, Short |  | 1 |  |  | 4 | 1 |
+| Torch Dock | Torch |  |  | 1 |  | one item only | 4 | 4 |
+| Wall Hangable Dock | Wall Hangable |  |  | 1 |  |  | 2 | 2 |
+| Wooden Storage Dock |  |  | Stick, Woodcut Wedge, Arrow Shaft | 10 |  | no crafted items; tints by rarity | 1 | 1 |
+| Wooden Storage Dock Small |  |  | Stick, Woodcut Wedge | 3 |  | tints by rarity | 2 | 1 |
+| Zoom Slot |  |  | Spyglass | 1 |  | one item only; no crafted items | 1 | 1 |
+
+## Docks on each prefab
+
+The 100 prefabs that carry docks. **Docks** names the settings of each dock, with a count where several docks share one. **Stacks in all** adds up the stack limits, so a storage chest with twelve slots of two stacks holds 24 stacks; `no limit` means one of its docks has none. **Starts with** is filled where a dock on the prefab is saved with contents. The player character is `VR Player Character New`: one back slot and four belt slots. Hands are not docks.
+
+| Prefab | Item code | Docks | Stacks in all | Starts with |
+|---|---|---|---|---|
+| Assembly Deck | 17520 | Assembly Deck Dock | 1 |  |
+| ATM Coin Bank | 9780 | Read Only Money Dock x2; Take Only Currency Dock | no limit |  |
+| Bag | 35324 | Large Roll Dock; Standard Storage Dock x9 | 19 |  |
+| Barrel Bag | 19354 | Food Tool Hook | 1 |  |
+| Bookshelf | 64316 | Shelf Storage x20 | 60 |  |
+| Bookshelf_NoBackboard | 59952 | Shelf Storage x20 | 60 |  |
+| Bow | 56546 | Bow Arrow Dock | 1 |  |
+| Bow Training | 42340 | Bow Arrow Dock | 1 |  |
+| Cave Surface Teleporter Ruins | 43368 | Cost Dock x3; Repair Dock x3 | no limit |  |
+| Cave Teleporter | 27074 | Crystal Gem Fuel Dock | no limit |  |
+| Cave Teleporter Station Ruins | 29310 | Cost Dock x3; Repair Dock x3 | no limit |  |
+| Cave Wall Support | 63840 | Torch Dock | 1 |  |
+| ChiselDeck | 37398 | Carpentry Builder Dock; Pages Dock | no limit |  |
+| Coin Press | 31306 | Coin Press Input; Take Only Currency Dock | no limit |  |
+| Cooking Stand | 6742 | Hangable Dock | 1 |  |
+| Crafting Deck | 28396 | Pages Dock | 1 |  |
+| Crate | 36180 | Standard Storage Dock x4 | 8 |  |
+| Curled Wooden Handle | 64172 | Tool End Accessory | 1 |  |
+| Dummy Shelf Short | 62404 | Shelf Storage | 3 |  |
+| Fixed Light Bag Attachment | 1056 | Bag Attachment Tool Accessory Dock | 1 |  |
+| Flashlight Lantern | 23642 | Handheld Fuel Dock | 3 |  |
+| Forage Basket Bag | 39880 | Forage Storage Dock x5; Standard Storage Dock x4 | 28 |  |
+| Forage Side Pouch Attachment | 32874 | Forage Storage Dock x2 | 8 |  |
+| Hand Camera | 59806 | Zoom Slot | 1 |  |
+| Handle Long Straight | 20300 | Tool End Accessory | 1 |  |
+| Handle Medium Straight | 19180 | Tool End Accessory | 1 |  |
+| Hebios Storage Chest | 44984 | Storage Chest Dock x12 | 36 |  |
+| Hebios Storage Chest Climbing | 35078 | Storage Chest Dock x12 | 36 |  |
+| Hebios Storage Chest Gcore | 31618 | Storage Chest Dock x12 | 36 |  |
+| Hoarder Bag | 54214 | Hoarder Storage Dock x16; Large Roll Dock x2 | 18 |  |
+| Ingredient Generator Shelf | 51096 | Ingredient Spawner Dock; Shelf Storage x10 | 31 |  |
+| item_pedestal_puzzle_base | 27250 | MRK Pedestal Puzzle 01 Dock | 1 |  |
+| Lamp Post | 18244 | Bag Attachment Tool Accessory Dock | 1 |  |
+| Lantern | 41760 | Handheld Fuel Dock | 3 |  |
+| Lockbox Docks | 2226 | Lockbox Bag Dock; Lockbox Standard Dock x6 | 19 |  |
+| Locked Crafting Deck | 48390 | Pages Dock | 1 |  |
+| Long S Hook | 20598 | Hangable Dock | 1 |  |
+| Mail Deposit Box | 64204 | Shelf Storage x3; Take Only Currency Dock | no limit |  |
+| Metal Bow | 25100 | Bow Arrow Dock | 1 |  |
+| Metal Wall Hook | 61180 | Wall Hangable Dock | 1 |  |
+| Mould Press Hebios | 2594 | Mould Dock Hebios; Mould Press Input Dock Hebios | 2 |  |
+| Mould Press Standard | 13362 | Mould Dock Standard; Mould Press Input Dock Standard | 2 |  |
+| Mould Rack | 4070 | Mould Dock Smelter x8 | 8 |  |
+| MRK Puzzle Core Initial Stand 01 Variant | 60550 | MRK Pedestal Puzzle Initial 01 Dock | 1 |  |
+| MRK Puzzle Core Initial Stand 02 Variant | 30056 | MRK Pedestal Puzzle Initial 02 Dock | 1 |  |
+| MRK Puzzle Core Stand 01 | 58540 | MRK Pedestal Puzzle 01 Dock | 1 |  |
+| MRK Puzzle Core Stand 02 | 34594 | MRK Pedestal Puzzle 02 Dock | 1 |  |
+| MRK Smelter Gem Pedestal 1 | 33006 | MRK Pedestal Gem | 1 | 1 Smelter Gem 1 |
+| MRK Smelter Gem Pedestal 2 | 56376 | MRK Pedestal Gem | 1 | 1 Smelter Gem 2 |
+| MRK Smelter Gem Pedestal 3 | 57516 | MRK Pedestal Gem | 1 | 1 Smelter Gem 3 |
+| MRK_activation_lever | 35030 | Cost Dock; MRK Startfire Core Trial Activation Dock | no limit | 5 Coal |
+| Ore Bag | 64560 | Ore Storage Dock x4 | 12 |  |
+| Ore Side Pouch Attachment | 61020 | Ore Storage Dock x2 | 6 |  |
+| Ore Storage | 65420 | Communal Box Storage Dock; Shelf Storage | no limit |  |
+| PlacedMetalWallHook | 25662 | Wall Hangable Dock | 1 |  |
+| PlacedSurfaceDockTemplate | 32713 | Shelf Storage | 3 |  |
+| Placement Crate | 36614 | Standard Storage Dock x4 | 8 |  |
+| Potion Hoops Side Tool Attachment | 31418 | Potion Hoops x3 | 3 |  |
+| Pouch | 38942 | Pouch | 1 |  |
+| Pouch Training | 57348 | Pouch Training | 1 |  |
+| Powered Respawn Shrine | 19646 | Powered Respawn Shrine Fuel Dock | no limit |  |
+| Prongs | 40460 | Forged Items | 1 |  |
+| Quiver | 64640 | Quiver Arrow Dock | 3 |  |
+| Recycler | 60684 | Fuel Dock; Ingot Pickup Dock x6 | 50 |  |
+| Repair Box | 3458 | Cost Dock x3; Repair Dock x3 | no limit |  |
+| Repair Box Standing Panel | 32704 | Cost Dock x3; Repair Dock x3 | no limit |  |
+| Repair Box Wall Panel | 41842 | Cost Dock x3; Repair Dock x3 | no limit |  |
+| Rod Long | 44066 | Tool End Accessory | 1 |  |
+| Rod Medium | 44204 | Tool End Accessory | 1 |  |
+| Shelf | 23630 | Shelf Storage x20 | 60 |  |
+| Shelf Short | 20452 | Shelf Storage x10 | 30 |  |
+| Slingshot | 13142 | Slingshot Dock Settings | 1 |  |
+| Smelter | 44646 | Fuel Dock; Ingot Pickup Dock x2; Mould Dock Smelter; Ore Dock x2; Ore Pickup Dock x3; Smelter Recipe Unlock Dock Gem1; Smelter Recipe Unlock Dock Gem2; Smelter Recipe Unlock Dock Gem3 | no limit |  |
+| Smelter gem 2 item pedestal | 56098 | MRK Pedestal Puzzle 01 Dock | 1 | 1 Smelter Gem 2 |
+| Smelter gem 3 item pedestal | 63036 | MRK Pedestal Puzzle 01 Dock | 1 | 1 Smelter Gem 3 |
+| Snowman Network Prefab 1 | 57830 | Snowman Quest Carrot Nose Dock Settings | 1 |  |
+| Snowman Network Prefab 2 | 16878 | Snowman Quest Carrot Nose Dock Settings | 1 |  |
+| Snowman Network Prefab 3 | 17612 | Snowman Quest Carrot Nose Dock Settings | 1 |  |
+| Snowman Network Prefab test | 25690 | Snowman Quest Carrot Nose Dock Settings | 1 |  |
+| Standard Side Pouch Attachment | 7852 | Standard Storage Dock x2 | 4 |  |
+| Standard Side Tool Attachment | 59468 | Tool Non Physical | 1 |  |
+| Stick Storage | 46252 | Communal Stick Rack Storage Dock; Shelf Storage | no limit |  |
+| Storage Chest | 63826 | Standard Storage Dock x12 | 24 |  |
+| Structure Chest | 35280 | Standard Storage Dock x12 | 24 |  |
+| Timber Bag | 25122 | Wooden Storage Dock | 10 |  |
+| Timber Side Pouch Attachment | 7102 | Wooden Storage Dock Small x2 | 6 |  |
+| Trade Deck | 30016 | Cost Dock x4; Read Only Money Dock; Stock Dock; Take Only Currency Dock x2 | no limit |  |
+| Vacuum | 8586 | Pouch | 1 |  |
+| VR Player Character New | 49582 | Back Slot; Belt Front x2; Belt Side x2 | 5 |  |
+| Wall Shelf | 15548 | Shelf Storage x4 | 12 |  |
+| Wall Shelf_Tutorial | 19868 | Shelf Storage x4 | 12 |  |
+| Wall Torch Holder | 3786 | Torch Dock | 1 |  |
+| Wall Torch Holder Puzzle | 30196 | Torch Dock | 1 |  |
+| Water Well Dynamic | 14364 | Hangable Dock | 1 |  |
+| Water Well Tunnel Dynamic | 12356 | Take Only Dock x9 | no limit |  |
+| Weapon Rack Wall | 13062 | Tool Physical x4 | 4 |  |
+| Woodcut Wedge Storage | 12512 | Communal Wood Rack Storage Dock; Shelf Storage | no limit |  |
+| Wooden Bag | 30060 | Standard Storage Dock x6 | 12 |  |
+| Wooden Net | 53540 | Net Dock | 1 |  |
+| woodenPlatform_1x1 Torch | 64260 | Torch Dock | 1 |  |
+
+## Starting contents
+
+Six prefabs have a dock saved with an item and a count, shown under **Starts with**. The dock holds the type and the count from the start, and the real item is put in when the object is built from saved data, as a chunk does when it loads. A plain spawn by item code does not do that step. Saved dock data wins over the preset: once the object has been saved with the dock empty, loading it does not put the item back. Other objects get starting contents another way, through a `DockByDefault` component that fills a dock when the object is first generated; those are not listed here.
 

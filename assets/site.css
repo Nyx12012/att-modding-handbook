@@ -227,11 +227,11 @@ table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
 th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--border); }
 th { background: var(--surface-2); font-weight: 600; white-space: nowrap; }
 tr:last-child td { border-bottom: 0; }
-.catalog-tools ~ .table-wrap th, .catalog-tools ~ .table-wrap td { white-space: nowrap; }
-.catalog-tools ~ .table-wrap td:first-child { white-space: normal; min-width: 12em; }
+.catalog-tools.tight ~ .table-wrap th, .catalog-tools.tight ~ .table-wrap td { white-space: nowrap; }
+.catalog-tools.tight ~ .table-wrap td:first-child { white-space: normal; min-width: 12em; }
 @media (min-width: 821px) {
-  .catalog-tools ~ .table-wrap th:first-child, .catalog-tools ~ .table-wrap td:first-child { position: sticky; left: 0; z-index: 1; }
-  .catalog-tools ~ .table-wrap td:first-child { background: var(--bg); }
+  .catalog-tools.tight ~ .table-wrap th:first-child, .catalog-tools.tight ~ .table-wrap td:first-child { position: sticky; left: 0; z-index: 1; }
+  .catalog-tools.tight ~ .table-wrap td:first-child { background: var(--bg); }
 }
 
 blockquote { margin: 0 0 1em; padding: 2px 16px; border-left: 3px solid var(--border); color: var(--muted); }

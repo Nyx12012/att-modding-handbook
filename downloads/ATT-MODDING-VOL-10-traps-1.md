@@ -1202,11 +1202,11 @@ Where the record says how a trap was proven (seen live, read from a decompile on
 
 **Symptom.** Indexing a container's sub-slots drops items on the floor or targets the wrong dock entirely.
 
-**Cause.** `DockArray.TotalDocks` is recursive: it reaches docks belonging to containers inside this one, which cannot accept the item.
+**Cause.** `DockArray.TotalDocks` lists more than the container's own slots: after them come the docks of parts attached to it, such as a side pouch on a bag, and such a dock may not accept the item.
 
-**Rule.** Use `DockArray.Docks` when indexing a specific slot. Use `TotalDocks` only when you really want everything nested (for example pricing a pouch by its contents).
+**Rule.** Use `DockArray.Docks` when indexing a specific slot. Use `TotalDocks` only when you also want the docks of attached parts (for example every slot of a bag with its side pouches). Neither view reaches inside a container docked in a slot.
 
-**Check.** Index `TotalDocks[n]` on a bag containing a pouch and watch the target dock be wrong.
+**Check.** On a bag with a side pouch attached, take an entry of `TotalDocks` past the bag's own `Count` and watch the target dock be the pouch's.
 
 ### A container capture records more rows than there are items
 
@@ -1306,7 +1306,7 @@ Where the record says how a trap was proven (seen live, read from a decompile on
 
 **Cause.** Chunking it into the world first leaves a loose item for the frames before it docks. `DockInto` sets `ChunkingParent = dock.Entity`, so the dock supplies chunking anyway.
 
-**Rule.** Spawn unchunked, then dock: `SpawnHelper.SpawnUnchunked(prefab, SpawnData.Default)` and **then** `DockInto`. `CheckAllowed(Item)` takes an `Item` (reachable as `prefab.Entity.CommonPickup.Item`), so a give dry run is answerable without spawning anything at all.
+**Rule.** Spawn unchunked, then dock: `SpawnHelper.SpawnUnchunked(prefab, SpawnData.Default)` and **then** `DockInto`. `CheckAllowed(Item)` takes an `Item` (reachable as `prefab.Entity.CommonPickup.Item`), so a give dry run can test the item type without spawning anything. It skips the stack limit, the crafted item rules, the size limits and the dock filters, so `Ok` from it is not final.
 
 **Check.** Compare the two orders while watching the world.
 

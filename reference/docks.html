@@ -1,0 +1,1554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docks: what each slot accepts · Reference · ATT Modding Handbook</title>
+<meta name="description" content="The 67 dock settings that the prefabs of the PC build use, with the tags and items each accepts, its stack limit and size limits, and the docks every prefab carries.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Reference</a></summary><ul><li><a class="" href="runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="ports.html">Network ports</a></li><li><a class="" href="message-numbers.html">Message number registry</a></li><li><a class="" href="hash-ranges.html">Hash registry</a></li><li><a class="" href="prefab-data.html">Prefab and component data</a></li><li><a class="" href="item-numbers.html">Item codes and hashes</a></li><li><a class="" href="prefab-list.html">Prefab list</a></li><li><a class="" href="item-list.html">Item list</a></li><li><a class="" href="item-details.html">Item details</a></li><li><a class="" href="item-classes.html">Durability and decay</a></li><li><a class="" href="physical-materials.html">Physical materials</a></li><li><a class="" href="docks.html" aria-current="page">Docks</a></li><li><a class="" href="site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Reference</a></div>
+    <article class="doc">
+      <h1>Docks: what each slot accepts</h1>
+      <p class="lead">The 67 dock settings that the prefabs of the PC build use, with the tags and items each accepts, its stack limit and size limits, and the docks every prefab carries.</p>
+      <p>A dock is a slot that holds items: a belt slot, a bag pocket, a chest shelf, the fuel slot of a smelter. What a dock takes is not written on the dock. Each dock points at a dock settings asset (<code>PickupDockSettings</code>), and many docks share one: all twelve slots of a storage chest use <code>Standard Storage Dock</code>. The game's prefabs use 67 of these assets, on 381 docks across 100 prefabs. This page lists all 67 for PC build 1.7.2.1.42203, read from the game's files. The build holds two more, <code>Main Menu Talem Deposit Dock</code> and <code>Main Menu Talem Withdrawn Dock</code>, used only by the store ATM of the main menu scene. That ATM is not a prefab, so they are not listed. What each value does is read from the game's code and files, not measured in play (research only).</p>
+<p>A dock holds one real pickup and a count. An item gets in only if every part below lets it. The code runs the tests in another order (a lit fuse, the hand and the filters that stations put on a dock come first, then part 1 or 2, then the <code>no crafted items</code> switch and the size), and the result it returns names the first test that failed:</p>
+<ol>
+<li><strong>An occupied dock takes only more of the same thing.</strong> The item must be the docked item and must be stackable, and the three lists below are not read at all. The two must also match in material, liquid content and wear stage, an assembled item only stacks if its item allows stacking when crafted (five do: Arrow Shaft, Arrow Shaft Training, Hebios Handle Kunai, Metal Wall Hook and Wooden Stake) and then only onto the same build, and the new total must fit the stack limit.</li>
+<li><strong>An empty dock reads its lists.</strong> An item under <strong>Always accepts</strong> gets in. Otherwise an item with a tag under <strong>Refuses</strong> is refused, and an item with a tag under <strong>Accepts</strong> gets in. Anything else is refused.</li>
+<li><strong>Then the other rules apply.</strong> A dock marked <code>no hand docking</code> refuses a hand, one marked <code>no crafted items</code> refuses an assembled tool, and the crafting size must lie inside <strong>Size</strong>. A lit fuse only enters a dock marked <code>takes lit fuses</code>. Stations, the trade deck and other components add their own filters on top. A slot on a player also refuses another player's hand while either of the two is in combat.</li>
+</ol>
+<p>Only the server refuses. A client runs the same test to decide whether to show the slot as a target. Code that docks an item itself passes no hand, so the hand rule does not apply to it. The server still runs the rest of the test when the call carries a count, but an empty dock takes whatever count it is given, even for an item that does not stack, so cap the count yourself; see <a href="../server/items-and-containers.html">items, containers and inventory</a>.</p>
+<ul>
+<li><strong>Accepts</strong> is <code>includedTags</code>, <strong>Refuses</strong> is <code>excludedTags</code> and <strong>Always accepts</strong> is <code>includedItems</code>. The tags each item carries are on <a href="item-details.html">item details</a>.</li>
+<li><strong>Stacks</strong> is <code>maxContainedStacks</code>. A dock holds the item's stack size times this number, and <code>no limit</code> is a stored -1. The limit is tested when something is added to an occupied dock, so the first thing docked into an empty dock is not held to it.</li>
+<li><strong>Size</strong> is <code>minimumCraftingSize</code> to <code>maximumCraftingSize</code>, the crafting sizes the dock takes, where an assembled tool's size is the sum of its parts. Blank means no limit either way.</li>
+<li><strong>Notes</strong> lists the switches that change what goes in or out:<ul>
+<li><code>one item only</code> is <code>isStackingDisabled</code>: once occupied the dock refuses everything. A pouch is not emptied into it: the pouch itself is tested against the lists, and of the one item only settings just <code>Slingshot Dock Settings</code> takes the pouch item.</li>
+<li><code>no crafted items</code> is <code>isAllowingCraftedItems</code> switched off.</li>
+<li><code>no hand docking</code> is <code>isHandDockingAllowed</code> switched off: a hand cannot put anything in, other code still can.</li>
+<li><code>not grabbable</code> is <code>isGrabbable</code> switched off: the dock does not become a hand target when it is filled, so a hand cannot take the content out through the dock. A <code>PickupContainer</code> on the same object can still hand it out where a hand finds that component before the dock, as on the three page slots that use <code>Pages Dock</code>.</li>
+<li><code>docks on hover</code> is <code>isDockingAutomatic</code>: a held item docks as soon as it is over the slot.</li>
+<li><code>passes to carried docks</code> is <code>isAllowingSubDocking</code>: when the slot is occupied, the item is offered to the docks of the item sitting in it, which is how you drop something into a worn bag.</li>
+<li><code>takes lit fuses</code> is <code>isAcceptingTransientPickups</code>.</li>
+<li><code>opens containers</code> is <code>allowContainerInteraction</code>: the content of a quiver sitting in the slot can be taken out. Only the quiver's dock asks for this switch, so it does not decide whether a bag's slots can be reached.</li>
+<li><code>tints by rarity</code> is <code>isTintingWithValue</code>: the slot's bubble takes the rarity colour of what it holds.</li>
+</ul>
+</li>
+<li><strong>Docks</strong> and <strong>Prefabs</strong> count the docks that use the settings and the prefabs they sit on.</li>
+</ul>
+<p>Two settings do nothing: no code reads <code>isActiveInEquipmentMode</code> or <code>isAllowingCumbersomeItems</code>. Two more are off on all 67 assets, <code>isMultiStackingAllowed</code> and <code>isStackingEnforced</code>. Lights and fire are not acceptance rules: a glowing or burning item is accepted, and the dock then switches the light off or puts the fire out unless its settings say otherwise. Those lists, the tags a dock shrinks or keeps physical and every other stored switch are in the files.</p>
+<p>The settings as a file: <a href="../downloads/att-docks.csv">att-docks.csv</a>. Everything in one file: <a href="../downloads/att-items.json">att-items.json</a>, under <code>dock_settings</code> and under <code>docks</code> on each prefab.</p>
+<div class="catalog-tools"><input id="table-filter" type="search" placeholder="Type a dock, a tag, an item or a prefab" aria-label="Filter the tables on this page"></div><p class="muted" id="table-count"></p><h2 id="dock-settings">Dock settings<a class="anchor" href="#dock-settings" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dock settings</th>
+<th>Accepts</th>
+<th>Refuses</th>
+<th>Always accepts</th>
+<th>Stacks</th>
+<th>Size</th>
+<th>Notes</th>
+<th>Docks</th>
+<th>Prefabs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assembly Deck Dock</td>
+<td></td>
+<td></td>
+<td>Bag, Barrel Bag, Timber Bag, Ore Bag, Hoarder Bag, Forage Basket Bag</td>
+<td>1</td>
+<td></td>
+<td>one item only</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Back Slot</td>
+<td>Back, Tool Handle</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td>4 and up</td>
+<td>passes to carried docks; opens containers</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Bag Attachment Tool Accessory Dock</td>
+<td>Lantern</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td>0 to 8</td>
+<td>one item only; opens containers</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Belt Front</td>
+<td>Small, Medium Tool</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td>0 to 1</td>
+<td></td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Belt Side</td>
+<td>Small, Medium Tool, Tool</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td>0 to 8</td>
+<td>opens containers</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Bow Arrow Dock</td>
+<td>Arrow</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>one item only; docks on hover</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Carpentry Builder Dock</td>
+<td></td>
+<td></td>
+<td>Woodcut Wedge</td>
+<td>no limit</td>
+<td></td>
+<td>no hand docking; not grabbable</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Coin Press Input</td>
+<td></td>
+<td></td>
+<td>Gold Ingot</td>
+<td>1</td>
+<td></td>
+<td>one item only; no crafted items</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Communal Box Storage Dock</td>
+<td>Ore, Ingot</td>
+<td></td>
+<td></td>
+<td>no limit</td>
+<td></td>
+<td>tints by rarity</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Communal Stick Rack Storage Dock</td>
+<td></td>
+<td></td>
+<td>Stick</td>
+<td>no limit</td>
+<td></td>
+<td>tints by rarity</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Communal Wood Rack Storage Dock</td>
+<td></td>
+<td></td>
+<td>Woodcut Wedge</td>
+<td>no limit</td>
+<td></td>
+<td>tints by rarity</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Cost Dock</td>
+<td>All, Back</td>
+<td></td>
+<td></td>
+<td>no limit</td>
+<td></td>
+<td>no hand docking; not grabbable</td>
+<td>20</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Crystal Gem Fuel Dock</td>
+<td></td>
+<td></td>
+<td>Crystal Gem Blue</td>
+<td>no limit</td>
+<td></td>
+<td>no crafted items; no hand docking; not grabbable</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Food Tool Hook</td>
+<td>Cooking Utensil</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>tints by rarity</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Forage Storage Dock</td>
+<td>Cookable, Forage</td>
+<td></td>
+<td></td>
+<td>4</td>
+<td></td>
+<td>tints by rarity</td>
+<td>7</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Forged Items</td>
+<td>Medium Tool, Tool</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Fuel Dock</td>
+<td>Fuel</td>
+<td></td>
+<td></td>
+<td>20</td>
+<td></td>
+<td>no crafted items; no hand docking; not grabbable</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Handheld Fuel Dock</td>
+<td>Fuel</td>
+<td></td>
+<td></td>
+<td>3</td>
+<td></td>
+<td>no crafted items; not grabbable</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Hangable Dock</td>
+<td>Hangable</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Hoarder Storage Dock</td>
+<td>All</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>tints by rarity</td>
+<td>16</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Ingot Pickup Dock</td>
+<td>Ore, Ingot, Smelter Autodock</td>
+<td></td>
+<td></td>
+<td>5</td>
+<td></td>
+<td>no hand docking</td>
+<td>8</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Ingredient Spawner Dock</td>
+<td></td>
+<td></td>
+<td>Paper, Duplicate Paper</td>
+<td>1</td>
+<td></td>
+<td>one item only</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Large Roll Dock</td>
+<td>Large Roll</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Lockbox Bag Dock</td>
+<td>Bag</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>one item only</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Lockbox Standard Dock</td>
+<td>All</td>
+<td></td>
+<td></td>
+<td>3</td>
+<td></td>
+<td>tints by rarity</td>
+<td>6</td>
+<td>1</td>
+</tr>
+<tr>
+<td>MRK Pedestal Gem</td>
+<td>Smelter Recipe Unlock</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>one item only</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>MRK Pedestal Puzzle 01 Dock</td>
+<td></td>
+<td></td>
+<td>MRK Puzzle Core 01</td>
+<td>1</td>
+<td></td>
+<td>one item only; not grabbable</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>MRK Pedestal Puzzle 02 Dock</td>
+<td></td>
+<td></td>
+<td>MRK Puzzle Core 02</td>
+<td>1</td>
+<td></td>
+<td>one item only; not grabbable</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>MRK Pedestal Puzzle Initial 01 Dock</td>
+<td></td>
+<td></td>
+<td>MRK Puzzle Core 01</td>
+<td>1</td>
+<td></td>
+<td>one item only; no hand docking</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>MRK Pedestal Puzzle Initial 02 Dock</td>
+<td></td>
+<td></td>
+<td>MRK Puzzle Core 02</td>
+<td>1</td>
+<td></td>
+<td>one item only; no hand docking</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>MRK Startfire Core Trial Activation Dock</td>
+<td>All, Back</td>
+<td></td>
+<td>Coal, MRK Molten Core</td>
+<td>no limit</td>
+<td></td>
+<td>not grabbable</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Mould Dock Hebios</td>
+<td>Mould Hebios</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>one item only</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Mould Dock Smelter</td>
+<td>Mould, Mould Hebios</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>one item only</td>
+<td>9</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Mould Dock Standard</td>
+<td>Mould</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>one item only</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Mould Press Input Dock Hebios</td>
+<td>Weapon Part Hebios</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>one item only; no crafted items; tints by rarity</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Mould Press Input Dock Standard</td>
+<td>Weapon Part Standard</td>
+<td>Weapon Part Hebios</td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>one item only; no crafted items; tints by rarity</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Net Dock</td>
+<td>All, Bag, Critter</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Ore Dock</td>
+<td>Ore, Ingot</td>
+<td></td>
+<td></td>
+<td>no limit</td>
+<td></td>
+<td>no hand docking; not grabbable</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Ore Pickup Dock</td>
+<td>Ore, Ingot</td>
+<td></td>
+<td></td>
+<td>3</td>
+<td></td>
+<td>no hand docking</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Ore Storage Dock</td>
+<td>Ore, Ingot</td>
+<td></td>
+<td>Crystal Gem Blue, Crystal Shard Blue, Stone, Sandstone Stone</td>
+<td>3</td>
+<td></td>
+<td>tints by rarity</td>
+<td>6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Pages Dock</td>
+<td></td>
+<td></td>
+<td>Paper, Duplicate Paper</td>
+<td>1</td>
+<td></td>
+<td>one item only; not grabbable</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Potion Hoops</td>
+<td></td>
+<td>Small, Small</td>
+<td>Potion Medium</td>
+<td>1</td>
+<td></td>
+<td>one item only; opens containers</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Pouch</td>
+<td>All</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Pouch Training</td>
+<td>Training Resource</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>no hand docking; not grabbable</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Powered Respawn Shrine Fuel Dock</td>
+<td></td>
+<td></td>
+<td>Crystal Gem Blue</td>
+<td>no limit</td>
+<td></td>
+<td>no crafted items; no hand docking; not grabbable</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Quiver Arrow Dock</td>
+<td>Arrow</td>
+<td>Training Resource</td>
+<td></td>
+<td>3</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Read Only Money Dock</td>
+<td>Currency</td>
+<td></td>
+<td></td>
+<td>no limit</td>
+<td></td>
+<td>no hand docking; not grabbable</td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Repair Dock</td>
+<td>All</td>
+<td></td>
+<td></td>
+<td>no limit</td>
+<td></td>
+<td>no hand docking; not grabbable</td>
+<td>15</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Shelf Storage</td>
+<td>All</td>
+<td></td>
+<td></td>
+<td>3</td>
+<td></td>
+<td>tints by rarity</td>
+<td>96</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Slingshot Dock Settings</td>
+<td>Projectile</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>one item only; docks on hover; takes lit fuses</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Smelter Recipe Unlock Dock Gem1</td>
+<td></td>
+<td></td>
+<td>Smelter Gem 1</td>
+<td>1</td>
+<td></td>
+<td>no crafted items; not grabbable</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Smelter Recipe Unlock Dock Gem2</td>
+<td></td>
+<td></td>
+<td>Smelter Gem 2</td>
+<td>1</td>
+<td></td>
+<td>no crafted items; not grabbable</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Smelter Recipe Unlock Dock Gem3</td>
+<td></td>
+<td></td>
+<td>Smelter Gem 3</td>
+<td>1</td>
+<td></td>
+<td>no crafted items; not grabbable</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Snowman Quest Carrot Nose Dock Settings</td>
+<td></td>
+<td></td>
+<td>Carrot Full Ripe</td>
+<td>1</td>
+<td></td>
+<td>one item only; no crafted items; not grabbable; docks on hover</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Standard Storage Dock</td>
+<td>All</td>
+<td></td>
+<td></td>
+<td>2</td>
+<td></td>
+<td>tints by rarity</td>
+<td>53</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Stock Dock</td>
+<td>All, Back</td>
+<td>Currency</td>
+<td></td>
+<td>3</td>
+<td></td>
+<td>tints by rarity</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Storage Chest Dock</td>
+<td>All</td>
+<td></td>
+<td></td>
+<td>3</td>
+<td></td>
+<td>tints by rarity</td>
+<td>36</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Take Only Currency Dock</td>
+<td>Currency</td>
+<td></td>
+<td></td>
+<td>no limit</td>
+<td></td>
+<td>no crafted items; no hand docking; tints by rarity</td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Take Only Dock</td>
+<td>All, Back</td>
+<td></td>
+<td></td>
+<td>no limit</td>
+<td></td>
+<td>no hand docking; tints by rarity</td>
+<td>9</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Tool End Accessory</td>
+<td>Lantern</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td>0 to 8</td>
+<td>one item only; opens containers</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Tool Non Physical</td>
+<td>Medium Tool, Tool, Short</td>
+<td>Small</td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>opens containers</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Tool Physical</td>
+<td>Medium Tool, Tool</td>
+<td>Small, Short</td>
+<td></td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Torch Dock</td>
+<td>Torch</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>one item only</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Wall Hangable Dock</td>
+<td>Wall Hangable</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Wooden Storage Dock</td>
+<td></td>
+<td></td>
+<td>Stick, Woodcut Wedge, Arrow Shaft</td>
+<td>10</td>
+<td></td>
+<td>no crafted items; tints by rarity</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Wooden Storage Dock Small</td>
+<td></td>
+<td></td>
+<td>Stick, Woodcut Wedge</td>
+<td>3</td>
+<td></td>
+<td>tints by rarity</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Zoom Slot</td>
+<td></td>
+<td></td>
+<td>Spyglass</td>
+<td>1</td>
+<td></td>
+<td>one item only; no crafted items</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="docks-on-each-prefab">Docks on each prefab<a class="anchor" href="#docks-on-each-prefab" title="Permanent link">#</a></h2>
+<p>The 100 prefabs that carry docks. <strong>Docks</strong> names the settings of each dock, with a count where several docks share one. <strong>Stacks in all</strong> adds up the stack limits, so a storage chest with twelve slots of two stacks holds 24 stacks; <code>no limit</code> means one of its docks has none. <strong>Starts with</strong> is filled where a dock on the prefab is saved with contents. The player character is <code>VR Player Character New</code>: one back slot and four belt slots. Hands are not docks.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Prefab</th>
+<th>Item code</th>
+<th>Docks</th>
+<th>Stacks in all</th>
+<th>Starts with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assembly Deck</td>
+<td>17520</td>
+<td>Assembly Deck Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>ATM Coin Bank</td>
+<td>9780</td>
+<td>Read Only Money Dock x2; Take Only Currency Dock</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>Bag</td>
+<td>35324</td>
+<td>Large Roll Dock; Standard Storage Dock x9</td>
+<td>19</td>
+<td></td>
+</tr>
+<tr>
+<td>Barrel Bag</td>
+<td>19354</td>
+<td>Food Tool Hook</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Bookshelf</td>
+<td>64316</td>
+<td>Shelf Storage x20</td>
+<td>60</td>
+<td></td>
+</tr>
+<tr>
+<td>Bookshelf_NoBackboard</td>
+<td>59952</td>
+<td>Shelf Storage x20</td>
+<td>60</td>
+<td></td>
+</tr>
+<tr>
+<td>Bow</td>
+<td>56546</td>
+<td>Bow Arrow Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Bow Training</td>
+<td>42340</td>
+<td>Bow Arrow Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Cave Surface Teleporter Ruins</td>
+<td>43368</td>
+<td>Cost Dock x3; Repair Dock x3</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>Cave Teleporter</td>
+<td>27074</td>
+<td>Crystal Gem Fuel Dock</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>Cave Teleporter Station Ruins</td>
+<td>29310</td>
+<td>Cost Dock x3; Repair Dock x3</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>Cave Wall Support</td>
+<td>63840</td>
+<td>Torch Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>ChiselDeck</td>
+<td>37398</td>
+<td>Carpentry Builder Dock; Pages Dock</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>Coin Press</td>
+<td>31306</td>
+<td>Coin Press Input; Take Only Currency Dock</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>Cooking Stand</td>
+<td>6742</td>
+<td>Hangable Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Crafting Deck</td>
+<td>28396</td>
+<td>Pages Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Crate</td>
+<td>36180</td>
+<td>Standard Storage Dock x4</td>
+<td>8</td>
+<td></td>
+</tr>
+<tr>
+<td>Curled Wooden Handle</td>
+<td>64172</td>
+<td>Tool End Accessory</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Dummy Shelf Short</td>
+<td>62404</td>
+<td>Shelf Storage</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed Light Bag Attachment</td>
+<td>1056</td>
+<td>Bag Attachment Tool Accessory Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Flashlight Lantern</td>
+<td>23642</td>
+<td>Handheld Fuel Dock</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>Forage Basket Bag</td>
+<td>39880</td>
+<td>Forage Storage Dock x5; Standard Storage Dock x4</td>
+<td>28</td>
+<td></td>
+</tr>
+<tr>
+<td>Forage Side Pouch Attachment</td>
+<td>32874</td>
+<td>Forage Storage Dock x2</td>
+<td>8</td>
+<td></td>
+</tr>
+<tr>
+<td>Hand Camera</td>
+<td>59806</td>
+<td>Zoom Slot</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Long Straight</td>
+<td>20300</td>
+<td>Tool End Accessory</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Medium Straight</td>
+<td>19180</td>
+<td>Tool End Accessory</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Storage Chest</td>
+<td>44984</td>
+<td>Storage Chest Dock x12</td>
+<td>36</td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Storage Chest Climbing</td>
+<td>35078</td>
+<td>Storage Chest Dock x12</td>
+<td>36</td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Storage Chest Gcore</td>
+<td>31618</td>
+<td>Storage Chest Dock x12</td>
+<td>36</td>
+<td></td>
+</tr>
+<tr>
+<td>Hoarder Bag</td>
+<td>54214</td>
+<td>Hoarder Storage Dock x16; Large Roll Dock x2</td>
+<td>18</td>
+<td></td>
+</tr>
+<tr>
+<td>Ingredient Generator Shelf</td>
+<td>51096</td>
+<td>Ingredient Spawner Dock; Shelf Storage x10</td>
+<td>31</td>
+<td></td>
+</tr>
+<tr>
+<td>item_pedestal_puzzle_base</td>
+<td>27250</td>
+<td>MRK Pedestal Puzzle 01 Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Lamp Post</td>
+<td>18244</td>
+<td>Bag Attachment Tool Accessory Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Lantern</td>
+<td>41760</td>
+<td>Handheld Fuel Dock</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>Lockbox Docks</td>
+<td>2226</td>
+<td>Lockbox Bag Dock; Lockbox Standard Dock x6</td>
+<td>19</td>
+<td></td>
+</tr>
+<tr>
+<td>Locked Crafting Deck</td>
+<td>48390</td>
+<td>Pages Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Long S Hook</td>
+<td>20598</td>
+<td>Hangable Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Mail Deposit Box</td>
+<td>64204</td>
+<td>Shelf Storage x3; Take Only Currency Dock</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>Metal Bow</td>
+<td>25100</td>
+<td>Bow Arrow Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Metal Wall Hook</td>
+<td>61180</td>
+<td>Wall Hangable Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Mould Press Hebios</td>
+<td>2594</td>
+<td>Mould Dock Hebios; Mould Press Input Dock Hebios</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>Mould Press Standard</td>
+<td>13362</td>
+<td>Mould Dock Standard; Mould Press Input Dock Standard</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>Mould Rack</td>
+<td>4070</td>
+<td>Mould Dock Smelter x8</td>
+<td>8</td>
+<td></td>
+</tr>
+<tr>
+<td>MRK Puzzle Core Initial Stand 01 Variant</td>
+<td>60550</td>
+<td>MRK Pedestal Puzzle Initial 01 Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>MRK Puzzle Core Initial Stand 02 Variant</td>
+<td>30056</td>
+<td>MRK Pedestal Puzzle Initial 02 Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>MRK Puzzle Core Stand 01</td>
+<td>58540</td>
+<td>MRK Pedestal Puzzle 01 Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>MRK Puzzle Core Stand 02</td>
+<td>34594</td>
+<td>MRK Pedestal Puzzle 02 Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>MRK Smelter Gem Pedestal 1</td>
+<td>33006</td>
+<td>MRK Pedestal Gem</td>
+<td>1</td>
+<td>1 Smelter Gem 1</td>
+</tr>
+<tr>
+<td>MRK Smelter Gem Pedestal 2</td>
+<td>56376</td>
+<td>MRK Pedestal Gem</td>
+<td>1</td>
+<td>1 Smelter Gem 2</td>
+</tr>
+<tr>
+<td>MRK Smelter Gem Pedestal 3</td>
+<td>57516</td>
+<td>MRK Pedestal Gem</td>
+<td>1</td>
+<td>1 Smelter Gem 3</td>
+</tr>
+<tr>
+<td>MRK_activation_lever</td>
+<td>35030</td>
+<td>Cost Dock; MRK Startfire Core Trial Activation Dock</td>
+<td>no limit</td>
+<td>5 Coal</td>
+</tr>
+<tr>
+<td>Ore Bag</td>
+<td>64560</td>
+<td>Ore Storage Dock x4</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr>
+<td>Ore Side Pouch Attachment</td>
+<td>61020</td>
+<td>Ore Storage Dock x2</td>
+<td>6</td>
+<td></td>
+</tr>
+<tr>
+<td>Ore Storage</td>
+<td>65420</td>
+<td>Communal Box Storage Dock; Shelf Storage</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>PlacedMetalWallHook</td>
+<td>25662</td>
+<td>Wall Hangable Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>PlacedSurfaceDockTemplate</td>
+<td>32713</td>
+<td>Shelf Storage</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>Placement Crate</td>
+<td>36614</td>
+<td>Standard Storage Dock x4</td>
+<td>8</td>
+<td></td>
+</tr>
+<tr>
+<td>Potion Hoops Side Tool Attachment</td>
+<td>31418</td>
+<td>Potion Hoops x3</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>Pouch</td>
+<td>38942</td>
+<td>Pouch</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Pouch Training</td>
+<td>57348</td>
+<td>Pouch Training</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Powered Respawn Shrine</td>
+<td>19646</td>
+<td>Powered Respawn Shrine Fuel Dock</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>Prongs</td>
+<td>40460</td>
+<td>Forged Items</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Quiver</td>
+<td>64640</td>
+<td>Quiver Arrow Dock</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>Recycler</td>
+<td>60684</td>
+<td>Fuel Dock; Ingot Pickup Dock x6</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr>
+<td>Repair Box</td>
+<td>3458</td>
+<td>Cost Dock x3; Repair Dock x3</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>Repair Box Standing Panel</td>
+<td>32704</td>
+<td>Cost Dock x3; Repair Dock x3</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>Repair Box Wall Panel</td>
+<td>41842</td>
+<td>Cost Dock x3; Repair Dock x3</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>Rod Long</td>
+<td>44066</td>
+<td>Tool End Accessory</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Rod Medium</td>
+<td>44204</td>
+<td>Tool End Accessory</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Shelf</td>
+<td>23630</td>
+<td>Shelf Storage x20</td>
+<td>60</td>
+<td></td>
+</tr>
+<tr>
+<td>Shelf Short</td>
+<td>20452</td>
+<td>Shelf Storage x10</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Slingshot</td>
+<td>13142</td>
+<td>Slingshot Dock Settings</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Smelter</td>
+<td>44646</td>
+<td>Fuel Dock; Ingot Pickup Dock x2; Mould Dock Smelter; Ore Dock x2; Ore Pickup Dock x3; Smelter Recipe Unlock Dock Gem1; Smelter Recipe Unlock Dock Gem2; Smelter Recipe Unlock Dock Gem3</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>Smelter gem 2 item pedestal</td>
+<td>56098</td>
+<td>MRK Pedestal Puzzle 01 Dock</td>
+<td>1</td>
+<td>1 Smelter Gem 2</td>
+</tr>
+<tr>
+<td>Smelter gem 3 item pedestal</td>
+<td>63036</td>
+<td>MRK Pedestal Puzzle 01 Dock</td>
+<td>1</td>
+<td>1 Smelter Gem 3</td>
+</tr>
+<tr>
+<td>Snowman Network Prefab 1</td>
+<td>57830</td>
+<td>Snowman Quest Carrot Nose Dock Settings</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Snowman Network Prefab 2</td>
+<td>16878</td>
+<td>Snowman Quest Carrot Nose Dock Settings</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Snowman Network Prefab 3</td>
+<td>17612</td>
+<td>Snowman Quest Carrot Nose Dock Settings</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Snowman Network Prefab test</td>
+<td>25690</td>
+<td>Snowman Quest Carrot Nose Dock Settings</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Standard Side Pouch Attachment</td>
+<td>7852</td>
+<td>Standard Storage Dock x2</td>
+<td>4</td>
+<td></td>
+</tr>
+<tr>
+<td>Standard Side Tool Attachment</td>
+<td>59468</td>
+<td>Tool Non Physical</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Stick Storage</td>
+<td>46252</td>
+<td>Communal Stick Rack Storage Dock; Shelf Storage</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>Storage Chest</td>
+<td>63826</td>
+<td>Standard Storage Dock x12</td>
+<td>24</td>
+<td></td>
+</tr>
+<tr>
+<td>Structure Chest</td>
+<td>35280</td>
+<td>Standard Storage Dock x12</td>
+<td>24</td>
+<td></td>
+</tr>
+<tr>
+<td>Timber Bag</td>
+<td>25122</td>
+<td>Wooden Storage Dock</td>
+<td>10</td>
+<td></td>
+</tr>
+<tr>
+<td>Timber Side Pouch Attachment</td>
+<td>7102</td>
+<td>Wooden Storage Dock Small x2</td>
+<td>6</td>
+<td></td>
+</tr>
+<tr>
+<td>Trade Deck</td>
+<td>30016</td>
+<td>Cost Dock x4; Read Only Money Dock; Stock Dock; Take Only Currency Dock x2</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>Vacuum</td>
+<td>8586</td>
+<td>Pouch</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>VR Player Character New</td>
+<td>49582</td>
+<td>Back Slot; Belt Front x2; Belt Side x2</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>Wall Shelf</td>
+<td>15548</td>
+<td>Shelf Storage x4</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr>
+<td>Wall Shelf_Tutorial</td>
+<td>19868</td>
+<td>Shelf Storage x4</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr>
+<td>Wall Torch Holder</td>
+<td>3786</td>
+<td>Torch Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Wall Torch Holder Puzzle</td>
+<td>30196</td>
+<td>Torch Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Water Well Dynamic</td>
+<td>14364</td>
+<td>Hangable Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Water Well Tunnel Dynamic</td>
+<td>12356</td>
+<td>Take Only Dock x9</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>Weapon Rack Wall</td>
+<td>13062</td>
+<td>Tool Physical x4</td>
+<td>4</td>
+<td></td>
+</tr>
+<tr>
+<td>Woodcut Wedge Storage</td>
+<td>12512</td>
+<td>Communal Wood Rack Storage Dock; Shelf Storage</td>
+<td>no limit</td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Bag</td>
+<td>30060</td>
+<td>Standard Storage Dock x6</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Net</td>
+<td>53540</td>
+<td>Net Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>woodenPlatform_1x1 Torch</td>
+<td>64260</td>
+<td>Torch Dock</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="starting-contents">Starting contents<a class="anchor" href="#starting-contents" title="Permanent link">#</a></h2>
+<p>Six prefabs have a dock saved with an item and a count, shown under <strong>Starts with</strong>. The dock holds the type and the count from the start, and the real item is put in when the object is built from saved data, as a chunk does when it loads. A plain spawn by item code does not do that step. Saved dock data wins over the preset: once the object has been saved with the dock empty, loading it does not put the item back. Other objects get starting contents another way, through a <code>DockByDefault</code> component that fills a dock when the object is first generated; those are not listed here.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="physical-materials.html"><span>Previous</span>Physical materials</a><a class="next" href="site-map.html"><span>Next</span>Site map</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/reference/docks.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#dock-settings">Dock settings</a></li><li><a href="#docks-on-each-prefab">Docks on each prefab</a></li><li><a href="#starting-contents">Starting contents</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

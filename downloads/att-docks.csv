@@ -1,0 +1,68 @@
+dock_settings,includedTags,excludedTags,includedItems,scalingTags,isSnapping,isGrabbable,scaleDuration,dockedScaleMultiplier,hapticOnHover,maintainPhysicalLayers,maxContainedStacks,isPhysicalTriggersOnly,physicalTags,isMultiStackingAllowed,isHandDockingAllowed,isDockingAutomatic,isStackingDisabled,isStackingEnforced,isAllowingFireFromTags,isActiveInEquipmentMode,isAllowingSubDocking,isAllowingGlowingItems,isLengthBasedPositioning,isAllowingCraftedItems,isAllowingCumbersomeItems,isAcceptingTransientPickups,subDockPriority,isTintingWithValue,minimumCraftingSize,maximumCraftingSize,isPlayingAddedToSound,isPlayingRemovedFromSound,isPlayingHoverOverSound,allowsCrafting,allowPhysicalJoints,allowAdditionalDocks,allowContainerInteraction,haveInteractorMemory,docks,prefabs
+Assembly Deck Dock,,,Bag; Barrel Bag; Timber Bag; Ore Bag; Hoarder Bag; Forage Basket Bag,,yes,yes,0.1,1,0.02,4294967295,1,no,All; Back,no,yes,no,yes,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,yes,no,no,no,no,1,1
+Back Slot,Back; Tool Handle,,,,yes,yes,0.1,1,0.02,0,1,no,Physical,no,yes,no,no,no,Lantern,yes,yes,no,no,yes,yes,no,0,no,4,-1,yes,yes,yes,no,yes,yes,yes,yes,1,1
+Bag Attachment Tool Accessory Dock,Lantern,,,,yes,yes,0.1,1,0.02,0,1,yes,Lantern,no,yes,no,yes,no,Lantern,yes,no,no,no,yes,no,no,0,no,0,8,yes,yes,yes,no,yes,no,yes,no,2,2
+Belt Front,Small; Medium Tool,,,Small; Medium Tool,yes,yes,0.1,0.666667,0.02,0,1,no,,no,yes,no,no,no,Lantern,yes,no,no,no,yes,no,no,0,no,0,1,yes,yes,yes,no,yes,no,no,yes,2,1
+Belt Side,Small; Medium Tool; Tool,,,Small,yes,yes,0.1,0.666667,0.02,0,1,yes,Physical,no,yes,no,no,no,Lantern,yes,no,no,no,yes,no,no,0,no,0,8,yes,yes,yes,no,yes,yes,yes,yes,2,1
+Bow Arrow Dock,Arrow,,,,yes,yes,0.1,1,0.02,134217728,1,yes,Arrow,no,yes,yes,yes,no,Arrow,yes,no,yes,no,yes,no,no,0,no,-1,-1,no,no,no,no,yes,no,no,no,3,3
+Carpentry Builder Dock,,,Woodcut Wedge,All,yes,no,0.1,1,0.02,0,-1,no,,no,no,no,no,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Coin Press Input,,,Gold Ingot,,yes,yes,0.1,0.5,0.02,0,1,no,All,no,yes,no,yes,no,,yes,no,no,no,no,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Communal Box Storage Dock,Ore; Ingot,,,All,yes,yes,0.1,1,0.02,0,-1,no,,no,yes,no,no,no,,yes,no,no,no,yes,yes,no,0,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Communal Stick Rack Storage Dock,,,Stick,All,yes,yes,0.1,1,0.02,0,-1,no,,no,yes,no,no,no,,yes,no,no,no,yes,yes,no,0,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Communal Wood Rack Storage Dock,,,Woodcut Wedge,All,yes,yes,0.1,1,0.02,0,-1,no,,no,yes,no,no,no,,yes,no,no,no,yes,yes,no,0,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Cost Dock,All; Back,,,All; Back,yes,no,0.1,1,0.02,0,-1,no,,no,no,no,no,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,20,7
+Crystal Gem Fuel Dock,,,Crystal Gem Blue,All,yes,no,0.1,1,0.02,0,-1,no,,no,no,no,no,no,,yes,no,no,no,no,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Food Tool Hook,Cooking Utensil,,,,yes,yes,0.1,1,0.02,0,1,no,,no,yes,no,no,no,,yes,no,no,no,yes,yes,no,0,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Forage Storage Dock,Cookable; Forage,,,All,yes,yes,0.1,1,0.02,0,4,no,,no,yes,no,no,no,,yes,no,no,no,yes,yes,no,1,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,7,2
+Forged Items,Medium Tool; Tool,,,,yes,yes,0.1,1,0.02,0,1,yes,Medium Tool; Tool; Physical,no,yes,no,no,no,All,yes,no,no,yes,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Fuel Dock,Fuel,,,All,yes,no,0.1,1,0.02,0,20,no,,no,no,no,no,no,,yes,no,no,no,no,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,2,2
+Handheld Fuel Dock,Fuel,,,All,yes,no,0.1,1,0.02,0,3,no,,no,yes,no,no,no,,yes,no,no,no,no,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,2,2
+Hangable Dock,Hangable,,,,yes,yes,0.1,1,0.02,0,1,no,Hangable,no,yes,no,no,no,All,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,3,3
+Hoarder Storage Dock,All,,,All,yes,yes,0.1,1,0.02,0,1,no,,no,yes,no,no,no,,yes,no,no,no,yes,yes,no,0,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,16,1
+Ingot Pickup Dock,Ore; Ingot; Smelter Autodock,,,All,yes,yes,0.1,1,0.02,0,5,no,,no,no,no,no,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,8,2
+Ingredient Spawner Dock,,,Paper; Duplicate Paper,,yes,yes,0.1,1,0.02,0,1,no,,no,yes,no,yes,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Large Roll Dock,Large Roll,,,,yes,yes,0.1,1,0.02,0,1,yes,Large Roll,no,yes,no,no,no,All,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,3,2
+Lockbox Bag Dock,Bag,,,Bag,yes,yes,0.1,2.5,0.03,0,1,no,,no,yes,no,yes,no,,yes,no,no,no,yes,yes,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Lockbox Standard Dock,All,,,All,yes,yes,0.1,1,0.02,0,3,no,,no,yes,no,no,no,,yes,no,no,no,yes,yes,no,0,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,6,1
+MRK Pedestal Gem,Smelter Recipe Unlock,,,,yes,yes,0.1,1,0.02,0,1,no,Pedestal Placeable,no,yes,no,yes,no,All,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,3,3
+MRK Pedestal Puzzle 01 Dock,,,MRK Puzzle Core 01,,yes,no,0.1,1,0.02,0,1,no,Pedestal Placeable,no,yes,no,yes,no,All,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,4,4
+MRK Pedestal Puzzle 02 Dock,,,MRK Puzzle Core 02,,yes,no,0.1,1,0.02,0,1,no,Pedestal Placeable,no,yes,no,yes,no,All,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+MRK Pedestal Puzzle Initial 01 Dock,,,MRK Puzzle Core 01,,yes,yes,0.1,1,0.02,0,1,no,Pedestal Placeable,no,no,no,yes,no,All,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+MRK Pedestal Puzzle Initial 02 Dock,,,MRK Puzzle Core 02,,yes,yes,0.1,1,0.02,0,1,no,Pedestal Placeable,no,no,no,yes,no,All,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+MRK Startfire Core Trial Activation Dock,All; Back,,Coal; MRK Molten Core,All; Back,yes,no,0.1,1,0.02,0,-1,no,,no,yes,no,no,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Mould Dock Hebios,Mould Hebios,,,,yes,yes,0.1,1,0.02,0,1,no,Mould,no,yes,no,yes,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Mould Dock Smelter,Mould; Mould Hebios,,,,yes,yes,0.1,1,0.02,0,1,no,Mould,no,yes,no,yes,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,9,2
+Mould Dock Standard,Mould,,,,yes,yes,0.1,1,0.02,0,1,no,Mould,no,yes,no,yes,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Mould Press Input Dock Hebios,Weapon Part Hebios,,,All,yes,yes,0.1,1,0.02,0,1,no,,no,yes,no,yes,no,,yes,no,no,no,no,yes,no,0,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Mould Press Input Dock Standard,Weapon Part Standard,Weapon Part Hebios,,All,yes,yes,0.1,1,0.02,0,1,no,,no,yes,no,yes,no,,yes,no,no,no,no,yes,no,0,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Net Dock,All; Bag; Critter,,,All; Bag,yes,yes,0.1,0.5,0.02,0,1,no,,no,yes,no,no,no,,yes,no,no,no,yes,yes,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Ore Dock,Ore; Ingot,,,All,yes,no,0.1,1,0.02,0,-1,no,,no,no,no,no,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,2,1
+Ore Pickup Dock,Ore; Ingot,,,All,yes,yes,0.1,1,0.02,0,3,no,,no,no,no,no,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,3,1
+Ore Storage Dock,Ore; Ingot,,Crystal Gem Blue; Crystal Shard Blue; Stone; Sandstone Stone,All,yes,yes,0.1,1,0.02,0,3,no,,no,yes,no,no,no,,yes,no,no,no,yes,yes,no,1,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,6,2
+Pages Dock,,,Paper; Duplicate Paper,,yes,no,0.1,1,0.02,0,1,no,,no,yes,no,yes,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,3,3
+Potion Hoops,,Small; Small,Potion Medium,,yes,yes,0.1,1,0.02,0,1,yes,All; Projectile,no,yes,no,yes,no,All,yes,no,no,yes,yes,no,no,1,no,-1,-1,yes,yes,yes,no,yes,no,yes,no,3,1
+Pouch,All,,,All,yes,yes,0.1,0.5,0.02,0,1,no,,no,yes,no,no,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,2,2
+Pouch Training,Training Resource,,,Training Resource,yes,no,0.1,0.5,0.02,0,1,no,,no,no,no,no,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Powered Respawn Shrine Fuel Dock,,,Crystal Gem Blue,All,yes,no,0.1,1,0.02,0,-1,no,,no,no,no,no,no,,yes,no,no,no,no,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Quiver Arrow Dock,Arrow,Training Resource,,,yes,yes,0.1,1,0.02,0,3,no,,no,yes,no,no,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Read Only Money Dock,Currency,,,All,yes,no,0.1,1,0.02,0,-1,no,,no,no,no,no,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,3,2
+Repair Dock,All,,,All,yes,no,0.1,1,0.02,0,-1,no,,no,no,no,no,no,,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,15,5
+Shelf Storage,All,,,All,yes,yes,0.1,1,0.02,0,3,no,,no,yes,no,no,no,,yes,no,no,no,yes,yes,no,0,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,96,13
+Slingshot Dock Settings,Projectile,,,,yes,yes,0.1,1,0.02,0,1,no,,no,yes,yes,yes,no,Projectile,yes,no,no,no,yes,no,yes,0,no,-1,-1,no,no,no,no,yes,no,no,no,1,1
+Smelter Recipe Unlock Dock Gem1,,,Smelter Gem 1,,yes,no,0.1,1,0.02,0,1,no,Smelter Recipe Unlock,no,yes,no,no,no,All,yes,no,yes,no,no,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Smelter Recipe Unlock Dock Gem2,,,Smelter Gem 2,,yes,no,0.1,1,0.02,0,1,no,Smelter Recipe Unlock,no,yes,no,no,no,All,yes,no,yes,no,no,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Smelter Recipe Unlock Dock Gem3,,,Smelter Gem 3,,yes,no,0.1,1,0.02,0,1,no,Smelter Recipe Unlock,no,yes,no,no,no,All,yes,no,yes,no,no,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Snowman Quest Carrot Nose Dock Settings,,,Carrot Full Ripe,,yes,no,0.1,1,0.02,4294967295,1,no,,no,yes,yes,yes,no,Projectile,no,no,no,no,no,no,no,0,no,-1,-1,yes,no,yes,no,no,no,no,no,4,4
+Standard Storage Dock,All,,,All,yes,yes,0.1,1,0.02,0,2,no,,no,yes,no,no,no,,yes,no,no,no,yes,yes,no,0,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,53,8
+Stock Dock,All; Back,Currency,,All; Back,yes,yes,0.1,1,0.02,0,3,no,,no,yes,no,no,no,,yes,no,no,no,yes,no,no,0,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Storage Chest Dock,All,,,All,yes,yes,0.1,1,0.02,0,3,no,,no,yes,no,no,no,,yes,no,no,no,yes,yes,no,0,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,36,3
+Take Only Currency Dock,Currency,,,All,yes,yes,0.1,1,0.02,0,-1,no,,no,no,no,no,no,,yes,no,no,no,no,no,no,0,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,5,4
+Take Only Dock,All; Back,,,All; Back,yes,yes,0.1,1,0.02,0,-1,no,,no,no,no,no,no,,yes,no,no,no,yes,no,no,0,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,9,1
+Tool End Accessory,Lantern,,,,yes,yes,0.1,1,0.02,0,1,yes,Lantern,no,yes,no,yes,no,Lantern,yes,no,no,no,yes,no,no,0,no,0,8,yes,yes,yes,no,yes,no,yes,no,5,5
+Tool Non Physical,Medium Tool; Tool; Short,Small,,,yes,yes,0.1,1,0.02,0,1,yes,Medium Tool; Tool; Tool Handle; Physical,no,yes,no,no,no,All,yes,no,no,yes,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,yes,no,1,1
+Tool Physical,Medium Tool; Tool,Small; Short,,,yes,yes,0.1,1,0.02,0,1,no,Medium Tool; Tool; Tool Handle; Physical,no,yes,no,no,no,All,yes,no,no,yes,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,4,1
+Torch Dock,Torch,,,,yes,yes,0.1,1,0.02,0,1,no,Torch,no,yes,no,yes,no,All,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,4,4
+Wall Hangable Dock,Wall Hangable,,,,yes,yes,0.1,1,0.02,0,1,no,Wall Hangable,no,yes,no,no,no,All,yes,no,no,no,yes,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,2,2
+Wooden Storage Dock,,,Stick; Woodcut Wedge; Arrow Shaft,All,yes,yes,0.1,1,0.02,0,10,no,,no,yes,no,no,no,,yes,no,no,no,no,yes,no,0,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1
+Wooden Storage Dock Small,,,Stick; Woodcut Wedge,All,yes,yes,0.1,1,0.02,0,3,no,,no,yes,no,no,no,,yes,no,no,no,yes,yes,no,1,yes,-1,-1,yes,yes,yes,no,yes,no,no,no,2,1
+Zoom Slot,,,Spyglass,,yes,yes,0.1,1,0.02,0,1,no,All,no,yes,no,yes,no,,yes,no,no,no,no,no,no,0,no,-1,-1,yes,yes,yes,no,yes,no,no,no,1,1

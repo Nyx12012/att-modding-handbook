@@ -1651,7 +1651,7 @@ These hold for every call on this page.
 
 - **Check authority yourself.** Almost everything that changes world state is server only. Some game methods guard themselves (`HealthObject.ReceiveDamage` returns at once when not on the server), some are gated only on the console command that calls them, and a few live helpers carry no guard at all. Test `NetworkSceneManager.IsServer` (or `Alta.Networking.Socket.Current.IsServer`) before you touch anything shared.
 - **Stay on the main thread.** Unity and game objects are main thread only. Console commands are handed to the main thread by the game, but code after an `await` can resume on a pool thread, and HTTP or socket handlers are never on it. Post the work back to a queue you drain in `OnUpdate`. Docks in particular misbehave silently off the main thread: nothing throws.
-- **Mind the namespaces.** `Player`, `PlayerController`, `PlayerCharacter` and `PlayerCommunicationManager` are in the global namespace, not under `Alta.*`. `IPlayer` lives in `Alta.Networking.Scripts.Player`. `Player.Current` and `Connection.Player` are typed `IPlayer`, not `Player`: cast to `Player` when you need members such as `StateManager`.
+- **Mind the namespaces.** `Player`, `PlayerController` and `PlayerCommunicationManager` are in the global namespace, not under `Alta.*`. `PlayerCharacter` is the exception: it is `Alta.Character.PlayerCharacter`. `IPlayer` lives in `Alta.Networking.Scripts.Player`. `Player.Current` and `Connection.Player` are typed `IPlayer`, not `Player`: cast to `Player` when you need members such as `StateManager`.
 - **Register late.** Game types, the console command collection and networking do not exist at mod init. Do your setup from `MelonEvents.OnApplicationLateStart` or later (see Anatomy of a server mod (see `server/server-mod-anatomy.md`)).
 
 ## The player object and the connection
@@ -2556,7 +2556,7 @@ if (r != PickupDock.AllowedResult.Ok)
 >
 > **Check.** Give an item to a full belt and count the floor afterwards.
 
-To ask "would this dock accept this item?" without spawning anything, call `CheckAllowed(Item)` with the prefab's item, reachable as `prefab.Entity.CommonPickup.Item`. That makes a give dry run real. The other overload, `CheckAllowed(Interactor, Pickup, int, out PickupDock finalDock)`, can reassign the destination: render `finalDock` in any preview, not the dock you asked about.
+To test an item type against a dock without spawning anything, call `CheckAllowed(Item)` with the prefab's item, reachable as `prefab.Entity.CommonPickup.Item`. It compares the type with what is docked, or on an empty dock with the dock settings' lists, and nothing else: it skips the stack limit, the crafted item rules, the size limits and the dock filters, so `Ok` from it can still end in a refusal. The other overload, `CheckAllowed(Interactor, Pickup, int, out PickupDock finalDock)`, can reassign the destination: render `finalDock` in any preview, not the dock you asked about.
 
 For a stack straight into a dock, the game also has `SpawnHelper.SpawnDocked`, with two overloads: `(Item, int, SpawnData, PickupDock, Chunk, Action<Pickup>)` and `(uint, int, SpawnData, PickupDock, Chunk, Action<Pickup>)`. The `Action<Pickup>` can be left out: `SpawnDocked(item, count, SpawnData.Default, dock, null)` returns a `bool`. Re-read the dock afterwards rather than trusting that return value. Returning goods to a shelf this way is verified on a local test server. A `DockFilter` you put on a dock refuses the server's own `SpawnDocked` too.
 
@@ -2919,7 +2919,7 @@ For finding entities and prefab hashes see Entities, prefabs and hashes (see `se
 
 ## The types
 
-Namespaces matter here. `Pickup`, `Controller`, `Interactor`, `PlayerController` and `PlayerCharacter` live in the global namespace. `PickupDock`, `DockArray`, `Item` and `PersonalChunk` live in `Alta.Inventory`.
+Namespaces matter here. `Pickup`, `Controller`, `Interactor`, `PlayerController` and `PickupDockGroup` live in the global namespace. `PlayerCharacter` lives in `Alta.Character`. `PickupDock`, `DockArray`, `Item` and `PersonalChunk` live in `Alta.Inventory`.
 
 ### PickupDock: one slot
 
@@ -2931,25 +2931,26 @@ Namespaces matter here. `Pickup`, `Controller`, `Interactor`, `PlayerController`
 | `DockedPickup` | the `Pickup` in the slot |
 | `QuantityStored` | stack count |
 | `dockedType` | public field, lowercase `d`: the `Item` type in the slot |
-| events `ItemDocked`, `ItemUndocked`, `QuantityChanged`, `UpdateContent` | fire on every change |
+| events `ItemDocked`, `ItemUndocked`, `QuantityChanged` | fire when an item is docked, when one is taken out and when the count changes |
+| event `UpdateContent` | fires only when a part is attached to the item sitting in the slot |
 
 The events are what a watched container (a crafting box, a donation chest, a shop stall) binds to. They fire in bursts for one physical action, so anything that reacts to them needs a debounce. For a crafting container, 0.3 s of debounce and a 2 s per-container cooldown work.
 
 ### DockArray: a group of slots
 
-`Alta.Inventory.DockArray` has three views:
+`Alta.Inventory.DockArray` has two views, both an `IEnumerable<PickupDock>`, and the player's own docks use a different type:
 
 - `Docks`: this container's own docks.
-- `TotalDocks`: recursive, it also reaches docks inside containers docked in this one.
-- `Components`: the form used for the player's `BeltDocks` and `BackDocks`.
+- `TotalDocks`: this container's own docks, then the docks of parts attached to it that carry docks of their own, such as a side pouch on a bag. A pouch or bag docked in one of the slots is not included.
+- The player's `BeltDocks` and `BackDocks` are not a `DockArray`. They are a `PickupDockGroup`, and its `Components` is a `List<PickupDock>`.
 
 > **Trap: An item moved into a bag slot falls on the floor**
 >
-> **Cause.** The code indexed `TotalDocks` to address "slot N inside this bag". `TotalDocks` is recursive, so index N landed on a dock belonging to a container nested inside the bag, which refused the item and dropped it.
+> **Cause.** The code indexed `TotalDocks` to address "slot N inside this bag". `TotalDocks` lists the bag's own docks first and then the docks of parts attached to the bag, such as side pouches, so an index past the bag's own docks addresses a dock on an attachment, which can refuse the item and leave it on the floor.
 >
-> **Rule.** Index with `Docks`. Use `TotalDocks` only when you really want everything nested, for example pricing the whole contents of a pouch.
+> **Rule.** Index with `Docks`. Use `TotalDocks` only when you also want the docks of attached parts, for example every slot of a bag with its side pouches. Neither view reaches inside a container docked in a slot: read that item's own `SubDocks`.
 >
-> **Check.** Address a slot in a bag that holds a pouch and confirm the item lands in the bag, not the pouch and not the floor.
+> **Check.** Address a slot in a bag that has a side pouch attached and confirm the item lands in the bag, not the pouch and not the floor.
 
 ### Pickup: the item itself
 
@@ -2984,9 +2985,9 @@ void ReadPlayer(Player player)
 
     PlayerCharacter character = player.PlayerCharacter;
     if (character == null) return;
-    PickupDock[] belt = character.BeltDocks.Components;
-    PickupDock[] back = character.BackDocks.Components;
-    for (int i = 0; i < belt.Length; i++)
+    List<PickupDock> belt = character.BeltDocks.Components;
+    List<PickupDock> back = character.BackDocks.Components;
+    for (int i = 0; i < belt.Count; i++)
     {
         Pickup p = belt[i].HasDockedPickup ? belt[i].DockedPickup : null;
     }
@@ -3002,15 +3003,15 @@ void ReadPlayer(Player player)
 
 > **Trap: A worn bag reports one slot**
 >
-> **Cause.** `BackDocks` is a single dock, the peg. A worn bag's whole capacity lives in that bag's own `SubDocks`. A worn Hoarder Bag was observed live as `bag:0` with 26 contiguous sub-slots (`bag:0.0` to `bag:0.25`). Every plausible constant (4, 8, 16, 20) was wrong.
+> **Cause.** `BackDocks` is a single dock, the peg. A worn bag's capacity lives in the bag, not on the player: the bag's own `SubDocks` (18 docks on a Hoarder Bag) plus, through `SubDocks.TotalDocks`, the docks of parts attached to it, such as side pouches. A worn Hoarder Bag was observed live as `bag:0` with 26 contiguous sub-slots (`bag:0.0` to `bag:0.25`). Every plausible constant (4, 8, 16, 20) was wrong.
 >
 > **Rule.** Never hardcode a container size. Drive every layout from what you enumerate.
 >
-> **Check.** Enumerate the worn bag's `SubDocks.Docks` and print its length before you lay out anything.
+> **Check.** Print the worn bag's `SubDocks.Count` (its own docks) and `SubDocks.TotalCount` (with the docks of attached parts) before you lay out anything.
 
 ## Chests and lockboxes
 
-A chest is `Chest : LockableHinge`, holding its contents in a serialized `AutomaticDockArea[] autoDocks`, each with a private `PickupDock[] Docks`. Do not fight the private fields. Enumerate the docks on the chest entity instead:
+A chest is `Chest : LockableHinge`, holding its contents in a private serialized `AutomaticDockArea[] autoDocks`. Each area exposes its docks as the public property `PickupDock[] Docks` (the private field behind it is the lower-case `docks`), but the chest's own array is private. Do not fight the private field. Enumerate the docks on the chest entity instead:
 
 ```csharp
 PickupDock[] docks = chestEntity.GetComponentsInChildren<PickupDock>(true);
@@ -3080,7 +3081,7 @@ public AllowedResult CheckAllowed(Item item);
 public AllowedResult CheckAllowed(Interactor i, Pickup p, int qty, out PickupDock finalDock);
 ```
 
-The `Item` overload answers "would this dock accept this item?" without spawning anything. The `Item` for a prefab is `prefab.Entity.CommonPickup.Item`. That is what makes a give dry run real rather than cosmetic.
+The `Item` overload needs no spawned item, but it is only the first step of the real test. On an occupied dock it compares the item with what is already docked; on an empty one it reads the dock settings' three lists (`IncludedItems`, `ExcludedTags`, `IncludedTags`). It skips the stack limit, the crafted item rules, the size limits and the dock filters, so it can answer `Ok` for a dock that then refuses the real item, such as a slot whose stack is already full. It also answers `WrongItem` for an occupied dock whose settings pass items on to carried docks (the player's back slot), where the other overload can redirect the item into the worn bag. The `Item` for a prefab is `prefab.Entity.CommonPickup.Item`. Use it to say the item type fits, and still handle a refusal from `DockInto`.
 
 > **Trap: A preview shows the item landing in the slot you asked for, and it lands elsewhere**
 >

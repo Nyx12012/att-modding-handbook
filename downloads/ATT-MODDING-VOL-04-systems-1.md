@@ -2715,23 +2715,23 @@ Everything that holds an item holds it in a `PickupDock`. A dock is one slot. It
 - `HasDockedPickup`, `DockedPickup`, `QuantityStored`, and the public field `dockedType` (the `Item` in the slot).
 - Events `ItemDocked`, `ItemUndocked`, `QuantityChanged`, `UpdateContent`.
 - Consumers: `DestroyAmount(int)`, `UndockQuantity(int, out Pickup)`, `UndockMaximum(out Pickup, int max = int.MaxValue)` (returns bool) and `UndockAll(Interactor = null, Transform = null)` (returns the `Pickup` it took out, a pouch when the dock held more than one). `ClearDocked()` consumes nothing: it only sets `DockedPickup` to null.
-- Dry runs: `CheckAllowed(Item)` (no spawn, just "would this fit") and `CheckAllowed(Interactor, Pickup, int, out PickupDock finalDock)`, which can reassign the destination to a different dock.
+- Dry runs: `CheckAllowed(Item)` (no spawn, but only a first test: it compares the item with what is docked, or on an empty dock with the settings' three lists, and skips the stack limit, the crafted item rules, the size limits and the dock filters, so `Ok` from it is not a promise) and `CheckAllowed(Interactor, Pickup, int, out PickupDock finalDock)`, the full test, which can reassign the destination to a different dock.
 
 `DestroyAmount(int)` is the game's own crafting consume. It replicates to unmodded players, so it is the right way to eat items from a slot.
 
-Groups of docks come as a `DockArray` with three views:
+Groups of docks come as a `DockArray` with two views, and the player's own docks use a different type:
 
 - `Docks`: this container's own docks.
-- `TotalDocks`: recursive, reaching docks inside containers that sit in this one.
-- `Components`: the form used by the player's `BeltDocks` and `BackDocks`.
+- `TotalDocks`: the container's own docks, then the docks of parts attached to it that carry docks of their own, such as a side pouch on a bag. A pouch or bag sitting in one of the slots is not included.
+- The player's `BeltDocks` and `BackDocks` are not a `DockArray`. They are a `PickupDockGroup`, and its `Components` is a `List<PickupDock>`.
 
 > **Trap: Slot N of a bag drops the item on the floor**
 >
-> **Cause.** Indexing `TotalDocks` to address "slot N of this bag" lands on docks that belong to a pouch inside the bag. That dock cannot take the item, so the give fails and the item drops.
+> **Cause.** `TotalDocks` lists the bag's own docks first and then the docks of parts attached to the bag, such as side pouches, so using it to address "slot N of this bag" can land on a dock that belongs to an attachment. If that dock does not take the item, the give fails and the item drops.
 >
-> **Rule.** Index with `Docks`. Use `TotalDocks` only when you want everything nested, such as pricing a pouch's whole contents.
+> **Rule.** Index with `Docks`. Use `TotalDocks` only when you also want the docks of attached parts, such as every slot of a bag with its side pouches. Neither view reaches inside a container that sits in a slot: read that item's own `SubDocks`.
 >
-> **Check.** Give into the last slot of a bag that holds a pouch and confirm the item lands in the bag.
+> **Check.** Give into the last slot of a bag that has a side pouch attached and confirm the item lands in the bag.
 
 A `Pickup` exposes `SubDocks` (the docks it carries, if it is a container), `IsCrafted`, `Item`, `Dock` (non-null when docked) and `DurabilityModule`. Docking from code is `Pickup.DockInto(Interactor interactor, PickupDock dock, int quantity, bool isInstantMovementForced = false)`. Pass `interactor` as null on the server. With `quantity > 0` the call runs `CheckAllowed` and the server aborts on anything but `Ok`; `quantity: 0` skips the check.
 
@@ -2762,7 +2762,7 @@ if (r != PickupDock.AllowedResult.Ok)
 
 - Hands: `Controller.Interactor.InteractingWith as Pickup`.
 - Belt: `PlayerCharacter.BeltDocks`, four docks.
-- Back: `PlayerCharacter.BackDocks`, ONE dock, the peg the backpack hangs on. A worn bag's capacity lives entirely in that bag's `SubDocks`.
+- Back: `PlayerCharacter.BackDocks`, ONE dock, the peg the backpack hangs on. A worn bag's capacity lives in the bag, not on the player: the bag's `SubDocks`, plus the docks of parts attached to it, such as side pouches, which `SubDocks.TotalDocks` adds. One exception read from the game's files: the roll dock on the plain Bag (35324) is not in its `SubDocks`, so a walk of `SubDocks` misses it while `GetComponentsInChildren<PickupDock>` on the bag finds it.
 
 > **Rule: Never hardcode a container's size**
 >
@@ -2780,7 +2780,7 @@ If you expose slots to admins as text, use a grammar that separates the peg from
 
 ### Chests
 
-`Chest : LockableHinge` keeps its contents in a serialized `AutomaticDockArea[] autoDocks`, each with private `PickupDock[] Docks`. Do not fight the private fields: enumerate `entity.GetComponentsInChildren<PickupDock>(true)` on the chest entity.
+`Chest : LockableHinge` keeps its contents in a private serialized `AutomaticDockArea[] autoDocks`. Each area has a public `PickupDock[] Docks` property (over the private field `docks`), but the chest's array is private. Do not fight the private field: enumerate `entity.GetComponentsInChildren<PickupDock>(true)` on the chest entity.
 
 The full name is `Alta.Inventory.Chest`. On Storage Chest 63826 the root carries `NetworkEntity`, `NetworkPrefab`, `LODGroup`, `Chest`, `Animator`, `CurveElevation`, `PickupDockGroup`, `AdditionalStaticContent` and `Surface`. `SetLocked(bool)` sets the lid hinge limit (locked -2 degrees, open -150), syncs it to players in range and is meant to pop the lid with an impulse on unlock; in a live test the lid did not pop and had to be lifted (see building a wave survival mode (see `systems/wave-modes.md`)). Chunk entities save with their position (`NetworkPrefab.SaveMode` defaults to `Base`) but entity ids do not persist, so a mod that remembers a chest binds by prefab plus position, within 0.5 m. Read from the decompile; the lock was used live.
 

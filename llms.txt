@@ -193,4 +193,5 @@ Plain text index of every page.
 - Item details: weight, stack, tags, durability, material and decay (reference/item-details.html): All 456 items of the PC build with their weight, stack size, size, rarity, tags, durability, material, decay time and what else the game stores on them.
 - Durability and decay classes (reference/item-classes.html): The ten durability classes and 28 decay classes items point at, what their numbers mean, and the tags items carry.
 - Physical materials (reference/physical-materials.html): All 29 physical materials of the PC build with every number the game stores on them, the tables a spawn rolls them from and the ingots that carry them.
+- Docks: what each slot accepts (reference/docks.html): The 67 dock settings that the prefabs of the PC build use, with the tags and items each accepts, its stack limit and size limits, and the docks every prefab carries.
 - Site map (reference/site-map.html): Every page in the handbook on one page.
