@@ -1315,7 +1315,7 @@ Each of these was a real bug or a real misread. Sources are noted per item.
 - **`trade atm add` returns the new balance, and 0 for an invalid user.** Verify every ATM change against the returned number.
 - **`player setstat` is not in the stock game assembly.** No `[Module]` in `Root.Township.dll` is a `player` module, and `debug modify` and `debug set` do not set stats. The stat backend exists (`Alta.StatSystem.Stat.Base` plus `ForceServerUpdate()`, reached through `player.PlayerController.Health.StatManager.Stats`), so a mod can add the verb; on a [TavernLib](https://github.com/ModdingTavern/TavernLib) server use its `player set-stat`.
 - **`Pickup.DockInto(interactor, dock, quantity, isInstantMovementForced = false)` with `quantity` 0 skips the permission check.** With a quantity above 0 it runs `dock.CheckAllowed(...)` and the server aborts on anything but `Ok`; with 0 it skips that, which is how several game call sites force a dock. Always pass a real quantity. `CheckAllowed` also has an `out PickupDock finalDock` and can redirect the item, so a dry run that shows the requested dock instead of `finalDock` lies. `interactor` may be null on the server path.
-- **`Docker.DockInto` tests the destination first**, so a refused move leaves the source docked. There is no moment when the item belongs to neither dock; do not add a rollback branch "for safety", it would be the bug.
+- **`PickupDocker.DockInto` tests the destination first**, so a refused move leaves the source docked. There is no moment when the item belongs to neither dock; do not add a rollback branch "for safety", it would be the bug.
 - **Absent is not empty in payloads either.** In an inventory JSON, let an absent section key means "never captured" and an empty array means "captured, and they had nothing". Render them the same and an admin reads "we have no data" as "they own nothing", which is how people get wrongly accused. Keep the two apart and age-stamp each section.
 
 > **Trap: Commands answer \"Command not found\", then nothing, for minutes after a restart**
@@ -2351,11 +2351,11 @@ Call `PrefabManager.PrepareSpawnSetups()` once before your first walk of `AllPre
 >
 > `GetPrefab(string)` does not resolve plain names: a lookup by a readable name such as a catalogue spelling misses. If you need names, build your own index from `AllPrefabs` (about 1,344 names on a current server) and normalise it. A human search box can match by name; a data table must key on the hash. The name problem is covered in item naming (see `server/item-names.md`).
 
-`CanBeSpawnedThroughCommand` is the flag the console's prefab argument converter checks. It is not a gate on spawning itself: a mod calling `SpawnHelper.Spawn`, `spawn string` and `SerializedSavedDynamicObject.SpawnFromString` all spawn a command-blocked prefab. The plain console `spawn` also does not check it; only `spawn find` and `spawn multi` filter on it. Details are in spawning (see `server/spawning.md`).
+`CanBeSpawnedThroughCommand` is the flag the console's prefab argument converter checks, so every console verb that takes a prefab, plain `spawn` included, refuses a blocked one while it parses the argument. It is not a gate on spawning itself: a mod calling `SpawnHelper.Spawn`, `spawn string` and `SerializedSavedDynamicObject.SpawnFromString` all spawn a command-blocked prefab. Details are in spawning (see `server/spawning.md`).
 
 ### Prefab hash and item hash are different number spaces
 
-An item has two halves: the network prefab (with its `NetworkPrefab` and `NetworkEntity`, in `PrefabManager`'s map) and an `Item` ScriptableObject in `HashedGeneralValue<Item>.items`. They are linked by `Item.prefabHash` and the root `Pickup.item`. For shipped items the two numbers are often different: Copper Ingot is prefab `32850` but Item `5802`; the medium potion bottle is prefab `23644` but its item is `37408`. Console `spawn` and `SpawnHelper` take the prefab hash. A third number, `PickupDock.dockedTypeHash` inside a pouch's save string, is the Item registry hash (Flint is prefab `39484`, docked type `42570`).
+An item has two halves: the network prefab (with its `NetworkPrefab` and `NetworkEntity`, in `PrefabManager`'s map) and an `Item` ScriptableObject in `HashedGeneralValue<Item>.items`. They are linked by `Item.prefabHash` and the root `Pickup.item`. For shipped items the two numbers are never the same: Copper Ingot is prefab `32850` but Item `5802`; the medium potion bottle is prefab `23644` but its item is `37408`. Console `spawn` and `SpawnHelper` take the prefab hash. `PickupDock.dockedTypeHash` inside a pouch's save string is not a third number: it is the Item registry hash (Flint is prefab `39484`, docked type `42570`). Both numbers for every item are on the item list (see `reference/item-list.md`), and item codes and item hashes (see `reference/item-numbers.md`) says which one goes where.
 
 ## Why a save hash is permanent
 
@@ -2374,7 +2374,7 @@ Width limits come from the wire. Network spawns and every `HashedGeneralValue` r
 
 ## Prefab hash catalogue
 
-These come from a runtime dump of `PrefabManager.AllPrefabs` on a live server (1,346 prefabs with name, hash and `CanBeSpawnedThroughCommand`), cross-checked against the community item code catalogue. Names are the registry's own spelling; read item naming (see `server/item-names.md`) before using any of them as a key.
+These come from a runtime dump of `PrefabManager.AllPrefabs` on a live server (1,346 prefabs with name, hash and `CanBeSpawnedThroughCommand`), cross-checked against the community item code catalogue. Names are the registry's own spelling; read item naming (see `server/item-names.md`) before using any of them as a key. This is a selection; all 1,346 are on the prefab list (see `reference/prefab-list.md`), and every item's own hash is on the item list (see `reference/item-list.md`).
 
 | Prefab name | Hash | Spawnable by command |
 |---|---|---|
@@ -2437,12 +2437,12 @@ More prefabs, recorded from live dumps and decompile reads. These are prefab has
 | Potion_Medium / Gourd_Canteen | 23644 / 29032 | Potion item 37408 |
 | Flint | 39484 | Docked type 42570 |
 | Turabada | 13804 | Large 41172, Short 63878, Gold 37176, Iron 8298, Silver 45716, Mythril 62968, Copper 39056 |
-| Generic Stone | 24360 | Shared by 6 boulders and 14 Turabada |
+| Generic Stone Distribution | 24360 | Not a prefab: a loot table in the `Distribution` registry, shared by 6 boulders and 14 Turabada |
 | Spectral Ghost / Phantom | 57494 / 17772 | Creatures |
 
 Effect assets from a live registry dump (not prefabs): `Inate` 22728, `Teleport Home` 44252, `Teleport Original Respawn` 27214, `BuildupTeleportToOverworld` 42574.
 
-For the full list of 1,334 catalogued prefabs, component hashes and which prefabs carry which component, see prefab and component data (see `reference/prefab-data.md`). That data derives from [att-string-transcoder](https://github.com/mdingena/att-string-transcoder) and [attprefabulator](https://github.com/edencomputing/attprefabulator). Its `spawnable` column comes from an old `spawn list` capture, so treat it as a UI filter only; the live authority is `CanBeSpawnedThroughCommand` on your server.
+For how the catalogue's 1,334 prefabs, its component hashes and the table of which prefabs carry which component are derived, see prefab and component data (see `reference/prefab-data.md`). That data derives from [att-string-transcoder](https://github.com/mdingena/att-string-transcoder) and [attprefabulator](https://github.com/edencomputing/attprefabulator). Its `spawnable` column comes from an old `spawn list` capture, so treat it as a UI filter only; the live authority is `CanBeSpawnedThroughCommand` on your server.
 
 > **Note: Dump the registry yourself**
 >
@@ -2629,7 +2629,7 @@ So editing is capture, edit, replace: export the string, change it, spawn the ne
 - **Old strings have no `|` table.** `GetFromString` splits on `|`; with no tail it decodes with `SavingSystem.LatestChunkVersioning`, which misreads old bytes, and `SpawnFromString` returns `null`. Community archives from 2020 to 2023 and one older community tool that dropped the table on save are affected. Recover by spawning one current copy of the same hash, taking its string, rewriting words 3 to 10 (position, rotation, scale) and pasting, or by transcoding with each component's version picked by bit length, which keeps contents.
 - **`AdditionalStaticContent` rawData "0".** An upgraded old string can carry it, and the station then has no body on either end (an invisible lectern whose book falls through). Set it to "1" before pasting.
 - **Colours are 0 to 1 floats** on all four channels. 0 to 255 values spawn without error and clamp to white. If a source value is above 1, divide the whole triplet by 255 together.
-- **A pouch of N items is one child plus a count**: `{dockedTypeHash, quantity, childIndex}` on the `PickupDock` entity, where `dockedTypeHash` is the Item registry hash, not the prefab hash (Flint `39484` docks as `42570`). Learn it by capturing a real pouch.
+- **A pouch of N items is one child plus a count**: `{dockedTypeHash, quantity, childIndex}` on the `PickupDock` entity, where `dockedTypeHash` is the Item registry hash, not the prefab hash (Flint `39484` docks as `42570`). Read it from the item list (see `reference/item-list.md`), then confirm it against one real pouch: only Flint has been checked that way.
 - **An InfoBoard string holds only a file name.** The text lives in the save folder's `InfoBoard/<identifier>` file; set it with `settings infoboard <identifier> <value>`.
 - **Mount joints are not docks.** A guard on a stick or a wedge in a tree is a Unity `Joint` on the mounted item with `connectedBody` set to the base. Mounted parts ride inside the base's string.
 - **Live and hand-written strings differ in length.** A live capture carries the full 165-entry version tail; a canonical re-encode of the same object was 443 characters against 2,494. Both spawn.
@@ -3040,9 +3040,9 @@ The consume verbs are on `PickupDock`:
 ```csharp
 void DestroyAmount(int n)
 bool UndockQuantity(int n, out Pickup undocked)
-void UndockMaximum()
-void UndockAll()
-void ClearDocked()
+bool UndockMaximum(out Pickup undocked, int max = int.MaxValue)
+Pickup UndockAll(Interactor interactor = null, Transform target = null)
+void ClearDocked()   // not a consume verb: only sets DockedPickup to null, the count stays
 ```
 
 `DestroyAmount` is the right verb for removing inventory. It is the game's own consume path (crafting eats ingredients this way), and it replicates to vanilla clients exactly like a craft does.
@@ -3071,7 +3071,7 @@ public PickupDock.AllowedResult DockInto(Interactor interactor, PickupDock dock,
 - With `quantity > 0` it runs `dock.CheckAllowed(...)`, and on the server it aborts on anything but `Ok`. With `quantity: 0` it skips that check entirely, which several game call sites use to force a dock. Always pass a real quantity so the game's own filter applies. Never force.
 - It returns `Ok` immediately when the destination is the pickup's current dock, so a move onto itself reports success while doing nothing. Refuse that case yourself.
 
-There is no window during a move where the item belongs to neither dock. `Docker.DockInto` tests the destination first and returns with the source still docked if it refuses. Do not add a rollback limb: it would be the bug. An entity's id, durability and contents all survive a move.
+There is no window during a move where the item belongs to neither dock. `PickupDocker.DockInto` tests the destination first and returns with the source still docked if it refuses. Do not add a rollback limb: it would be the bug. An entity's id, durability and contents survive a move into an empty dock. A move onto a dock that already holds a stack of the same item is different: the server destroys the moved entity and raises the dock's count (`PickupDock.DestroyPickupIfStackedInDock`), so its id is gone.
 
 ### Dry runs with CheckAllowed
 
@@ -3130,9 +3130,9 @@ public class DurabilityModule : NetworkEntityBehaviour, ISavable<DurabilityModul
 }
 ```
 
-`Integrity` runs 0 to 1 and is the only persisted field. A crafted tool wears per part (`attachedModules` / `AttachedTo`): the head blunts while the handle stays pristine. Use `GetComponentsInChildren<DurabilityModule>()` and report the worst, or you will show a healthy handle on a dead axe.
+`Integrity` runs 0 to 1 and is the only persisted field. Every part of a crafted tool has its own module and pool. One hit wears both the striking part and the tool's root part, and only small add-ons such as guards and pommels attach to another part (`AttachedTo` / `attachedModules`), so the parts sit at different integrities. Use `GetComponentsInChildren<DurabilityModule>()` and report the worst, or you will show a half-worn handle for a tool whose blade is about to break.
 
-`AffectDurability(float)` can only damage; it returns early on `damage <= 0`. There is no public repair. Repair copies the game's own sequence from `IEntityReplaceHandler.ReplacedWith`: set `integrity` by reflection, then call the private `ReevaluateRemainingDurabilityFromIntegrity()` and `OnDurabilityChanged(hasEffects: false)`. An `integrity <= 0` breaks the item on the next `CheckBreak()`. A durability read with a per-part breakdown is verified live against a real entity. More in Repair and durability (see `systems/repair-and-durability.md`).
+`AffectDurability(float)` can only damage; it returns early on `damage <= 0`. There is no public repair. Repair is three steps by reflection: set `integrity`, call the private `ReevaluateRemainingDurabilityFromIntegrity()` to refill the pool, then `OnDurabilityChanged(hasEffects: false)`. The game has no such sequence of its own: its `IEntityReplaceHandler.ReplacedWith` only copies `integrity` to the replacement and calls `OnDurabilityChanged`, and nothing in the game calls the reevaluate method, which also brings in the material's otherwise unused `durabilityMultiplier`. An `integrity <= 0` breaks the item on the next `CheckBreak()`. A durability read with a per-part breakdown is verified live against a real entity. More in Repair and durability (see `systems/repair-and-durability.md`).
 
 ## Loose items versus stored items
 
@@ -3241,7 +3241,7 @@ For hashes themselves, and why they are the real identity, see Entities, prefabs
 
 The community item catalogue we use holds 1021 entries across 36 categories, and it lists both of its spellings under the same hash in different category sections. The live runtime `Item.name` is a third form again, and it matches neither catalogue column exactly in the first and third rows. Some items have a fourth spelling in a different registry.
 
-The game also misspells some of its own items, and you must match the misspelling: `Pumkin`, and `Dias Meat` beside the catalogue's `DaisMeat`. Effect assets do the same: the luminosity buff is registered as `Luminosiy indirect effect`, without the second "t". Asset spellings drift between related assets too: the progression enum says `Chiseling` while its tree asset is named `Chiselling Skill Tree`.
+The catalogue's friendly names misspell some items: `Pumkin`, and `Dias Meat` beside its own asset spelling `DaisMeat`. The game spells them `Pumpkin` (lower case on the prefab, as in `pumpkin full ripe`) and `Dais Meat`, so a row keyed on the misspelling never matches the live name; the game's spellings are on the item list (see `reference/item-list.md`). The game does misspell some of its own assets: the luminosity buff is registered as `Luminosiy indirect effect`, without the second "t". Asset spellings drift between related assets too: the progression enum says `Chiseling` while its tree asset is named `Chiselling Skill Tree`.
 
 > **Trap: A conversion table refuses Woodcut Wedge**
 >
@@ -3355,6 +3355,8 @@ AddRow(t, "Crystal Gem", 5);
 AddRow(t, "Mythril Ingot", 10);
 ```
 
+The `Pumkin` and `Dias Meat` rows carry the catalogue's friendly spellings, so they match nothing the game reports. `DaisMeat` is the row that matches `Dais Meat`, and the pumpkin needs a row spelt `Pumpkin`.
+
 Leaving an item out is a decision too. A table that prices items for consumption can deliberately leave out gold coins, tools, weapons, armour, containers, furniture and skill orbs, and the rule that a feature never destroys what it did not price protects them regardless.
 
 > **Trap: The fixed name table never reaches the live server**
@@ -3375,6 +3377,7 @@ What you must not do is let a human-facing matcher become a data key. A substrin
 
 ## Related
 
+- Prefab list (see `reference/prefab-list.md`) and item list (see `reference/item-list.md`): every registry name with its numbers, and the 61 items whose name differs from their prefab's.
 - Items, containers and inventory (see `server/items-and-containers.md`): getting the `Item` out of a slot in the first place.
 - The cooking library (see `systems/cooking-library.md`): resolves effects by number, exact game name, then alias, and refuses an unknown name with up to 3 close matches.
 - Items, entities and the world traps (see `traps/items-entities-world.md`)

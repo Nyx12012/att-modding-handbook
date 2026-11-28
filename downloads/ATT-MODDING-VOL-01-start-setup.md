@@ -880,7 +880,7 @@ The words this handbook uses for the game, its network, its data and the tools a
 
 **Board**: a panel in the game's main menu built by a mod, such as a server browser, a settings board or the Quest mods board. See main menu and boards (see `client/main-menu-and-boards.md`).
 
-**Bot item code**: the number a Discord bot uses for an item; it is the prefab hash.
+**Bot item code**: the number a Discord bot uses for an item; it is the prefab hash. Every one is on the prefab list (see `reference/prefab-list.md`).
 
 **Built, not run**: proof level for code that compiles but has never run in the game.
 
@@ -914,13 +914,17 @@ The words this handbook uses for the game, its network, its data and the tools a
 
 **`debug remote-console`**: the console command that starts the 1760 WebSocket console on a server that did not start it; runtime only.
 
+**Decay class**: the settings a loose item's despawn timer comes from, such as `Common Resource` with 30 to 45 minutes. See durability and decay classes (see `reference/item-classes.md`).
+
 **Dedicated server**: the PC game started headless with `/start_server`, by the server launcher or under Wine in Docker. See running a community server (see `hosting/running-a-server.md`).
 
-**dockedTypeHash**: the runtime Item-registry type hash a `PickupDock` stores for its docked item; not the prefab hash.
+**dockedTypeHash**: the item hash a `PickupDock` saves for its docked item (the `Item` named by the docked pickup's own `Pickup`); not the prefab hash. For every item, stackable or not, it is the item hash on the item list (see `reference/item-list.md`).
 
 **Dry run**: a mode that counts or announces what a destructive feature would do without doing it. See persistence, dry runs and undo (see `server/persistence-and-safety.md`).
 
 **Dual-djb2**: the classic .NET string hash (two djb2 halves combined), used for component hashes.
+
+**Durability class**: the settings a tool part's durability comes from, such as `4 - Strong Durability` with a pool of 130. See durability and decay classes (see `reference/item-classes.md`).
 
 ## E
 
@@ -968,7 +972,11 @@ The words this handbook uses for the game, its network, its data and the tools a
 
 **Interop assemblies**: the generated proxy DLLs for the Quest build, pregenerated for this game (about 180 files).
 
-**Item registry**: the game's table of item types; 250 of them are stackable.
+**Item code**: the community's word for a prefab hash, the number `spawn` and Discord bots take. See item codes and item hashes (see `reference/item-numbers.md`).
+
+**Item hash**: the number on an item's own `Item` asset, also called the item registry hash. It is never equal to the item's code. See item codes and item hashes (see `reference/item-numbers.md`).
+
+**Item registry**: the game's table of item types; it has 456 entries and 259 of them are stackable. The whole table is the item list (see `reference/item-list.md`).
 
 ## J
 
@@ -1034,6 +1042,8 @@ The words this handbook uses for the game, its network, its data and the tools a
 
 **PC twin**: the source of a Quest port built for PC as well, so its logic can be tested on a PC server before it goes to a headset. See the porting kit (see `porting/toolkit.md`) and testing Quest mods (see `quest/testing-quest-mods.md`).
 
+**Physical material**: what a part is made of, such as Iron or Oak, with multipliers for damage, weight and forging. All 29 are on physical materials (see `reference/physical-materials.md`).
+
 **PickupDock**: the component that holds docked items; it stores `dockedTypeHash` and `quantity`. See items, containers and inventory (see `server/items-and-containers.md`).
 
 **Plugins folder**: the game folder [MelonLoader](https://github.com/LavaGang/MelonLoader) loads plugins from; [TavernLib](https://github.com/ModdingTavern/TavernLib) lives there, mods live in `Mods\`.
@@ -1044,7 +1054,7 @@ The words this handbook uses for the game, its network, its data and the tools a
 
 **Prefab**: a template for a game object, identified by a hash. See entities, prefabs and hashes (see `server/entities-and-prefabs.md`).
 
-**Prefab hash**: the number naming a prefab in save strings and in `spawn` commands, such as `Iron_Ore` 61652; permanent once a save holds it.
+**Prefab hash**: the number naming a prefab in save strings and in `spawn` commands, such as `Iron_Ore` 61652; permanent once a save holds it. All 1,346 are on the prefab list (see `reference/prefab-list.md`).
 
 **ProgressionSlot**: a position in a skill tree that holds a skill, keyed by its slot hash. See skills and progression (see `systems/skills-and-progression.md`).
 
@@ -1129,6 +1139,8 @@ The words this handbook uses for the game, its network, its data and the tools a
 **Two-sided mod**: a mod with a server half and a client half that speak an agreed wire. See designing a two-sided mod (see `server/two-sided-mods.md`).
 
 ## U
+
+**Unity hash**: a name some people use for an item's prefab hash or its item hash. See item codes and item hashes (see `reference/item-numbers.md`).
 
 **UserId**: [TavernLib](https://github.com/ModdingTavern/TavernLib)'s per-server account number; saves and native money key on it.
 

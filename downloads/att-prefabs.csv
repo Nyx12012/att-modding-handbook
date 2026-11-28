@@ -1,0 +1,1347 @@
+item_code,prefab,command,item_hash,durability,material,material_roll,decay
+5078,(Child Node) Climbing Tower Teleporter Node,yes,,,,,
+26916,(Original Child Node) Climbing Tower Teleporter Node,yes,,,,,
+55446,(OriginalRoot Node) Climbing Tower Teleporter Node,yes,,,,,
+7668,(Root Node) Climbing Tower Teleporter Node,yes,,,,,
+15898,Absolute Apple Tree Variant,yes,,,,,
+16322,Absolute Blueberry Tree Variant,yes,,,,,
+23182,Anvil,yes,,,,,
+24218,Anvil Training,yes,,,,,
+50484,Apple Core Burnt,yes,17642,,,,Fast Pickup Decay
+15500,Apple Core Cooked,yes,17634,,,,Fast Pickup Decay
+902,Apple Core Ripe,yes,18406,,,,Fast Pickup Decay
+31614,Apple Core Unripe,yes,18406,,,,Fast Pickup Decay
+12580,Apple Flower Bloom,yes,,,,,
+12578,Apple Flower Bud,yes,,,,,
+62102,Apple Full Burnt,yes,14896,,,,Fast Pickup Decay
+14844,Apple Full Cooked,yes,12286,,,,Fast Pickup Decay
+40010,Apple Full Ripe,yes,9502,,,,Fast Pickup Decay
+6740,Apple Full Unripe,yes,6606,,,,Fast Pickup Decay
+19192,Apple Growth,yes,,,,,
+65526,Apple Half Burnt,yes,3798,,,,Fast Pickup Decay
+2000,Apple Half Cooked,yes,1342,,,,Fast Pickup Decay
+7278,Apple Half Ripe,yes,64422,,,,Fast Pickup Decay
+62012,Apple Half Unripe,yes,61966,,,,Fast Pickup Decay
+61222,Apple Tree,yes,,,,,
+14226,Apple Tree Growth,yes,,,,,
+50926,Apple Tree Stage 1,yes,,,,,
+57538,Apple Tree Stage 2,yes,,,,,
+62702,Apple Tree Stage 3,yes,,,,,
+13256,Area of Influence Receiver puzzle,yes,,,,,
+59482,Area of Influence Sender puzzle,yes,,,,,
+56460,Arrow,yes,25064,1 - Very Weak Durability,Oak,,Embeddable Rusty
+1798,Arrow Light Beam Effect,yes,,,,,
+29772,Arrow Shaft Wooden,yes,39982,1 - Very Weak Durability,Oak,,Embeddable Arrow
+36772,Arrow Shaft Wooden Training,yes,3016,,,,
+36190,Arrow Training,yes,4018,,,,
+8858,Arrow Training Dud,yes,4268,,,,
+61862,Ash Gotera Seed Spray,yes,,,,,
+48860,Ash Gotera Smoke,yes,,,,,
+53398,Ash Pile,yes,,,,,Slow Pickup Decay
+48208,Ash Tree Growth,yes,,,,,
+35274,Ash Tree Seed,yes,38612,,,,Common Resource
+17892,Ash Tree Stage 1,yes,,,,,
+17520,Assembly Deck,yes,,,,,
+9780,ATM Coin Bank,yes,,,,,
+61644,Auto Cam Player,no,,,,,
+34412,Axe Head,yes,30918,,Iron,Metal Material Distribution,Tool Head
+50322,Axe Head Curve,yes,30918,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+9918,Axe Head Felling,yes,28524,4 - Strong Durability,Iron,,Tool Head
+10056,Axe Head GreatCurve,yes,4200,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+17400,Axe Head LShape,yes,34982,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+57010,Axe Training,no,,,,,
+9140,Babu,yes,,,,,
+32526,Babu Leg Bone,yes,3636,,,,Slow Pickup Decay
+64844,Babu Leg Full Burnt,yes,52634,,,,Common Food
+42916,Babu Leg Full Cooked,yes,48126,,,,Common Food
+2562,Babu Leg Full Ripe,yes,40732,,,,Common Food
+50328,Babu Leg Half Burnt,yes,50224,,,,Common Food
+50326,Babu Leg Half Cooked,yes,50232,,,,Common Food
+50252,Babu Leg Half Ripe,yes,50240,,,,Common Food
+35324,Bag,yes,52218,,"parts: Dais Leather, Iron",,Baggage
+19354,Barrel Bag,yes,24794,,"parts: Iron, Oak",,Baggage
+31116,Basic Population Folder,no,,,,,
+48218,Birch Tree Growth,yes,,,,,
+55274,Birch Tree Seed,yes,38618,,,,Common Resource
+17704,Birch Tree Stage 1,yes,,,,,
+57666,Blue Mix Recipe Burnt Stew,no,,,,,
+57642,Blue Mix Recipe Cooked Stew,no,,,,,
+57614,Blue Mix Recipe Raw Stew,no,,,,,
+40922,Blueberry Flower Bloom,yes,,,,,
+40920,Blueberry Flower Bud,yes,,,,,
+49890,Blueberry Full Burnt,yes,49844,,,,Fast Pickup Decay
+47468,Blueberry Full Cooked,yes,47422,,,,Fast Pickup Decay
+45012,Blueberry Full Ripe,yes,44966,,,,Fast Pickup Decay
+42556,Blueberry Full Unripe,yes,42510,,,,Fast Pickup Decay
+19292,Blueberry Growth,yes,,,,,
+36830,Blueberry Recipe Burnt Stew,no,,,,,
+36086,Blueberry Recipe Cooked Stew,no,,,,,
+35338,Blueberry Recipe Raw Stew,no,,,,,
+878,Blueberry Tree,yes,,,,,
+14700,Blueberry Tree Growth,yes,,,,,
+26588,Blueberry Tree Stage 1,yes,,,,,
+1038,Blueberry Tree Stage 2,yes,,,,,
+1040,Blueberry Tree Stage 3,yes,,,,,
+44174,Book,no,15094,,,,
+64316,Bookshelf,yes,,,,,
+59952,Bookshelf_NoBackboard,yes,,,,,
+42842,Bought Skill Orb Replacer,no,21488,,,,
+34396,Bouncing Movement,yes,,,,,
+56546,Bow,yes,15284,4 - Strong Durability,Oak,,Tool In One
+27416,Bow Blade,yes,11760,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+42340,Bow Training,yes,,,Oak,,
+59178,Bramble Obstacle,yes,,,,,
+24434,Bramble Obstacle No Bush,yes,,,,,
+19624,Breakable Box,yes,,,,,World Pickup
+60800,Breakable Pot,yes,,,,,World Pickup
+35896,Breakable Root 2.5m Bendy,yes,,,,,
+35738,Breakable Root 2.5m Curved,yes,,,,,
+34564,Breakable Root 2.5m Straight,yes,,,,,
+36054,Breakable Root 2.5m Wavy,yes,,,,,
+41482,Breakable Root Bendy,yes,,,,,
+64388,Breakable Root Curved,yes,,,,,
+62846,Breakable Root Fence,yes,,,,,
+34014,Breakable Root Ground 01,yes,,,,,
+23246,Breakable Root Ground 02,yes,,,,,
+21206,Breakable Root Ground 03,yes,,,,,
+18702,Breakable Root Ground 04,yes,,,,,
+16298,Breakable Root Ground 05,yes,,,,,
+13634,Breakable Root Ground 06,yes,,,,,
+63792,Breakable Root Hanging Bendy,yes,,,,,
+37666,Breakable Root Hanging Column 01,yes,,,,,
+24548,Breakable Root Hanging Column 02,yes,,,,,
+12714,Breakable Root Hanging Straight,yes,,,,,
+6394,Breakable Root Hanging Thin Bendy,yes,,,,,
+57168,Breakable Root Hanging Thin Straight,yes,,,,,
+13856,Breakable Root HangingShort Bendy,yes,,,,,
+12224,Breakable Root HangingShort Curved,yes,,,,,
+9226,Breakable Root HangingShort Straight,yes,,,,,
+8534,Breakable Root HangingShort Wavy,yes,,,,,
+15602,Breakable Root Mound Large,yes,,,,,
+43010,Breakable Root Mound Small,yes,,,,,
+40946,Breakable Root Spawner,yes,,,,,
+47012,Breakable Root Straight,yes,,,,,
+28332,Breakable Root Wavy,yes,,,,,
+260,Broken Box Piece,yes,,,,,
+43996,Broken Breakable Root Piece Ground,yes,,,,,
+43998,Broken Breakable Root Piece Short,yes,,,,,
+43994,Broken Breakable Root Piece Thick,yes,,,,,
+44000,Broken Breakable Root Piece Thin,yes,,,,,
+60406,Broken Burnable Root Piece Ground,yes,,,,,
+58460,Broken Burnable Root Piece Short,yes,,,,,
+64302,Broken Burnable Root Piece Thick,yes,,,,,
+61492,Broken Burnable Root Piece Thin,yes,,,,,
+60484,Broken Crystal Piece 01,yes,,,,,
+49198,Broken Crystal Piece 02,yes,,,,,
+37046,Broken Crystal Piece 03,yes,,,,,
+23220,Broken Crystal Piece 04,yes,,,,,
+7264,Broken Vine Bunch Dead Piece,yes,,,,,
+45514,Broken_ExplosionBoulder_Part_01,yes,,,,,
+45518,Broken_ExplosionBoulder_Part_02,yes,,,,,
+45516,Broken_ExplosionBoulder_Part_03,yes,,,,,
+45512,Broken_ExplosionBoulder_Part_04,yes,,,,,
+45520,Broken_ExplosionBoulder_Part_05,yes,,,,,
+26316,Bronze Alloy Ingot,no,28640,,,,Crafted Resource
+17258,Brown Mushroom Shield,yes,59166,3 - Standard Durability,,,Tool In One
+8050,Bung,no,20048,,,,
+15570,Buran Resin,no,19046,,Straw,,Fast Pickup Decay
+47090,Buried Grass,yes,,,,,
+61742,Buried Pullup,yes,,,,,
+37764,Buried Pullup Bramble,yes,,,,,
+59026,Buried Pullup Carrot,yes,,,,,
+10960,Buried Pullup Potato Sapling,yes,,,,,
+29550,Buried Pullup Primitive,yes,,,,,
+45144,Burnable Root Fence,yes,,,,,
+5702,Burnable Root Ground 01,yes,,,,,
+34852,Burnable Root Ground 02,yes,,,,,
+65260,Burnable Root Ground 03,yes,,,,,
+36342,Burnable Root Ground 04,yes,,,,,
+35154,Burnable Root Ground 05,yes,,,,,
+37414,Burnable Root Ground 06,yes,,,,,
+44884,Burnable Root Hanging Bendy,yes,,,,,
+39694,Burnable Root Hanging Column 01,yes,,,,,
+14166,Burnable Root Hanging Column 02,yes,,,,,
+39592,Burnable Root Hanging Straight,yes,,,,,
+64866,Burnable Root Hanging Thin Bendy,yes,,,,,
+36356,Burnable Root Hanging Thin Straight,yes,,,,,
+58042,Burnable Root HangingShort Bendy,yes,,,,,
+29008,Burnable Root HangingShort Curved,yes,,,,,
+43200,Burnable Root HangingShort Straight,yes,,,,,
+680,Burnable Root HangingShort Wavy,yes,,,,,
+48874,Burnable Root Mound Large,yes,,,,,
+17066,Burnable Root Mound Small,yes,,,,,
+35828,Burnable VineBunch,yes,,,,,
+38202,Burnable VineBunch Tutorial,yes,,,,,
+28866,Burnable Vines 4x3,no,,,,,
+50606,Burnable Vines 4x3 Spawner,no,,,,,
+63848,Campfire,yes,,,,,
+63034,Campfire Infinite,yes,,,,,
+6584,Campfire Spawner,yes,,,,,
+9276,Campfire Weak,yes,,,,,
+27314,Candy Cane,yes,27268,,,,Common Food
+7676,Candy Cane Knife,yes,8088,High Chance,,,Disposable Weapon
+62634,Carrot Full Burnt,yes,62276,,,,Slow Pickup Decay
+60742,Carrot Full Cooked,yes,60384,,,,Slow Pickup Decay
+58838,Carrot Full Ripe,yes,58480,,,,Slow Pickup Decay
+56934,Carrot Full Unripe,yes,56576,,,,Slow Pickup Decay
+64146,Carrot Half Burnt,yes,64088,,,,Fast Pickup Decay
+63758,Carrot Half Cooked,yes,63700,,,,Fast Pickup Decay
+63354,Carrot Half Ripe,yes,63296,,,,Fast Pickup Decay
+62950,Carrot Half Unripe,yes,62892,,,,Fast Pickup Decay
+10440,Carrot Leaves,yes,,,,,
+60868,Carsi Ingot,yes,24084,,Carsi Alloy,,Crafted Resource
+27322,Carved Pumpkin Smelter,yes,41856,,,,World Pickup
+24782,Cast Iron Lamp,yes,,,,,
+45082,Cauldron Medium,yes,25660,,parts: Iron,,World Pickup
+31136,Cave Explosion Boulder,yes,,,,,
+17608,Cave Explosion Boulder Clusters,yes,,,,,
+63846,Cave Grass,yes,,,,,
+61672,Cave Layer Chunk,no,,,,,
+61664,Cave Layer Generation,no,,,,,
+43368,Cave Surface Teleporter Ruins,no,,,,,
+27074,Cave Teleporter,no,,,,,
+22840,Cave Teleporter Station,no,,,,,
+29310,Cave Teleporter Station Ruins,no,,,,,
+63840,Cave Wall Support,yes,,,,,
+57530,Cave Water Mound,yes,,,,,
+682,Ceiling Lantern,yes,,,,,
+32476,Ceiling Lantern Lit,yes,,,,,
+8226,Ceiling Light,yes,,,,,
+60762,Character Level Stone,yes,,,,,
+16998,Chess Black Bishop,yes,,,,,
+16378,Chess Black Checker,yes,,,,,
+17200,Chess Black King,yes,,,,,
+17291,Chess Black Knight,yes,,,,,
+17282,Chess Black Pawn,yes,,,,,
+16204,Chess Black Queen,yes,,,,,
+16142,Chess Black Rook,yes,,,,,
+16896,Chess Board,yes,,,,,
+17162,Chess White Bishop,yes,,,,,
+16326,Chess White Checker,yes,,,,,
+16276,Chess White King,yes,,,,,
+17038,Chess White Knight,yes,,,,,
+17240,Chess White Pawn,yes,,,,,
+16246,Chess White Queen,yes,,,,,
+17084,Chess White Rook,yes,,,,,
+44380,Chisel,yes,3168,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+37398,ChiselDeck,yes,,,,,
+30164,Chocolate Easter Egg,yes,64118,,,,Food Waste
+17920,Christmas Gift Box,yes,,,,,World Pickup
+63174,Christmas Gift Box Spawner,yes,,,,,
+18144,Christmas Gift Box Special,yes,,,,,World Pickup
+24764,Christmas Gift Mail Box 01,yes,,,,,World Pickup
+16494,Christmas Gift Mail Box 02,yes,,,,,World Pickup
+1080,Christmas Gift Mail Box 03,yes,,,,,World Pickup
+56318,Christmas Tree,yes,,,,,
+47534,Chunk Directional Surface,no,,,,,
+47614,Chunk Spherical Surface,no,,,,,
+60246,Chute Gcore Dynamic,yes,,,,,
+49642,CircleSpawner,yes,,,,,
+31046,CircleSpawner(ExplosiveSpike),yes,,,,,
+44244,Climbing Tower Progression Visualizer,yes,,,,,
+32462,Climbing Unlock (Debug),no,,,,,
+51594,Climbing Unlock Orb Pedestal,yes,,,,,
+19658,Coal,yes,42618,,,,Fast Pickup Decay
+2792,Coal Ash,yes,42736,,,,Fast Pickup Decay
+23502,Coal Boulder 01,yes,,,,,
+57382,Coal Boulder 02,yes,,,,,
+23788,Coal Boulder 03,yes,,,,,
+51610,Coal Training,yes,45430,,,,
+31306,Coin Press,yes,,,,,
+57126,combat_dummy,yes,,,,,
+23304,Concoction Crate,yes,,,,,
+6742,Cooking Stand,yes,,,,,
+65380,Copper Boulder,yes,,,,,
+20646,Copper Cluster,yes,,,,,
+32850,Copper Ingot,yes,5802,,Copper,,Crafted Resource
+2484,Copper Ore,yes,42614,,,,Slow Pickup Decay
+46024,Copper_Boulder_Parts,yes,,,,,
+1274,Craft Piece Side 1Way,yes,29156,3 - Standard Durability,Iron,Metal Material Distribution,Tool Part
+24046,Craft Piece Side 2Way,yes,29164,3 - Standard Durability,Iron,Metal Material Distribution,Tool Part
+32160,Craft Piece Side 4Way,yes,29172,3 - Standard Durability,Iron,Metal Material Distribution,Tool Part
+38606,Craft Piece Side Flat 1Way,yes,29148,3 - Standard Durability,Iron,Metal Material Distribution,Tool Part
+26748,Craft Piece SideFlat 2Way,yes,29122,3 - Standard Durability,Iron,Metal Material Distribution,Tool Part
+28396,Crafting Deck,yes,,,,,
+25456,Crane Center Piece,yes,,,,,
+36180,Crate,yes,,,,,
+38974,Crate Stack Spawner,yes,,,,,
+21218,Crater Gcore Dynamic,yes,,,,,
+38008,Cross Slash,yes,,,,,
+38178,Crystal Blue,yes,,,,,
+14778,Crystal Blue NoLight,yes,,,,,
+18096,Crystal Cluster Blue,yes,,,,,
+8002,Crystal Gem Blue,yes,45754,,,,Slow Pickup Decay
+23400,Crystal Lance Blue,yes,45046,1 - Very Weak Durability,,,Tool In One
+2924,Crystal Pick Blue,yes,8752,1 - Very Weak Durability,,,Tool In One
+7092,Crystal Shard Blue,yes,7824,1 - Very Weak Durability,,,Common Resource
+51128,Crystal Structure Blue,yes,,,,,
+34144,Crystal Structure Rocks,yes,,,,,
+56894,Crystal Sword Blue,yes,21398,1 - Very Weak Durability,,,Tool In One
+37392,Crystal Wyrm,yes,,,Wyrm Face Leather,,
+48128,Crystal Wyrm (Trial),yes,,,Wyrm Face Leather,,
+5262,Cube,yes,,,,,
+64172,Curled Wooden Handle,yes,16158,3 - Standard Durability,Oak,,Tool Handle
+5526,Customization Controller,no,,,,,
+8826,Cylindrical Encounter,no,,,,,
+9704,Dagger Blade Curved,yes,13684,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+49402,Dagger Blade Edgy,yes,59506,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+56720,Dagger Blade Round,yes,38432,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+54482,Dagger Blade Wide,yes,27432,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+18358,Dais Antler Red Variant,yes,,,Dais Red Leather,,
+30180,Dais Antler Variant,yes,,,Dais Leather,,
+27576,Dais Base,no,,,Dais Leather,,
+13444,Dais Child Red Variant,yes,,,Dais Red Leather,,
+31838,Dais Child Variant,yes,,,Dais Leather,,
+41870,Dais Meat Full Burnt,yes,47254,,,,Common Food
+43452,Dais Meat Full Cooked,yes,47262,,,,Common Food
+47394,Dais Meat Full Ripe,yes,47270,,,,Common Food
+43674,Dais Meat Half Burnt,yes,47278,,,,Common Food
+43502,Dais Meat Half Cooked,yes,47286,,,,Common Food
+43294,Dais Meat Half Ripe,yes,47294,,,,Common Food
+8530,Dais Red Variant,yes,,,Dais Red Leather,,
+42430,Dais Variant,yes,,,Dais Leather,,
+57556,Darksteel Ingot,no,50292,,,,Crafted Resource
+37642,Death Fern,yes,,,,,
+39240,Death Fern Poison Cloud,yes,,,,,
+40824,Death Fern Seed Planted,yes,,,,,
+34892,DebugArrow,yes,40108,1 - Very Weak Durability,,,Embeddable Rusty
+62120,DebugPlayerStone,yes,13618,3 - Standard Durability,,,Common Resource
+62244,Decrafting Deck,yes,,,,,
+20108,Default Burnt Stew,no,,,,,
+19398,Default Cooked Stew,no,,,,,
+43078,Default Raw Stew,no,,,,,
+52804,Descent Shaft Gcore Elevator Dynamic,yes,,,,,
+18120,Descent Shaft Gcore Floor Diggable Dynamic,yes,,,,,
+6308,Descent Shaft Gcore Floor Mining Boulder Dynamic,yes,,,,,
+33338,Descent Shaft Gcore Wall Wyrm Dynamic,yes,,,,,
+42226,Digging Box Hebios,yes,,,,,
+43924,Digging Dirt Mound,yes,,,,,
+33570,Digging Dirt Mound Hebios,yes,,,,,
+2538,Digging Dirt Parts,yes,,,,,
+55696,Digging Geode,yes,,,,,
+35612,Digging Material Box,yes,,,,,
+23796,Directional Encounter,no,,,,,
+37940,Discovery Landmark,no,,,,,
+65062,Disk Encounter,no,,,,,
+34000,Disk Encounter(TrueOnDeath),no,,,,,
+5930,Disk Encounter(TrueOnDeath) SeperateDestroy Variant,no,,,,,
+22752,Domain,yes,,,,,
+54404,Dragonfly,yes,15142,,,,
+43552,Dragonfly Corpse,yes,47362,,,,Common Resource
+40692,Drawbridge Puzzle Range,yes,,,,,
+58514,Drawbridge Puzzle Range long,yes,,,,,
+24580,Drawbridge Puzzle Toggle,yes,,,,,
+24480,Dried Grass Bush,yes,,,,,
+62404,Dummy Shelf Short,yes,,,,,
+11048,Duplicate Paper Variant,no,5490,,,,
+31326,Dynamite,yes,6856,,,,Disposable Weapon
+55462,Easter Egg 01,yes,49422,,,,Food Waste
+57998,Easter Egg 02,yes,32876,,,,Food Waste
+20128,Easter Egg 03,yes,32884,,,,Food Waste
+21558,Easter Egg 04,yes,32892,,,,Food Waste
+17478,Edge Blade Long Curve,yes,31890,3 - Standard Durability,Iron,Metal Material Distribution,Tool Head
+11938,Edge Curved Blade,yes,27754,3 - Standard Durability,Iron,Metal Material Distribution,Tool Head
+20892,Edge Short Curve Blade,yes,37942,3 - Standard Durability,Iron,Metal Material Distribution,Tool Head
+30124,Edge Straight Blade,yes,34578,3 - Standard Durability,Iron,Metal Material Distribution,Tool Head
+27848,Eggplant Flower Bloom,yes,,,,,
+27850,Eggplant Flower Bud,yes,,,,,
+55030,Eggplant Full Burnt,yes,54948,,,,Slow Pickup Decay
+54506,Eggplant Full Cooked,yes,54424,,,,Slow Pickup Decay
+53982,Eggplant Full Ripe,yes,53900,,,,Slow Pickup Decay
+53458,Eggplant Full Unripe,yes,53376,,,,Slow Pickup Decay
+19304,Eggplant Growth,yes,,,,,
+62546,Eggplant Half Burnt,yes,62488,,,,Fast Pickup Decay
+62142,Eggplant Half Cooked,yes,62084,,,,Fast Pickup Decay
+61738,Eggplant Half Ripe,yes,61680,,,,Fast Pickup Decay
+61334,Eggplant Half Unripe,yes,61276,,,,Fast Pickup Decay
+57688,Eggplant Potato Recipe Burnt Stew,no,,,,,
+57712,Eggplant Potato Recipe Cooked Stew,no,,,,,
+57736,Eggplant Potato Recipe Raw Stew,no,,,,,
+27004,Eggplant Tree,yes,,,,,
+15090,Eggplant Tree Growth,yes,,,,,
+14282,Eggplant Tree Stage 1,yes,,,,,
+14440,Eggplant Tree Stage 2,yes,,,,,
+16154,Eggplant Tree Stage 3,yes,,,,,
+44898,Elevator,yes,,,,,
+64134,Elevator Puzzle Crank,yes,,,,,
+20484,Elevator Puzzle Rope,yes,,,,,
+52366,Etheral Arrow,yes,,,,,
+32198,Evinon Steel Ingot,yes,32224,,Evinon Steel Alloy,,Crafted Resource
+25600,Example VFX Controller,no,,,,,
+44162,Explosion Boulder,yes,,,,,
+30854,Explosion Boulder Large,yes,,,,,
+50412,Explosive Spike,yes,31316,3 - Standard Durability,,,Tool Deco
+45454,Fake Player combat_dummy,yes,,,,,
+80,Feather Red Training,yes,3900,,,,
+40478,Firebug,yes,10252,,,,
+40748,Firework,yes,44786,,,,Disposable Embeddable Weapon
+1056,Fixed Light Bag Attachment,yes,52120,,"parts: Iron, Oak, Rope",,
+24020,Flame Step Effect Proto,yes,,,,,
+54460,Flame Step Effect Proto Lava Test Long Variant,yes,,,,,
+41226,Flame Step Effect Proto Lava Test Variant,yes,,,,,
+5142,Flame Step Effect Proto Vent test,yes,,,,,
+13480,Flaming Coalbed,yes,,,,,
+23642,Flashlight Lantern,yes,23926,,"parts: Dais Leather, Iron",,World Pickup
+39484,Flint,yes,42570,3 - Standard Durability,,,Common Resource
+2356,Flint Training,yes,54560,,,,
+50768,Float Range Operator,yes,,,,,
+23514,Flower Blue,yes,37312,,,,Common Resource
+61634,Flower Red,yes,59174,,,,Common Resource
+44058,FlyCam Player,no,,,,,
+39880,Forage Basket Bag,yes,39858,,"parts: Oak, Straw",,Baggage
+32874,Forage Side Pouch Attachment,yes,19570,,"parts: Oak, Rope, Straw",,
+45732,Forest Chunk Point Generator,yes,,,,,
+18818,Forest Population,yes,,,,,
+11872,Forge,yes,,,,,
+33628,Forge Training,yes,,,,,
+15314,Friend Request Token,no,,,,,
+40982,Fruit Tree Path,yes,,,,,
+34422,"Gacha Handle ",yes,,,,,
+52934,Garlic Full Burnt,yes,52876,,,,Slow Pickup Decay
+52530,Garlic Full Cooked,yes,52472,,,,Slow Pickup Decay
+52126,Garlic Full Ripe,yes,51556,,,,Slow Pickup Decay
+49162,Garlic Full Unripe,yes,49096,,,,Slow Pickup Decay
+60930,Garlic Half Burnt,yes,60872,,,,Fast Pickup Decay
+60526,Garlic Half Cooked,yes,60468,,,,Fast Pickup Decay
+60122,Garlic Half Ripe,yes,60064,,,,Fast Pickup Decay
+59718,Garlic Half Unripe,yes,59660,,,,Fast Pickup Decay
+1266,Garlic Leaves,yes,,,,,
+57564,Garlic Roots,yes,,,,,
+18062,Generic Stone Touch,no,,,,,
+59336,Geode Tier 1,yes,45388,,,,Slow Pickup Decay
+29678,Geode Tier 1 Half 01,yes,26494,,,,Common Resource
+38512,Geode Tier 1 Half 02,yes,26236,,,,Common Resource
+56348,Gift Mail Box,yes,,,,,World Pickup
+63368,Global Respawn Shrine,no,,,,,
+47384,Glowing Mushroom Recipe Burnt Stew,no,,,,,
+47362,Glowing Mushroom Recipe Cooked Stew,no,,,,,
+44774,Glowing Mushroom Recipe Raw Stew,no,,,,,
+2584,Gold Boulder,yes,,,,,
+30092,Gold Ingot,yes,17090,,Gold,,Crafted Resource
+61650,Gold Ore,yes,5732,,,,Slow Pickup Decay
+47738,Gold_Boulder_Parts,yes,,,,,
+61648,GoldCoin,yes,39398,,,,Trinket
+9466,Gotera,yes,,,Oak,,
+56764,Gotera Ash Bomb,yes,,,,,
+61448,Gotera Ash Variant,yes,,,Ash,,
+26780,Gotera Big Dart,yes,,,,,
+18468,Gotera Big Seed Spray,yes,,,,,
+2370,Gotera Birch Variant,yes,,,Birch,,
+3088,Gotera Dart,yes,,,,,
+27128,Gotera Redwood Variant,yes,,,Redwood,,
+31540,Gotera Seed Spray,yes,,,,,
+59342,Gotera Seedling Orb,yes,904,,,,Common Creature Drop
+35174,Gotera Walnut Bomb,yes,,,,,
+38096,Gotera Walnut Variant,yes,,,Walnut,,
+29032,Gourd Canteen,yes,31744,,,,Utensil
+57872,Grass Clump,yes,21722,,Straw,,Fast Pickup Decay
+2596,Gravestone Parts,yes,,,,,
+63886,Great Sword Blade,yes,3666,5 - Very Strong Durability,Iron,Metal Material Distribution,Tool Head
+54612,Greataxe (Debug),no,29234,unbreakable,,,Rusty
+19034,Greater Gotera,no,,,,,
+18100,Greater Gotera Big Dart,no,,,,,
+5316,Greater Gotera Charge Explosion,yes,,,,,
+13476,Greater Gotera Seed Spray,yes,,,,,
+23836,Green_Crystal_cluster_03,yes,,,,,
+51672,Guard,yes,6662,3 - Standard Durability,Iron,Metal Material Distribution,Tool Part
+62140,Guard Fancy,yes,20860,3 - Standard Durability,Iron,Metal Material Distribution,Tool Part
+43186,Guard Handle,yes,55222,,,,Tool Part
+34428,Guard Hemisphere,yes,45818,3 - Standard Durability,Iron,Metal Material Distribution,Tool Part
+28160,Guard Pointy Ends,yes,50796,3 - Standard Durability,Iron,Metal Material Distribution,Tool Part
+21776,Guard Round Ends,yes,44282,,,,Tool Part
+17348,Guard Straight Ends,yes,27204,3 - Standard Durability,Iron,Metal Material Distribution,Tool Part
+25312,Gymnasium Prefab Spawner,yes,,,,,
+2718,Gymnasium Teleport Tablet,yes,,,,,
+57304,Gymnasium Xp Display View,yes,,,,,
+61660,Hammer,no,4738,,,,
+43146,Hammer Head,yes,32966,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+15476,Hammer Head Small,yes,14274,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+47018,Hammer Training,yes,,,,,
+59806,Hand Camera,no,,,,,
+64410,Handle Bow,yes,1058,4 - Strong Durability,Oak,,Tool Handle
+22988,Handle Fist,yes,46034,4 - Strong Durability,,,Tool Handle
+61098,Handle Large Branch,yes,56114,4 - Strong Durability,Oak,,Tool Handle
+25290,Handle Large Cool,yes,40154,4 - Strong Durability,,,Tool Handle
+43252,Handle Large Standard,no,49052,,,,Tool Handle
+20300,Handle Long Straight,yes,61630,4 - Strong Durability,Oak,,Tool Handle
+61400,Handle Medium Branch,yes,56088,4 - Strong Durability,Oak,,Tool Handle
+61856,Handle Medium Cool,yes,25450,4 - Strong Durability,,,Tool Handle
+19316,Handle Medium Curved,yes,22576,4 - Strong Durability,,,Tool Handle
+60598,Handle Medium Ridged,yes,39038,,,,Tool Handle
+41438,Handle Medium Standard,yes,8410,,,,Tool Handle
+19180,Handle Medium Straight,yes,19768,4 - Strong Durability,Oak,,Tool Handle
+3506,Handle Round Fist,yes,53676,4 - Strong Durability,Oak,,Tool Handle
+42230,Handle Short,yes,34662,4 - Strong Durability,Oak,,Tool Handle
+34898,Handle Short C Curve,yes,36240,3 - Standard Durability,,,Tool Handle
+5920,Handle Short Cool,yes,61562,4 - Strong Durability,,,Tool Handle
+28636,Handle Short Pointy End,yes,19208,4 - Strong Durability,,,Tool Handle
+27820,Handle Short S Curve,yes,32694,,,,Tool Handle
+24198,Handle Short Taper,yes,13684,,,,Tool Handle
+20640,Handle Spear,yes,2572,,,,Tool Handle
+57838,Handle Tonfa,yes,61254,4 - Strong Durability,Oak,,Tool Handle
+44220,Hanging Breakable Doorway Spawner,no,,,,,
+52952,Hanging Health Vine 01,yes,,,,,
+56796,Hanging Health Vine 02,yes,,,,,
+53496,Hanging Health Vine 03,yes,,,,,
+54462,Hanging Loot Box Platform,yes,,,,,
+49658,Hanging Loot Sack,yes,,,,,
+27316,Hanging Window Spawner,no,,,,,
+62594,Hard Metal Small Bits,yes,22564,,Iron,Metal Material Distribution,Common Resource
+50988,Hard Plate Metal Medium Square,yes,52156,,Iron,Metal Material Distribution,Uncommon Resource
+44360,Healing Pod,yes,45470,3 - Standard Durability,,,Tool Deco
+48826,Healing Pod Plant,yes,,,,,
+56090,Heart Receptacle,yes,,,,,
+63802,HeatSourceDebug,no,,,,,Fast Pickup Decay
+11582,Hebios Bag Medallion,no,16780,,,,
+51290,Hebios Buried Spawn Area,yes,,,,,
+56012,Hebios Camp Barren Dynamic,yes,,,,,
+43300,Hebios Camp Spawner,no,,,,,
+42062,Hebios Camp Valley,yes,,,,,
+46524,Hebios Closed Crate Spawner,yes,,,,,
+22498,Hebios Crafted Mould,yes,10880,,"parts: Iron, Red Iron Alloy, Redwood, Redwood Gotera Core Material, Straw, White Gold Alloy",,Recipe
+5144,Hebios Guard,yes,51718,3 - Standard Durability,Gold,Metal Material Distribution,Tool Part
+53200,Hebios Handle Katana,yes,49826,3 - Standard Durability,,,Tool Handle
+18456,Hebios Handle Kunai,yes,26314,3 - Standard Durability,,,Tool Handle
+24220,Hebios Handle Naginata,yes,36724,3 - Standard Durability,,,Tool Handle
+47662,Hebios Handle Wakizashi,yes,60840,3 - Standard Durability,,,Tool Handle
+12388,Hebios Katana Blade Part 01,yes,17402,,,,
+12386,Hebios Katana Blade Part 02,yes,17408,,,,
+17266,Hebios Katana Blade Part Full,yes,19994,2 - Weak Durability,parts: Iron,,
+17238,Hebios Naginata Blade Part 01,yes,17338,,,,
+42894,Hebios Naginata Blade Part 02,yes,17378,,,,
+17420,Hebios Naginata Blade Part Full,yes,18190,2 - Weak Durability,parts: Iron,,
+46522,Hebios Open Crate Spawner,yes,,,,,
+57048,Hebios Sai Blade Part 01,yes,62068,,,,
+56830,Hebios Sai Blade Part 02,yes,1350,,,,
+1600,Hebios Sai Blade Part Full,yes,6840,2 - Weak Durability,parts: Iron,,
+44984,Hebios Storage Chest,yes,,,,,
+35078,Hebios Storage Chest Climbing,yes,,,,,
+31618,Hebios Storage Chest Gcore,yes,,,,,
+49774,Hebios Wakizashi Blade Part 01,yes,54988,,,,
+50184,Hebios Wakizashi Blade Part 02,yes,59494,,,,
+9018,Hebios Wakizashi Blade Part Full,yes,28548,2 - Weak Durability,parts: Iron,,
+55646,Hitting Short Sword Training,yes,,,,,
+54214,Hoarder Bag,yes,5714,,"parts: Iron, Unknown Leather",,Baggage
+32158,HolidayRewardDisplay,yes,,,,,
+41234,Hot Coalbed,yes,,,,,
+50934,Hover Piece,yes,,,,,
+5172,Infinite Fire,yes,,,,,Fast Pickup Decay
+51114,Info Board,yes,,,,,
+51096,Ingredient Generator Shelf,yes,,,,,
+55740,Int Range Operator,yes,,,,,
+45344,Iron Boulder,yes,,,,,
+10140,Iron Boulder Training,yes,,,,,
+28272,Iron Cluster,yes,,,,,
+23012,Iron Ingot,yes,7204,,Iron,,Crafted Resource
+61652,Iron Ore,yes,42566,,,,Slow Pickup Decay
+18070,Iron_Boulder_Parts,yes,,,,,
+27250,item_pedestal_puzzle_base,yes,,,,,
+960,Ka Karimata Arrow,yes,8422,1 - Very Weak Durability,Redwood,,Embeddable Arrow
+34994,Katana,yes,8488,3 - Standard Durability,,,Tool In One
+39744,Key Standard,yes,49402,,,,
+32002,Kunai,yes,8518,2 - Weak Durability,,,Disposable Embeddable Weapon
+56168,Ladder,yes,,,,,
+18244,Lamp Post,yes,,,,,
+41760,Lantern,yes,25946,,parts: Iron,,World Pickup
+29690,Large Cave Mushroom,yes,,,,,
+2422,Large Cave Mushroom Cluster,yes,,,,,
+36866,Large Cave Mushroom OLD,yes,,,,,
+9304,Large Guard Rectangle,yes,45306,4 - Strong Durability,Iron,Metal Material Distribution,Tool Part
+23552,Large Guard TShape,yes,48740,4 - Strong Durability,Iron,Metal Material Distribution,Tool Part
+39010,Large Guard Wedge,yes,47906,4 - Strong Durability,Iron,Metal Material Distribution,Tool Part
+56124,Large Longsword Blade,yes,31474,5 - Very Strong Durability,Iron,Metal Material Distribution,Tool Head
+53902,Large Mythril Boulder,yes,,,,,
+55914,Large Spiked Wooden Club,yes,38078,3 - Standard Durability,Oak,,Tool In One
+34696,Lava Pool,yes,,,,,
+44390,Leaderboard,yes,,,,,
+59986,Lectern,yes,,,,,
+45828,Lectern Flat,yes,,,,,
+44224,Leveling Dummy,yes,,,,,
+27966,Lever,no,,,,,
+6974,Lockbox,yes,,,,,
+2226,Lockbox Docks,yes,,,,,
+48390,Locked Crafting Deck,no,,,,,
+26514,LocomotionLess Controller,no,,,,,
+42518,Log Mallet,no,11082,,,,Tool Head
+42030,Log Mallet v02,no,23508,,,,Tool Head
+34630,Logic Context,yes,,,,,
+2454,Logic Int To Bool,yes,,,,,
+13390,Logic Operator,yes,,,,,
+28136,LogicBoolOneTimeActivate,yes,,,,,
+62220,LogicFloatChangeOnBool,yes,,,,,
+57100,LogicFloatReset,yes,,,,,
+36976,LogicReset,yes,,,,,
+20598,Long S Hook,yes,,,,,
+29544,Loot Module,no,,,,,
+64204,Mail Deposit Box,yes,,,,,
+58810,Main Menu Controller,no,,,,,
+19644,Main Menu Desktop Controller,no,,,,,
+60974,Map Board,yes,,,,,
+46376,Material Box,yes,,,,,
+42982,Material Box Pieces,yes,,,,,
+25100,Metal Bow,yes,64508,4 - Strong Durability,,,Tool In One
+22876,Metal Hammer Head,yes,35212,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+17174,Metal Hebios Katana Blade,yes,43412,4 - Strong Durability,Iron,,
+15124,Metal Hebios Naginata Blade,yes,18356,4 - Strong Durability,Iron,,
+53124,Metal Hebios Sai Blade,yes,11660,4 - Strong Durability,Iron,,
+48902,Metal Hebios Wakizashi Blade,yes,3414,4 - Strong Durability,Iron,,
+17334,Metal Tap,yes,15966,,,,
+61180,Metal Wall Hook,no,19156,,Iron,,World Embed
+34948,Micro Tutorial Orb Spawner,no,,,,,
+36840,Micro Tutorial Portal,yes,,,,,
+8108,MicroTutorial Face Orb,no,21488,,,,
+20074,MicroTutorial Orb Positioner,no,,,,,
+25636,Mini Dungeon Trial,no,,,,,
+6714,Mining Base Generator,yes,,,,,
+30950,Mining Path,yes,,,,,
+65004,Mother Fern,yes,,,,,
+26710,Mother Fern Seed Spray,yes,,,,,
+14826,Mould,yes,22870,,,,Recipe
+2594,Mould Press Hebios,yes,,,,,
+13362,Mould Press Standard,yes,,,,,
+4070,Mould Rack,yes,,,,,
+4900,Mould Restriction Zone,yes,,,,,
+24096,MRK Activation Line,yes,,,,,
+38546,MRK Automated Pipe Hazard Elevator,yes,,,,,
+61754,MRK Automated Pipe Hazard Elevator 7.6 Variant,yes,,,,,
+34664,MRK Automated Pipe Hazard Elevator Large Inverse Variant,yes,,,,,
+37626,MRK Automated Pipe Hazard Elevator Tall Variant,yes,,,,,
+65358,MRK Fuel Core,yes,35696,,,,Uncommon Resource
+20590,MRK Hidden Door,no,,,,,
+37822,MRK Horizontal Lift,yes,,,,,
+29468,MRK Lantern Fire,yes,,,,,
+36130,MRK Lantern_01,yes,,,,,
+3030,MRK Large Gate,no,,,,,
+29874,MRK Large Gear Variant,yes,,,,,
+12812,MRK Large Lever,yes,,,,,
+9344,MRK Liftable Pipe Gate,yes,,,,,
+51764,MRK Molten Core,yes,36626,,,,Uncommon Resource
+49320,MRK Pipe Gate,yes,,,,,
+14158,MRK Puzzle Core 01,yes,18310,,,,
+28416,MRK Puzzle Core 02,yes,28544,,,,
+60550,MRK Puzzle Core Initial Stand 01 Variant,yes,,,,,
+30056,MRK Puzzle Core Initial Stand 02 Variant,yes,,,,,
+58540,MRK Puzzle Core Stand 01,yes,,,,,
+34594,MRK Puzzle Core Stand 02,yes,,,,,
+20556,MRK Sliding Door,no,,,,,
+14114,MRK Slip Door,yes,,,,,
+1330,MRK Small Lever,yes,,,,,
+33006,MRK Smelter Gem Pedestal 1,yes,,,,,
+56376,MRK Smelter Gem Pedestal 2,yes,,,,,
+57516,MRK Smelter Gem Pedestal 3,yes,,,,,
+61844,MRK Wheel Bridge,yes,,,,,
+35030,MRK_activation_lever,yes,,,,,
+34038,mrk_extensionBridge_01,yes,,,,,
+3094,MRK_gate_01,yes,,,,,
+34734,MRK_gate_01,yes,,,,,
+64136,MRK_gate_01 1.5x Variant,yes,,,,,
+54328,MRK_gate_02,yes,,,,,
+9566,MRK_heartReceptacle_01,yes,,,,,
+28708,mrk_large_lift_01,yes,,,,,
+45646,mrk_lift_01,yes,,,,,
+48100,mrk_puzzleCore_symbol_01,yes,,,,,
+48102,mrk_puzzleCore_symbol_02,yes,,,,,
+49418,MRK_TeleporterOut,yes,,,,,
+50578,MT_SFXSting,no,,,,,
+46706,Mushroom Fairy Circle Puzzle,yes,,,,,
+28040,Mushroom Fairy Circle Puzzle Teleport,yes,,,,,
+27398,Mushroom Mix Recipe Burnt Stew,no,,,,,
+27376,Mushroom Mix Recipe Cooked Stew,no,,,,,
+14914,Mushroom Mix Recipe Raw Stew,no,,,,,
+30560,Mushroom Recipe Burnt Stew,no,,,,,
+31606,Mushroom Recipe Cooked Stew,no,,,,,
+32650,Mushroom Recipe Raw Stew,no,,,,,
+54614,Mushroom-Poultry Recipe Burnt Stew,no,,,,,
+55358,Mushroom-Poultry Recipe Cooked Stew,no,,,,,
+55978,Mushroom-Poultry Recipe Raw Stew,no,,,,,
+47126,MushroomBrown Full Burnt,yes,40370,,,,Slow Pickup Decay
+46510,MushroomBrown Full Cooked,yes,46528,,,,Slow Pickup Decay
+61666,MushroomBrown Full Ripe,yes,46150,,,,Slow Pickup Decay
+53372,MushroomBrown Half Burnt,yes,53326,,,,Fast Pickup Decay
+50916,MushroomBrown Half Cooked,yes,50870,,,,Fast Pickup Decay
+48460,MushroomBrown Half Ripe,yes,48414,,,,Fast Pickup Decay
+60330,MushroomCaveLarge Half Burnt,yes,64098,,,,Fast Pickup Decay
+9414,MushroomCaveLarge Half Cooked,yes,36450,,,,Fast Pickup Decay
+54182,MushroomCaveLarge Half Ripe,yes,26514,,,,Fast Pickup Decay
+29148,MushroomCaveSmall Full Burnt,yes,16332,,,,Slow Pickup Decay
+40066,MushroomCaveSmall Full Cooked,yes,16324,,,,Slow Pickup Decay
+58270,MushroomCaveSmall Full Ripe,yes,47116,,,,Slow Pickup Decay
+47142,MushroomCaveSmall Half Burnt,yes,47094,,,,Fast Pickup Decay
+44488,MushroomCaveSmall Half Cooked,yes,44440,,,,Fast Pickup Decay
+41834,MushroomCaveSmall Half Ripe,yes,41786,,,,Fast Pickup Decay
+43856,MushroomGlowing Full Burnt,yes,42542,,,,Slow Pickup Decay
+41428,MushroomGlowing Full Cooked,yes,42532,,,,Slow Pickup Decay
+38966,MushroomGlowing Full Ripe,yes,44960,,,,Slow Pickup Decay
+36504,MushroomGlowing Half Burnt,yes,57828,,,,Fast Pickup Decay
+34042,MushroomGlowing Half Cooked,yes,59670,,,,Fast Pickup Decay
+31580,MushroomGlowing Half Ripe,yes,24352,,,,Fast Pickup Decay
+46660,MushroomRed Full Burnt,yes,22246,,,,Slow Pickup Decay
+46888,MushroomRed Full Cooked,yes,46900,,,,Slow Pickup Decay
+61658,MushroomRed Full Ripe,yes,24192,,,,Slow Pickup Decay
+43272,MushroomRed Half Burnt,yes,43226,,,,Fast Pickup Decay
+40816,MushroomRed Half Cooked,yes,40770,,,,Fast Pickup Decay
+38360,MushroomRed Half Ripe,yes,38314,,,,Fast Pickup Decay
+27368,Mythril Boulder,yes,,,,,
+24774,Mythril Ingot,yes,60398,,Mythril,,Crafted Resource
+11702,Mythril Ore,yes,4758,,,,Slow Pickup Decay
+43522,Mythril_Boulder_Parts,yes,,,,,
+41052,Naginata,yes,37182,3 - Standard Durability,,,Tool In One
+15340,Name Proxy,no,,,,,
+20416,Navigation_wheel,yes,,,,,
+62444,New Tree Grower,yes,,,,,
+48634,Non Recipe Burnt Stew,no,,,,,
+49314,Non Recipe Cooked Stew,no,,,,,
+49962,Non Recipe Raw Stew,no,,,,,
+48238,Oak Tree Growth,yes,,,,,
+17302,Oak Tree Seed,yes,2386,,,,Common Resource
+17412,Oak Tree Stage 1,yes,,,,,
+62838,Obstacle Path,yes,,,,,
+46992,One Time Upgrade Station Health,yes,,,,,
+48718,Onion Full Burnt,yes,48640,,,,Slow Pickup Decay
+48214,Onion Full Cooked,yes,48140,,,,Slow Pickup Decay
+47730,Onion Full Ripe,yes,47000,,,,Slow Pickup Decay
+43966,Onion Full Unripe,yes,43860,,,,Slow Pickup Decay
+59314,Onion Half Burnt,yes,59256,,,,Fast Pickup Decay
+58910,Onion Half Cooked,yes,58852,,,,Fast Pickup Decay
+58506,Onion Half Ripe,yes,58448,,,,Fast Pickup Decay
+58102,Onion Half Unripe,yes,58646,,,,Fast Pickup Decay
+29078,Onion Leaves,yes,,,,,
+32068,Onion Roots,yes,,,,,
+16464,Orchi Ingot,yes,16422,,Orchi Alloy,,Crafted Resource
+64560,Ore Bag,yes,47602,,"parts: Canvas, Dais Leather, Oak, Rope",,Baggage
+61020,Ore Side Pouch Attachment,yes,19558,,"parts: Canvas, Oak, Rope",,
+65420,Ore Storage,yes,,,,,
+56300,Ore Training,yes,57856,,,,
+4686,Outdoor Light Fixture,yes,,,,,
+2758,Outdoor Light Fixture Dim,yes,,,,,
+5464,Overhang Terrain Dynamic,no,,,,,
+3830,Padlock Standard,yes,,,,,
+40320,Page,no,,,,,
+37066,Paper,yes,56198,,,,
+17772,Phantom,yes,,,,,
+6940,Phantom Guard,yes,2166,3 - Standard Durability,Iron,Metal Material Distribution,Tool Part
+43960,Phantom Head,yes,,,,,
+61654,Pick Axe,yes,3686,,,,
+35878,Pickaxe Head,yes,50294,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+29706,Pickaxe Training,no,,,,,
+13452,PickupSlidingDoor,yes,,,,,
+47436,PillarBridgeRotate,yes,,,,,
+25648,PillarRotate,yes,,,,,
+15424,Pink_Crystal_cluster_02,yes,,,,,
+8520,Placed Table,yes,,,parts: Oak,,
+25662,PlacedMetalWallHook,no,,,Iron,,
+32713,PlacedSurfaceDockTemplate,no,,,Oak,,
+12962,PlaceItemPuzzleNoDock,yes,,,,,
+64858,PlaceItemPuzzleNoDockFire,yes,,,,,
+36614,Placement Crate,yes,,,,,
+28202,Player Grave,yes,,,,,
+61646,Player Template,no,,,,,
+11982,PlayerInAreaLogic,yes,,,,,
+64252,PlayerInPosition Observer,no,,,,,
+52444,Poison Cloud,yes,,,,,
+37252,Poison Vent,yes,,,,,
+17828,Pole Hugger Edgy,yes,41614,,,,Tool Part
+10962,Pole Hugger Pointy Ends,yes,23256,,,,Tool Part
+4920,Pole Hugger Short,yes,55590,,,,Tool Part
+62282,Pole Hugger Tall,yes,59996,,,,Tool Part
+15658,Pommel,yes,38888,4 - Strong Durability,Iron,Metal Material Distribution,Tool Part
+57966,Pommel Circle,yes,41888,3 - Standard Durability,Iron,Metal Material Distribution,Tool Part
+52360,Pommel Cone,yes,62918,,,,Tool Part
+42764,Pommel Diamond,yes,3942,3 - Standard Durability,Iron,Metal Material Distribution,Tool Part
+42138,Pommel Large Square,yes,52748,4 - Strong Durability,Iron,Metal Material Distribution,Tool Part
+1736,Pommel Squashed,yes,64894,,,,Tool Part
+58844,Pond Test,yes,,,,,
+23384,Pond Water,yes,,,,,
+9562,Post Box,yes,,,,,
+44028,pot_01,no,,,,,
+1574,Potato Full Burnt,yes,40072,,,,Slow Pickup Decay
+57840,Potato Full Cooked,yes,39728,,,,Slow Pickup Decay
+54692,Potato Full Ripe,yes,39384,,,,Slow Pickup Decay
+52146,Potato Full Unripe,yes,39040,,,,Slow Pickup Decay
+49408,Potato Growth,yes,,,,,
+59748,Potato Half Burnt,yes,59662,,,,Fast Pickup Decay
+50612,Potato Half Cooked,yes,50526,,,,Fast Pickup Decay
+48134,Potato Half Ripe,yes,48048,,,,Fast Pickup Decay
+45822,Potato Half Unripe,yes,45736,,,,Fast Pickup Decay
+15786,Potato Plant Growth,yes,,,,,
+62602,Potato Plant Stage 1,yes,,,,,
+63530,Potato Plant Stage 2,yes,,,,,
+54788,Potato Plant Stage 3,yes,,,,,
+57936,Potato Puree Recipe Burnt Stew,no,,,,,
+57960,Potato Puree Recipe Cooked Stew,no,,,,,
+57918,Potato Puree Recipe Raw Stew,no,,,,,
+50692,Potato Sapling,yes,17268,,,,Common Food
+31418,Potion Hoops Side Tool Attachment,yes,52126,,"parts: Dais Leather, Iron",,
+23644,Potion Medium,yes,37408,,,,Utensil
+38942,Pouch,yes,5800,,,,Baggage
+57348,Pouch Training,yes,57888,,,,
+57780,Poultry Onion Mushroom Recipe Burnt Stew,no,,,,,
+57762,Poultry Onion Mushroom Recipe Cooked Stew,no,,,,,
+57804,Poultry Onion Mushroom Recipe Raw Stew,no,,,,,
+57894,Poultry Potato Recipe Burnt Stew,no,,,,,
+57852,Poultry Potato Recipe Cooked Stew,no,,,,,
+57876,Poultry Potato Recipe Raw Stew,no,,,,,
+10830,Poultry Recipe Burnt Stew,no,,,,,
+11448,Poultry Recipe Cooked Stew,no,,,,,
+12132,Poultry Recipe Raw Stew,no,,,,,
+37516,Power Strike Counter,yes,,,,,
+19646,Powered Respawn Shrine,no,,,,,
+44368,PrefabInPosition Observer,no,,,,,
+33532,Preset Loot Module,no,,,,,
+32200,Profession Upgrade Shrine,yes,,,,,
+40460,Prongs,yes,54236,,,,
+34050,Proto Greater Got Bramble Wall,yes,,,,,
+45582,Proxy Player Target,no,,,,,
+5532,pumpkin full burnt,yes,5454,,,,Slow Pickup Decay
+5010,pumpkin full cooked,yes,4932,,,,Slow Pickup Decay
+4488,pumpkin full ripe,yes,4410,,,,Slow Pickup Decay
+3966,pumpkin full unripe,yes,3888,,,,Slow Pickup Decay
+59922,Pumpkin Growth,yes,,,,,
+3444,pumpkin half burnt,yes,3398,,,,Fast Pickup Decay
+3082,pumpkin half cooked,yes,3036,,,,Fast Pickup Decay
+2720,pumpkin half ripe,yes,2674,,,,Fast Pickup Decay
+2358,pumpkin half unripe,yes,2312,,,,Fast Pickup Decay
+42218,pumpkin piece burnt,yes,42180,,,,Fast Pickup Decay
+41930,pumpkin piece cooked,yes,41892,,,,Fast Pickup Decay
+41608,pumpkin piece ripe,yes,41570,,,,Fast Pickup Decay
+41286,pumpkin piece unripe,yes,41248,,,,Fast Pickup Decay
+62678,Pumpkin Recipe Burnt Stew,no,,,,,
+62694,Pumpkin Recipe Cooked Stew,no,,,,,
+62724,Pumpkin Recipe Raw Stew,no,,,,,
+49086,Pumpkin Tree,yes,,,,,
+41658,Pumpkin Tree Growth,yes,,,,,
+38672,Pumpkin Tree Stage 1,yes,,,,,
+42508,Pumpkin Tree Stage 2,yes,,,,,
+63038,Pumpkin Tree Stage 3,yes,,,,,
+3116,pumpkin_flower,yes,,,,,
+31620,Puzzle Orb 1,yes,31606,,,,Slow Pickup Decay
+47150,Puzzle Orb 2,yes,42270,,,,Slow Pickup Decay
+29276,Puzzle Orb Restrictor,yes,,,,,
+15908,Puzzle Pillar with Wheel Bridge,yes,,,,,
+57298,Quest Board,yes,,,,,
+64640,Quiver,yes,25002,,"parts: Dais Leather, Dais Red Leather, Iron",,Baggage
+8246,Random Placement Crate,yes,,,,,
+24644,Random Spawn Rectangle,no,,,,,
+11332,Rapier Blade,yes,52282,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+60684,Recycler,yes,,,,,
+31034,Red Iron Ingot,yes,30996,,Red Iron Alloy,,Crafted Resource
+63290,Red Mushroom Recipe Burnt Stew,no,,,,,
+62660,Red Mushroom Recipe Cooked Stew,no,,,,,
+62024,Red Mushroom Recipe Raw Stew,no,,,,,
+49188,Red Mushroom Shield,yes,59234,3 - Standard Durability,,,Tool In One
+57978,Red Sauce Recipe Burnt Stew,no,,,,,
+58026,Red Sauce Recipe Cooked Stew,no,,,,,
+58002,Red Sauce Recipe Raw Stew,no,,,,,
+41402,Redwood Gotera Core,yes,10670,,,,Common Creature Drop
+48248,Redwood Tree Growth,yes,,,,,
+55054,Redwood Tree Seed,yes,38624,,,,Common Resource
+17526,Redwood Tree Stage 1,yes,,,,,
+3458,Repair Box,yes,,,,,
+32704,Repair Box Standing Panel,yes,,,,,
+41842,Repair Box Wall Panel,yes,,,,,
+4546,Revive Orb,no,22868,,,,
+63824,Rock Cluster,yes,,,,,
+25922,Rock Cluster Tutorial,yes,,,,,
+40128,Rock Spire Gcore Dynamic,yes,,,,,
+44066,Rod Long,yes,17986,4 - Strong Durability,Oak,,Tool Handle
+44204,Rod Medium,yes,5812,4 - Strong Durability,Oak,,Tool Handle
+59588,Rod Slim 40cm,yes,14166,4 - Strong Durability,Oak,,Tool Handle
+43836,Rope Clump,yes,61476,,Rope,,Common Resource
+51434,Rope Pully Puzzle,yes,,,,,
+30780,Rotating Object,no,,,,,
+27582,Ruins Elevator Puzzle Square,yes,,,,,
+3512,Ruins Elevator Puzzle Square Crystal Pillar,yes,,,,,
+4192,Ruins Elevator Puzzle Square Large Variant,yes,,,,,
+22284,Ruins Elevator Puzzle Square Pillar Variant,yes,,,,,
+1002,Ruins Hand Touch Activator,yes,,,,,
+58240,Ruins Pillar Crystal,yes,,,,,
+42494,Ruins Sliding Wall Puzzle Square,yes,,,,,
+27482,ruins_orbBasin_01,yes,,,,,
+13294,ruins_orbBasin_01 Variant,yes,,,,,
+58180,ruins_orbBasin_01TEST,yes,,,,,
+4412,Rusty Axe,yes,4350,3 - Standard Durability,,,Rusty
+40366,Rusty Chisel,yes,40332,3 - Standard Durability,,,Rusty
+29296,Rusty Greataxe,yes,29234,3 - Standard Durability,,,Rusty
+63156,Rusty Greatsword,yes,63122,3 - Standard Durability,,,Rusty
+36126,Rusty Hammer,yes,36064,3 - Standard Durability,,,Rusty
+46874,Rusty Pickaxe,yes,46812,3 - Standard Durability,,,Rusty
+59586,Rusty Pitchfork,yes,59404,3 - Standard Durability,,,Rusty
+20684,Rusty Shield,yes,20582,2 - Weak Durability,,,Rusty
+44824,Rusty Short Sword,yes,44790,3 - Standard Durability,,,Rusty
+33230,Rusty Spade,yes,33128,3 - Standard Durability,,,Rusty
+33004,Safe Point,yes,,,,,
+27038,Sai,yes,42364,2 - Weak Durability,,,Tool In One
+49578,Salt,yes,1462,,,,Common Resource
+41676,Sandstone Cluster,yes,,,,,
+55930,Sandstone Stone,yes,19822,,,,Fast Pickup Decay
+34168,Sandstone_Boulder_01,yes,,,,,
+8006,Sandstone_Boulder_02,yes,,,,,
+5050,Sandstone_Boulder_03,yes,,,,,
+25994,Sapling,yes,,,,,
+25992,Sapling Freshly Planted,yes,,,,,
+53576,Schmeechee Glowing,yes,37070,,,,
+63728,Schmeechee Orange,yes,65300,,,,
+31646,Schmeechee Poisonous,yes,37070,,,,
+3532,Schmeechee Red,yes,37062,,,,
+26788,Scythe Blade,yes,32210,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+55760,Select Server Orb,no,21488,,,,
+53190,Send Post,yes,,,,,
+9684,Set Piece,no,,,,,
+62334,Set Piece,no,,,,,
+23630,Shelf,yes,,,,,
+20452,Shelf Short,yes,,,,,
+61656,Shield,yes,41410,3 - Standard Durability,,,Tool In One
+7232,Shield Core Bent Middle,yes,40502,3 - Standard Durability,Oak,,
+52756,Shield Core Circle Middle,yes,46078,3 - Standard Durability,Oak,,
+4530,Shield Core Handle,yes,48112,3 - Standard Durability,Oak,,
+50602,Shield Core Holed Middle,yes,46086,3 - Standard Durability,Oak,,
+50888,Shield Part Half Circle,yes,49054,3 - Standard Durability,Oak,,
+44704,Shield Part Half Circle Hole,yes,46100,3 - Standard Durability,Oak,,
+12416,Shield Part Half Hole,yes,46108,3 - Standard Durability,Oak,,
+59936,Shield Part Half Point 01,yes,5428,3 - Standard Durability,Oak,,
+38566,Short Sword,yes,54952,2 - Weak Durability,,,Tool Head
+21226,Short Sword (God Mode)(Debug Only),no,54952,unbreakable,,,Tool Head
+55310,Short Sword Blade,yes,22888,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+3376,Short Sword Blade_MT,yes,22888,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+1150,Short Sword Training,yes,,,,,
+36438,Shotel Blade,yes,55424,4 - Strong Durability,Iron,,Tool Head
+9144,Silver Boulder,yes,,,,,
+23528,Silver Ingot,yes,57718,,Silver,,Crafted Resource
+9586,Silver Ore,yes,5698,,,,Slow Pickup Decay
+17120,Silver_Boulder_Parts,yes,,,,,
+17270,Skill Orb,yes,21488,,,,
+23526,Skill Orb Replacer,yes,21488,,,,
+13142,Slingshot,yes,56828,3 - Standard Durability,Oak,,Tool In One
+59062,Slow Grass,yes,,,,,
+61488,Small Bone Spike,yes,13970,3 - Standard Durability,,,Tool Deco
+33796,Small Cave Mushroom 01,yes,,,,,
+56444,Small Cave Mushroom Cluster,yes,,,,,
+63498,Small Shield,yes,5776,3 - Standard Durability,,,Tool In One
+21312,Small Shield Training,yes,3564,,,,
+44646,Smelter,yes,,,,,
+34986,Smelter Gem 1,yes,19998,,,,
+41638,Smelter Gem 2,yes,21940,,,,
+56098,Smelter gem 2 item pedestal,yes,,,,,
+46508,Smelter Gem 3,yes,31628,,,,
+63036,Smelter gem 3 item pedestal,yes,,,,,
+49652,SmelterOld,no,,,,,
+52090,Snowball network Prefab,yes,4432,,,,Christmas Snowballs
+30542,SnowballMoundSpawner,yes,,,,,
+22418,SnowballSpawner,yes,,,,,
+16090,SnowfallEffect,no,,,,,
+57830,Snowman Network Prefab 1,yes,,,,,
+16878,Snowman Network Prefab 2,yes,,,,,
+17612,Snowman Network Prefab 3,yes,,,,,
+25690,Snowman Network Prefab test,yes,,,,,
+51668,Social Tablet,no,,,,,
+23206,Soft Fabric Large Roll,yes,6310,,Dais Leather,Leather Material Distribution,Crafted Resource
+47760,Soft Fabric Medium Roll,yes,46760,,Dais Leather,Leather Material Distribution,Common Resource
+63204,Soft Fabric Medium Strips,yes,3296,,Dais Leather,,
+50548,Spade Head,yes,1032,3 - Standard Durability,Copper,Metal Material Distribution,Tool Head
+63844,Spawn Point,yes,,,,,
+13554,Spear Head Pyramid,no,37842,,Iron,,Tool Head
+13680,Spear Head Spiky,no,40662,,Iron,,Tool Head
+13816,Spear Head Standard,no,29050,,Iron,,Tool Head
+57494,Spectral Ghost,no,,,,,
+1222,Spherical Encounter,no,,,,,
+12492,Spike Fancy,yes,26290,3 - Standard Durability,Copper,Metal Material Distribution,Tool Deco
+6934,Spike Short,yes,8446,,Iron,,Tool Deco
+3558,Spike Tall,yes,53816,3 - Standard Durability,Iron,Metal Material Distribution,Tool Deco
+23472,Spire Gcore Dynamic,yes,,,,,
+19296,Spirit Mode Doorway,no,,,,,
+18426,Spread Spawner Dynamic,yes,,,,,
+62050,Spriggull,yes,,,,,
+7014,Spriggull Egg,yes,,,,,
+7918,Spriggull Feather Blue,yes,23140,,,,Fast Pickup Decay
+25446,Spriggull Feather Green,yes,39492,,,,Common Creature Drop
+36248,Spriggull Feather Purple,yes,63734,,,,Common Creature Drop
+18734,Spriggull Feather Red,yes,51238,,,,Fast Pickup Decay
+50608,Spriggull Fletching Blue,yes,56216,,,,Fast Pickup Decay
+24072,Spriggull Fletching Red,yes,29538,,,,Fast Pickup Decay
+16680,Spriggull Nest,yes,,,,,
+24406,SpriggullDrumstick Bone,yes,32140,,,,Slow Pickup Decay
+20570,SpriggullDrumstick Full Burnt,yes,5284,,,,Slow Pickup Decay
+33190,SpriggullDrumstick Full Cooked,yes,5268,,,,Slow Pickup Decay
+43430,SpriggullDrumstick Full Ripe,yes,49918,,,,Slow Pickup Decay
+10908,SpriggullDrumstick Half Burnt,yes,10860,,,,Slow Pickup Decay
+8440,SpriggullDrumstick Half Cooked,yes,8392,,,,Slow Pickup Decay
+5972,SpriggullDrumstick Half Ripe,yes,5924,,,,Common Food
+5170,SpyGlass,yes,17772,,"parts: Dais Leather, Iron",,Tool In One
+64848,SpyGlass Long,yes,984,,,,Tool In One
+3944,Stalactite pillar,yes,,,,,
+38578,Standard Crafted Mould,yes,44232,,parts: Iron,,Recipe
+7852,Standard Side Pouch Attachment,yes,16780,,parts: Dais Red Leather,,
+59468,Standard Side Tool Attachment,yes,11624,,"parts: Dais Leather, Iron",,
+31152,Standard Stages,yes,,,,,
+61364,Static Content - Blacksmithing - Step 1 - SpawnStep,no,,,,,
+59680,Static Content - Blacksmithing - Step 2 - PlayerGrabbedPrefab,no,,,,,
+57404,Static Content - Blacksmithing - Step 3 - PrefabInPositionStep,no,,,,,
+55252,Static Content - Blacksmithing - Step 4 - PlayerGrabbedPrefab,no,,,,,
+52052,Static Content - Blacksmithing - Step 5 - PlayerGrabbedPrefab,no,,,,,
+47858,Static Content - Blacksmithing - Step 6 - SpawnStep,no,,,,,
+44212,Static Content - Blacksmithing - Step 7 - ItemForgedStep,no,,,,,
+40854,Static Content - Blacksmithing - Step 8 - SpawnStep,no,,,,,
+53376,Steam Spray,yes,,,,,
+22222,Steel Alloy Ingot,no,10734,,,,Crafted Resource
+61674,Stick,yes,10650,2 - Weak Durability,Oak,,Common Resource
+20564,Stick Charred,yes,,2 - Weak Durability,Oak,,Used Fuel
+46252,Stick Storage,yes,,,,,
+61414,Stick Training,yes,3188,,,,
+61670,Stone,yes,42568,3 - Standard Durability,,,Common Resource
+33376,Stone Boulder 01,yes,,,,,
+17686,Stone Boulder 02,yes,,,,,
+12450,Stone Boulder 03,yes,,,,,
+8948,Stone Boulder Cluster,yes,,,,,
+19490,Stone Training,yes,45012,,,,
+63826,Storage Chest,yes,,,,,
+44136,Storage Chest Static Content TrialProxy,no,,,,,
+16574,Storage Crate Parts,yes,,,,,
+59594,Storage Crate Redwood Closed,yes,,,,,
+32788,Storage Crate Redwood Open,yes,,,,,
+57248,Street Post,yes,,,,,
+35280,Structure Chest,yes,,,,,
+3354,Tab Lever,no,,,,,
+25418,Table Placer,yes,14254,,,,
+46506,Tall Support,yes,,,,,
+5682,Tall Support Beams,yes,,,,,
+23320,tallPot,no,,,,,
+60812,Targeted Geyser,yes,,,,,
+33542,Teleport Point,no,,,,,
+19164,Teleporter Puzzle,yes,,,,,
+60372,Teleporter To Customization,yes,,,,,
+18260,TeleportOnTrueLogic,yes,,,,,
+31628,Temp Dynamic Wall,yes,,,,,
+33858,TEMP Hebios Camp Spawner Barren,no,,,,,
+33880,TEMP Hebios Camp Spawner Valley,no,,,,,
+44032,TEMP Watch Tower Spawner,no,,,,,
+31268,Test Fire,yes,,,,,
+64508,Test Impact Detection,no,,,,,
+57330,Test Serializable Large,no,,,,,
+51498,Test Serializable Small,no,,,,,
+25802,Thick Great Sword Blade,yes,23312,5 - Very Strong Durability,Iron,Metal Material Distribution,Tool Head
+34570,Thin Cloth Medium Square,yes,57540,,Canvas,,Recipe
+25122,Timber Bag,yes,38366,,"parts: Dais Leather, Oak, Rope, Straw",,Baggage
+7102,Timber Side Pouch Attachment,yes,19564,,"parts: Oak, Rope",,
+34586,timberBlock_1Long,yes,,,,,
+1898,timberBlock_2Long,yes,,,,,
+1900,timberBlock_3Long,yes,,,,,
+32620,Timed Respawner,yes,,,,,
+18490,TimerLogic,yes,,,,,
+34122,Tinder,yes,,,,,Fast Pickup Decay
+13022,Tomato Flower Bloom,yes,,,,,
+13024,Tomato Flower Bud,yes,,,,,
+38742,Tomato Full Burnt,yes,38636,,,,Slow Pickup Decay
+38098,Tomato Full Cooked,yes,37992,,,,Slow Pickup Decay
+37454,Tomato Full Ripe,yes,37348,,,,Slow Pickup Decay
+36810,Tomato Full Unripe,yes,36704,,,,Slow Pickup Decay
+19280,Tomato Growth,yes,,,,,
+57698,Tomato Half Burnt,yes,57640,,,,Fast Pickup Decay
+57294,Tomato Half Cooked,yes,57236,,,,Fast Pickup Decay
+56890,Tomato Half Ripe,yes,56832,,,,Fast Pickup Decay
+56486,Tomato Half Unripe,yes,56428,,,,Fast Pickup Decay
+56492,Tomato Tree,yes,,,,,
+16358,Tomato Tree Growth,yes,,,,,
+2384,Tomato Tree Stage 1,yes,,,,,
+2542,Tomato Tree Stage 2,yes,,,,,
+2892,Tomato Tree Stage 3,yes,,,,,
+56698,Torch,yes,4784,,,,
+8620,Township Bridge Broken,yes,,,,,
+33334,Township Bridge Fixed,yes,,,,,
+30016,Trade Deck,yes,,,,,
+1850,Training Short Sword Blade COLD,yes,,unbreakable,TrainingMetalCold,,
+13220,Training Short Sword Blade HOT,yes,,unbreakable,TrainingMetalHot,,
+8860,Tree,yes,,,,,Tree Decay
+25934,Tree Grower,yes,,,,,
+30572,Tree Grown,yes,,,,,
+50794,Tree Spawner - Any Ash,yes,,,,,
+570,Tree Spawner - Any Birch,yes,,,,,
+48358,Tree Spawner - Any Oak,yes,,,,,
+546,Tree Spawner - Any Redwood,yes,,,,,
+15738,Tree Spawner - Any Standard,yes,,,,,
+34710,Tree Spawner - Any Walnut,yes,,,,,
+57286,Tree Spawner - Small Standard,yes,,,,,
+30570,Tree Young,yes,,,,,
+31544,Trial 1 Logic,no,,,,,
+47734,Trial 2 Logic,no,,,,,
+25118,Trial 3 Logic,no,,,,,
+62144,Trial Spawner MD-T1,yes,,,,,
+60910,Trial Spawner MD-T2,yes,,,,,
+52988,Trial Spawner MD-T3,yes,,,,,
+32210,Trial Spawner MD-W1,yes,,,,,
+50818,Trial Spawner MD-W2,yes,,,,,
+7744,Trial Spawner T-1,yes,,,,,
+40198,Trial Spawner T-2,yes,,,,,
+45096,Trial Spawner T-3,yes,,,,,
+49994,Trial Spawner T-3-Myth,yes,,,,,
+33084,Trial Spawner W-1,yes,,,,,
+18696,Trial Spawner W-2,yes,,,,,
+58286,Trial Spawner W-2-Crys,yes,,,,,
+42624,Trial Spawner W-3,yes,,,,,
+13804,Turabada,yes,,,,,
+15584,Turabada Arm,yes,7822,2 - Weak Durability,,,
+34850,Turabada Copper Destroy Variant,yes,,,,,
+14248,Turabada Copper Trial Variant,yes,,,,,
+39056,Turabada Copper Variant,yes,,,,,
+37508,Turabada Destroy,yes,,,,,
+15310,Turabada Gold Destroy Variant,yes,,,,,
+15506,Turabada Gold Trial Variant,yes,,,,,
+37176,Turabada Gold Variant,yes,,,,,
+48478,Turabada Hub Dynamic,yes,,,,,
+42690,Turabada Iron Destroy Variant,yes,,,,,
+16684,Turabada Iron Trial Variant,yes,,,,,
+8298,Turabada Iron Variant,yes,,,,,
+63178,Turabada Large Destroy Variant,yes,,,,,
+17814,Turabada Large Trial Variant,yes,,,,,
+41172,Turabada Large Variant,yes,,,,,
+45488,Turabada Mythril Destroy Variant,yes,,,,,
+18722,Turabada Mythril Trial Variant,yes,,,,,
+62968,Turabada Mythril Variant,yes,,,,,
+7900,Turabada Shard Core,yes,,,,,
+48002,Turabada Short Destroy Variant,yes,,,,,
+19936,Turabada Short Trial Variant,yes,,,,,
+63878,Turabada Short Variant,yes,,,,,
+1960,Turabada Silver Destroy Variant,yes,,,,,
+20844,Turabada Silver Trial Variant,yes,,,,,
+45716,Turabada Silver Variant,yes,,,,,
+51652,Turabada Spawner Automatic,yes,,,,,
+27188,Turabada Spawner Reactive,yes,,,,,
+13222,Turabada Trial,no,,,,,
+21882,Turabada Trial Variant,yes,,,,,
+53250,Tutorial Fullness Hand Touch Variant,no,,,,,
+58834,Tutorial Health Hand Touch Variant,no,,,,,
+64420,Tutorial Nutrition Hand Touch Variant,no,,,,,
+50422,Tutorial Quick Access Hand Touch Variant,no,,,,,
+18972,UnplacedMetalWallHook,yes,19156,,Iron,,World Embed
+32712,UnplacedSurfaceDockTemplate,no,,,Oak,,
+8586,Vacuum,yes,8264,,,,
+58092,Vegetable Ragu Recipe Burnt Stew,no,,,,,
+58074,Vegetable Ragu Recipe Cooked Stew,no,,,,,
+58050,Vegetable Ragu Recipe Raw Stew,no,,,,,
+24402,Vine Attack Fern,yes,,,,,
+31088,Vine Boulder 01,yes,,,,,
+58138,Vision Recipe Burnt Stew,no,,,,,
+58120,Vision Recipe Cooked Stew,no,,,,,
+58162,Vision Recipe Raw Stew,no,,,,,
+49582,VR Player Character New,no,,,,,
+29856,Wakizashi,yes,56464,3 - Standard Durability,,,Tool In One
+50936,Walk Air,no,,,,,
+15548,Wall Shelf,yes,,,,,
+19868,Wall Shelf_Tutorial,yes,,,,,
+50078,Wall Street Post,yes,,,,,
+3786,Wall Torch Holder,yes,,,,,
+30196,Wall Torch Holder Puzzle,yes,,,,,
+39716,Walnut Gotera Bomb Dart,yes,,,,,
+48268,Walnut Tree Growth,yes,,,,,
+44172,Walnut Tree Seed,yes,38630,,,,Common Resource
+26568,Walnut Tree Stage 1,yes,,,,,
+9630,WarHammer,yes,42968,4 - Strong Durability,Iron,Metal Material Distribution,Tool Head
+14364,Water Well Dynamic,no,,,,,
+12356,Water Well Tunnel Dynamic,yes,,,,,
+13062,Weapon Rack Wall,yes,,,,,
+53570,Wedge Training,yes,2932,,,,
+48306,Weight Gauge,yes,,,,,
+7252,WheelBridge,yes,,,,,
+52364,WheelPuzzle,yes,,,,,
+13158,White Gold Ingot,yes,24016,,White Gold Alloy,,Crafted Resource
+28312,Woodcut Ash LeafClump Base,yes,,,,,
+47458,Woodcut Ash LeafClump C1 E,yes,,,,,
+14074,Woodcut Ash LeafClump C1 E 1,yes,,,,,
+40722,Woodcut Ash LeafClump C1 E 2,yes,,,,,
+44892,Woodcut Ash LeafClump C1C1,yes,,,,,
+34638,Woodcut Ash LeafClump C1C2,yes,,,,,
+47502,Woodcut Ash LeafClump C1C2 E,yes,,,,,
+29976,Woodcut Ash LeafClump C2 E,yes,,,,,
+24422,Woodcut Ash LeafClump C2 E 1,yes,,,,,
+44908,Woodcut Ash LeafClump C2C2,yes,,,,,
+9426,Woodcut Ash LeafClump C2C3,yes,,,,,
+57802,Woodcut Ash LeafClump C2C3 E,yes,,,,,
+57250,Woodcut Ash LeafClump C3 E,yes,,,,,
+10682,Woodcut Ash LeafClump C3C3,yes,,,,,
+16054,Woodcut Ash Seed Spawner Attachment,yes,,,,,
+11470,Woodcut B0 B0,no,,,,,
+19224,Woodcut B0 B0 S-30,yes,,,,,
+35014,Woodcut B0 B0 S15,no,,,,,
+36844,Woodcut B0 B0 S30,yes,,,,,
+6224,Woodcut B0 B0 S30 S30,yes,,,,,
+35020,Woodcut B0 B15 B30,no,,,,,
+51486,Woodcut B0 B30 S30,yes,,,,,
+29444,Woodcut B0 E,no,,,,,
+35028,Woodcut B0 S0 S30,no,,,,,
+8102,Woodcut B0 S0 S60,yes,,,,,
+54764,Woodcut B0 S30 S30,yes,,,,,
+38016,Woodcut B15 B15,no,,,,,
+62548,Woodcut B30 B30,no,,,,,
+1780,Woodcut B5 B5,no,,,,,
+37794,Woodcut Birch LeafClump Base,yes,,,,,
+55364,Woodcut Birch LeafClump C1 E,yes,,,,,
+1178,Woodcut Birch LeafClump C1C1 1,yes,,,,,
+7260,Woodcut Birch LeafClump C1C1 1 E,yes,,,,,
+42598,Woodcut Birch LeafClump C1C1 2,yes,,,,,
+10700,Woodcut Birch LeafClump C1C1 2 E,yes,,,,,
+54804,Woodcut Birch LeafClump C1C2 1,yes,,,,,
+2760,Woodcut Birch LeafClump C1C2 1 E,yes,,,,,
+12688,Woodcut Birch LeafClump C1C2 2,yes,,,,,
+54174,Woodcut Birch LeafClump C1C2 2 E,yes,,,,,
+12672,Woodcut Birch LeafClump C2 E,yes,,,,,
+54092,Woodcut Birch LeafClump C2C3 1,yes,,,,,
+2568,Woodcut Birch LeafClump C2C3 1 E,yes,,,,,
+54852,Woodcut Birch LeafClump C2C3 2,yes,,,,,
+54108,Woodcut Birch LeafClump C2C3 2 E,yes,,,,,
+54820,Woodcut Birch LeafClump C3 E,yes,,,,,
+7276,Woodcut Birch LeafClump C3C4 1,yes,,,,,
+34602,Woodcut Birch LeafClump C3C4 1 E,yes,,,,,
+12182,Woodcut Birch LeafClump C3C4 2,yes,,,,,
+11234,Woodcut Birch LeafClump C3C4 2 E,yes,,,,,
+44404,Woodcut Birch LeafClump C4 E,yes,,,,,
+16026,Woodcut Birch Seed Spawner Attachment,yes,,,,,
+8158,Woodcut BranchRoot V1 B0,no,,,,,
+22660,Woodcut BranchRoot V1 B15 S30,no,,,,,
+50658,Woodcut BranchRoot V2 B0,yes,,,,,
+42932,Woodcut Leaves V1 L F,no,,,,,
+42928,Woodcut Leaves V1 L S,no,,,,,
+42934,Woodcut Leaves V1 S F,no,,,,,
+42930,Woodcut Leaves V1 S S,no,,,,,
+63786,Woodcut Leaves V2 D,no,,,,,
+63466,Woodcut Leaves V2 L,no,,,,,
+26276,Woodcut Leaves V2 Topper,no,,,,,
+60158,Woodcut Oak LeafClump Base,yes,,,,,
+38382,Woodcut Oak LeafClump C1 E,yes,,,,,
+38364,Woodcut Oak LeafClump C1C1 1,yes,,,,,
+38344,Woodcut Oak LeafClump C1C1 2,yes,,,,,
+38324,Woodcut Oak LeafClump C1C2 1,yes,,,,,
+38304,Woodcut Oak LeafClump C1C2 2,yes,,,,,
+38284,Woodcut Oak LeafClump C1C2 E,yes,,,,,
+38264,Woodcut Oak LeafClump C2 E,yes,,,,,
+38242,Woodcut Oak LeafClump C2C2 1,yes,,,,,
+38224,Woodcut Oak LeafClump C2C2 2,yes,,,,,
+38204,Woodcut Oak LeafClump C2C3 1,yes,,,,,
+38184,Woodcut Oak LeafClump C2C3 2,yes,,,,,
+38162,Woodcut Oak LeafClump C2C3 E,yes,,,,,
+38144,Woodcut Oak LeafClump C3 E,yes,,,,,
+38122,Woodcut Oak LeafClump C3C3 1,yes,,,,,
+38102,Woodcut Oak LeafClump C3C3 2,yes,,,,,
+49710,Woodcut Oak Seed Spawner Attachment,yes,,,,,
+55152,Woodcut Redwood LeafClump Base,yes,,,,,
+21374,Woodcut Redwood LeafClump T1 D30 C1C2,yes,,,,,
+49074,Woodcut Redwood LeafClump T1 D30 C3C4,yes,,,,,
+55378,Woodcut Redwood LeafClump T1 D30 C5C6,yes,,,,,
+47486,Woodcut Redwood LeafClump T1 D30 C7C8,yes,,,,,
+55954,Woodcut Redwood LeafClump T2 D30 C1C2,yes,,,,,
+57266,Woodcut Redwood LeafClump T2 D30 C3C4,yes,,,,,
+1528,Woodcut Redwood LeafClump T2 D30 C5C6,yes,,,,,
+9410,Woodcut Redwood LeafClump T2 D30 C7C8,yes,,,,,
+10666,Woodcut Redwood LeafClump T3 D30 C1C2,yes,,,,,
+6716,Woodcut Redwood LeafClump T3 D30 C3C4,yes,,,,,
+55520,Woodcut Redwood LeafClump T3 D30 C5C6,yes,,,,,
+6732,Woodcut Redwood LeafClump T3 D30 C7C8,yes,,,,,
+42552,Woodcut Redwood LeafClump T4 D30 C1,yes,,,,,
+46726,Woodcut Redwood LeafClump T4 D30 C2,yes,,,,,
+1774,Woodcut Redwood LeafClump T4 D30 C3,yes,,,,,
+1512,Woodcut Redwood LeafClump T4 D30 C4,yes,,,,,
+54122,Woodcut Redwood LeafClump T4 D30 C5,yes,,,,,
+7242,Woodcut Redwood LeafClump T4 D30 C6,yes,,,,,
+44386,Woodcut Redwood LeafClump T4 D30 C7,yes,,,,,
+10754,Woodcut Redwood LeafClump T4 D30 C8,yes,,,,,
+34724,Woodcut Redwood LeafTopper,yes,,,,,
+16012,Woodcut Redwood Seed Spawner Attachment,yes,,,,,
+31522,Woodcut Root V1 T0,no,,,,,
+34660,Woodcut Root V1 T0 B15,no,,,,,
+34546,Woodcut Root V1 T0 S30,no,,,,,
+47612,Woodcut Root V1 T30,no,,,,,
+39282,Woodcut S-15 S-15,yes,,,,,
+25704,Woodcut S0 E,no,,,,,
+44986,Woodcut S0 S0,no,,,,,
+25116,Woodcut S0 S0 S-30,yes,,,,,
+190,Woodcut S0 S0 S30,yes,,,,,
+62106,Woodcut S0 S15 S15,no,,,,,
+9058,Woodcut S0 S30 S30,yes,,,,,
+19364,Woodcut S15 S15,yes,,,,,
+7464,Woodcut SL15 SL15,yes,,,,,
+53266,Woodcut SR15 SR15,yes,,,,,
+35026,Woodcut T0 B0 B30,no,,,,,
+21794,Woodcut T0 B15 B30,no,,,,,
+26492,Woodcut T0 B30 B30,yes,,,,,
+62378,Woodcut T0 B45 B45 B60,yes,,,,,
+49440,Woodcut T0 E,no,,,,,
+6554,Woodcut T0 T0,no,,,,,
+35016,Woodcut T0 T0 B30,no,,,,,
+52242,Woodcut T0 T0 B45,no,,,,,
+34502,Woodcut T0 T0 B45 B45 B60,yes,,,,,
+29162,Woodcut T0 T0 B60,yes,,,,,
+35022,Woodcut T0 T0 S30,no,,,,,
+33712,Woodcut T0 T0 S30 S30 S30,no,,,,,
+2712,Woodcut T0 T30 B30,yes,,,,,
+40700,Woodcut T15 T15,no,,,,,
+30226,Woodcut T30 T30,no,,,,,
+18498,Woodcut T5 T5,no,,,,,
+13392,Woodcut Training Block,yes,,,,,
+49360,Woodcut Twigs V1 -30,no,,,,,
+64824,Woodcut Twigs V1 0,no,,,,,
+19674,Woodcut Twigs V1 30,no,,,,,
+63554,Woodcut Twigs V2 -30,no,,,,,
+1846,Woodcut Twigs V2 0,no,,,,,
+1452,Woodcut Twigs V2 30,no,,,,,
+49972,Woodcut Twigs V3 -30,no,,,,,
+63168,Woodcut Twigs V3 0,no,,,,,
+15084,Woodcut Twigs V3 30,no,,,,,
+52628,Woodcut Twigs V4 0,no,,,,,
+31554,Woodcut Twigs V4 30,no,,,,,
+16424,Woodcut Twigs V5 -15,yes,,,,,
+32642,Woodcut Twigs V5 15,yes,,,,,
+40208,Woodcut Twigs V5 L15,yes,,,,,
+25388,Woodcut Twigs V5 R15,yes,,,,,
+47632,Woodcut Walnut LeafClump Base,yes,,,,,
+29962,Woodcut Walnut LeafClump C1C1,yes,,,,,
+2796,Woodcut Walnut LeafClump C1C1 E,yes,,,,,
+8570,Woodcut Walnut LeafClump C1C2,yes,,,,,
+54836,Woodcut Walnut LeafClump C1C2 E,yes,,,,,
+8932,Woodcut Walnut LeafClump C2C2,yes,,,,,
+1792,Woodcut Walnut LeafClump C2C2 E,yes,,,,,
+47520,Woodcut Walnut LeafClump C2C3,yes,,,,,
+46292,Woodcut Walnut LeafClump C2C3 E,yes,,,,,
+54190,Woodcut Walnut LeafClump C3C3,yes,,,,,
+8292,Woodcut Walnut LeafClump C3C3 E,yes,,,,,
+57820,Woodcut Walnut LeafClump C3C4,yes,,,,,
+1546,Woodcut Walnut LeafClump C3C4 E,yes,,,,,
+44372,Woodcut Walnut LeafClump C4C4 E,yes,,,,,
+6218,Woodcut Walnut LeafClump C4C5 E,yes,,,,,
+9940,Woodcut Walnut LeafClump C5C5 E,yes,,,,,
+16040,Woodcut Walnut Seed Spawner Attachment,yes,,,,,
+47118,Woodcut Wedge,yes,65086,1 - Very Weak Durability,Oak,,Common Resource
+232,Woodcut Wedge Ashen,yes,49552,1 - Very Weak Durability,Oak,,Used Fuel
+290,Woodcut Wedge Burnt,yes,32514,1 - Very Weak Durability,Oak,,Used Fuel
+58068,Woodcut Wedge Charred,yes,46842,1 - Very Weak Durability,Oak,,Used Fuel
+12512,Woodcut Wedge Storage,yes,,,,,
+45418,Woodcutting Path,yes,,,,,
+24682,Woodcutting Vines V1 Large,no,,,,,
+24686,Woodcutting Vines V1 Small V1,no,,,,,
+24684,Woodcutting Vines V1 Small V2,no,,,,,
+24688,Woodcutting Vines V1 Small V3,no,,,,,
+30060,Wooden Bag,yes,35364,,"parts: Oak, Straw",,Equipment
+5890,Wooden Barrel,yes,,,,,
+25908,Wooden Bowl,yes,49944,,,,Utensil
+63904,Wooden Bucket,yes,1618,,"parts: Iron, Oak",,World Pickup
+45608,Wooden Dice,yes,55230,,Oak,,Fast Pickup Decay
+15274,Wooden Ladle,yes,56890,,,,Utensil
+53540,Wooden Net,yes,58350,,"parts: Oak, Rope, Straw",,Equipment
+43806,Wooden Passage Dynamic,yes,,,,,
+16448,Wooden Short Sword,yes,37948,3 - Standard Durability,Oak,,Tool In One
+17262,Wooden Stake,yes,38354,3 - Standard Durability,Oak,,World Embed
+23950,Wooden Stirring Spoon,yes,41010,,,,Utensil
+50942,woodenPlatform_1x1,yes,,,,,
+64260,woodenPlatform_1x1 Torch,yes,,,,,
+50950,woodenPlatform_1x2,yes,,,,,
+50946,woodenPlatform_Railings_1x1,yes,,,,,
+50940,woodenPlatform_Stairs_02,yes,,,,,
+50944,woodenPlatform_T2x1,yes,,,,,
+50930,woodenPlatform_T2x1 1,yes,,,,,
+50932,woodenPlatform_W2x2,yes,,,,,
+10176,woodenPlatform_W2x3,yes,,,,,
+33664,woodenPlatform_W2x4,yes,,,,,
+21642,Wyrm,yes,,,Wyrm Face Leather,,
+6004,Wyrm (Trial),yes,,,Wyrm Face Leather,,
+46340,Wyrm Arm,no,25392,,,,Tool In One
+37174,Wyrm Boulder 01,yes,,,,,
+37926,Wyrm Crystal Spit,yes,,,,,
+61454,Wyrm Spit,yes,,,,,
+33748,Wyrm Trial,no,,,,,

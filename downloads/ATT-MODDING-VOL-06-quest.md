@@ -2280,7 +2280,7 @@ Two more readers, `GroupPermissionAttribute.Check` (no command uses it) and `Deb
 
 The last two rows are the trap in this design. They are features headsets need, not restrictions. A headset loads only the chunks a 20 m box around it touches, so far-away markers are how it sees distant players at all. And Android never builds the explosion boulders itself (`Initialize` checks `!PlatformProvider.IsAndroid()`), so it relies on the server's message. On a server that is not simple, `FarAwayController.preparedData` stays null and every join throws in `OnConnected` and every leave in `OnDisconnected` (caught and logged by `NetworkEntity.OnConnected`).
 
-The PC-only item list is smaller than players assume. By flag, it is two loot items, Metal Bow (item asset hash `64508`) and Spyglass (item asset hash `17772`; these are not prefab hashes, and prefab 17772 is the Phantom), and two recipe pages, Flashlight Lantern and Spyglass Recipe. No chisel and no other page is flagged. Birch is not flagged either: on a simple server it goes missing because repair boxes stop asking for it, and the Quest map has no birch source except the restored forest. All four item prefabs are on the headset and draw with Quest shaders.
+The PC-only item list is smaller than players assume. By flag, it is two loot items, Metal Bow (item asset hash `64508`) and Spyglass (item asset hash `17772`; these are not prefab hashes, and prefab 17772 is the Phantom; see item codes and item hashes (see `reference/item-numbers.md`)), and two recipe pages, Flashlight Lantern and Spyglass Recipe. No chisel and no other page is flagged. Birch is not flagged either: on a simple server it goes missing because repair boxes stop asking for it, and the Quest map has no birch source except the restored forest. All four item prefabs are on the headset and draw with Quest shaders.
 
 ## The design decision: undo checks one at a time
 
@@ -3457,7 +3457,7 @@ Unless a trap says otherwise it was hit on a real headset or on a local test ser
 
 ### The prefab list is far shorter than on PC
 
-**Cause.** Open question. At first open a headset held 424 prefabs and 261 items against 1082 and 493 on PC: either lazy filling or fewer prefabs in the build.
+**Cause.** Open question. At first open one spawn list held 424 prefabs on a headset, 261 of them pickups, against 1082 and 493 on PC: either lazy filling or fewer prefabs in the build. That list leaves 36 prefabs out by name and counts a prefab with a `Pickup` as an item, so the PC figures are not the registry's 1,346 prefabs and 456 items.
 
 **Rule.** Reload any list you build from the map when its count grows.
 

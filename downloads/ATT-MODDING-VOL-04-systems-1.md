@@ -490,7 +490,7 @@ Effect and preset hashes come from att-liquids: 12 effects (for example Heal 484
 
 A pouch holding 30 flint is not 30 child prefabs. It is **one** child (the visual representative) plus a `PickupDock`-family component on the parent entity, `entities.Storage_<id>.components.PickupDock = { dockedTypeHash, quantity, childIndex: 0 }`, with the child docked at the pouch's parent hash. The count lives entirely in `quantity`.
 
-`dockedTypeHash` is a runtime type hash and is **not** the item's prefab hash: Flint's prefab is 39484, its docked type is 42570. For stackable items it equals the item's `Item` registry hash, so a table can be generated from a server-side dump of the Item registry (250 stackable items; the Arrow prefab names two items, and the arrow item wins). Only Flint has been checked against a real pouch; a generated table has not been spawn-tested, so treat any other entry as unverified until one pouch of it spawns right. The older method, which still works, is to capture one real filled pouch of that item and read the value back. From server code you can skip strings entirely: `SpawnHelper.SpawnPouchOrPickup(Item, count, ...)` builds the pouch.
+`dockedTypeHash` is the hash of the docked item's `Item` and is **not** the item's prefab hash: Flint's prefab is 39484, its Item hash is 42570. The dock saves its `dockedType`, the `Item` named by the docked pickup's own `Pickup`, for every item, stackable or not, so the item list (see `reference/item-list.md`), read from a run-time dump of the Item registry, has the value for all 456 items (259 of them stackable), with the Arrow prefab shared by the items `Arrow` and `Arrow Training`. Only Flint has been checked against a real pouch; the rest of the table has not been spawn-tested, so treat any other entry as unverified until one pouch of it spawns right. The older method, which still works, is to capture one real filled pouch of that item and read the value back. From server code you can skip strings entirely: `SpawnHelper.SpawnPouchOrPickup(Item, count, ...)` builds the pouch.
 
 ### Info boards
 
@@ -2232,7 +2232,7 @@ Smelt time is `SmeltingRecipe.duration` divided by speed. Vanilla recipe seconds
 | Carsi | red iron ingot + 4 silver ore | 7 |
 | Orchi | 3 gold ore + 2 mythril ore | 8 |
 | Evinon Steel | 4 silver ore + 6 mythril ore, or silver + 2 mythril ingot | 10 |
-| Darksteel | evinon steel + carsi | 10 |
+| Darksteel | evinon steel + carsi | 10 (the recipe exists, but no smelter tier in the game's data holds it) |
 
 Cast time is the ingot's own `Ingot.smeltingDuration` times the mould's cost (3 to 8). `Ingot.smeltingDuration` is 3 for bronze, copper, gold, iron, mythril, orchi, silver and steel; 4 for red iron; 6 for white gold; 7 for carsi; 8 for evinon steel and darksteel.
 
@@ -2245,14 +2245,14 @@ The fuel slot is one `PickupDock` ("Fuel Dock", asset 281541): `includedTags` [F
 | Item | Item hash | `Fuel` burn / docked values (ignored by the smelter) |
 | --- | --- | --- |
 | Coal | 42618 | 800 / 75 |
-| Coal Ash | 42736 | 10 |
+| Coal Ash | 42736 | 10 / 75 |
 | MRK Fuel Core | 35696 | 8000 / 750 |
-| Stick | 10650 | 1 / 75 |
+| Stick | 10650 | 10 / 75 |
 | Stick Charred | 21610 | 1 / 75 |
-| Woodcut Wedge | 65086 (prefab 47118) | |
-| Woodcut Wedge Ashen | 49552 | |
-| Burnt | 32514 | |
-| Charred | 46842 | |
+| Woodcut Wedge | 65086 (prefab 47118) | 10 / 75 |
+| Woodcut Wedge Ashen | 49552 | 1 / 75 |
+| Woodcut Wedge Burnt | 32514 | 200 / 75 |
+| Woodcut Wedge Charred | 46842 | 350 / 75 |
 
 The per-item `Fuel` values are used by campfire `Fire` docks, not the smelter.
 
@@ -2289,7 +2289,7 @@ public static void Restore(ref float ___debugFuelDuration, float __state)
 
 > **Note: Campfires have their own fuel bug**
 >
-> `Fire.ConsumeFuel` is off by one: Charred and Ashen wedges and Coal Ash are never produced, and coal throws every tick. Research only; it is a fix candidate, not something a mod has shipped.
+> `Fire.ConsumeFuel` is off by one: when a fuel burns out it spawns the stage after the next one. A Woodcut Wedge turns straight into a Burnt wedge, so Charred and Ashen wedges and Coal Ash are never produced. Coal burns its whole life first (about 800 units) and only then throws, on every tick for about the next 10 units, before it is destroyed with no ash; a Burnt wedge ends the same way. Research only; it is a fix candidate, not something a mod has shipped.
 
 ## Moulds
 
@@ -2313,10 +2313,10 @@ The author recommends [Enough Iron!](https://github.com/Circl-NoE/EnoughIron) by
 
 - `meltingPoint` and `internalThermalConductivity` are never read by the game.
 - Heat-up rate is `receiveThermalConductivity`. Air cooling is `sourceThermalConductivity`.
-- The hammer window is `glowingStart` to `glowingEnd`; the Recycler melts at `glowingEnd` too.
-- Hits needed are `forgeMultiplier` times the hammer's `damageMultiplier`.
-- Hardness gates MINING on the hitting client. Whether it gates forging is not settled (the research disagreed; a hammer test would decide it).
-- Recycler yield is the part's `ingotValue` times `recycleEfficiency` (0.6 by default). It spawns `CurrentMaterial.SourceMaterialHash` as a PREFAB, and it throws on Tin, Brass and Aluminium because their `sourceMaterialHash` is 0.
+- Forging has a floor but no ceiling: a hit below `glowingStart` adds no progress, progress per hit rises in a straight line to full at `glowingEnd`, and it stays full above that (`MetalHeatPoint.UpdateGlow`). The Recycler melts a part once it has reached `glowingEnd`.
+- Progress per hit is the hit's damage (swing quality and the hammer head's `damageMultiplier` are in it) times the blank's `forgeMultiplier` times its glow. A higher `forgeMultiplier` therefore needs FEWER hits, and 0 can never be forged.
+- Hardness gates MINING on the hitting client. It does not gate forging in the unmodded game: the check reads the struck object's `ImpactDetector.HardnessLevel`, and no forging blank has one (all 34 prefabs with a `ForgedModel` are saved with 0 and none listens to its material). Read from the code and the asset files, not hammer-tested.
+- Recycler yield is the part's `ingotValue` times `recycleEfficiency` (0.6 by default). It spawns `CurrentMaterial.SourceMaterialHash` as a PREFAB, and it throws on any material whose `sourceMaterialHash` is 0: Tin, Brass, Aluminium and the two training metals (TrainingMetalCold and TrainingMetalHot).
 - The town forge is not always lit. Light it before a test.
 
 Heat glow: castings spawn at 0 °C (already dim). Ingots and cast parts show heat through `_ForcedTemperature` from absolute temperature (23 °C maps to 0, 1200 °C to 1); blanks use vertex colour from the metal's own window; finished blades stay on `MetalNonForging`. A live shader dump showed `_Emission` on both `Custom/Metal` and `MetalNonForging`; whether a steady glow renders is unverified. A new metal needs colour channels A and B filled and `atlasedMaterial` set.
@@ -2599,14 +2599,14 @@ Placement: the shop has no fixed spot. An admin spawns it with `spawn "<player>"
 
 Wear lives on `DurabilityModule : NetworkEntityBehaviour, ISavable<DurabilityModuleSaveData>`. Its private `integrity` field is a float from 0 to 1 and the ONLY persisted field; `Integrity` is the public getter and `CurrentStage` the visual stage.
 
-- A crafted tool wears PER PART. Each part has its own module, attached to the root through `attachedModules` and `AttachedTo`, and the root sums the parts' `currentDurability`. The head can be dead while the handle is pristine.
-- Wear per hit is `DurabilityGlobalSettings.EvaluateEfectivenessDamage(effectiveness)` times `DurabilityLostMultiplier`. Only the `DurabilitySaveEnchantment` changes the multiplier, and effectiveness is swing quality times the hand and handle multipliers. There is no material term: a material's damage never changes how fast it wears.
-- The wear amount is damage divided by `currentDurability`, and integrity and `currentDurability` are both multiplied by (1 minus that amount), so integrity falls linearly by damage over full durability on each hit.
+- A crafted tool has no single durability: each part that has a `DurabilityModule` keeps its own pool. Only a part with `CraftingPart.addDurabilityToSlot` attaches through `AttachedTo` and `attachedModules`, and it attaches to the nearest part up the chain that lacks the flag and has a module, not to the root as such. In the shipped game that is 22 small add-ons (most guards and pommels, the Craft Piece Side pieces, the Shield Core middles). An attached part adds its `currentDurability` to its host and then loses the same fraction as the host on every hit. Heads, blades, handles and rods never attach. One hit wears both the striking part and the tool's root part, each against its own pool, so a handle with a module wears every time its head hits.
+- Wear per hit is `DurabilityGlobalSettings.EvaluateEfectivenessDamage(effectiveness)` times `DurabilityLostMultiplier`, and `AffectDurability` then multiplies that by the part's `DurabilitySettings.DamageConversion` (0.3 on the five pool classes). Only the `DurabilitySaveEnchantment` changes `DurabilityLostMultiplier`, and effectiveness is swing quality times the hand and handle multipliers. There is no material term: a material's damage never changes how fast it wears.
+- A part whose settings have `IsChanceBasedDurability` has no pool: each hit breaks it outright with a chance of its `Durability` value to the power of the damage (so a weaker hit breaks it more often). For every other part the wear amount is damage divided by `currentDurability`, and integrity and `currentDurability` are both multiplied by (1 minus that amount), so integrity falls linearly by damage over full durability on each hit.
 - `integrity <= 0` breaks the item on the next `CheckBreak()`, which calls `Pickup.Break()`. Some templates (the Short Sword) have only one entry in `DurabilityModule.stageVisuals` (threshold 0), so they show no wear until they break.
 
 > **Trap: A worn tool reports full durability**
 >
-> **Cause.** You read the root's module. The worn part is a child.
+> **Cause.** You read only the root's module. Every part has its own, and the root is often not the most worn: an edge blade has a pool of 60 and most handles 130, so the blade breaks while the handle still reads about half.
 >
 > **Rule.** Use `GetComponentsInChildren<DurabilityModule>()` and report the worst integrity.
 >
@@ -2614,10 +2614,10 @@ Wear lives on `DurabilityModule : NetworkEntityBehaviour, ISavable<DurabilityMod
 
 ### Repairing from code
 
-There is no public repair. `AffectDurability(float)` can only damage: it returns early on `damage <= 0`. To repair, copy the sequence the game itself uses in `IEntityReplaceHandler.ReplacedWith`:
+There is no public repair. `AffectDurability(float)` can only damage: it returns early on `damage <= 0`. The nearest thing in the game is `IEntityReplaceHandler.ReplacedWith`, which copies wear onto a replacement entity: it sets `integrity` and calls `OnDurabilityChanged(hasEffects: false)`, nothing more. A repair in place also has to refill the pool, so it takes three steps:
 
 1. Set the private `integrity` field by reflection.
-2. Call the private `ReevaluateRemainingDurabilityFromIntegrity()`.
+2. Call the private `ReevaluateRemainingDurabilityFromIntegrity()` to refill `currentDurability`. The game itself never calls it, and it works from `baseDurability`, so the repaired part also gets the material's otherwise unused `durabilityMultiplier` (see Durability by material below).
 3. Call `OnDurabilityChanged(hasEffects: false)`.
 
 Do it for every part module of the item, on the server.
@@ -2714,7 +2714,7 @@ Everything that holds an item holds it in a `PickupDock`. A dock is one slot. It
 
 - `HasDockedPickup`, `DockedPickup`, `QuantityStored`, and the public field `dockedType` (the `Item` in the slot).
 - Events `ItemDocked`, `ItemUndocked`, `QuantityChanged`, `UpdateContent`.
-- Consumers: `DestroyAmount(int)`, `UndockQuantity(int, out Pickup)`, `UndockMaximum()`, `UndockAll()`, `ClearDocked()`.
+- Consumers: `DestroyAmount(int)`, `UndockQuantity(int, out Pickup)`, `UndockMaximum(out Pickup, int max = int.MaxValue)` (returns bool) and `UndockAll(Interactor = null, Transform = null)` (returns the `Pickup` it took out, a pouch when the dock held more than one). `ClearDocked()` consumes nothing: it only sets `DockedPickup` to null.
 - Dry runs: `CheckAllowed(Item)` (no spawn, just "would this fit") and `CheckAllowed(Interactor, Pickup, int, out PickupDock finalDock)`, which can reassign the destination to a different dock.
 
 `DestroyAmount(int)` is the game's own crafting consume. It replicates to unmodded players, so it is the right way to eat items from a slot.
@@ -2792,7 +2792,7 @@ If a recorder walks `SubDocks` as well as the lockbox's docks, a bag inside a lo
 
 ### Pouches in save strings
 
-A pouch holding N of an item is ONE child prefab plus a `PickupDock`-family component carrying `{dockedTypeHash, quantity, childIndex}`. `dockedTypeHash` is a runtime type hash unrelated to the item's prefab hash (for stackable items it is the `Item` registry hash), so learn it by capturing a filled pouch. In process, `SpawnHelper.SpawnPouchOrPickup(Item, n, ...)` builds one for you. Save strings in general are on Save strings (see `systems/save-strings.md`).
+A pouch holding N of an item is ONE child prefab plus a `PickupDock`-family component carrying `{dockedTypeHash, quantity, childIndex}`. `dockedTypeHash` is the hash of the docked item's `Item` (the dock saves its `dockedType`, the `Item` named by the docked pickup's own `Pickup`), for every item, stackable or not. It is not the item's prefab hash, so read it from the item list (see `reference/item-list.md`); only Flint has been confirmed against a captured pouch. In process, `SpawnHelper.SpawnPouchOrPickup(Item, n, ...)` builds one for you. Save strings in general are on Save strings (see `systems/save-strings.md`).
 
 ## Watching a container
 
@@ -2987,7 +2987,7 @@ Component hashes: `ClimbingTowerTeleporterNode` 392234266, `LogicBoolSender` 125
 >
 > **Check.** On a test server, log which entity `rootTeleporterNode` points at before and after the spawn. The climbable blocks on the tower's face are not prefabs at all: they are static scene geometry and cannot be placed.
 
-The `Gymnasium_Teleport_Tablet` (2718) shows a paginated list of every non-`Default` spawn area and works when spawned; verified live. `spawn` does not gate on `CanBeSpawnedThroughCommand` (only `spawn find` and `spawn multi` do), and a `spawnable: false` flag in old prefab catalogues only means "missing from the cloud-era spawn list". Only a live spawn settles whether a prefab works.
+The `Gymnasium_Teleport_Tablet` (2718) shows a paginated list of every non-`Default` spawn area and works when spawned; verified live. The live gate is `CanBeSpawnedThroughCommand`, which the console's prefab argument checks (see spawning (see `server/spawning.md`)), and a `spawnable: false` flag in old prefab catalogues only means "missing from the cloud-era spawn list". Only a live spawn settles whether a prefab works.
 
 ## Items that vanish
 

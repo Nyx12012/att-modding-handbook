@@ -187,4 +187,10 @@ Plain text index of every page.
 - Message number registry (reference/message-numbers.html): Custom network message numbers claimed by known mods.
 - Hash registry (reference/hash-ranges.html): Custom item, prefab and skill hashes claimed by known mods.
 - Prefab and component data (reference/prefab-data.html): Where prefab names, hashes and component ids come from and how to query them.
+- Item codes and item hashes (reference/item-numbers.html): The two numbers every item carries, where each one is used, and how to place a number you do not recognise.
+- Prefab list: every item code (reference/prefab-list.html): All 1,346 prefabs of the PC build with their prefab hash, the number bots call an item code, the item hash where there is one, and their durability, material and decay.
+- Item list: every item hash (reference/item-list.html): All 456 items of the PC build with their item hash, their item code and their stack size.
+- Item details: weight, stack, tags, durability, material and decay (reference/item-details.html): All 456 items of the PC build with their weight, stack size, size, rarity, tags, durability, material, decay time and what else the game stores on them.
+- Durability and decay classes (reference/item-classes.html): The ten durability classes and 28 decay classes items point at, what their numbers mean, and the tags items carry.
+- Physical materials (reference/physical-materials.html): All 29 physical materials of the PC build with every number the game stores on them, the tables a spawn rolls them from and the ingots that carry them.
 - Site map (reference/site-map.html): Every page in the handbook on one page.

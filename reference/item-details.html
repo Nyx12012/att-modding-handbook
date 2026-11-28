@@ -1,0 +1,5948 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Item details: weight, stack, tags, durability, material and decay · Reference · ATT Modding Handbook</title>
+<meta name="description" content="All 456 items of the PC build with their weight, stack size, size, rarity, tags, durability, material, decay time and what else the game stores on them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Reference</a></summary><ul><li><a class="" href="runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="ports.html">Network ports</a></li><li><a class="" href="message-numbers.html">Message number registry</a></li><li><a class="" href="hash-ranges.html">Hash registry</a></li><li><a class="" href="prefab-data.html">Prefab and component data</a></li><li><a class="" href="item-numbers.html">Item codes and hashes</a></li><li><a class="" href="prefab-list.html">Prefab list</a></li><li><a class="" href="item-list.html">Item list</a></li><li><a class="" href="item-details.html" aria-current="page">Item details</a></li><li><a class="" href="item-classes.html">Durability and decay</a></li><li><a class="" href="physical-materials.html">Physical materials</a></li><li><a class="" href="site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Reference</a></div>
+    <article class="doc">
+      <h1>Item details: weight, stack, tags, durability, material and decay</h1>
+      <p class="lead">All 456 items of the PC build with their weight, stack size, size, rarity, tags, durability, material, decay time and what else the game stores on them.</p>
+      <p>Every entry in the <code>Item</code> registry of PC build 1.7.2.1.42203 with what the game stores on it. Weight, stack, size, rarity and tags come from the <code>Item</code> asset, read from the running game on a client and on a dedicated server. Durability, material and decay belong to the prefab that carries the item and were read from the game's files, as were the numbers in the notes. What each value does is read from the game's code and files, not measured in play (research only).</p>
+<ul>
+<li><strong>Weight</strong> is <code>Item.Weight</code>, the carry weight. A pickup weighs this times its material's weight multiplier, plus everything crafted onto it and everything docked in it. The server adds up what a player holds and carries, and the total slows walking, teleporting and climbing. Melee damage does not read it.</li>
+<li><strong>Stack</strong> is <code>dockedStackSize</code>, how many make one stack, for the 259 items with <code>isStackable</code>. A dock holds that many times its own stack limit.</li>
+<li><strong>Size</strong> is <code>Item.Size</code>, the crafting size. An assembled tool's size is the sum of its parts, and a dock can refuse a tool that is smaller or larger than its settings allow. <code>-1</code> counts as 0.</li>
+<li><strong>Rarity</strong> is <code>lootValue</code>. It tints the bubble of a dock that shows rarity, and an assembled tool takes the highest rarity among its parts. Loot rolls do not read it.</li>
+<li><strong>Tags</strong> are <code>PickupTag</code> labels. They mean nothing in code by themselves: assets list the tags they match. Each dock's settings list the tags it accepts, refuses, shrinks or keeps physical, a pickup area such as a fire's fuel area lists the tags it takes in, the bow draw skills list the tag of the items they work with, and an arrow only sticks into another pickup whose item is tagged <code>Embeddable Surface</code>. <code>Stackable</code> is such a label too; what lets an item stack is <code>isStackable</code>. The 40 tags are counted on <a href="item-classes.html">durability and decay classes</a>.</li>
+<li><strong>Durability</strong> is the durability class of the item's prefab with its number: a pool of damage points, or a break chance on <code>High Chance</code>.</li>
+<li><strong>Material</strong> is the material on the prefab's own material part. <code>rolled metal</code> or <code>rolled leather</code> in front means a spawn that generates, as a console <code>spawn</code> does, rolls the material from that table; <code>parts:</code> lists child parts. The numbers of each material are on <a href="physical-materials.html">physical materials</a>.</li>
+<li><strong>Decay</strong> is the decay class of the item's prefab with its time: how long the item lies loose before the server removes it.</li>
+<li><strong>Notes</strong> lists what else is stored on the item:<ul>
+<li><code>fuel 800 / 75</code> is a <code>Fuel</code> component: burn units in a fire that burns loose pieces, then seconds per piece in a fire that burns from a dock. <code>burns into</code> names the item it is meant to become. The smelter reads none of this; see <a href="../systems/smelting-and-metals.html">smelting and metals</a>.</li>
+<li><code>ingot of Copper, cast factor 3</code> is an <code>Ingot</code> component: the metal it casts as and the seconds per unit of mould cost.</li>
+<li><code>mould: Chisel Mould</code> is a <code>MouldItemComponent</code>: the mould a mould press sets on a blank mould when this item is pressed. <code>mould component, no mould</code> marks the three items whose component names none. The four <code>Blade Part Full</code> items name the mould of the matching Hebios blade, and eight items that a mould does make, <code>Metal Wall Hook</code> among them, have no such component.</li>
+<li><code>storage: Ore Storage Dock x0.5</code> is a <code>StorageStatParameters</code> component: what sits in that kind of dock on this container counts at half weight.</li>
+<li><code>shield:</code> names the impact modifier a blocking item applies when it is struck, with its strength.</li>
+<li><code>cookable</code> and <code>garnish</code> are cooking components. <code>can be buried</code> is a <code>BuriedItemTag</code>: the position and rotation the item takes when a buried spawn spot holds it, and optionally how far it must be pulled to come out. Nothing reads it to plant an item.</li>
+<li><code>stacks when crafted</code> means assembled copies with the same build may stack. <code>snaps to hand</code> means the item jumps into the grab pose when picked up. <code>off on simple servers</code> means loot rolls skip it on a simple server; it can still be spawned.</li>
+</ul>
+</li>
+</ul>
+<p>The item's prefab is the one whose <code>Pickup</code> names the item; where no prefab does, it is the prefab the item names. Durability and decay classes, with what the numbers mean, are on <a href="item-classes.html">durability and decay classes</a>.</p>
+<p>The same table as a file, with the loot category added: <a href="../downloads/att-items.csv">att-items.csv</a>. Everything in one file, with the glyph, the store scale and every component number: <a href="../downloads/att-items.json">att-items.json</a>. The two numbers of every item are on the <a href="item-list.html">item list</a>.</p>
+<div class="catalog-tools"><input id="table-filter" type="search" placeholder="Type a name, a tag or a material" aria-label="Filter the tables on this page"></div><p class="muted" id="table-count"></p><h2 id="a">A<a class="anchor" href="#a" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple Core Burnt</td>
+<td>0.015</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Apple Core Cooked</td>
+<td>0.015</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Apple Core Ripe</td>
+<td>0.015</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Apple Core Unripe</td>
+<td>0.015</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Apple Full Burnt</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Apple Full Cooked</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Apple Full Ripe</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile, Embeddable Surface</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Apple Full Unripe</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile, Embeddable Surface</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Apple Half Burnt</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Apple Half Cooked</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Apple Half Ripe</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Apple Half Unripe</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Arrow</td>
+<td>0.35</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>Small, All, Stackable, Arrow</td>
+<td>Very Weak (10)</td>
+<td>Oak</td>
+<td>Embeddable Rusty (1 to 1.5 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Arrow Dud Training</td>
+<td>0.35</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>Training Resource</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Arrow Shaft</td>
+<td>0.125</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>Small, All, Stackable, Arrow</td>
+<td>Very Weak (10)</td>
+<td>Oak</td>
+<td>Embeddable Arrow (2 to 3 h)</td>
+<td>stacks when crafted</td>
+</tr>
+<tr>
+<td>Arrow Shaft Training</td>
+<td>0.5</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>Training Resource</td>
+<td></td>
+<td></td>
+<td></td>
+<td>stacks when crafted</td>
+</tr>
+<tr>
+<td>Arrow Training</td>
+<td>0.35</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>Arrow, Training Resource</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ash Tree Seed</td>
+<td>0.02</td>
+<td>15</td>
+<td>-1</td>
+<td>Rare</td>
+<td>Small, All, Stackable, Forage</td>
+<td></td>
+<td></td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Axe Head Curve</td>
+<td>0.75</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Axe Head Curve Mould</td>
+</tr>
+<tr>
+<td>Axe Head Felling</td>
+<td>0.35</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>Iron</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Axe Head Felling Mould</td>
+</tr>
+<tr>
+<td>Axe Head GreatCurve</td>
+<td>2</td>
+<td></td>
+<td>10</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Axe Head GreatCurve Mould</td>
+</tr>
+<tr>
+<td>Axe Head LShape</td>
+<td>0.8</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Axe Head LShape Mould</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="b">B<a class="anchor" href="#b" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Babu Leg Bone</td>
+<td>2</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Babu Leg Full Burnt</td>
+<td>4</td>
+<td>10</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small</td>
+<td></td>
+<td></td>
+<td>Common Food (30 to 45 min)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Babu Leg Full Cooked</td>
+<td>4</td>
+<td>10</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small</td>
+<td></td>
+<td></td>
+<td>Common Food (30 to 45 min)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Babu Leg Full Ripe</td>
+<td>4</td>
+<td>10</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small</td>
+<td></td>
+<td></td>
+<td>Common Food (30 to 45 min)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Babu Leg Half Burnt</td>
+<td>1</td>
+<td>20</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small</td>
+<td></td>
+<td></td>
+<td>Common Food (30 to 45 min)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Babu Leg Half Cooked</td>
+<td>1</td>
+<td>20</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small</td>
+<td></td>
+<td></td>
+<td>Common Food (30 to 45 min)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Babu Leg Half Ripe</td>
+<td>1</td>
+<td>20</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small</td>
+<td></td>
+<td></td>
+<td>Common Food (30 to 45 min)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Bag</td>
+<td>5</td>
+<td></td>
+<td>4</td>
+<td>Epic</td>
+<td>Back, Wall Hangable, Bag</td>
+<td></td>
+<td>parts: Dais Leather, Iron</td>
+<td>Baggage (never)</td>
+<td></td>
+</tr>
+<tr>
+<td>Barrel Bag</td>
+<td>2</td>
+<td></td>
+<td>4</td>
+<td>Epic</td>
+<td>Back, Wall Hangable, Bag</td>
+<td></td>
+<td>parts: Iron, Oak</td>
+<td>Baggage (never)</td>
+<td></td>
+</tr>
+<tr>
+<td>Birch Tree Seed</td>
+<td>0.02</td>
+<td>15</td>
+<td>-1</td>
+<td>Rare</td>
+<td>Small, All, Stackable, Forage</td>
+<td></td>
+<td></td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Blueberry Bite Burnt</td>
+<td>0.05</td>
+<td></td>
+<td>-1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Blueberry Bite Cooked</td>
+<td>0.05</td>
+<td></td>
+<td>-1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Blueberry Bite Ripe</td>
+<td>0.05</td>
+<td></td>
+<td>-1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Blueberry Bite Unripe</td>
+<td>0.05</td>
+<td></td>
+<td>-1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Blueberry Full Burnt</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Blueberry Full Cooked</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Blueberry Full Ripe</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Blueberry Full Unripe</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Bone Spike</td>
+<td>0.05</td>
+<td>30</td>
+<td>0</td>
+<td>Uncommon</td>
+<td>All, Smelter Autodock, Forage, Small</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Tool Deco (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Book</td>
+<td>0</td>
+<td></td>
+<td>-1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bow</td>
+<td>0.6</td>
+<td></td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>Back, All, Physical, Tool</td>
+<td>Strong (130)</td>
+<td>Oak</td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Bow Blade</td>
+<td>0.35</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Bow Blade Mould</td>
+</tr>
+<tr>
+<td>Bow String</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td></td>
+<td>Bow String</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bronze Ingot</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Stackable, Ingot</td>
+<td></td>
+<td></td>
+<td>Crafted Resource (7 to 10.5 days)</td>
+<td>ingot of Copper, cast factor 3</td>
+</tr>
+<tr>
+<td>Brown Mushroom Shield</td>
+<td>1</td>
+<td></td>
+<td>4</td>
+<td>Legendary</td>
+<td>All, Back, Physical, Tool, Wall Hangable, Embeddable Surface</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td>shield: Aggro Impact Modifier Wood x1</td>
+</tr>
+<tr>
+<td>Bung</td>
+<td>0</td>
+<td>1</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Buran Resin</td>
+<td>0.05</td>
+<td>30</td>
+<td>1</td>
+<td>Common</td>
+<td>Small, All, Stackable, Projectile, Forage</td>
+<td></td>
+<td>Straw</td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="c">C<a class="anchor" href="#c" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camera</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Common</td>
+<td>Stand Attachable, All</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Candy Cane</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td>Common Food (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Candy Cane Knife</td>
+<td>3</td>
+<td>30</td>
+<td>1</td>
+<td>Uncommon</td>
+<td>All, Small, Stackable, Projectile</td>
+<td>High Chance (0.3)</td>
+<td></td>
+<td>Disposable Weapon (2 to 3 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Carrot Full Burnt</td>
+<td>0.06</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Carrot Full Cooked</td>
+<td>0.06</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Carrot Full Ripe</td>
+<td>0.06</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable; can be buried</td>
+</tr>
+<tr>
+<td>Carrot Full Unripe</td>
+<td>0.06</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Carrot Half Burnt</td>
+<td>0.055</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Carrot Half Cooked</td>
+<td>0.055</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Carrot Half Ripe</td>
+<td>0.055</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable; can be buried</td>
+</tr>
+<tr>
+<td>Carrot Half Unripe</td>
+<td>0.055</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Carsi Ingot</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Epic</td>
+<td>All, Small, Stackable, Ingot</td>
+<td></td>
+<td>Carsi Alloy</td>
+<td>Crafted Resource (7 to 10.5 days)</td>
+<td>ingot of Carsi Alloy, cast factor 7</td>
+</tr>
+<tr>
+<td>Carved Pumpkin Smelter</td>
+<td>2</td>
+<td></td>
+<td>-1</td>
+<td>Common</td>
+<td>All</td>
+<td></td>
+<td></td>
+<td>World Pickup (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Cauldron</td>
+<td>1.5</td>
+<td></td>
+<td>-1</td>
+<td></td>
+<td>All, Hangable</td>
+<td></td>
+<td>parts: Iron</td>
+<td>World Pickup (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Chisel</td>
+<td>0.1</td>
+<td></td>
+<td>1</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Chisel Mould</td>
+</tr>
+<tr>
+<td>Chocolate Easter Egg</td>
+<td>0.05</td>
+<td>30</td>
+<td>1</td>
+<td>Common</td>
+<td>All, Small, Stackable, Projectile</td>
+<td></td>
+<td></td>
+<td>Food Waste (15 to 22.5 min)</td>
+<td>snaps to hand</td>
+</tr>
+<tr>
+<td>Clipboard</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Medium Tool, Stand Attachable</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Coal</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Stackable, Fuel, Projectile, Ore, Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>fuel 800 / 75, burns into Coal Ash</td>
+</tr>
+<tr>
+<td>Coal Ash</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>All, Small, Stackable, Fuel, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>fuel 10 / 75</td>
+</tr>
+<tr>
+<td>Coal Training</td>
+<td>0.03</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>Training Resource</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Coin</td>
+<td>0.02</td>
+<td>100</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Projectile, Currency</td>
+<td></td>
+<td></td>
+<td>Trinket (1 to 1.5 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Copper Ingot</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Stackable, Ingot</td>
+<td></td>
+<td>Copper</td>
+<td>Crafted Resource (7 to 10.5 days)</td>
+<td>ingot of Copper, cast factor 3</td>
+</tr>
+<tr>
+<td>Copper Ore</td>
+<td>0.05</td>
+<td>50</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Stackable, Ore, Projectile, Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Craft Piece Side 1Way Item</td>
+<td>0.3</td>
+<td>15</td>
+<td>0</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Craft Piece Side 2Way Item</td>
+<td>0.6</td>
+<td>15</td>
+<td>0</td>
+<td>Rare</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Craft Piece Side 4Way Item</td>
+<td>1.2</td>
+<td>15</td>
+<td>0</td>
+<td>Epic</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Craft Piece SideFlat 1Way Item</td>
+<td>0.6</td>
+<td>15</td>
+<td>0</td>
+<td>Rare</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Craft Piece SideFlat 2Way Item</td>
+<td>1.2</td>
+<td>15</td>
+<td>0</td>
+<td>Epic</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Crystal Gem Blue</td>
+<td>0.175</td>
+<td>50</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Stackable, Projectile, Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Crystal Lance Blue</td>
+<td>4</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>Back, All, Medium Tool</td>
+<td>Very Weak (10)</td>
+<td></td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Crystal Pick Blue</td>
+<td>2</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool</td>
+<td>Very Weak (10)</td>
+<td></td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Crystal Shard Blue</td>
+<td>0.1</td>
+<td>90</td>
+<td>0</td>
+<td>Uncommon</td>
+<td>All, Medium Tool</td>
+<td>Very Weak (10)</td>
+<td></td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Crystal Sword Blue</td>
+<td>2</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>Medium Tool, All</td>
+<td>Very Weak (10)</td>
+<td></td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Curled Wooden Handle</td>
+<td>1.3</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle, Wall Hangable, Hangable</td>
+<td>Standard (60)</td>
+<td>Oak</td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="d">D<a class="anchor" href="#d" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dagger Blade Curved</td>
+<td>0.2</td>
+<td></td>
+<td>1</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Dagger Blade Curved Mould</td>
+</tr>
+<tr>
+<td>Dagger Blade Edgy</td>
+<td>0.15</td>
+<td></td>
+<td>1</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Dagger Blade Edgy Mould</td>
+</tr>
+<tr>
+<td>Dagger Blade Round</td>
+<td>0.18</td>
+<td></td>
+<td>1</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Dagger Blade Round Mould</td>
+</tr>
+<tr>
+<td>Dagger Blade Wide</td>
+<td>0.3</td>
+<td></td>
+<td>1</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Dagger Blade Wide Mould</td>
+</tr>
+<tr>
+<td>Dais Meat Full Burnt</td>
+<td>1</td>
+<td>10</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small</td>
+<td></td>
+<td></td>
+<td>Common Food (30 to 45 min)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Dais Meat Full Cooked</td>
+<td>1</td>
+<td>10</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small</td>
+<td></td>
+<td></td>
+<td>Common Food (30 to 45 min)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Dais Meat Full Ripe</td>
+<td>1</td>
+<td>10</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small</td>
+<td></td>
+<td></td>
+<td>Common Food (30 to 45 min)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Dais Meat Half Burnt</td>
+<td>0.25</td>
+<td>20</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small</td>
+<td></td>
+<td></td>
+<td>Common Food (30 to 45 min)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Dais Meat Half Cooked</td>
+<td>0.25</td>
+<td>20</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small</td>
+<td></td>
+<td></td>
+<td>Common Food (30 to 45 min)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Dais Meat Half Ripe</td>
+<td>0.25</td>
+<td>20</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small</td>
+<td></td>
+<td></td>
+<td>Common Food (30 to 45 min)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Darksteel Ingot</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Legendary</td>
+<td>All, Small, Stackable, Ingot</td>
+<td></td>
+<td></td>
+<td>Crafted Resource (7 to 10.5 days)</td>
+<td>ingot of Darksteel Alloy, cast factor 8</td>
+</tr>
+<tr>
+<td>Debug Net</td>
+<td>10</td>
+<td></td>
+<td>-1</td>
+<td>Rare</td>
+<td>Back</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DebugArrow</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>Small, All, Stackable, Arrow</td>
+<td>Very Weak (10)</td>
+<td></td>
+<td>Embeddable Rusty (1 to 1.5 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>DebugPlayerStone</td>
+<td>1</td>
+<td>30</td>
+<td>1</td>
+<td>Common</td>
+<td>All, Small, Stackable, Projectile, Pedestal Placeable</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>DebugTool</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Tool</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Dragonfly</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Legendary</td>
+<td>Projectile, Critter</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Dragonfly Corpse</td>
+<td>0.01</td>
+<td>30</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Stackable, Projectile, Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Duplicate Paper</td>
+<td>0.01</td>
+<td></td>
+<td>-1</td>
+<td>Rare</td>
+<td>Paper</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Dynamite</td>
+<td>0.4</td>
+<td>5</td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Small, Stackable, Projectile</td>
+<td></td>
+<td></td>
+<td>Disposable Weapon (2 to 3 h)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="e">E<a class="anchor" href="#e" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Easter Egg 01</td>
+<td>0.05</td>
+<td>30</td>
+<td>1</td>
+<td>Common</td>
+<td>All, Small, Stackable, Projectile, Forage</td>
+<td></td>
+<td></td>
+<td>Food Waste (15 to 22.5 min)</td>
+<td>snaps to hand</td>
+</tr>
+<tr>
+<td>Easter Egg 02</td>
+<td>0.05</td>
+<td>30</td>
+<td>1</td>
+<td>Common</td>
+<td>All, Small, Stackable, Projectile, Forage</td>
+<td></td>
+<td></td>
+<td>Food Waste (15 to 22.5 min)</td>
+<td>snaps to hand</td>
+</tr>
+<tr>
+<td>Easter Egg 03</td>
+<td>0.05</td>
+<td>30</td>
+<td>1</td>
+<td>Common</td>
+<td>All, Small, Stackable, Projectile, Forage</td>
+<td></td>
+<td></td>
+<td>Food Waste (15 to 22.5 min)</td>
+<td>snaps to hand</td>
+</tr>
+<tr>
+<td>Easter Egg 04</td>
+<td>0.1</td>
+<td>30</td>
+<td>1</td>
+<td>Common</td>
+<td>All, Small, Stackable, Projectile, Forage</td>
+<td></td>
+<td></td>
+<td>Food Waste (15 to 22.5 min)</td>
+<td>snaps to hand</td>
+</tr>
+<tr>
+<td>Edge Curved Blade</td>
+<td>0.2</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Edge Curved Blade Mould</td>
+</tr>
+<tr>
+<td>Edge Long Curve Blade</td>
+<td>0.35</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Edge Long Curve Blade Mould</td>
+</tr>
+<tr>
+<td>Edge Short Curve Blade</td>
+<td>0.15</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Edge Short Curve Blade Mould</td>
+</tr>
+<tr>
+<td>Edge Straight Blade</td>
+<td>0.2</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Edge Straight Blade Mould</td>
+</tr>
+<tr>
+<td>Eggplant Full Burnt</td>
+<td>0.12</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Eggplant Full Cooked</td>
+<td>0.12</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Eggplant Full Ripe</td>
+<td>0.12</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Eggplant Full Unripe</td>
+<td>0.12</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Eggplant Half Burnt</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Eggplant Half Cooked</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Eggplant Half Ripe</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Eggplant Half Unripe</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Evinon Steel Ingot</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Legendary</td>
+<td>All, Small, Stackable, Ingot</td>
+<td></td>
+<td>Evinon Steel Alloy</td>
+<td>Crafted Resource (7 to 10.5 days)</td>
+<td>ingot of Evinon Steel Alloy, cast factor 8</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="f">F<a class="anchor" href="#f" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feather Red Training</td>
+<td>0.3</td>
+<td>30</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>Training Resource</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fingernails</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Firebug</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Legendary</td>
+<td>Projectile, Critter</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Firework</td>
+<td>0.2</td>
+<td>30</td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Small, Stackable, Projectile</td>
+<td></td>
+<td></td>
+<td>Disposable Embeddable Weapon (2 to 3 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed Light Bag Attachment</td>
+<td>1</td>
+<td></td>
+<td>1</td>
+<td>Epic</td>
+<td>All</td>
+<td></td>
+<td>parts: Iron, Oak, Rope</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Flashlight Lantern</td>
+<td>1.5</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>Medium Tool, All, Lantern, Wall Hangable, Hangable</td>
+<td></td>
+<td>parts: Dais Leather, Iron</td>
+<td>World Pickup (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Flint</td>
+<td>0.35</td>
+<td>30</td>
+<td>1</td>
+<td>Common</td>
+<td>All, Small, Stackable, Projectile</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Flint Training</td>
+<td>0.35</td>
+<td>30</td>
+<td>1</td>
+<td>Common</td>
+<td>Training Resource</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Flower Blue</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Headpiece</td>
+<td></td>
+<td></td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Flower Red</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Headpiece</td>
+<td></td>
+<td></td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Forage Bag Side Pouch Attachment</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Epic</td>
+<td>All, Small</td>
+<td></td>
+<td>parts: Oak, Rope, Straw</td>
+<td></td>
+<td>storage: Forage Storage Dock x0.5</td>
+</tr>
+<tr>
+<td>Forage Basket Bag</td>
+<td>0.75</td>
+<td></td>
+<td>4</td>
+<td>Epic</td>
+<td>Back, Wall Hangable, Bag</td>
+<td></td>
+<td>parts: Oak, Straw</td>
+<td>Baggage (never)</td>
+<td>storage: Forage Storage Dock x0.5</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="g">G<a class="anchor" href="#g" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Garlic Full Burnt</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>garnish</td>
+</tr>
+<tr>
+<td>Garlic Full Cooked</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cooking Garnish, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>garnish</td>
+</tr>
+<tr>
+<td>Garlic Full Ripe</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cooking Garnish, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>garnish; can be buried</td>
+</tr>
+<tr>
+<td>Garlic Full Unripe</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>garnish</td>
+</tr>
+<tr>
+<td>Garlic Half Burnt</td>
+<td>0.025</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>garnish</td>
+</tr>
+<tr>
+<td>Garlic Half Cooked</td>
+<td>0.025</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cooking Garnish, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>garnish</td>
+</tr>
+<tr>
+<td>Garlic Half Ripe</td>
+<td>0.025</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cooking Garnish, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>garnish</td>
+</tr>
+<tr>
+<td>Garlic Half Unripe</td>
+<td>0.025</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>garnish</td>
+</tr>
+<tr>
+<td>Geode Half 01</td>
+<td>0.125</td>
+<td>5</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All</td>
+<td></td>
+<td></td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Geode Half 02</td>
+<td>0.125</td>
+<td>5</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All</td>
+<td></td>
+<td></td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Geode Item</td>
+<td>0.25</td>
+<td>30</td>
+<td>-1</td>
+<td>Rare</td>
+<td>All</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Gold Ingot</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Stackable, Ingot</td>
+<td></td>
+<td>Gold</td>
+<td>Crafted Resource (7 to 10.5 days)</td>
+<td>ingot of Gold, cast factor 3</td>
+</tr>
+<tr>
+<td>Gold Ore</td>
+<td>0.1</td>
+<td>50</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Stackable, Ore, Projectile, Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Gotera Seedling Orb</td>
+<td>0.4</td>
+<td>30</td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Small, Stackable, Projectile, Forage</td>
+<td></td>
+<td></td>
+<td>Common Creature Drop (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Gourd Canteen</td>
+<td>0.6</td>
+<td></td>
+<td>4</td>
+<td>Epic</td>
+<td>All, Tool, Short</td>
+<td></td>
+<td></td>
+<td>Utensil (3 to 4.5 days)</td>
+<td>snaps to hand</td>
+</tr>
+<tr>
+<td>Grass Clump</td>
+<td>0.05</td>
+<td>30</td>
+<td>1</td>
+<td>Common</td>
+<td>Small, All, Stackable, Projectile, Forage</td>
+<td></td>
+<td>Straw</td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Great Sword Blade</td>
+<td>2</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Very Strong (170)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Great Sword Blade Mould</td>
+</tr>
+<tr>
+<td>Guard</td>
+<td>0.3</td>
+<td>30</td>
+<td>0</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td>mould: Guard Mould</td>
+</tr>
+<tr>
+<td>Guard Fancy</td>
+<td>0.2</td>
+<td>30</td>
+<td>0</td>
+<td>Rare</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td>mould: Guard Fancy Mould</td>
+</tr>
+<tr>
+<td>Guard Handle</td>
+<td>0.1</td>
+<td>30</td>
+<td>0</td>
+<td>Rare</td>
+<td>All, Medium Tool, Stackable</td>
+<td></td>
+<td></td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td>mould component, no mould</td>
+</tr>
+<tr>
+<td>Guard Hemisphere</td>
+<td>0.2</td>
+<td>30</td>
+<td>0</td>
+<td>Rare</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td>mould: Guard Hemisphere Mould</td>
+</tr>
+<tr>
+<td>Guard Pointy End</td>
+<td>0.2</td>
+<td>30</td>
+<td>0</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td>mould: Guard Pointy End Mould</td>
+</tr>
+<tr>
+<td>Guard Round End</td>
+<td>0.2</td>
+<td>30</td>
+<td>0</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Stackable</td>
+<td></td>
+<td></td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td>mould component, no mould</td>
+</tr>
+<tr>
+<td>Guard Straight End</td>
+<td>0.1</td>
+<td>30</td>
+<td>0</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td>mould: Guard Straight End Mould</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="h">H<a class="anchor" href="#h" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hammer</td>
+<td>1</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>Medium Tool, All</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hammer Head</td>
+<td>1</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Hammer Head Mould</td>
+</tr>
+<tr>
+<td>Hammer Head Small</td>
+<td>0.5</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Hammer Head Small Mould</td>
+</tr>
+<tr>
+<td>Handle Bow</td>
+<td>0.75</td>
+<td></td>
+<td>10</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td>Strong (130)</td>
+<td>Oak</td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Fist</td>
+<td>1.2</td>
+<td></td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td>Strong (130)</td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Large Branch</td>
+<td>1.5</td>
+<td></td>
+<td>10</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td>Strong (130)</td>
+<td>Oak</td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Large Cool</td>
+<td>3</td>
+<td></td>
+<td>10</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td>Strong (130)</td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Large Standard</td>
+<td>1</td>
+<td></td>
+<td>10</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td></td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Long Straight</td>
+<td>1.75</td>
+<td></td>
+<td>10</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td>Strong (130)</td>
+<td>Oak</td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Medium Branch</td>
+<td>1</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td>Strong (130)</td>
+<td>Oak</td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Medium Cool</td>
+<td>1.35</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td>Strong (130)</td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Medium Curved</td>
+<td>2</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td>Strong (130)</td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Medium Ridged</td>
+<td>1</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td></td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Medium Standard</td>
+<td>1</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td></td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Medium Straight</td>
+<td>1.2</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td>Strong (130)</td>
+<td>Oak</td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Round Fist</td>
+<td>0.3</td>
+<td></td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle, Short</td>
+<td>Strong (130)</td>
+<td>Oak</td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Short</td>
+<td>0.2</td>
+<td></td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle, Short</td>
+<td>Strong (130)</td>
+<td>Oak</td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Short C Curve</td>
+<td>0.6</td>
+<td></td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle, Short</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Short Cool</td>
+<td>0.8</td>
+<td></td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle, Short</td>
+<td>Strong (130)</td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Short Pointy End</td>
+<td>0.5</td>
+<td></td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle, Short</td>
+<td>Strong (130)</td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Short S Curve</td>
+<td>1</td>
+<td></td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td></td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Short Taper</td>
+<td>1</td>
+<td></td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td></td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Spear</td>
+<td>1</td>
+<td></td>
+<td>10</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td></td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Tonfa</td>
+<td>0.9</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td>Strong (130)</td>
+<td>Oak</td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Hard Metal Small Bits</td>
+<td>0.08</td>
+<td>30</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Smelter Autodock, Weapon Part Standard</td>
+<td></td>
+<td>rolled metal (Iron)</td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Hard Plate Metal Medium Square</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Small, Smelter Autodock, Weapon Part Standard</td>
+<td></td>
+<td>rolled metal (Iron)</td>
+<td>Uncommon Resource (1.5 to 2.25 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Healing Pod</td>
+<td>0.25</td>
+<td>15</td>
+<td>0</td>
+<td>Uncommon</td>
+<td>All, Stackable, Projectile, Forage, Small</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Tool Deco (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Heavy Machinery Handle</td>
+<td>100</td>
+<td></td>
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Guard</td>
+<td>0.3</td>
+<td>30</td>
+<td>0</td>
+<td>Epic</td>
+<td>All, Medium Tool, Stackable, Weapon Part Hebios</td>
+<td>Standard (60)</td>
+<td>rolled metal (Gold)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td>mould: Hebios Guard Mould</td>
+</tr>
+<tr>
+<td>Hebios Handle Katana</td>
+<td>0.5</td>
+<td></td>
+<td>4</td>
+<td>Legendary</td>
+<td>Medium Tool, All, Back</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Handle Kunai</td>
+<td>0.125</td>
+<td>30</td>
+<td>-1</td>
+<td>Epic</td>
+<td>All, Small, Stackable, Projectile, Medium Tool</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td>stacks when crafted</td>
+</tr>
+<tr>
+<td>Hebios Handle Naginata</td>
+<td>5</td>
+<td></td>
+<td>10</td>
+<td>Legendary</td>
+<td>All, Back, Medium Tool</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Handle Wakizashi</td>
+<td>3</td>
+<td></td>
+<td>4</td>
+<td>Legendary</td>
+<td>Medium Tool, All</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Katana Blade</td>
+<td>0.8</td>
+<td></td>
+<td>4</td>
+<td>Epic</td>
+<td>All, Medium Tool, Weapon Part Hebios, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>Iron</td>
+<td></td>
+<td>mould: Hebios Katana Blade Mould</td>
+</tr>
+<tr>
+<td>Hebios Katana Blade Part 01</td>
+<td>0.3</td>
+<td>5</td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Katana Blade Part 02</td>
+<td>0.3</td>
+<td>5</td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Naginata Blade</td>
+<td>0.6</td>
+<td></td>
+<td>4</td>
+<td>Epic</td>
+<td>All, Medium Tool, Weapon Part Hebios, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>Iron</td>
+<td></td>
+<td>mould: Hebios Naginata Blade Mould</td>
+</tr>
+<tr>
+<td>Hebios Naginata Blade Part 01</td>
+<td>0.25</td>
+<td>5</td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Naginata Blade Part 02</td>
+<td>0.25</td>
+<td>5</td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Sai Blade</td>
+<td>0.4</td>
+<td></td>
+<td>4</td>
+<td>Epic</td>
+<td>All, Medium Tool, Weapon Part Hebios, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>Iron</td>
+<td></td>
+<td>mould: Hebios Sai Blade Mould</td>
+</tr>
+<tr>
+<td>Hebios Sai Blade Part 01</td>
+<td>0.2</td>
+<td>5</td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Sai Blade Part 02</td>
+<td>0.2</td>
+<td>5</td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Wakizashi Blade</td>
+<td>0.5</td>
+<td></td>
+<td>4</td>
+<td>Epic</td>
+<td>All, Medium Tool, Weapon Part Hebios, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>Iron</td>
+<td></td>
+<td>mould: Hebios Wakizashi Blade Mould</td>
+</tr>
+<tr>
+<td>Hebios Wakizashi Blade Part 01</td>
+<td>0.25</td>
+<td>5</td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Wakizashi Blade Part 02</td>
+<td>0.25</td>
+<td>5</td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hoarder Bag</td>
+<td>15</td>
+<td></td>
+<td>4</td>
+<td>Epic</td>
+<td>Back, Wall Hangable, Bag</td>
+<td></td>
+<td>parts: Iron, Unknown Leather</td>
+<td>Baggage (never)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="i">I<a class="anchor" href="#i" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Iron Ingot</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Stackable, Ingot</td>
+<td></td>
+<td>Iron</td>
+<td>Crafted Resource (7 to 10.5 days)</td>
+<td>ingot of Iron, cast factor 3</td>
+</tr>
+<tr>
+<td>Iron Key</td>
+<td>0.3</td>
+<td>30</td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Iron Ore</td>
+<td>0.075</td>
+<td>50</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Stackable, Ore, Projectile, Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>ItemShooter</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Tool</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="k">K<a class="anchor" href="#k" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ka Karimata</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>Small, All, Stackable, Arrow</td>
+<td>Very Weak (10)</td>
+<td>Redwood</td>
+<td>Embeddable Arrow (2 to 3 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Katana</td>
+<td>4</td>
+<td></td>
+<td>4</td>
+<td>Legendary</td>
+<td>Medium Tool, All, Back</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Katana Blade Part Full</td>
+<td>0.7</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Hebios</td>
+<td>Weak (30)</td>
+<td>parts: Iron</td>
+<td></td>
+<td>mould: Hebios Katana Blade Mould</td>
+</tr>
+<tr>
+<td>Kunai</td>
+<td>0.65</td>
+<td>30</td>
+<td>1</td>
+<td>Uncommon</td>
+<td>All, Small, Stackable, Projectile, Medium Tool</td>
+<td>Weak (30)</td>
+<td></td>
+<td>Disposable Embeddable Weapon (2 to 3 h)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="l">L<a class="anchor" href="#l" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lantern</td>
+<td>1.5</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>Medium Tool, All, Lantern, Wall Hangable, Hangable</td>
+<td></td>
+<td>parts: Iron</td>
+<td>World Pickup (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Large Guard Rectangle</td>
+<td>0.65</td>
+<td>30</td>
+<td>0</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td>mould: Large Guard Rectangle Mould</td>
+</tr>
+<tr>
+<td>Large Guard TShape</td>
+<td>0.8</td>
+<td>30</td>
+<td>0</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td>mould: Large Guard TShape Mould</td>
+</tr>
+<tr>
+<td>Large Guard Wedge</td>
+<td>0.65</td>
+<td>30</td>
+<td>0</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td>mould: Large Guard Wedge Mould</td>
+</tr>
+<tr>
+<td>Large Longsword Blade</td>
+<td>2</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Very Strong (170)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Large Longsword Blade Mould</td>
+</tr>
+<tr>
+<td>Large Spiked Wooden Club</td>
+<td>1.3</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>Medium Tool, All, Back</td>
+<td>Standard (60)</td>
+<td>Oak</td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Large Sword</td>
+<td>15</td>
+<td></td>
+<td>10</td>
+<td>Legendary</td>
+<td>Medium Tool, All, Back</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Light Pickup</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Log Mallet</td>
+<td>1</td>
+<td></td>
+<td>10</td>
+<td>Uncommon</td>
+<td>All, Medium Tool</td>
+<td></td>
+<td></td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Log Mallet v02</td>
+<td>1</td>
+<td></td>
+<td>10</td>
+<td>Uncommon</td>
+<td>All, Medium Tool</td>
+<td></td>
+<td></td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="m">M<a class="anchor" href="#m" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menu Token</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Projectile, Currency</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Metal Bow</td>
+<td>8</td>
+<td></td>
+<td>10</td>
+<td>Rare</td>
+<td>Back, All, Medium Tool</td>
+<td>Strong (130)</td>
+<td></td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td>off on simple servers</td>
+</tr>
+<tr>
+<td>Metal Hammer Head</td>
+<td>1.5</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Metal Hammer Head Mould</td>
+</tr>
+<tr>
+<td>Metal Tap</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Metal Wall Hook</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>Small, All, Stackable, Weapon Part Standard</td>
+<td></td>
+<td>Iron</td>
+<td>World Embed (2 to 3 h)</td>
+<td>stacks when crafted</td>
+</tr>
+<tr>
+<td>Microphone</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Modular Bag (Obsolete)</td>
+<td>1</td>
+<td></td>
+<td>4</td>
+<td>Common</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Modular Hook</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Rare</td>
+<td>Physical</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Modular Sack</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Rare</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Mould</td>
+<td>4</td>
+<td></td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Mould, Small</td>
+<td></td>
+<td></td>
+<td>Recipe (never)</td>
+<td></td>
+</tr>
+<tr>
+<td>Mould Hebios</td>
+<td>3</td>
+<td></td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Mould Hebios, Small</td>
+<td></td>
+<td>parts: Iron, Red Iron Alloy, Redwood, Redwood Gotera Core Material, Straw, White Gold Alloy</td>
+<td>Recipe (never)</td>
+<td></td>
+</tr>
+<tr>
+<td>Mould Standard</td>
+<td>3.5</td>
+<td></td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Mould, Small</td>
+<td></td>
+<td>parts: Iron</td>
+<td>Recipe (never)</td>
+<td></td>
+</tr>
+<tr>
+<td>MRK Fuel Core</td>
+<td>0.2</td>
+<td>30</td>
+<td>1</td>
+<td>Epic</td>
+<td>All, Small, Stackable, Projectile, Pedestal Placeable, Fuel</td>
+<td></td>
+<td></td>
+<td>Uncommon Resource (1.5 to 2.25 h)</td>
+<td>fuel 8000 / 750</td>
+</tr>
+<tr>
+<td>MRK Molten Core</td>
+<td>0.35</td>
+<td>30</td>
+<td>1</td>
+<td>Epic</td>
+<td>All, Small, Stackable, Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td>Uncommon Resource (1.5 to 2.25 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>MRK Puzzle Core 01</td>
+<td>10</td>
+<td></td>
+<td>1</td>
+<td>Legendary</td>
+<td>All, Small, Stackable, Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>MRK Puzzle Core 02</td>
+<td>10</td>
+<td></td>
+<td>1</td>
+<td>Legendary</td>
+<td>All, Small, Stackable, Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomBrown Full Burnt</td>
+<td>0.08</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomBrown Full Cooked</td>
+<td>0.08</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomBrown Full Ripe</td>
+<td>0.08</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomBrown Half Burnt</td>
+<td>0.075</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomBrown Half Cooked</td>
+<td>0.075</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomBrown Half Ripe</td>
+<td>0.075</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomCaveLarge Half Burnt</td>
+<td>0.035</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomCaveLarge Half Cooked</td>
+<td>0.035</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomCaveLarge Half Ripe</td>
+<td>0.035</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomCaveSmall Full Burnt</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomCaveSmall Full Cooked</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomCaveSmall Full Ripe</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomCaveSmall Half Burnt</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomCaveSmall Half Cooked</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomCaveSmall Half Ripe</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomGlowing Full Burnt</td>
+<td>0.08</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomGlowing Full Cooked</td>
+<td>0.08</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomGlowing Full Ripe</td>
+<td>0.08</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomGlowing Half Burnt</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomGlowing Half Cooked</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomGlowing Half Ripe</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomRed Full Burnt</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomRed Full Cooked</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomRed Full Ripe</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomRed Half Burnt</td>
+<td>0.025</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomRed Half Cooked</td>
+<td>0.025</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>MushroomRed Half Ripe</td>
+<td>0.025</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Mythril Ingot</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Epic</td>
+<td>All, Small, Stackable, Ingot</td>
+<td></td>
+<td>Mythril</td>
+<td>Crafted Resource (7 to 10.5 days)</td>
+<td>ingot of Mythril, cast factor 3</td>
+</tr>
+<tr>
+<td>Mythril Ore</td>
+<td>0.035</td>
+<td>50</td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Small, Stackable, Ore, Projectile, Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="n">N<a class="anchor" href="#n" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Naginata</td>
+<td>5</td>
+<td></td>
+<td>10</td>
+<td>Epic</td>
+<td>All, Back, Medium Tool</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Naginata Blade Part Full</td>
+<td>0.5</td>
+<td></td>
+<td>4</td>
+<td>Epic</td>
+<td>All, Medium Tool, Weapon Part Hebios</td>
+<td>Weak (30)</td>
+<td>parts: Iron</td>
+<td></td>
+<td>mould: Hebios Naginata Blade Mould</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="o">O<a class="anchor" href="#o" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oak Tree Seed</td>
+<td>0.02</td>
+<td>15</td>
+<td>-1</td>
+<td>Rare</td>
+<td>Small, All, Stackable, Forage</td>
+<td></td>
+<td></td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>OLD Arrow</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>Small, All, Stackable, Arrow</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>OLD Ka Karimata</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>Small, All, Stackable, Arrow</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Onion Full Burnt</td>
+<td>0.17</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Onion Full Cooked</td>
+<td>0.17</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Onion Full Ripe</td>
+<td>0.17</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable; can be buried</td>
+</tr>
+<tr>
+<td>Onion Full Unripe</td>
+<td>0.17</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Onion Half Burnt</td>
+<td>0.25</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Onion Half Cooked</td>
+<td>0.075</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Onion Half Ripe</td>
+<td>0.075</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Onion Half Unripe</td>
+<td>0.075</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Orchi Ingot</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Epic</td>
+<td>All, Small, Stackable, Ingot</td>
+<td></td>
+<td>Orchi Alloy</td>
+<td>Crafted Resource (7 to 10.5 days)</td>
+<td>ingot of Orchi Alloy, cast factor 3</td>
+</tr>
+<tr>
+<td>Ore Bag</td>
+<td>0.75</td>
+<td></td>
+<td>4</td>
+<td>Epic</td>
+<td>Back, Wall Hangable, Bag</td>
+<td></td>
+<td>parts: Canvas, Dais Leather, Oak, Rope</td>
+<td>Baggage (never)</td>
+<td>storage: Ore Storage Dock x0.5</td>
+</tr>
+<tr>
+<td>Ore Bag Side Attachment</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Epic</td>
+<td>All, Small</td>
+<td></td>
+<td>parts: Canvas, Oak, Rope</td>
+<td></td>
+<td>storage: Ore Storage Dock x0.5</td>
+</tr>
+<tr>
+<td>Ore Training</td>
+<td>-1</td>
+<td>50</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>Training Resource</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="p">P<a class="anchor" href="#p" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paper</td>
+<td>0.1</td>
+<td></td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Small, Paper</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Phantom Guard</td>
+<td>1</td>
+<td>30</td>
+<td>0</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Stackable</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Pick</td>
+<td>1</td>
+<td></td>
+<td>4</td>
+<td>Common</td>
+<td>Medium Tool, All</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pickaxe Head</td>
+<td>3</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Pickaxe Head Mould</td>
+</tr>
+<tr>
+<td>Pole Hugger Edgy</td>
+<td>1</td>
+<td></td>
+<td>0</td>
+<td>Rare</td>
+<td>All, Medium Tool</td>
+<td></td>
+<td></td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Pole Hugger Pointy Ends</td>
+<td>1</td>
+<td></td>
+<td>0</td>
+<td>Rare</td>
+<td>All, Medium Tool</td>
+<td></td>
+<td></td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Pole Hugger Short</td>
+<td>1</td>
+<td></td>
+<td>0</td>
+<td>Rare</td>
+<td>All, Medium Tool</td>
+<td></td>
+<td></td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Pole Hugger Tall</td>
+<td>1</td>
+<td></td>
+<td>0</td>
+<td>Rare</td>
+<td>All, Medium Tool</td>
+<td></td>
+<td></td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Pommel</td>
+<td>0.05</td>
+<td>30</td>
+<td>0</td>
+<td>Rare</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td>mould: Pommel Mould</td>
+</tr>
+<tr>
+<td>Pommel Circle</td>
+<td>0.06</td>
+<td>30</td>
+<td>0</td>
+<td>Rare</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td>mould: Pommel Circle Mould</td>
+</tr>
+<tr>
+<td>Pommel Cone</td>
+<td>0.2</td>
+<td>30</td>
+<td>0</td>
+<td>Rare</td>
+<td>All, Medium Tool, Stackable</td>
+<td></td>
+<td></td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Pommel Diamond</td>
+<td>0.075</td>
+<td>30</td>
+<td>0</td>
+<td>Rare</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td>mould: Pommel Diamond Mould</td>
+</tr>
+<tr>
+<td>Pommel Large Square</td>
+<td>0.1</td>
+<td>30</td>
+<td>0</td>
+<td>Rare</td>
+<td>All, Medium Tool, Stackable, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td>mould: Pommel Large Square Mould</td>
+</tr>
+<tr>
+<td>Pommel Squashed</td>
+<td>0.1</td>
+<td>30</td>
+<td>0</td>
+<td>Rare</td>
+<td>All, Medium Tool, Stackable</td>
+<td></td>
+<td></td>
+<td>Tool Part (1 to 1.5 days)</td>
+<td>mould component, no mould</td>
+</tr>
+<tr>
+<td>Potato Full Burnt</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Potato Full Cooked</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Potato Full Ripe</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Potato Full Unripe</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Potato Half Burnt</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Potato Half Cooked</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Potato Half Ripe</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Potato Half Unripe</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Potato Sapling</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Common</td>
+<td></td>
+<td></td>
+<td></td>
+<td>Common Food (30 to 45 min)</td>
+<td>can be buried</td>
+</tr>
+<tr>
+<td>Potion Hoops Side Attachment</td>
+<td>1.5</td>
+<td></td>
+<td>-1</td>
+<td>Epic</td>
+<td>All, Small</td>
+<td></td>
+<td>parts: Dais Leather, Iron</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Potion Medium</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Utensil (3 to 4.5 days)</td>
+<td>snaps to hand</td>
+</tr>
+<tr>
+<td>Potion Small</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pouch</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Baggage (never)</td>
+<td>snaps to hand</td>
+</tr>
+<tr>
+<td>Pouch Training</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Common</td>
+<td>Training Resource</td>
+<td></td>
+<td></td>
+<td></td>
+<td>snaps to hand</td>
+</tr>
+<tr>
+<td>Preset Trophy</td>
+<td>0</td>
+<td></td>
+<td>-1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Prongs</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Rare</td>
+<td>Back</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pumpkin Full Burnt</td>
+<td>2</td>
+<td></td>
+<td>-1</td>
+<td></td>
+<td>All</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Pumpkin Full Cooked</td>
+<td>2</td>
+<td></td>
+<td>-1</td>
+<td></td>
+<td>All</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Pumpkin Full Ripe</td>
+<td>2</td>
+<td></td>
+<td>-1</td>
+<td></td>
+<td>All</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Pumpkin Full Unripe</td>
+<td>2</td>
+<td></td>
+<td>-1</td>
+<td></td>
+<td>All</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Pumpkin Half Burnt</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Pumpkin Half Cooked</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Pumpkin Half Ripe</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Pumpkin Half Unripe</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Pumpkin Piece Burnt</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Pumpkin Piece Cooked</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>All, Cookable, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Pumpkin Piece Ripe</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>All, Cookable, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Pumpkin Piece Unripe</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Puzzle Orb 1</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Legendary</td>
+<td>Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Puzzle Orb 2</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Legendary</td>
+<td>Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="q">Q<a class="anchor" href="#q" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quiver</td>
+<td>0.5</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>Back, Medium Tool, All, Physical</td>
+<td></td>
+<td>parts: Dais Leather, Dais Red Leather, Iron</td>
+<td>Baggage (never)</td>
+<td>storage: Quiver Arrow Dock x0.75</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="r">R<a class="anchor" href="#r" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rapier Blade</td>
+<td>0.3</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Rapier Blade Mould</td>
+</tr>
+<tr>
+<td>Red Iron Ingot</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Small, Stackable, Ingot</td>
+<td></td>
+<td>Red Iron Alloy</td>
+<td>Crafted Resource (7 to 10.5 days)</td>
+<td>ingot of Red Iron Alloy, cast factor 4</td>
+</tr>
+<tr>
+<td>Red Mushroom</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Red Mushroom Shield</td>
+<td>1</td>
+<td></td>
+<td>4</td>
+<td>Legendary</td>
+<td>All, Back, Physical, Tool, Wall Hangable, Embeddable Surface</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td>shield: Aggro Impact Modifier Wood x1</td>
+</tr>
+<tr>
+<td>Redwood Gotera Core</td>
+<td>0.1</td>
+<td>30</td>
+<td>1</td>
+<td>Epic</td>
+<td>Small, All, Stackable, Projectile</td>
+<td></td>
+<td></td>
+<td>Common Creature Drop (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Redwood Tree Seed</td>
+<td>0.02</td>
+<td>15</td>
+<td>-1</td>
+<td>Rare</td>
+<td>Small, All, Stackable, Forage</td>
+<td></td>
+<td></td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Respawn Orb</td>
+<td>0</td>
+<td></td>
+<td>-1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Revive Orb</td>
+<td>0</td>
+<td></td>
+<td>-1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rod Long</td>
+<td>1.6</td>
+<td></td>
+<td>10</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td>Strong (130)</td>
+<td>Oak</td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Rod Medium</td>
+<td>0.75</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle</td>
+<td>Strong (130)</td>
+<td>Oak</td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Rod Slim 40cm</td>
+<td>0.35</td>
+<td></td>
+<td>2</td>
+<td>Rare</td>
+<td>All, Medium Tool, Tool Handle, Short</td>
+<td>Strong (130)</td>
+<td>Oak</td>
+<td>Tool Handle (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Rope Clump</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Small</td>
+<td></td>
+<td>Rope</td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Ruins Weight Orb 10KG 01</td>
+<td>10</td>
+<td></td>
+<td>-1</td>
+<td>Legendary</td>
+<td>All, Back</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ruins Weight Orb 10KG 02</td>
+<td>10</td>
+<td></td>
+<td>-1</td>
+<td>Legendary</td>
+<td>All, Back</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ruins Weight Orb 10KG 03</td>
+<td>10</td>
+<td></td>
+<td>-1</td>
+<td>Legendary</td>
+<td>All, Back</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ruins Weight Orb 10KG 04</td>
+<td>10</td>
+<td></td>
+<td>-1</td>
+<td>Legendary</td>
+<td>All, Back</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ruins Weight Orb 10KG 05</td>
+<td>10</td>
+<td></td>
+<td>-1</td>
+<td>Legendary</td>
+<td>All, Back</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Axe</td>
+<td>5</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>Medium Tool, All</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Rusty (1 to 1.5 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Chisel</td>
+<td>0.6</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>Medium Tool, All, Physical, Short</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Rusty (1 to 1.5 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Greataxe</td>
+<td>7</td>
+<td></td>
+<td>10</td>
+<td>Uncommon</td>
+<td>Back, All, Medium Tool</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Rusty (1 to 1.5 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Greatsword</td>
+<td>7</td>
+<td></td>
+<td>10</td>
+<td>Uncommon</td>
+<td>Back, All, Medium Tool</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Rusty (1 to 1.5 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Hammer</td>
+<td>4</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>Medium Tool, All, Medium Tool</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Rusty (1 to 1.5 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Pickaxe</td>
+<td>6</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>Medium Tool, All</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Rusty (1 to 1.5 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Pitchfork</td>
+<td>8</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>Medium Tool, All</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Rusty (1 to 1.5 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Shield</td>
+<td>1</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Back, Physical, Tool, Wall Hangable, Embeddable Surface</td>
+<td>Weak (30)</td>
+<td></td>
+<td>Rusty (1 to 1.5 h)</td>
+<td>shield: Aggro Impact Modifier x0.3</td>
+</tr>
+<tr>
+<td>Rusty Short Sword</td>
+<td>4</td>
+<td></td>
+<td>4</td>
+<td>Common</td>
+<td>Medium Tool, All</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Rusty (1 to 1.5 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Spade</td>
+<td>10</td>
+<td></td>
+<td>10</td>
+<td>Uncommon</td>
+<td>Back, All, Medium Tool</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Rusty (1 to 1.5 h)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s">S<a class="anchor" href="#s" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sai</td>
+<td>2</td>
+<td></td>
+<td>1</td>
+<td>Epic</td>
+<td>All, Medium Tool, Short</td>
+<td>Weak (30)</td>
+<td></td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Sai Blade Part Full</td>
+<td>0.4</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Hebios</td>
+<td>Weak (30)</td>
+<td>parts: Iron</td>
+<td></td>
+<td>mould: Hebios Sai Blade Mould</td>
+</tr>
+<tr>
+<td>Salt</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td>Epic</td>
+<td>All, Small, Cooking Garnish, Projectile</td>
+<td></td>
+<td></td>
+<td>Common Resource (30 to 45 min)</td>
+<td>garnish</td>
+</tr>
+<tr>
+<td>Sandstone Stone</td>
+<td>0.07</td>
+<td>50</td>
+<td>1</td>
+<td>Common</td>
+<td>All, Small, Stackable, Projectile, Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Schmeechee Glowing</td>
+<td>0.35</td>
+<td></td>
+<td>-1</td>
+<td>Common</td>
+<td>Projectile, Critter</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Schmeechee Orange</td>
+<td>0.35</td>
+<td></td>
+<td>-1</td>
+<td>Common</td>
+<td>Projectile, Critter</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Schmeechee Poisonous</td>
+<td>0.35</td>
+<td></td>
+<td>-1</td>
+<td>Common</td>
+<td>Projectile, Critter</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Schmeechee Red</td>
+<td>0.35</td>
+<td></td>
+<td>-1</td>
+<td>Common</td>
+<td>Projectile, Critter</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Scythe Blade</td>
+<td>0.4</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Scythe Blade Mould</td>
+</tr>
+<tr>
+<td>Select Server Orb</td>
+<td>0</td>
+<td></td>
+<td>-1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Shield</td>
+<td>10</td>
+<td></td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Back, Physical, Wall Hangable, Embeddable Surface</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td>shield: Aggro Impact Modifier x1</td>
+</tr>
+<tr>
+<td>Shield Core Bent Middle</td>
+<td>0.6</td>
+<td></td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Small, Embeddable Surface</td>
+<td>Standard (60)</td>
+<td>Oak</td>
+<td></td>
+<td>shield: Aggro Impact Modifier Wood x0.6</td>
+</tr>
+<tr>
+<td>Shield Core Circle Middle</td>
+<td>0.6</td>
+<td></td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Small, Embeddable Surface</td>
+<td>Standard (60)</td>
+<td>Oak</td>
+<td></td>
+<td>shield: Aggro Impact Modifier Wood x1</td>
+</tr>
+<tr>
+<td>Shield Core Handle</td>
+<td>1</td>
+<td></td>
+<td>1</td>
+<td>Uncommon</td>
+<td>All, Back, Physical, Tool, Wall Hangable, Embeddable Surface</td>
+<td>Standard (60)</td>
+<td>Oak</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Shield Core Holed Middle</td>
+<td>0.6</td>
+<td></td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Small, Embeddable Surface</td>
+<td>Standard (60)</td>
+<td>Oak</td>
+<td></td>
+<td>shield: Aggro Impact Modifier Wood x0.4</td>
+</tr>
+<tr>
+<td>Shield Part Half Circle</td>
+<td>0.6</td>
+<td></td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Small, Embeddable Surface</td>
+<td>Standard (60)</td>
+<td>Oak</td>
+<td></td>
+<td>shield: Aggro Impact Modifier Wood x1</td>
+</tr>
+<tr>
+<td>Shield Part Half Circle Hole</td>
+<td>0.6</td>
+<td></td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Small, Embeddable Surface</td>
+<td>Standard (60)</td>
+<td>Oak</td>
+<td></td>
+<td>shield: Aggro Impact Modifier Wood x0.75</td>
+</tr>
+<tr>
+<td>Shield Part Half Hole</td>
+<td>0.6</td>
+<td></td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Small, Embeddable Surface</td>
+<td>Standard (60)</td>
+<td>Oak</td>
+<td></td>
+<td>shield: Aggro Impact Modifier Wood x0.6</td>
+</tr>
+<tr>
+<td>Shield Part Half Point</td>
+<td>0.6</td>
+<td></td>
+<td>1</td>
+<td>Rare</td>
+<td>All, Small, Embeddable Surface</td>
+<td>Standard (60)</td>
+<td>Oak</td>
+<td></td>
+<td>shield: Aggro Impact Modifier Wood x0.4</td>
+</tr>
+<tr>
+<td>Shield Small</td>
+<td>5</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Back, Physical, Tool, Wall Hangable, Embeddable Surface</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td>shield: Aggro Impact Modifier x0.75</td>
+</tr>
+<tr>
+<td>Shield Small Training</td>
+<td>3</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Short Sword</td>
+<td>5</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>Medium Tool, All, Tool</td>
+<td>Weak (30)</td>
+<td></td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Short Sword Blade</td>
+<td>0.4</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Short Sword Blade Mould</td>
+</tr>
+<tr>
+<td>Shotel Blade</td>
+<td>0.8</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>Iron</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Shotel Blade Mould</td>
+</tr>
+<tr>
+<td>Silver Ingot</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Small, Stackable, Ingot</td>
+<td></td>
+<td>Silver</td>
+<td>Crafted Resource (7 to 10.5 days)</td>
+<td>ingot of Silver, cast factor 3</td>
+</tr>
+<tr>
+<td>Silver Ore</td>
+<td>0.05</td>
+<td>50</td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Small, Stackable, Ore, Projectile, Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Slingshot</td>
+<td>0.75</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool</td>
+<td>Standard (60)</td>
+<td>Oak</td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Smelter Gem 1</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Smelter Recipe Unlock, Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Smelter Gem 2</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Smelter Recipe Unlock, Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Smelter Gem 3</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Smelter Recipe Unlock, Pedestal Placeable</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Snowball</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Christmas Snowballs (1 to 2 s)</td>
+<td></td>
+</tr>
+<tr>
+<td>Soft Fabric Large Roll</td>
+<td>6</td>
+<td></td>
+<td>-1</td>
+<td>Rare</td>
+<td>Large Roll, All</td>
+<td></td>
+<td>rolled leather (Dais Leather)</td>
+<td>Crafted Resource (7 to 10.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Soft Fabric Medium Roll</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Small</td>
+<td></td>
+<td>rolled leather (Dais Leather)</td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Soft Fabric Medium Strips</td>
+<td>0.03</td>
+<td>30</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small</td>
+<td></td>
+<td>Dais Leather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Spade Head</td>
+<td>2</td>
+<td></td>
+<td>10</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Copper)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Spade Head Mould</td>
+</tr>
+<tr>
+<td>Spear Head Pyramid</td>
+<td>1</td>
+<td></td>
+<td>1</td>
+<td>Uncommon</td>
+<td>All, Medium Tool</td>
+<td></td>
+<td>Iron</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Spear Head Spiky</td>
+<td>1</td>
+<td></td>
+<td>1</td>
+<td>Uncommon</td>
+<td>All, Medium Tool</td>
+<td></td>
+<td>Iron</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Spear Head Standard</td>
+<td>1</td>
+<td></td>
+<td>1</td>
+<td>Uncommon</td>
+<td>All, Medium Tool</td>
+<td></td>
+<td>Iron</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Spike Explosive</td>
+<td>0.75</td>
+<td>30</td>
+<td>0</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Stackable, Projectile</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Tool Deco (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Spike Fancy</td>
+<td>0.1</td>
+<td>30</td>
+<td>0</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Smelter Autodock, Weapon Part Standard</td>
+<td>Standard (60)</td>
+<td>rolled metal (Copper)</td>
+<td>Tool Deco (30 to 45 min)</td>
+<td>mould: Spike Fancy Mould</td>
+</tr>
+<tr>
+<td>Spike Short</td>
+<td>1</td>
+<td>30</td>
+<td>0</td>
+<td>Uncommon</td>
+<td>All, Medium Tool</td>
+<td></td>
+<td>Iron</td>
+<td>Tool Deco (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Spike Tall</td>
+<td>1</td>
+<td>30</td>
+<td>0</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Stackable</td>
+<td>Standard (60)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Deco (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Spriggull Feather Blue</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Forage</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Spriggull Feather Green</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Forage</td>
+<td></td>
+<td></td>
+<td>Common Creature Drop (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Spriggull Feather Purple</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Forage</td>
+<td></td>
+<td></td>
+<td>Common Creature Drop (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Spriggull Feather Red</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Forage</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Spriggull Fletching Blue</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Forage</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Spriggull Fletching Red</td>
+<td>0.02</td>
+<td>30</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Forage</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>SpriggullDrumstick Bone</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>SpriggullDrumstick Full Burnt</td>
+<td>0.35</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>SpriggullDrumstick Full Cooked</td>
+<td>0.35</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>SpriggullDrumstick Full Ripe</td>
+<td>0.35</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>SpriggullDrumstick Half Burnt</td>
+<td>0.2</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>SpriggullDrumstick Half Cooked</td>
+<td>0.2</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>SpriggullDrumstick Half Ripe</td>
+<td>0.2</td>
+<td>30</td>
+<td>-1</td>
+<td></td>
+<td>Cookable, All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Common Food (30 to 45 min)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Spyglass</td>
+<td>0.8</td>
+<td></td>
+<td>0</td>
+<td>Legendary</td>
+<td>All, Small, Tool</td>
+<td></td>
+<td>parts: Dais Leather, Iron</td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td>off on simple servers</td>
+</tr>
+<tr>
+<td>Spyglass Long</td>
+<td>1</td>
+<td></td>
+<td>0</td>
+<td>Legendary</td>
+<td>All, Small, Tool</td>
+<td></td>
+<td></td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Standard Side Pouch Attachment</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Epic</td>
+<td>All, Small</td>
+<td></td>
+<td>parts: Dais Red Leather</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Standard Side Tool Attachment</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Epic</td>
+<td>All, Small</td>
+<td></td>
+<td>parts: Dais Leather, Iron</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Steel Ingot</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Small, Stackable, Ingot</td>
+<td></td>
+<td></td>
+<td>Crafted Resource (7 to 10.5 days)</td>
+<td>ingot, cast factor 3</td>
+</tr>
+<tr>
+<td>Stick</td>
+<td>0.05</td>
+<td>50</td>
+<td>1</td>
+<td>Common</td>
+<td>Small, All, Fuel, Torch</td>
+<td>Weak (30)</td>
+<td>Oak</td>
+<td>Common Resource (30 to 45 min)</td>
+<td>fuel 10 / 75</td>
+</tr>
+<tr>
+<td>Stick Charred</td>
+<td>0.05</td>
+<td>50</td>
+<td>1</td>
+<td>Common</td>
+<td>Small, All, Fuel, Torch</td>
+<td>Weak (30)</td>
+<td>Oak</td>
+<td>Used Fuel (30 to 45 min)</td>
+<td>fuel 1 / 75</td>
+</tr>
+<tr>
+<td>Stick Training</td>
+<td>0.05</td>
+<td>50</td>
+<td>1</td>
+<td>Common</td>
+<td>Training Resource</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Stone</td>
+<td>0.1</td>
+<td>50</td>
+<td>1</td>
+<td>Common</td>
+<td>All, Small, Stackable, Projectile, Pedestal Placeable</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>Stone Training</td>
+<td>0.1</td>
+<td>30</td>
+<td>1</td>
+<td>Common</td>
+<td>Training Resource</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="t">T<a class="anchor" href="#t" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table Placer</td>
+<td>1</td>
+<td>30</td>
+<td>1</td>
+<td></td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Thick Great Sword Blade</td>
+<td>2.5</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Very Strong (170)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: Thick Great Sword Blade Mould</td>
+</tr>
+<tr>
+<td>Thin Cloth Medium Square</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Small</td>
+<td></td>
+<td>Canvas</td>
+<td>Recipe (never)</td>
+<td></td>
+</tr>
+<tr>
+<td>Timber Bag</td>
+<td>0.75</td>
+<td></td>
+<td>4</td>
+<td>Epic</td>
+<td>Back, Wall Hangable, Bag</td>
+<td></td>
+<td>parts: Dais Leather, Oak, Rope, Straw</td>
+<td>Baggage (never)</td>
+<td>storage: Wooden Storage Dock x0.5</td>
+</tr>
+<tr>
+<td>Timber Bag Side Pouch Attachment</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Epic</td>
+<td>All, Small</td>
+<td></td>
+<td>parts: Oak, Rope</td>
+<td></td>
+<td>storage: Wooden Storage Dock x0.5</td>
+</tr>
+<tr>
+<td>Tomato Full Burnt</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Tomato Full Cooked</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Tomato Full Ripe</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Tomato Full Unripe</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Slow Pickup Decay (2 to 4 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Tomato Half Burnt</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Tomato Half Cooked</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Tomato Half Ripe</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Tomato Half Unripe</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small, Cookable, Projectile</td>
+<td></td>
+<td></td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td>cookable</td>
+</tr>
+<tr>
+<td>Torch</td>
+<td>1</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>Medium Tool, All, Torch</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Turabada Arm</td>
+<td>3</td>
+<td></td>
+<td>10</td>
+<td>Uncommon</td>
+<td>All, Medium Tool</td>
+<td>Weak (30)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="v">V<a class="anchor" href="#v" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vacuum</td>
+<td>6</td>
+<td></td>
+<td>-1</td>
+<td>Rare</td>
+<td>Back</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="w">W<a class="anchor" href="#w" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Weight</th>
+<th>Stack</th>
+<th>Size</th>
+<th>Rarity</th>
+<th>Tags</th>
+<th>Durability</th>
+<th>Material</th>
+<th>Decay</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wakizashi</td>
+<td>3</td>
+<td></td>
+<td>4</td>
+<td>Epic</td>
+<td>Medium Tool, All</td>
+<td>Standard (60)</td>
+<td></td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Wakizashi Blade Part Full</td>
+<td>0.4</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Hebios</td>
+<td>Weak (30)</td>
+<td>parts: Iron</td>
+<td></td>
+<td>mould: Hebios Wakizashi Blade Mould</td>
+</tr>
+<tr>
+<td>Walnut Tree Seed</td>
+<td>0.02</td>
+<td>15</td>
+<td>-1</td>
+<td>Rare</td>
+<td>Small, All, Stackable, Forage</td>
+<td></td>
+<td></td>
+<td>Common Resource (30 to 45 min)</td>
+<td></td>
+</tr>
+<tr>
+<td>War Hammer Head</td>
+<td>2.5</td>
+<td></td>
+<td>10</td>
+<td>Uncommon</td>
+<td>All, Medium Tool, Weapon Part Standard</td>
+<td>Strong (130)</td>
+<td>rolled metal (Iron)</td>
+<td>Tool Head (3 to 4.5 days)</td>
+<td>mould: War Hammer Head Mould</td>
+</tr>
+<tr>
+<td>Water Potion Medium</td>
+<td>1</td>
+<td></td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Small, Projectile</td>
+<td></td>
+<td></td>
+<td>Utensil (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Wedge Training</td>
+<td>2</td>
+<td>30</td>
+<td>1</td>
+<td>Common</td>
+<td>Training Resource</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wheel</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>White Gold Ingot</td>
+<td>1</td>
+<td>30</td>
+<td>-1</td>
+<td>Rare</td>
+<td>All, Small, Stackable, Ingot</td>
+<td></td>
+<td>White Gold Alloy</td>
+<td>Crafted Resource (7 to 10.5 days)</td>
+<td>ingot of White Gold Alloy, cast factor 6</td>
+</tr>
+<tr>
+<td>Woodcut Wedge</td>
+<td>0.075</td>
+<td>50</td>
+<td>1</td>
+<td>Common</td>
+<td>Small, All, Fuel</td>
+<td>Very Weak (10)</td>
+<td>Oak</td>
+<td>Common Resource (30 to 45 min)</td>
+<td>fuel 10 / 75, burns into Woodcut Wedge Charred</td>
+</tr>
+<tr>
+<td>Woodcut Wedge Ashen</td>
+<td>0.03</td>
+<td>30</td>
+<td>1</td>
+<td>Common</td>
+<td>Small, All, Fuel</td>
+<td>Very Weak (10)</td>
+<td>Oak</td>
+<td>Used Fuel (30 to 45 min)</td>
+<td>fuel 1 / 75</td>
+</tr>
+<tr>
+<td>Woodcut Wedge Burnt</td>
+<td>0.06</td>
+<td>30</td>
+<td>1</td>
+<td>Common</td>
+<td>Small, All, Fuel</td>
+<td>Very Weak (10)</td>
+<td>Oak</td>
+<td>Used Fuel (30 to 45 min)</td>
+<td>fuel 200 / 75, burns into Woodcut Wedge Ashen</td>
+</tr>
+<tr>
+<td>Woodcut Wedge Charred</td>
+<td>0.08</td>
+<td>30</td>
+<td>1</td>
+<td>Common</td>
+<td>Small, All, Fuel</td>
+<td>Very Weak (10)</td>
+<td>Oak</td>
+<td>Used Fuel (30 to 45 min)</td>
+<td>fuel 350 / 75, burns into Woodcut Wedge Burnt</td>
+</tr>
+<tr>
+<td>Wooden Bag</td>
+<td>0.4</td>
+<td></td>
+<td>4</td>
+<td>Epic</td>
+<td>Back, Wall Hangable, Bag</td>
+<td></td>
+<td>parts: Oak, Straw</td>
+<td>Equipment (4 to 6 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Bowl</td>
+<td>0.3</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Small</td>
+<td></td>
+<td></td>
+<td>Utensil (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Bucket</td>
+<td>2</td>
+<td></td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Hangable, Wall Hangable</td>
+<td></td>
+<td>parts: Iron, Oak</td>
+<td>World Pickup (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Dice</td>
+<td>0.05</td>
+<td>30</td>
+<td>-1</td>
+<td>Uncommon</td>
+<td>All, Small, Stackable, Projectile</td>
+<td></td>
+<td>Oak</td>
+<td>Fast Pickup Decay (1 to 2 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Ladle</td>
+<td>0.5</td>
+<td></td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Tool, Hangable, Wall Hangable, Cooking Utensil</td>
+<td></td>
+<td></td>
+<td>Utensil (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Net</td>
+<td>2.5</td>
+<td></td>
+<td>4</td>
+<td>Uncommon</td>
+<td>Back, Medium Tool, All</td>
+<td></td>
+<td>parts: Oak, Rope, Straw</td>
+<td>Equipment (4 to 6 h)</td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Short Sword</td>
+<td>3</td>
+<td></td>
+<td>4</td>
+<td>Common</td>
+<td>Medium Tool, All</td>
+<td>Standard (60)</td>
+<td>Oak</td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Stake</td>
+<td>0.1</td>
+<td>30</td>
+<td>-1</td>
+<td>Common</td>
+<td>Small, All, Stackable</td>
+<td>Standard (60)</td>
+<td>Oak</td>
+<td>World Embed (2 to 3 h)</td>
+<td>stacks when crafted</td>
+</tr>
+<tr>
+<td>Wooden Stirring Spoon</td>
+<td>0.1</td>
+<td></td>
+<td>-1</td>
+<td>Common</td>
+<td>All, Tool, Hangable, Wall Hangable</td>
+<td></td>
+<td></td>
+<td>Utensil (3 to 4.5 days)</td>
+<td></td>
+</tr>
+<tr>
+<td>Wyrm Arm</td>
+<td>1</td>
+<td></td>
+<td>4</td>
+<td>Rare</td>
+<td>Monster Part, All, Medium Tool</td>
+<td></td>
+<td></td>
+<td>Tool In One (7 to 10.5 days)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+    </article>
+    <nav class="pager"><a class="prev" href="item-list.html"><span>Previous</span>Item list: every item hash</a><a class="next" href="item-classes.html"><span>Next</span>Durability and decay classes</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/reference/item-details.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#a">A</a></li><li><a href="#b">B</a></li><li><a href="#c">C</a></li><li><a href="#d">D</a></li><li><a href="#e">E</a></li><li><a href="#f">F</a></li><li><a href="#g">G</a></li><li><a href="#h">H</a></li><li><a href="#i">I</a></li><li><a href="#k">K</a></li><li><a href="#l">L</a></li><li><a href="#m">M</a></li><li><a href="#n">N</a></li><li><a href="#o">O</a></li><li><a href="#p">P</a></li><li><a href="#q">Q</a></li><li><a href="#r">R</a></li><li><a href="#s">S</a></li><li><a href="#t">T</a></li><li><a href="#v">V</a></li><li><a href="#w">W</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

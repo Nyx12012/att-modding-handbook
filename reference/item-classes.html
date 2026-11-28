@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durability and decay classes · Reference · ATT Modding Handbook</title>
+<meta name="description" content="The ten durability classes and 28 decay classes items point at, what their numbers mean, and the tags items carry.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Reference</a></summary><ul><li><a class="" href="runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="ports.html">Network ports</a></li><li><a class="" href="message-numbers.html">Message number registry</a></li><li><a class="" href="hash-ranges.html">Hash registry</a></li><li><a class="" href="prefab-data.html">Prefab and component data</a></li><li><a class="" href="item-numbers.html">Item codes and hashes</a></li><li><a class="" href="prefab-list.html">Prefab list</a></li><li><a class="" href="item-list.html">Item list</a></li><li><a class="" href="item-details.html">Item details</a></li><li><a class="" href="item-classes.html" aria-current="page">Durability and decay</a></li><li><a class="" href="physical-materials.html">Physical materials</a></li><li><a class="" href="site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Reference</a></div>
+    <article class="doc">
+      <h1>Durability and decay classes</h1>
+      <p class="lead">The ten durability classes and 28 decay classes items point at, what their numbers mean, and the tags items carry.</p>
+      <p>The game does not store a durability number or a decay time on each item. An item's prefab points at one of ten durability classes and one of 28 decay classes, and the class holds the numbers. This page lists the classes of PC build 1.7.2.1.42203 and says what the numbers do. Which class each item has is on <a href="item-details.html">item details</a> and, for prefabs without an item, on the <a href="prefab-list.html">prefab list</a>. What each value does is read from the game's code and files, not measured in play (research only).</p>
+<h2 id="durability-classes">Durability classes<a class="anchor" href="#durability-classes" title="Permanent link">#</a></h2>
+<p>A durability class is a <code>DurabilitySettings</code> asset, and the prefab's <code>DurabilityModule</code> points at it. 140 prefabs have a module. There are two modes.</p>
+<ul>
+<li><strong>A pool.</strong> The number is a pool of damage points. Every hit removes its wear times the damage conversion from the pool, and the item breaks when the pool is empty. Wear from a tool swing comes from a curve over swing quality: 0 at a miss, 0.75 at quality 0.2, a peak of 1.0 at 0.4 and 0.35 for a perfect swing. So a clean swing costs about a third of a mediocre one. <strong>Tool hits</strong> in the table is that range worked out by hand: the pool divided by 0.3 times 1.0, and by 0.3 times 0.35.</li>
+<li><strong>A chance.</strong> There is no pool. On each hit the chance to break is the number raised to the power of the hit's wear, so at a wear of 1 the chance is the number itself, and a weaker hit breaks the item more often, not less. A hit that does not break it sets it back to full. <code>unbreakable</code> is the number 0, which never breaks.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Number</th>
+<th>Mode</th>
+<th>Damage conversion</th>
+<th>Prefabs</th>
+<th>Tool hits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 - Very Weak Durability</td>
+<td>10</td>
+<td>pool</td>
+<td>0.3</td>
+<td>12</td>
+<td>33 to 95</td>
+</tr>
+<tr>
+<td>2 - Weak Durability</td>
+<td>30</td>
+<td>pool</td>
+<td>0.3</td>
+<td>11</td>
+<td>100 to 286</td>
+</tr>
+<tr>
+<td>3 - Standard Durability</td>
+<td>60</td>
+<td>pool</td>
+<td>0.3</td>
+<td>61</td>
+<td>200 to 571</td>
+</tr>
+<tr>
+<td>4 - Strong Durability</td>
+<td>130</td>
+<td>pool</td>
+<td>0.3</td>
+<td>48</td>
+<td>433 to 1238</td>
+</tr>
+<tr>
+<td>5 - Very Strong Durability</td>
+<td>170</td>
+<td>pool</td>
+<td>0.3</td>
+<td>3</td>
+<td>567 to 1619</td>
+</tr>
+<tr>
+<td>Break next hit</td>
+<td>1</td>
+<td>chance</td>
+<td>1</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>High Chance</td>
+<td>0.3</td>
+<td>chance</td>
+<td>1</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Low Chance</td>
+<td>0.005</td>
+<td>chance</td>
+<td>1</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Standard Chance</td>
+<td>0.1</td>
+<td>chance</td>
+<td>1</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>unbreakable</td>
+<td>0</td>
+<td>chance</td>
+<td>1</td>
+<td>4</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Things to know when you read a durability number:</p>
+<ul>
+<li>Only the server changes durability. Clients are told the wear stage to draw, never the number.</li>
+<li>A crafted tool has no durability of its own. Every part keeps its own pool, and a hit wears the part that struck and the tool's root part, each from its own pool. Small add-on parts such as guards and pommels add their pool to the part they sit on.</li>
+<li>A blocked hit wears the item that blocked it, and a chisel and a spade wear by their own rules.</li>
+<li>Only the fraction left is saved. After a restart the pool is rebuilt at full size and the saved fraction is kept beside it, not multiplied into it. A worn item keeps its worn look but takes a whole pool of damage again before it breaks.</li>
+<li>A material's durability multiplier is not applied by the unmodded game. See <a href="../systems/repair-and-durability.html">repair and durability</a> for that and for how to repair.</li>
+</ul>
+<h2 id="decay-classes">Decay classes<a class="anchor" href="#decay-classes" title="Permanent link">#</a></h2>
+<p>A decay class is a <code>DecaySettings</code> asset, and a decay component on the prefab points at it. On 367 prefabs that is a <code>PickupDecay</code>, which the rules below describe. <code>Tinder</code>, <code>Infinite Fire</code>, <code>HeatSourceDebug</code> and <code>Ash Pile</code> carry a plain <code>BasicDecay</code>, whose timer starts as soon as the object exists on the server with none of the pickup conditions, and <code>Tree</code> carries a <code>TreeDecay</code>. Decay is a server timer that removes the item; it does not turn into anything.</p>
+<ul>
+<li>The timer runs only while the item lies loose: not held, not in a dock, bag or chest, and not as a child part of a crafted tool. Picking it up or docking it cancels the timer, and letting go starts a new one with a new random time.</li>
+<li>The time is a random number between <strong>Shortest</strong> and <strong>Longest</strong>, divided by the server's <code>DecayMultiplier</code> setting.</li>
+<li><strong>Crafted</strong> is the factor on the time while the item is the root of a crafted tool. Every class that has the setting lets a crafted tool decay; <code>Tree Decay</code> is a plain <code>DecaySettings</code> asset with neither this setting nor the next.</li>
+<li><strong>Stuck</strong> says whether the timer also runs while the item is stuck in something, as an arrow in a tree is.</li>
+<li>An item that came with a freshly generated chunk does not decay until a player has picked it up once.</li>
+<li>The timer counts on the server's game clock. The server's time speed setting scales it, it keeps counting while the item's chunk is unloaded, and by default it also counts the time the server was off. An item whose time has passed is removed when its chunk loads.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Shortest</th>
+<th>Longest</th>
+<th>Crafted</th>
+<th>Stuck</th>
+<th>Prefabs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baggage</td>
+<td>never</td>
+<td>never</td>
+<td>x1</td>
+<td>no</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Recipe</td>
+<td>never</td>
+<td>never</td>
+<td>x1</td>
+<td>no</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Christmas Snowballs</td>
+<td>1 s</td>
+<td>2 s</td>
+<td>x1</td>
+<td>yes</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Food Waste</td>
+<td>15 min</td>
+<td>22.5 min</td>
+<td>x1</td>
+<td>no</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Tree Decay</td>
+<td>15 min</td>
+<td>22.5 min</td>
+<td></td>
+<td></td>
+<td>1</td>
+</tr>
+<tr>
+<td>Common Creature Drop</td>
+<td>30 min</td>
+<td>45 min</td>
+<td>x1</td>
+<td>no</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Common Food</td>
+<td>30 min</td>
+<td>45 min</td>
+<td>x1</td>
+<td>no</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Common Resource</td>
+<td>30 min</td>
+<td>45 min</td>
+<td>x1</td>
+<td>no</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Tool Deco</td>
+<td>30 min</td>
+<td>45 min</td>
+<td>x1</td>
+<td>no</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Used Fuel</td>
+<td>30 min</td>
+<td>45 min</td>
+<td>x1</td>
+<td>no</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Embeddable Rusty</td>
+<td>1 h</td>
+<td>1.5 h</td>
+<td>x1</td>
+<td>yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Fast Pickup Decay</td>
+<td>1 h</td>
+<td>2 h</td>
+<td>x1.5</td>
+<td>no</td>
+<td>76</td>
+</tr>
+<tr>
+<td>Rusty</td>
+<td>1 h</td>
+<td>1.5 h</td>
+<td>x1</td>
+<td>no</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Trinket</td>
+<td>1 h</td>
+<td>1.5 h</td>
+<td>x1</td>
+<td>no</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Uncommon Resource</td>
+<td>1.5 h</td>
+<td>2.25 h</td>
+<td>x1</td>
+<td>no</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Disposable Embeddable Weapon</td>
+<td>2 h</td>
+<td>3 h</td>
+<td>x1</td>
+<td>yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Disposable Weapon</td>
+<td>2 h</td>
+<td>3 h</td>
+<td>x1</td>
+<td>no</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Embeddable Arrow</td>
+<td>2 h</td>
+<td>3 h</td>
+<td>x1</td>
+<td>yes</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Slow Pickup Decay</td>
+<td>2 h</td>
+<td>4 h</td>
+<td>x1.5</td>
+<td>no</td>
+<td>57</td>
+</tr>
+<tr>
+<td>World Embed</td>
+<td>2 h</td>
+<td>3 h</td>
+<td>x1</td>
+<td>no</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Equipment</td>
+<td>4 h</td>
+<td>6 h</td>
+<td>x1</td>
+<td>no</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Tool Part</td>
+<td>1 day</td>
+<td>1.5 days</td>
+<td>x1</td>
+<td>no</td>
+<td>27</td>
+</tr>
+<tr>
+<td>Tool Handle</td>
+<td>3 days</td>
+<td>4.5 days</td>
+<td>x4</td>
+<td>no</td>
+<td>29</td>
+</tr>
+<tr>
+<td>Tool Head</td>
+<td>3 days</td>
+<td>4.5 days</td>
+<td>x1</td>
+<td>no</td>
+<td>36</td>
+</tr>
+<tr>
+<td>Utensil</td>
+<td>3 days</td>
+<td>4.5 days</td>
+<td>x1</td>
+<td>no</td>
+<td>5</td>
+</tr>
+<tr>
+<td>World Pickup</td>
+<td>3 days</td>
+<td>4.5 days</td>
+<td>x1</td>
+<td>no</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Crafted Resource</td>
+<td>7 days</td>
+<td>10.5 days</td>
+<td>x1</td>
+<td>no</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Tool In One</td>
+<td>7 days</td>
+<td>10.5 days</td>
+<td>x1</td>
+<td>no</td>
+<td>19</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tags">Tags<a class="anchor" href="#tags" title="Permanent link">#</a></h2>
+<p>The 40 <code>PickupTag</code> labels on items, with how many of the 456 items carry each. A tag has no meaning in code: assets name the tags they match. Each dock's settings name the tags it accepts and refuses, a pickup area such as a fire's fuel area names the tags it takes in, the bow draw skills name the tag of the items they work with, and an item that embeds, such as an arrow, only sticks into another pickup whose item is tagged <code>Embeddable Surface</code>. Which tags each item has is on <a href="item-details.html">item details</a>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All</td>
+<td>405</td>
+</tr>
+<tr>
+<td>Small</td>
+<td>243</td>
+</tr>
+<tr>
+<td>Projectile</td>
+<td>142</td>
+</tr>
+<tr>
+<td>Medium Tool</td>
+<td>134</td>
+</tr>
+<tr>
+<td>Cookable</td>
+<td>96</td>
+</tr>
+<tr>
+<td>Stackable</td>
+<td>84</td>
+</tr>
+<tr>
+<td>Weapon Part Standard</td>
+<td>52</td>
+</tr>
+<tr>
+<td>Back</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Tool Handle</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Forage</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Pedestal Placeable</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Wall Hangable</td>
+<td>19</td>
+</tr>
+<tr>
+<td>Embeddable Surface</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Tool</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Ingot</td>
+<td>13</td>
+</tr>
+<tr>
+<td>Training Resource</td>
+<td>11</td>
+</tr>
+<tr>
+<td>Physical</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Fuel</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Short</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Weapon Part Hebios</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Arrow</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Bag</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Hangable</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Critter</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Ore</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Cooking Garnish</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Smelter Autodock</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Smelter Recipe Unlock</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Torch</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Currency</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Headpiece</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Lantern</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Mould</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Paper</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Stand Attachable</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Bow String</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Cooking Utensil</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Large Roll</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Monster Part</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Mould Hebios</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-classes-as-a-file">The classes as a file<a class="anchor" href="#the-classes-as-a-file" title="Permanent link">#</a></h2>
+<p><a href="../downloads/att-items.json">att-items.json</a> holds both class tables under <code>durability_classes</code> and <code>decay_classes</code>, with times in seconds.</p>
+    </article>
+    <nav class="pager"><a class="prev" href="item-details.html"><span>Previous</span>Item details: weight, stack, tags, durability, material and decay</a><a class="next" href="physical-materials.html"><span>Next</span>Physical materials</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/reference/item-classes.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#durability-classes">Durability classes</a></li><li><a href="#decay-classes">Decay classes</a></li><li><a href="#tags">Tags</a></li><li><a href="#the-classes-as-a-file">The classes as a file</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1252,7 +1252,7 @@ Where the record says how a trap was proven (seen live, read from a decompile on
 
 **Symptom.** A no-op move (an item onto the dock it is already in) reports success.
 
-**Cause.** `Docker.DockInto` returns `AllowedResult.Ok` immediately when the destination **is** the pickup's current dock.
+**Cause.** `PickupDocker.DockInto` returns `AllowedResult.Ok` immediately when the destination **is** the pickup's current dock.
 
 **Rule.** Refuse "onto itself", "a container into its own sub-slot" and `quantity < 1` explicitly, on top of the game's own filter.
 
@@ -1262,7 +1262,7 @@ Where the record says how a trap was proven (seen live, read from a decompile on
 
 **Symptom.** Someone adds a rollback step to a move for safety and introduces a duplication window.
 
-**Cause.** `Docker.DockInto` tests the destination **first** and returns with the source still docked if it refuses. There is never a moment where the item belongs to neither dock, so a rollback has nothing correct to do.
+**Cause.** `PickupDocker.DockInto` tests the destination **first** and returns with the source still docked if it refuses. There is never a moment where the item belongs to neither dock, so a rollback has nothing correct to do.
 
 **Rule.** One `DockInto` call, no rollback. Do not "restore" one.
 
@@ -1376,9 +1376,9 @@ Where the record says how a trap was proven (seen live, read from a decompile on
 
 **Symptom.** A durability read shows a pristine tool that is actually broken, and there appears to be no way to repair anything.
 
-**Cause.** A crafted tool wears **per part** (`attachedModules`, `AttachedTo`), so the root looks fine while the head is dead. `DurabilityModule.Integrity` is a 0 to 1 float and the only persisted field. `AffectDurability(float)` returns early on `damage <= 0`: it can only damage, and there is no public repair.
+**Cause.** Every part of a crafted tool has its own `DurabilityModule` and pool. A hit wears both the striking part and the root part, but a part with a smaller pool (an edge blade has 60, most handles 130) or a longer history is worn further, so the root can read healthy while the blade is about to break. `DurabilityModule.Integrity` is a 0 to 1 float and the only persisted field. `AffectDurability(float)` returns early on `damage <= 0`: it can only damage, and there is no public repair.
 
-**Rule.** Use `GetComponentsInChildren<DurabilityModule>()` and report the **worst** integrity. To repair, copy the game's own sequence from `IEntityReplaceHandler.ReplacedWith`: set `integrity` by reflection, then call the private `ReevaluateRemainingDurabilityFromIntegrity()` and `OnDurabilityChanged(hasEffects: false)`. `integrity <= 0` breaks the item on the next `CheckBreak()`. See Repair and durability (see `systems/repair-and-durability.md`).
+**Rule.** Use `GetComponentsInChildren<DurabilityModule>()` and report the **worst** integrity. To repair, set `integrity` by reflection, then call the private `ReevaluateRemainingDurabilityFromIntegrity()` and `OnDurabilityChanged(hasEffects: false)`. This is not a sequence the game runs: its `IEntityReplaceHandler.ReplacedWith` only copies `integrity` and calls `OnDurabilityChanged`, and the reevaluate method has no caller in the game and also applies the material's otherwise unused `durabilityMultiplier`. `integrity <= 0` breaks the item on the next `CheckBreak()`. See Repair and durability (see `systems/repair-and-durability.md`).
 
 **Check.** Inspect a worn crafted axe and compare root integrity against the per-part breakdown.
 
@@ -1416,9 +1416,9 @@ Where the record says how a trap was proven (seen live, read from a decompile on
 
 **Symptom.** Building a pouch of N items as N child prefabs produces a string that fails to spawn correctly, or does not match a real captured pouch's structure.
 
-**Cause.** A filled container is **one** child prefab (the visual representative) plus a `PickupDock`-family component carrying `{dockedTypeHash, quantity, childIndex}`. `quantity` is an int field, not repetition. `dockedTypeHash` is a distinct runtime type hash, **not** the item's prefab hash, and appears in no vendored catalogue.
+**Cause.** A filled container is **one** child prefab (the visual representative) plus a `PickupDock`-family component carrying `{dockedTypeHash, quantity, childIndex}`. `quantity` is an int field, not repetition. `dockedTypeHash` is the docked item's `Item` registry hash, **not** its prefab hash, and the prefab catalogues by other authors do not carry it.
 
-**Rule.** A filled pouch is one child plus a quantity field. Learn each item's `dockedTypeHash` empirically by capturing one real filled pouch and decoding it; it cannot be recovered from a decompile. For stackable items it equals the `Item` registry hash, so a run-time dump of the server's Item registry gives a candidate table, but only Flint has been checked against a real pouch.
+**Rule.** A filled pouch is one child plus a quantity field. `dockedTypeHash` is the docked item's `Item` hash for every item, stackable or not (the dock saves its `dockedType`, an `Item`), so read it from the item list (see `reference/item-list.md`), which comes from a run-time dump of the Item registry. Only Flint has been checked against a real pouch, so capture and decode one real pouch when it matters.
 
 **Check.** Decode a captured string of a real pouch and compare structures.
 
@@ -1569,11 +1569,11 @@ Every number on a player body (health, its ceiling, speed, hunger, carry weight,
 
 ### Pinning Base to zero does not make the value zero
 
-**Cause.** `Stat.Value` is not `Stat.Base`. `Value` is composed as `Base + Extra (extraFlat + nonBuffExtra)` times `(buffMultiplier * nonBuffMultiplier)`. `Base` is one term, and its setter clamps to `[minimum, maximum]`. Whether `Value` also clamps `Base + Extra` to that range before the multipliers is not settled. Some effects, carry weight among them, enter entirely through a modifier, so zeroing carry weight's Base does nothing.
+**Cause.** `Stat.Value` is not `Stat.Base`. `Value` is composed as `Base + Extra (extraFlat + nonBuffExtra)` times `(buffMultiplier * nonBuffMultiplier)`. `Base` is one term, and its setter clamps to `[minimum, maximum]`. Whether `Value` also clamps `Base + Extra` to that range before the multipliers is not settled. Carry weight fails for a different reason: `PlayerWeightStat.Applied` writes the carried total into `playerweight`'s `Base` every time that total changes, so a `Base` you set there is overwritten at the next grab, drop or dock change.
 
 **Rule.** To zero an effective value, patch the **consumer** or clear Extra and the multipliers. Do not pin Base.
 
-**Check.** Read the Value composition, then set `Base = 0` with carry weight applied and watch Value stay non-zero.
+**Check.** Read the Value composition, then set `Base = 0` on a stat that has a non-zero `Extra` and watch Value stay non-zero.
 
 ## Timed modifiers and their lifetime
 
@@ -4903,7 +4903,7 @@ The working stat model is on Stats, health and buffs (see `server/stats-health-b
 
 ### Zeroing carry weight by pinning a `Weight` stat
 
-**Why it fails.** Twice over. There is no stat called `Weight`: the real name is `playerweight`. And carry weight enters the effective value through modifiers, not `Base`, so pinning `Base` cannot zero it even under the right name.
+**Why it fails.** Twice over. There is no stat called `Weight`: the real name is `playerweight`. And under the right name the pin does not hold: `PlayerWeightStat.Applied` writes the carried weight into `Base` each time it changes, so the next grab, drop or dock change overwrites it.
 
 **Verdict.** Final.
 
@@ -5053,7 +5053,7 @@ Behaviour, verified on a local test server running the launcher-patched assembly
 
 ### Adding a rollback step to an inventory move
 
-**Why it fails.** `Docker.DockInto` tests the destination first and leaves the source docked if it refuses. There is no moment when the item belongs to neither dock, so a rollback would itself be the bug: it would undo a move that succeeded, or handle an item twice.
+**Why it fails.** `PickupDocker.DockInto` tests the destination first and leaves the source docked if it refuses. There is no moment when the item belongs to neither dock, so a rollback would itself be the bug: it would undo a move that succeeded, or handle an item twice.
 
 **Verdict.** Final.
 

@@ -1085,7 +1085,7 @@ Each of these was a real bug or a real misread. Sources are noted per item.
 - **`trade atm add` returns the new balance, and 0 for an invalid user.** Verify every ATM change against the returned number.
 - **`player setstat` is not in the stock game assembly.** No `[Module]` in `Root.Township.dll` is a `player` module, and `debug modify` and `debug set` do not set stats. The stat backend exists (`Alta.StatSystem.Stat.Base` plus `ForceServerUpdate()`, reached through `player.PlayerController.Health.StatManager.Stats`), so a mod can add the verb; on a [TavernLib](https://github.com/ModdingTavern/TavernLib) server use its `player set-stat`.
 - **`Pickup.DockInto(interactor, dock, quantity, isInstantMovementForced = false)` with `quantity` 0 skips the permission check.** With a quantity above 0 it runs `dock.CheckAllowed(...)` and the server aborts on anything but `Ok`; with 0 it skips that, which is how several game call sites force a dock. Always pass a real quantity. `CheckAllowed` also has an `out PickupDock finalDock` and can redirect the item, so a dry run that shows the requested dock instead of `finalDock` lies. `interactor` may be null on the server path.
-- **`Docker.DockInto` tests the destination first**, so a refused move leaves the source docked. There is no moment when the item belongs to neither dock; do not add a rollback branch "for safety", it would be the bug.
+- **`PickupDocker.DockInto` tests the destination first**, so a refused move leaves the source docked. There is no moment when the item belongs to neither dock; do not add a rollback branch "for safety", it would be the bug.
 - **Absent is not empty in payloads either.** In an inventory JSON, let an absent section key means "never captured" and an empty array means "captured, and they had nothing". Render them the same and an admin reads "we have no data" as "they own nothing", which is how people get wrongly accused. Keep the two apart and age-stamp each section.
 
 > **Trap: Commands answer \"Command not found\", then nothing, for minutes after a restart**
@@ -1496,11 +1496,11 @@ Call `PrefabManager.PrepareSpawnSetups()` once before your first walk of `AllPre
 >
 > `GetPrefab(string)` does not resolve plain names: a lookup by a readable name such as a catalogue spelling misses. If you need names, build your own index from `AllPrefabs` (about 1,344 names on a current server) and normalise it. A human search box can match by name; a data table must key on the hash. The name problem is covered in item naming (see `server/item-names.md`).
 
-`CanBeSpawnedThroughCommand` is the flag the console's prefab argument converter checks. It is not a gate on spawning itself: a mod calling `SpawnHelper.Spawn`, `spawn string` and `SerializedSavedDynamicObject.SpawnFromString` all spawn a command-blocked prefab. The plain console `spawn` also does not check it; only `spawn find` and `spawn multi` filter on it. Details are in spawning (see `server/spawning.md`).
+`CanBeSpawnedThroughCommand` is the flag the console's prefab argument converter checks, so every console verb that takes a prefab, plain `spawn` included, refuses a blocked one while it parses the argument. It is not a gate on spawning itself: a mod calling `SpawnHelper.Spawn`, `spawn string` and `SerializedSavedDynamicObject.SpawnFromString` all spawn a command-blocked prefab. Details are in spawning (see `server/spawning.md`).
 
 ### Prefab hash and item hash are different number spaces
 
-An item has two halves: the network prefab (with its `NetworkPrefab` and `NetworkEntity`, in `PrefabManager`'s map) and an `Item` ScriptableObject in `HashedGeneralValue<Item>.items`. They are linked by `Item.prefabHash` and the root `Pickup.item`. For shipped items the two numbers are often different: Copper Ingot is prefab `32850` but Item `5802`; the medium potion bottle is prefab `23644` but its item is `37408`. Console `spawn` and `SpawnHelper` take the prefab hash. A third number, `PickupDock.dockedTypeHash` inside a pouch's save string, is the Item registry hash (Flint is prefab `39484`, docked type `42570`).
+An item has two halves: the network prefab (with its `NetworkPrefab` and `NetworkEntity`, in `PrefabManager`'s map) and an `Item` ScriptableObject in `HashedGeneralValue<Item>.items`. They are linked by `Item.prefabHash` and the root `Pickup.item`. For shipped items the two numbers are never the same: Copper Ingot is prefab `32850` but Item `5802`; the medium potion bottle is prefab `23644` but its item is `37408`. Console `spawn` and `SpawnHelper` take the prefab hash. `PickupDock.dockedTypeHash` inside a pouch's save string is not a third number: it is the Item registry hash (Flint is prefab `39484`, docked type `42570`). Both numbers for every item are on the item list (see `reference/item-list.md`), and item codes and item hashes (see `reference/item-numbers.md`) says which one goes where.
 
 ## Why a save hash is permanent
 
@@ -1519,7 +1519,7 @@ Width limits come from the wire. Network spawns and every `HashedGeneralValue` r
 
 ## Prefab hash catalogue
 
-These come from a runtime dump of `PrefabManager.AllPrefabs` on a live server (1,346 prefabs with name, hash and `CanBeSpawnedThroughCommand`), cross-checked against the community item code catalogue. Names are the registry's own spelling; read item naming (see `server/item-names.md`) before using any of them as a key.
+These come from a runtime dump of `PrefabManager.AllPrefabs` on a live server (1,346 prefabs with name, hash and `CanBeSpawnedThroughCommand`), cross-checked against the community item code catalogue. Names are the registry's own spelling; read item naming (see `server/item-names.md`) before using any of them as a key. This is a selection; all 1,346 are on the prefab list (see `reference/prefab-list.md`), and every item's own hash is on the item list (see `reference/item-list.md`).
 
 | Prefab name | Hash | Spawnable by command |
 |---|---|---|
@@ -1582,12 +1582,12 @@ More prefabs, recorded from live dumps and decompile reads. These are prefab has
 | Potion_Medium / Gourd_Canteen | 23644 / 29032 | Potion item 37408 |
 | Flint | 39484 | Docked type 42570 |
 | Turabada | 13804 | Large 41172, Short 63878, Gold 37176, Iron 8298, Silver 45716, Mythril 62968, Copper 39056 |
-| Generic Stone | 24360 | Shared by 6 boulders and 14 Turabada |
+| Generic Stone Distribution | 24360 | Not a prefab: a loot table in the `Distribution` registry, shared by 6 boulders and 14 Turabada |
 | Spectral Ghost / Phantom | 57494 / 17772 | Creatures |
 
 Effect assets from a live registry dump (not prefabs): `Inate` 22728, `Teleport Home` 44252, `Teleport Original Respawn` 27214, `BuildupTeleportToOverworld` 42574.
 
-For the full list of 1,334 catalogued prefabs, component hashes and which prefabs carry which component, see prefab and component data (see `reference/prefab-data.md`). That data derives from [att-string-transcoder](https://github.com/mdingena/att-string-transcoder) and [attprefabulator](https://github.com/edencomputing/attprefabulator). Its `spawnable` column comes from an old `spawn list` capture, so treat it as a UI filter only; the live authority is `CanBeSpawnedThroughCommand` on your server.
+For how the catalogue's 1,334 prefabs, its component hashes and the table of which prefabs carry which component are derived, see prefab and component data (see `reference/prefab-data.md`). That data derives from [att-string-transcoder](https://github.com/mdingena/att-string-transcoder) and [attprefabulator](https://github.com/edencomputing/attprefabulator). Its `spawnable` column comes from an old `spawn list` capture, so treat it as a UI filter only; the live authority is `CanBeSpawnedThroughCommand` on your server.
 
 > **Note: Dump the registry yourself**
 >

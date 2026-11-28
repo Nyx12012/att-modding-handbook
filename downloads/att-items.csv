@@ -1,0 +1,457 @@
+item_hash,item,item_code,stack,prefab,weight,size,rarity,category,tags,durability,material,decay,notes
+17642,Apple Core Burnt,50484,30,Apple Core Burnt,0.015,-1,Common,Food,All; Small; Projectile,,,Fast Pickup Decay,
+17634,Apple Core Cooked,15500,30,Apple Core Cooked,0.015,-1,Common,Food,All; Small; Projectile,,,Fast Pickup Decay,
+18406,Apple Core Ripe,902,30,Apple Core Ripe,0.015,-1,Common,Food,All; Small; Projectile,,,Fast Pickup Decay,
+25584,Apple Core Unripe,31614,30,Apple Core Unripe,0.015,-1,Common,Food,All; Small; Projectile,,,Fast Pickup Decay,
+14896,Apple Full Burnt,62102,30,Apple Full Burnt,0.05,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+12286,Apple Full Cooked,14844,30,Apple Full Cooked,0.05,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+9502,Apple Full Ripe,40010,30,Apple Full Ripe,0.05,-1,,,Cookable; All; Small; Projectile; Embeddable Surface,,,Fast Pickup Decay,cookable
+6606,Apple Full Unripe,6740,30,Apple Full Unripe,0.05,-1,,,Cookable; All; Small; Projectile; Embeddable Surface,,,Fast Pickup Decay,cookable
+3798,Apple Half Burnt,65526,30,Apple Half Burnt,0.02,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+1342,Apple Half Cooked,2000,30,Apple Half Cooked,0.02,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+64422,Apple Half Ripe,7278,30,Apple Half Ripe,0.02,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+61966,Apple Half Unripe,62012,30,Apple Half Unripe,0.02,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+25064,Arrow,56460,30,Arrow,0.35,-1,Common,Complete Tool,Small; All; Stackable; Arrow,1 - Very Weak Durability,Oak,Embeddable Rusty,
+4268,Arrow Dud Training,8858,30,Arrow Training Dud,0.35,-1,Common,Complete Tool,Training Resource,,,,
+39982,Arrow Shaft,29772,30,Arrow Shaft Wooden,0.125,-1,Common,Complete Tool,Small; All; Stackable; Arrow,1 - Very Weak Durability,Oak,Embeddable Arrow,stacks when crafted
+3016,Arrow Shaft Training,36772,30,Arrow Shaft Wooden Training,0.5,-1,Common,Complete Tool,Training Resource,,,,stacks when crafted
+4018,Arrow Training,56460,30,Arrow,0.35,-1,Common,Complete Tool,Arrow; Training Resource,,,,
+38612,Ash Tree Seed,35274,15,Ash Tree Seed,0.02,-1,Rare,Resource,Small; All; Stackable; Forage,,,Common Resource,
+30918,Axe Head Curve,50322,,Axe Head Curve,0.75,4,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: Axe Head Curve Mould
+28524,Axe Head Felling,9918,,Axe Head Felling,0.35,4,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,Iron,Tool Head,mould: Axe Head Felling Mould
+4200,Axe Head GreatCurve,10056,,Axe Head GreatCurve,2,10,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: Axe Head GreatCurve Mould
+34982,Axe Head LShape,17400,,Axe Head LShape,0.8,4,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: Axe Head LShape Mould
+3636,Babu Leg Bone,32526,30,Babu Leg Bone,2,-1,Common,Resource,All; Small,,,Slow Pickup Decay,
+52634,Babu Leg Full Burnt,64844,10,Babu Leg Full Burnt,4,-1,,,Cookable; All; Small,,,Common Food,cookable
+48126,Babu Leg Full Cooked,42916,10,Babu Leg Full Cooked,4,-1,,,Cookable; All; Small,,,Common Food,cookable
+40732,Babu Leg Full Ripe,2562,10,Babu Leg Full Ripe,4,-1,,,Cookable; All; Small,,,Common Food,cookable
+50224,Babu Leg Half Burnt,50328,20,Babu Leg Half Burnt,1,-1,,,Cookable; All; Small,,,Common Food,cookable
+50232,Babu Leg Half Cooked,50326,20,Babu Leg Half Cooked,1,-1,,,Cookable; All; Small,,,Common Food,cookable
+50240,Babu Leg Half Ripe,50252,20,Babu Leg Half Ripe,1,-1,,,Cookable; All; Small,,,Common Food,cookable
+52218,Bag,35324,,Bag,5,4,Epic,Complete Tool,Back; Wall Hangable; Bag,,"parts: Dais Leather, Iron",Baggage,
+24794,Barrel Bag,19354,,Barrel Bag,2,4,Epic,Complete Tool,Back; Wall Hangable; Bag,,"parts: Iron, Oak",Baggage,
+38618,Birch Tree Seed,55274,15,Birch Tree Seed,0.02,-1,Rare,Resource,Small; All; Stackable; Forage,,,Common Resource,
+53602,Blueberry Bite Burnt,,,,0.05,-1,,,,,,,
+51290,Blueberry Bite Cooked,,,,0.05,-1,,,,,,,
+48944,Blueberry Bite Ripe,,,,0.05,-1,,,,,,,
+46598,Blueberry Bite Unripe,,,,0.05,-1,,,,,,,
+49844,Blueberry Full Burnt,49890,30,Blueberry Full Burnt,0.02,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+47422,Blueberry Full Cooked,47468,30,Blueberry Full Cooked,0.02,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+44966,Blueberry Full Ripe,45012,30,Blueberry Full Ripe,0.02,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+42510,Blueberry Full Unripe,42556,30,Blueberry Full Unripe,0.02,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+13970,Bone Spike,61488,30,Small Bone Spike,0.05,0,Uncommon,Tool Part,All; Smelter Autodock; Forage; Small,3 - Standard Durability,,Tool Deco,
+15094,Book,44174,,Book,0,-1,,Utility,,,,,
+15284,Bow,56546,,Bow,0.6,-1,Uncommon,Complete Tool,Back; All; Physical; Tool,4 - Strong Durability,Oak,Tool In One,
+11760,Bow Blade,27416,,Bow Blade,0.35,4,Rare,Weapon End,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: Bow Blade Mould
+52926,Bow String,,,,1,-1,,,Bow String,,,,
+28640,Bronze Ingot,26316,30,Bronze Alloy Ingot,1,-1,Common,Resource,All; Small; Stackable; Ingot,,,Crafted Resource,"ingot of Copper, cast factor 3"
+59166,Brown Mushroom Shield,17258,,Brown Mushroom Shield,1,4,Legendary,Complete Tool,All; Back; Physical; Tool; Wall Hangable; Embeddable Surface,3 - Standard Durability,,Tool In One,shield: Aggro Impact Modifier Wood x1
+20048,Bung,8050,1,Bung,0,-1,Common,Utility,All; Small,,,,
+19046,Buran Resin,15570,30,Buran Resin,0.05,1,Common,Resource,Small; All; Stackable; Projectile; Forage,,Straw,Fast Pickup Decay,
+35382,Camera,,,,1,-1,Common,Complete Tool,Stand Attachable; All,,,,
+27268,Candy Cane,27314,30,Candy Cane,0.1,-1,,,All; Small,,,Common Food,
+8088,Candy Cane Knife,7676,30,Candy Cane Knife,3,1,Uncommon,Complete Tool,All; Small; Stackable; Projectile,High Chance,,Disposable Weapon,
+62276,Carrot Full Burnt,62634,30,Carrot Full Burnt,0.06,-1,Common,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+60384,Carrot Full Cooked,60742,30,Carrot Full Cooked,0.06,-1,Common,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+58480,Carrot Full Ripe,58838,30,Carrot Full Ripe,0.06,-1,Common,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable; can be buried
+56576,Carrot Full Unripe,56934,30,Carrot Full Unripe,0.06,-1,Common,Food,All; Small; Projectile,,,Slow Pickup Decay,cookable
+64088,Carrot Half Burnt,64146,30,Carrot Half Burnt,0.055,-1,Common,Food,All; Small; Projectile,,,Fast Pickup Decay,cookable
+63700,Carrot Half Cooked,63758,30,Carrot Half Cooked,0.055,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+63296,Carrot Half Ripe,63354,30,Carrot Half Ripe,0.055,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable; can be buried
+62892,Carrot Half Unripe,62950,30,Carrot Half Unripe,0.055,-1,Common,Food,All; Small; Projectile,,,Fast Pickup Decay,cookable
+24084,Carsi Ingot,60868,30,Carsi Ingot,1,-1,Epic,Resource,All; Small; Stackable; Ingot,,Carsi Alloy,Crafted Resource,"ingot of Carsi Alloy, cast factor 7"
+41856,Carved Pumpkin Smelter,27322,,Carved Pumpkin Smelter,2,-1,Common,,All,,,World Pickup,
+25660,Cauldron,45082,,Cauldron Medium,1.5,-1,,Utility,All; Hangable,,parts: Iron,World Pickup,
+3168,Chisel,44380,,Chisel,0.1,1,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: Chisel Mould
+64118,Chocolate Easter Egg,30164,30,Chocolate Easter Egg,0.05,1,Common,Resource,All; Small; Stackable; Projectile,,,Food Waste,snaps to hand
+39588,Clipboard,,,,1,-1,Common,Complete Tool,All; Medium Tool; Stand Attachable,,,,
+42618,Coal,19658,30,Coal,0.05,-1,Common,Resource,All; Small; Stackable; Fuel; Projectile; Ore; Pedestal Placeable,,,Fast Pickup Decay,"fuel 800 / 75, burns into Coal Ash"
+42736,Coal Ash,2792,30,Coal Ash,0.02,-1,,Resource,All; Small; Stackable; Fuel; Projectile,,,Fast Pickup Decay,fuel 10 / 75
+45430,Coal Training,51610,30,Coal Training,0.03,-1,Common,Resource,Training Resource,,,,
+39398,Coin,61648,100,GoldCoin,0.02,-1,Common,Resource,All; Small; Projectile; Currency,,,Trinket,
+5802,Copper Ingot,32850,30,Copper Ingot,1,-1,Common,Resource,All; Small; Stackable; Ingot,,Copper,Crafted Resource,"ingot of Copper, cast factor 3"
+42614,Copper Ore,2484,50,Copper Ore,0.05,-1,Common,Resource,All; Small; Stackable; Ore; Projectile; Pedestal Placeable,,,Slow Pickup Decay,
+29156,Craft Piece Side 1Way Item,1274,15,Craft Piece Side 1Way,0.3,0,Uncommon,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,3 - Standard Durability,rolled metal (Iron),Tool Part,
+29164,Craft Piece Side 2Way Item,24046,15,Craft Piece Side 2Way,0.6,0,Rare,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,3 - Standard Durability,rolled metal (Iron),Tool Part,
+29172,Craft Piece Side 4Way Item,32160,15,Craft Piece Side 4Way,1.2,0,Epic,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,3 - Standard Durability,rolled metal (Iron),Tool Part,
+29148,Craft Piece SideFlat 1Way Item,38606,15,Craft Piece Side Flat 1Way,0.6,0,Rare,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,3 - Standard Durability,rolled metal (Iron),Tool Part,
+29122,Craft Piece SideFlat 2Way Item,26748,15,Craft Piece SideFlat 2Way,1.2,0,Epic,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,3 - Standard Durability,rolled metal (Iron),Tool Part,
+45754,Crystal Gem Blue,8002,50,Crystal Gem Blue,0.175,-1,Uncommon,Magical Resource,All; Small; Stackable; Projectile; Pedestal Placeable,,,Slow Pickup Decay,
+45046,Crystal Lance Blue,23400,,Crystal Lance Blue,4,4,Uncommon,Complete Tool,Back; All; Medium Tool,1 - Very Weak Durability,,Tool In One,
+8752,Crystal Pick Blue,2924,,Crystal Pick Blue,2,4,Uncommon,Complete Tool,All; Medium Tool,1 - Very Weak Durability,,Tool In One,
+7824,Crystal Shard Blue,7092,90,Crystal Shard Blue,0.1,0,Uncommon,Tool Part,All; Medium Tool,1 - Very Weak Durability,,Common Resource,
+21398,Crystal Sword Blue,56894,,Crystal Sword Blue,2,4,Uncommon,Complete Tool,Medium Tool; All,1 - Very Weak Durability,,Tool In One,
+16158,Curled Wooden Handle,64172,,Curled Wooden Handle,1.3,4,Rare,Tool Part,All; Medium Tool; Tool Handle; Wall Hangable; Hangable,3 - Standard Durability,Oak,Tool Handle,
+13684,Dagger Blade Curved,9704,,Dagger Blade Curved,0.2,1,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: Dagger Blade Curved Mould
+59506,Dagger Blade Edgy,49402,,Dagger Blade Edgy,0.15,1,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: Dagger Blade Edgy Mould
+38432,Dagger Blade Round,56720,,Dagger Blade Round,0.18,1,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: Dagger Blade Round Mould
+27432,Dagger Blade Wide,54482,,Dagger Blade Wide,0.3,1,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: Dagger Blade Wide Mould
+47254,Dais Meat Full Burnt,41870,10,Dais Meat Full Burnt,1,-1,,,Cookable; All; Small,,,Common Food,cookable
+47262,Dais Meat Full Cooked,43452,10,Dais Meat Full Cooked,1,-1,,,Cookable; All; Small,,,Common Food,cookable
+47270,Dais Meat Full Ripe,47394,10,Dais Meat Full Ripe,1,-1,,,Cookable; All; Small,,,Common Food,cookable
+47278,Dais Meat Half Burnt,43674,20,Dais Meat Half Burnt,0.25,-1,,,Cookable; All; Small,,,Common Food,cookable
+47286,Dais Meat Half Cooked,43502,20,Dais Meat Half Cooked,0.25,-1,,,Cookable; All; Small,,,Common Food,cookable
+47294,Dais Meat Half Ripe,43294,20,Dais Meat Half Ripe,0.25,-1,,,Cookable; All; Small,,,Common Food,cookable
+50292,Darksteel Ingot,57556,30,Darksteel Ingot,1,-1,Legendary,Resource,All; Small; Stackable; Ingot,,,Crafted Resource,"ingot of Darksteel Alloy, cast factor 8"
+65102,Debug Net,12632,,,10,-1,Rare,Utility,Back,,,,
+40108,DebugArrow,34892,30,DebugArrow,1,-1,Common,Complete Tool,Small; All; Stackable; Arrow,1 - Very Weak Durability,,Embeddable Rusty,
+13618,DebugPlayerStone,62120,30,DebugPlayerStone,1,1,Common,Resource,All; Small; Stackable; Projectile; Pedestal Placeable,3 - Standard Durability,,Common Resource,
+4248,DebugTool,16078,,,1,-1,Common,,All; Tool,,,,
+15142,Dragonfly,54404,,Dragonfly,1,-1,Legendary,,Projectile; Critter,,,,
+47362,Dragonfly Corpse,43552,30,Dragonfly Corpse,0.01,-1,Uncommon,Resource,All; Small; Stackable; Projectile; Pedestal Placeable,,,Common Resource,
+5490,Duplicate Paper,37066,,Paper,0.01,-1,Rare,Pages,Paper,,,,
+6856,Dynamite,31326,5,Dynamite,0.4,-1,Rare,Utility,All; Small; Stackable; Projectile,,,Disposable Weapon,
+49422,Easter Egg 01,55462,30,Easter Egg 01,0.05,1,Common,Resource,All; Small; Stackable; Projectile; Forage,,,Food Waste,snaps to hand
+32876,Easter Egg 02,57998,30,Easter Egg 02,0.05,1,Common,Resource,All; Small; Stackable; Projectile; Forage,,,Food Waste,snaps to hand
+32884,Easter Egg 03,20128,30,Easter Egg 03,0.05,1,Common,Resource,All; Small; Stackable; Projectile; Forage,,,Food Waste,snaps to hand
+32892,Easter Egg 04,21558,30,Easter Egg 04,0.1,1,Common,Resource,All; Small; Stackable; Projectile; Forage,,,Food Waste,snaps to hand
+27754,Edge Curved Blade,11938,,Edge Curved Blade,0.2,4,Rare,Weapon End,All; Medium Tool; Weapon Part Standard,3 - Standard Durability,rolled metal (Iron),Tool Head,mould: Edge Curved Blade Mould
+31890,Edge Long Curve Blade,17478,,Edge Blade Long Curve,0.35,4,Rare,Weapon End,All; Medium Tool; Weapon Part Standard,3 - Standard Durability,rolled metal (Iron),Tool Head,mould: Edge Long Curve Blade Mould
+37942,Edge Short Curve Blade,20892,,Edge Short Curve Blade,0.15,4,Rare,Weapon End,All; Medium Tool; Weapon Part Standard,3 - Standard Durability,rolled metal (Iron),Tool Head,mould: Edge Short Curve Blade Mould
+34578,Edge Straight Blade,30124,,Edge Straight Blade,0.2,4,Rare,Weapon End,All; Medium Tool; Weapon Part Standard,3 - Standard Durability,rolled metal (Iron),Tool Head,mould: Edge Straight Blade Mould
+54948,Eggplant Full Burnt,55030,30,Eggplant Full Burnt,0.12,-1,Common,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+54424,Eggplant Full Cooked,54506,30,Eggplant Full Cooked,0.12,-1,Common,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+53900,Eggplant Full Ripe,53982,30,Eggplant Full Ripe,0.12,-1,Common,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+53376,Eggplant Full Unripe,53458,30,Eggplant Full Unripe,0.12,-1,Common,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+62488,Eggplant Half Burnt,62546,30,Eggplant Half Burnt,0.1,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+62084,Eggplant Half Cooked,62142,30,Eggplant Half Cooked,0.1,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+61680,Eggplant Half Ripe,61738,30,Eggplant Half Ripe,0.1,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+61276,Eggplant Half Unripe,61334,30,Eggplant Half Unripe,0.1,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+32224,Evinon Steel Ingot,32198,30,Evinon Steel Ingot,1,-1,Legendary,Resource,All; Small; Stackable; Ingot,,Evinon Steel Alloy,Crafted Resource,"ingot of Evinon Steel Alloy, cast factor 8"
+3900,Feather Red Training,80,30,Feather Red Training,0.3,-1,Uncommon,Resource,Training Resource,,,,
+23374,Fingernails,,,,1,-1,,,,,,,
+10252,Firebug,40478,,Firebug,1,-1,Legendary,,Projectile; Critter,,,,
+44786,Firework,40748,30,Firework,0.2,1,Rare,Complete Tool,All; Small; Stackable; Projectile,,,Disposable Embeddable Weapon,
+52120,Fixed Light Bag Attachment,1056,,Fixed Light Bag Attachment,1,1,Epic,Utility,All,,"parts: Iron, Oak, Rope",,
+23926,Flashlight Lantern,23642,,Flashlight Lantern,1.5,4,Rare,Complete Tool,Medium Tool; All; Lantern; Wall Hangable; Hangable,,"parts: Dais Leather, Iron",World Pickup,
+42570,Flint,39484,30,Flint,0.35,1,Common,Resource,All; Small; Stackable; Projectile,3 - Standard Durability,,Common Resource,
+54560,Flint Training,2356,30,Flint Training,0.35,1,Common,Resource,Training Resource,,,,
+37312,Flower Blue,23514,30,Flower Blue,0.05,-1,Common,Resource,All; Small; Headpiece,,,Common Resource,
+59174,Flower Red,61634,30,Flower Red,0.05,-1,Common,Resource,All; Small; Headpiece,,,Common Resource,
+19570,Forage Bag Side Pouch Attachment,32874,,Forage Side Pouch Attachment,1,-1,Epic,Utility,All; Small,,"parts: Oak, Rope, Straw",,storage: Forage Storage Dock x0.5
+39858,Forage Basket Bag,39880,,Forage Basket Bag,0.75,4,Epic,Complete Tool,Back; Wall Hangable; Bag,,"parts: Oak, Straw",Baggage,storage: Forage Storage Dock x0.5
+52876,Garlic Full Burnt,52934,30,Garlic Full Burnt,0.05,-1,,,Projectile,,,Slow Pickup Decay,garnish
+52472,Garlic Full Cooked,52530,30,Garlic Full Cooked,0.05,-1,Common,Food,All; Small; Cooking Garnish; Projectile,,,Slow Pickup Decay,garnish
+51556,Garlic Full Ripe,52126,30,Garlic Full Ripe,0.05,-1,Common,Food,All; Small; Cooking Garnish; Projectile,,,Slow Pickup Decay,garnish; can be buried
+49096,Garlic Full Unripe,49162,30,Garlic Full Unripe,0.05,-1,Common,,Projectile,,,Slow Pickup Decay,garnish
+60872,Garlic Half Burnt,60930,30,Garlic Half Burnt,0.025,-1,Common,,Projectile,,,Fast Pickup Decay,garnish
+60468,Garlic Half Cooked,60526,30,Garlic Half Cooked,0.025,-1,Common,Food,All; Small; Cooking Garnish; Projectile,,,Fast Pickup Decay,garnish
+60064,Garlic Half Ripe,60122,30,Garlic Half Ripe,0.025,-1,Common,Food,All; Small; Cooking Garnish; Projectile,,,Fast Pickup Decay,garnish
+59660,Garlic Half Unripe,59718,30,Garlic Half Unripe,0.025,-1,Common,,Projectile,,,Fast Pickup Decay,garnish
+26494,Geode Half 01,29678,5,Geode Tier 1 Half 01,0.125,-1,Uncommon,,All,,,Common Resource,
+26236,Geode Half 02,38512,5,Geode Tier 1 Half 02,0.125,-1,Uncommon,,All,,,Common Resource,
+45388,Geode Item,59336,30,Geode Tier 1,0.25,-1,Rare,,All,,,Slow Pickup Decay,
+17090,Gold Ingot,30092,30,Gold Ingot,1,-1,Uncommon,Resource,All; Small; Stackable; Ingot,,Gold,Crafted Resource,"ingot of Gold, cast factor 3"
+5732,Gold Ore,61650,50,Gold Ore,0.1,-1,Uncommon,Resource,All; Small; Stackable; Ore; Projectile; Pedestal Placeable,,,Slow Pickup Decay,
+904,Gotera Seedling Orb,59342,30,Gotera Seedling Orb,0.4,1,Rare,Resource,All; Small; Stackable; Projectile; Forage,,,Common Creature Drop,
+31744,Gourd Canteen,29032,,Gourd Canteen,0.6,4,Epic,Utility,All; Tool; Short,,,Utensil,snaps to hand
+21722,Grass Clump,57872,30,Grass Clump,0.05,1,Common,Resource,Small; All; Stackable; Projectile; Forage,,Straw,Fast Pickup Decay,
+3666,Great Sword Blade,63886,,Great Sword Blade,2,4,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,5 - Very Strong Durability,rolled metal (Iron),Tool Head,mould: Great Sword Blade Mould
+6662,Guard,51672,30,Guard,0.3,0,Uncommon,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,3 - Standard Durability,rolled metal (Iron),Tool Part,mould: Guard Mould
+20860,Guard Fancy,62140,30,Guard Fancy,0.2,0,Rare,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,3 - Standard Durability,rolled metal (Iron),Tool Part,mould: Guard Fancy Mould
+55222,Guard Handle,43186,30,Guard Handle,0.1,0,Rare,Tool Part,All; Medium Tool; Stackable,,,Tool Part,"mould component, no mould"
+45818,Guard Hemisphere,34428,30,Guard Hemisphere,0.2,0,Rare,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,3 - Standard Durability,rolled metal (Iron),Tool Part,mould: Guard Hemisphere Mould
+50796,Guard Pointy End,28160,30,Guard Pointy Ends,0.2,0,Uncommon,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,3 - Standard Durability,rolled metal (Iron),Tool Part,mould: Guard Pointy End Mould
+44282,Guard Round End,21776,30,Guard Round Ends,0.2,0,Uncommon,Tool Part,All; Medium Tool; Stackable,,,Tool Part,"mould component, no mould"
+27204,Guard Straight End,17348,30,Guard Straight Ends,0.1,0,Uncommon,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,3 - Standard Durability,rolled metal (Iron),Tool Part,mould: Guard Straight End Mould
+4738,Hammer,61660,,Hammer,1,4,Uncommon,Complete Tool,Medium Tool; All,,,,
+32966,Hammer Head,43146,,Hammer Head,1,4,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: Hammer Head Mould
+14274,Hammer Head Small,15476,,Hammer Head Small,0.5,4,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: Hammer Head Small Mould
+1058,Handle Bow,64410,,Handle Bow,0.75,10,Rare,Tool Part,All; Medium Tool; Tool Handle,4 - Strong Durability,Oak,Tool Handle,
+46034,Handle Fist,22988,,Handle Fist,1.2,1,Rare,Tool Part,All; Medium Tool; Tool Handle,4 - Strong Durability,,Tool Handle,
+56114,Handle Large Branch,61098,,Handle Large Branch,1.5,10,Rare,Tool Part,All; Medium Tool; Tool Handle,4 - Strong Durability,Oak,Tool Handle,
+40154,Handle Large Cool,25290,,Handle Large Cool,3,10,Rare,Tool Part,All; Medium Tool; Tool Handle,4 - Strong Durability,,Tool Handle,
+49052,Handle Large Standard,43252,,Handle Large Standard,1,10,Rare,Tool Part,All; Medium Tool; Tool Handle,,,Tool Handle,
+61630,Handle Long Straight,20300,,Handle Long Straight,1.75,10,Rare,Tool Part,All; Medium Tool; Tool Handle,4 - Strong Durability,Oak,Tool Handle,
+56088,Handle Medium Branch,61400,,Handle Medium Branch,1,4,Rare,Tool Part,All; Medium Tool; Tool Handle,4 - Strong Durability,Oak,Tool Handle,
+25450,Handle Medium Cool,61856,,Handle Medium Cool,1.35,4,Rare,Tool Part,All; Medium Tool; Tool Handle,4 - Strong Durability,,Tool Handle,
+22576,Handle Medium Curved,19316,,Handle Medium Curved,2,4,Rare,Tool Part,All; Medium Tool; Tool Handle,4 - Strong Durability,,Tool Handle,
+39038,Handle Medium Ridged,60598,,Handle Medium Ridged,1,4,Rare,Tool Part,All; Medium Tool; Tool Handle,,,Tool Handle,
+8410,Handle Medium Standard,41438,,Handle Medium Standard,1,4,Rare,Tool Part,All; Medium Tool; Tool Handle,,,Tool Handle,
+19768,Handle Medium Straight,19180,,Handle Medium Straight,1.2,4,Rare,Tool Part,All; Medium Tool; Tool Handle,4 - Strong Durability,Oak,Tool Handle,
+53676,Handle Round Fist,3506,,Handle Round Fist,0.3,1,Rare,Tool Part,All; Medium Tool; Tool Handle; Short,4 - Strong Durability,Oak,Tool Handle,
+34662,Handle Short,42230,,Handle Short,0.2,1,Rare,Tool Part,All; Medium Tool; Tool Handle; Short,4 - Strong Durability,Oak,Tool Handle,
+36240,Handle Short C Curve,34898,,Handle Short C Curve,0.6,1,Rare,Tool Part,All; Medium Tool; Tool Handle; Short,3 - Standard Durability,,Tool Handle,
+61562,Handle Short Cool,5920,,Handle Short Cool,0.8,1,Rare,Tool Part,All; Medium Tool; Tool Handle; Short,4 - Strong Durability,,Tool Handle,
+19208,Handle Short Pointy End,28636,,Handle Short Pointy End,0.5,1,Rare,Tool Part,All; Medium Tool; Tool Handle; Short,4 - Strong Durability,,Tool Handle,
+32694,Handle Short S Curve,27820,,Handle Short S Curve,1,1,Rare,Tool Part,All; Medium Tool; Tool Handle,,,Tool Handle,
+45036,Handle Short Taper,24198,,Handle Short Taper,1,1,Rare,Tool Part,All; Medium Tool; Tool Handle,,,Tool Handle,
+2572,Handle Spear,20640,,Handle Spear,1,10,Rare,Tool Part,All; Medium Tool; Tool Handle,,,Tool Handle,
+61254,Handle Tonfa,57838,,Handle Tonfa,0.9,4,Rare,Tool Part,All; Medium Tool; Tool Handle,4 - Strong Durability,Oak,Tool Handle,
+22564,Hard Metal Small Bits,62594,30,Hard Metal Small Bits,0.08,-1,Uncommon,Resource,All; Small; Smelter Autodock; Weapon Part Standard,,rolled metal (Iron),Common Resource,
+52156,Hard Plate Metal Medium Square,50988,30,Hard Plate Metal Medium Square,0.1,-1,Rare,Resource,All; Small; Smelter Autodock; Weapon Part Standard,,rolled metal (Iron),Uncommon Resource,
+45470,Healing Pod,44360,15,Healing Pod,0.25,0,Uncommon,Tool Part,All; Stackable; Projectile; Forage; Small,3 - Standard Durability,,Tool Deco,
+10178,Heavy Machinery Handle,,,,100,0,,,,,,,
+51718,Hebios Guard,5144,30,Hebios Guard,0.3,0,Epic,Tool Part,All; Medium Tool; Stackable; Weapon Part Hebios,3 - Standard Durability,rolled metal (Gold),Tool Part,mould: Hebios Guard Mould
+49826,Hebios Handle Katana,53200,,Hebios Handle Katana,0.5,4,Legendary,Tool Part,Medium Tool; All; Back,3 - Standard Durability,,Tool Handle,
+26314,Hebios Handle Kunai,18456,30,Hebios Handle Kunai,0.125,-1,Epic,Tool Part,All; Small; Stackable; Projectile; Medium Tool,3 - Standard Durability,,Tool Handle,stacks when crafted
+36724,Hebios Handle Naginata,24220,,Hebios Handle Naginata,5,10,Legendary,Tool Part,All; Back; Medium Tool,3 - Standard Durability,,Tool Handle,
+60840,Hebios Handle Wakizashi,47662,,Hebios Handle Wakizashi,3,4,Legendary,Tool Part,Medium Tool; All,3 - Standard Durability,,Tool Handle,
+43412,Hebios Katana Blade,17174,,Metal Hebios Katana Blade,0.8,4,Epic,Weapon End,All; Medium Tool; Weapon Part Hebios; Weapon Part Standard,4 - Strong Durability,Iron,,mould: Hebios Katana Blade Mould
+17402,Hebios Katana Blade Part 01,12388,5,Hebios Katana Blade Part 01,0.3,4,Rare,Tool Part,All; Small,,,,
+17408,Hebios Katana Blade Part 02,12386,5,Hebios Katana Blade Part 02,0.3,4,Rare,Tool Part,All; Small,,,,
+18356,Hebios Naginata Blade,15124,,Metal Hebios Naginata Blade,0.6,4,Epic,Weapon End,All; Medium Tool; Weapon Part Hebios; Weapon Part Standard,4 - Strong Durability,Iron,,mould: Hebios Naginata Blade Mould
+17338,Hebios Naginata Blade Part 01,17238,5,Hebios Naginata Blade Part 01,0.25,4,Rare,Tool Part,All; Small,,,,
+17378,Hebios Naginata Blade Part 02,42894,5,Hebios Naginata Blade Part 02,0.25,4,Rare,Tool Part,All; Small,,,,
+11660,Hebios Sai Blade,53124,,Metal Hebios Sai Blade,0.4,4,Epic,Weapon End,All; Medium Tool; Weapon Part Hebios; Weapon Part Standard,4 - Strong Durability,Iron,,mould: Hebios Sai Blade Mould
+62068,Hebios Sai Blade Part 01,57048,5,Hebios Sai Blade Part 01,0.2,4,Rare,Tool Part,All; Small,,,,
+1350,Hebios Sai Blade Part 02,56830,5,Hebios Sai Blade Part 02,0.2,4,Rare,Tool Part,All; Small,,,,
+3414,Hebios Wakizashi Blade,48902,,Metal Hebios Wakizashi Blade,0.5,4,Epic,Weapon End,All; Medium Tool; Weapon Part Hebios; Weapon Part Standard,4 - Strong Durability,Iron,,mould: Hebios Wakizashi Blade Mould
+54988,Hebios Wakizashi Blade Part 01,49774,5,Hebios Wakizashi Blade Part 01,0.25,4,Rare,Tool Part,All; Small,,,,
+59494,Hebios Wakizashi Blade Part 02,50184,5,Hebios Wakizashi Blade Part 02,0.25,4,Rare,Tool Part,All; Small,,,,
+5714,Hoarder Bag,54214,,Hoarder Bag,15,4,Epic,Complete Tool,Back; Wall Hangable; Bag,,"parts: Iron, Unknown Leather",Baggage,
+7204,Iron Ingot,23012,30,Iron Ingot,1,-1,Uncommon,Resource,All; Small; Stackable; Ingot,,Iron,Crafted Resource,"ingot of Iron, cast factor 3"
+49402,Iron Key,39744,30,Key Standard,0.3,-1,Rare,Utility,All; Small,,,,
+42566,Iron Ore,61652,50,Iron Ore,0.075,-1,Uncommon,Resource,All; Small; Stackable; Ore; Projectile; Pedestal Placeable,,,Slow Pickup Decay,
+58148,ItemShooter,17048,,,1,-1,Common,,All; Tool,,,,
+8422,Ka Karimata,960,30,Ka Karimata Arrow,0.1,-1,Uncommon,Complete Tool,Small; All; Stackable; Arrow,1 - Very Weak Durability,Redwood,Embeddable Arrow,
+8488,Katana,34994,,Katana,4,4,Legendary,Complete Tool,Medium Tool; All; Back,3 - Standard Durability,,Tool In One,
+19994,Katana Blade Part Full,17266,,Hebios Katana Blade Part Full,0.7,4,Uncommon,Weapon End,All; Medium Tool; Weapon Part Hebios,2 - Weak Durability,parts: Iron,,mould: Hebios Katana Blade Mould
+8518,Kunai,32002,30,Kunai,0.65,1,Uncommon,Complete Tool,All; Small; Stackable; Projectile; Medium Tool,2 - Weak Durability,,Disposable Embeddable Weapon,
+25946,Lantern,41760,,Lantern,1.5,4,Rare,Complete Tool,Medium Tool; All; Lantern; Wall Hangable; Hangable,,parts: Iron,World Pickup,
+45306,Large Guard Rectangle,9304,30,Large Guard Rectangle,0.65,0,Uncommon,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Part,mould: Large Guard Rectangle Mould
+48740,Large Guard TShape,23552,30,Large Guard TShape,0.8,0,Uncommon,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Part,mould: Large Guard TShape Mould
+47906,Large Guard Wedge,39010,30,Large Guard Wedge,0.65,0,Uncommon,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Part,mould: Large Guard Wedge Mould
+31474,Large Longsword Blade,56124,,Large Longsword Blade,2,4,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,5 - Very Strong Durability,rolled metal (Iron),Tool Head,mould: Large Longsword Blade Mould
+38078,Large Spiked Wooden Club,55914,,Large Spiked Wooden Club,1.3,4,Uncommon,Complete Tool,Medium Tool; All; Back,3 - Standard Durability,Oak,Tool In One,
+61520,Large Sword,8374,,,15,10,Legendary,Complete Tool,Medium Tool; All; Back,,,,
+4318,Light Pickup,,30,,1,-1,Common,Complete Tool,All; Small,,,,
+11082,Log Mallet,42518,,Log Mallet,1,10,Uncommon,Tool Part,All; Medium Tool,,,Tool Head,
+23508,Log Mallet v02,42030,,Log Mallet v02,1,10,Uncommon,Tool Part,All; Medium Tool,,,Tool Head,
+38474,Menu Token,,30,,1,-1,Common,Resource,All; Small; Projectile; Currency,,,,
+64508,Metal Bow,25100,,Metal Bow,8,10,Rare,Complete Tool,Back; All; Medium Tool,4 - Strong Durability,,Tool In One,off on simple servers
+35212,Metal Hammer Head,22876,,Metal Hammer Head,1.5,4,Uncommon,Tool Part,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: Metal Hammer Head Mould
+15966,Metal Tap,17334,,Metal Tap,1,-1,Common,Utility,All; Small,,,,
+19156,Metal Wall Hook,18972,30,UnplacedMetalWallHook,0.1,-1,Common,Utility,Small; All; Stackable; Weapon Part Standard,,Iron,World Embed,stacks when crafted
+47350,Microphone,,30,,1,-1,Common,Complete Tool,All; Small,,,,
+19888,Modular Bag (Obsolete),12060,,,1,4,Common,Complete Tool,,,,,
+60202,Modular Hook,60188,,,1,-1,Rare,Complete Tool,Physical,,,,
+33698,Modular Sack,8344,,,1,-1,Rare,Complete Tool,,,,,
+22870,Mould,14826,,Mould,4,-1,Rare,Mould,All; Mould; Small,,,Recipe,
+10880,Mould Hebios,22498,,Hebios Crafted Mould,3,-1,Rare,Mould,All; Mould Hebios; Small,,"parts: Iron, Red Iron Alloy, Redwood, Redwood Gotera Core Material, Straw, White Gold Alloy",Recipe,
+44232,Mould Standard,38578,,Standard Crafted Mould,3.5,-1,Rare,Mould,All; Mould; Small,,parts: Iron,Recipe,
+35696,MRK Fuel Core,65358,30,MRK Fuel Core,0.2,1,Epic,Resource,All; Small; Stackable; Projectile; Pedestal Placeable; Fuel,,,Uncommon Resource,fuel 8000 / 750
+36626,MRK Molten Core,51764,30,MRK Molten Core,0.35,1,Epic,Resource,All; Small; Stackable; Pedestal Placeable,,,Uncommon Resource,
+18310,MRK Puzzle Core 01,14158,,MRK Puzzle Core 01,10,1,Legendary,Resource,All; Small; Stackable; Pedestal Placeable,,,,
+28544,MRK Puzzle Core 02,28416,,MRK Puzzle Core 02,10,1,Legendary,Resource,All; Small; Stackable; Pedestal Placeable,,,,
+40370,MushroomBrown Full Burnt,47126,30,MushroomBrown Full Burnt,0.08,-1,,,Cookable; All; Small; Projectile,,,Slow Pickup Decay,cookable
+46528,MushroomBrown Full Cooked,46510,30,MushroomBrown Full Cooked,0.08,-1,,,Cookable; All; Small; Projectile,,,Slow Pickup Decay,cookable
+46150,MushroomBrown Full Ripe,61666,30,MushroomBrown Full Ripe,0.08,-1,,,Cookable; All; Small; Projectile,,,Slow Pickup Decay,cookable
+53326,MushroomBrown Half Burnt,53372,30,MushroomBrown Half Burnt,0.075,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+50870,MushroomBrown Half Cooked,50916,30,MushroomBrown Half Cooked,0.075,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+48414,MushroomBrown Half Ripe,48460,30,MushroomBrown Half Ripe,0.075,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+64098,MushroomCaveLarge Half Burnt,60330,30,MushroomCaveLarge Half Burnt,0.035,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+36450,MushroomCaveLarge Half Cooked,9414,30,MushroomCaveLarge Half Cooked,0.035,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+26514,MushroomCaveLarge Half Ripe,54182,30,MushroomCaveLarge Half Ripe,0.035,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+16332,MushroomCaveSmall Full Burnt,29148,30,MushroomCaveSmall Full Burnt,0.05,-1,,,Cookable; All; Small; Projectile,,,Slow Pickup Decay,cookable
+16324,MushroomCaveSmall Full Cooked,40066,30,MushroomCaveSmall Full Cooked,0.05,-1,,,Cookable; All; Small; Projectile,,,Slow Pickup Decay,cookable
+47116,MushroomCaveSmall Full Ripe,58270,30,MushroomCaveSmall Full Ripe,0.05,-1,,,Cookable; All; Small; Projectile,,,Slow Pickup Decay,cookable
+47094,MushroomCaveSmall Half Burnt,47142,30,MushroomCaveSmall Half Burnt,0.02,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+44440,MushroomCaveSmall Half Cooked,44488,30,MushroomCaveSmall Half Cooked,0.02,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+41786,MushroomCaveSmall Half Ripe,41834,30,MushroomCaveSmall Half Ripe,0.02,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+42542,MushroomGlowing Full Burnt,43856,30,MushroomGlowing Full Burnt,0.08,-1,,,Cookable; All; Small; Projectile,,,Slow Pickup Decay,cookable
+42532,MushroomGlowing Full Cooked,41428,30,MushroomGlowing Full Cooked,0.08,-1,,,Cookable; All; Small; Projectile,,,Slow Pickup Decay,cookable
+44960,MushroomGlowing Full Ripe,38966,30,MushroomGlowing Full Ripe,0.08,-1,,,Cookable; All; Small; Projectile,,,Slow Pickup Decay,cookable
+57828,MushroomGlowing Half Burnt,36504,30,MushroomGlowing Half Burnt,0.02,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+59670,MushroomGlowing Half Cooked,34042,30,MushroomGlowing Half Cooked,0.02,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+24352,MushroomGlowing Half Ripe,31580,30,MushroomGlowing Half Ripe,0.02,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+22246,MushroomRed Full Burnt,46660,30,MushroomRed Full Burnt,0.05,-1,,,Cookable; All; Small; Projectile,,,Slow Pickup Decay,cookable
+46900,MushroomRed Full Cooked,46888,30,MushroomRed Full Cooked,0.05,-1,,,Cookable; All; Small; Projectile,,,Slow Pickup Decay,cookable
+24192,MushroomRed Full Ripe,61658,30,MushroomRed Full Ripe,0.05,-1,,,Cookable; All; Small; Projectile,,,Slow Pickup Decay,cookable
+43226,MushroomRed Half Burnt,43272,30,MushroomRed Half Burnt,0.025,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+40770,MushroomRed Half Cooked,40816,30,MushroomRed Half Cooked,0.025,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+38314,MushroomRed Half Ripe,38360,30,MushroomRed Half Ripe,0.025,-1,,,Cookable; All; Small; Projectile,,,Fast Pickup Decay,cookable
+60398,Mythril Ingot,24774,30,Mythril Ingot,1,-1,Epic,Resource,All; Small; Stackable; Ingot,,Mythril,Crafted Resource,"ingot of Mythril, cast factor 3"
+4758,Mythril Ore,11702,50,Mythril Ore,0.035,-1,Rare,Resource,All; Small; Stackable; Ore; Projectile; Pedestal Placeable,,,Slow Pickup Decay,
+37182,Naginata,41052,,Naginata,5,10,Epic,Complete Tool,All; Back; Medium Tool,3 - Standard Durability,,Tool In One,
+18190,Naginata Blade Part Full,17420,,Hebios Naginata Blade Part Full,0.5,4,Epic,Weapon End,All; Medium Tool; Weapon Part Hebios,2 - Weak Durability,parts: Iron,,mould: Hebios Naginata Blade Mould
+2386,Oak Tree Seed,17302,15,Oak Tree Seed,0.02,-1,Rare,Resource,Small; All; Stackable; Forage,,,Common Resource,
+5344,OLD Arrow,562,30,,1,-1,Common,Complete Tool,Small; All; Stackable; Arrow,,,,
+60876,OLD Ka Karimata,49850,30,,1,-1,Uncommon,Complete Tool,Small; All; Stackable; Arrow,,,,
+48640,Onion Full Burnt,48718,30,Onion Full Burnt,0.17,-1,Common,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+48140,Onion Full Cooked,48214,30,Onion Full Cooked,0.17,-1,Common,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+47000,Onion Full Ripe,47730,30,Onion Full Ripe,0.17,-1,Common,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable; can be buried
+43860,Onion Full Unripe,43966,30,Onion Full Unripe,0.17,-1,Common,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+59256,Onion Half Burnt,59314,30,Onion Half Burnt,0.25,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+58852,Onion Half Cooked,58910,30,Onion Half Cooked,0.075,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+58448,Onion Half Ripe,58506,30,Onion Half Ripe,0.075,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+58646,Onion Half Unripe,58102,30,Onion Half Unripe,0.075,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+16422,Orchi Ingot,16464,30,Orchi Ingot,1,-1,Epic,Resource,All; Small; Stackable; Ingot,,Orchi Alloy,Crafted Resource,"ingot of Orchi Alloy, cast factor 3"
+47602,Ore Bag,64560,,Ore Bag,0.75,4,Epic,Complete Tool,Back; Wall Hangable; Bag,,"parts: Canvas, Dais Leather, Oak, Rope",Baggage,storage: Ore Storage Dock x0.5
+19558,Ore Bag Side Attachment,61020,,Ore Side Pouch Attachment,1,-1,Epic,Utility,All; Small,,"parts: Canvas, Oak, Rope",,storage: Ore Storage Dock x0.5
+57856,Ore Training,56300,50,Ore Training,-1,-1,Uncommon,Resource,Training Resource,,,,
+56198,Paper,37066,,Paper,0.1,-1,Rare,Pages,All; Small; Paper,,,,
+2166,Phantom Guard,6940,30,Phantom Guard,1,0,Uncommon,Tool Part,All; Medium Tool; Stackable,3 - Standard Durability,rolled metal (Iron),Tool Part,
+3686,Pick,61654,,Pick Axe,1,4,Common,Complete Tool,Medium Tool; All,,,,
+50294,Pickaxe Head,35878,,Pickaxe Head,3,4,Uncommon,Tool Part,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: Pickaxe Head Mould
+41614,Pole Hugger Edgy,17828,,Pole Hugger Edgy,1,0,Rare,Tool Part,All; Medium Tool,,,Tool Part,
+23256,Pole Hugger Pointy Ends,10962,,Pole Hugger Pointy Ends,1,0,Rare,Tool Part,All; Medium Tool,,,Tool Part,
+55590,Pole Hugger Short,4920,,Pole Hugger Short,1,0,Rare,Tool Part,All; Medium Tool,,,Tool Part,
+59996,Pole Hugger Tall,62282,,Pole Hugger Tall,1,0,Rare,Tool Part,All; Medium Tool,,,Tool Part,
+38888,Pommel,15658,30,Pommel,0.05,0,Rare,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Part,mould: Pommel Mould
+41888,Pommel Circle,57966,30,Pommel Circle,0.06,0,Rare,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,3 - Standard Durability,rolled metal (Iron),Tool Part,mould: Pommel Circle Mould
+62918,Pommel Cone,52360,30,Pommel Cone,0.2,0,Rare,Tool Part,All; Medium Tool; Stackable,,,Tool Part,
+3942,Pommel Diamond,42764,30,Pommel Diamond,0.075,0,Rare,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,3 - Standard Durability,rolled metal (Iron),Tool Part,mould: Pommel Diamond Mould
+52748,Pommel Large Square,42138,30,Pommel Large Square,0.1,0,Rare,Tool Part,All; Medium Tool; Stackable; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Part,mould: Pommel Large Square Mould
+64894,Pommel Squashed,1736,30,Pommel Squashed,0.1,0,Rare,Tool Part,All; Medium Tool; Stackable,,,Tool Part,"mould component, no mould"
+40072,Potato Full Burnt,1574,30,Potato Full Burnt,0.1,-1,,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+39728,Potato Full Cooked,57840,30,Potato Full Cooked,0.1,-1,,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+39384,Potato Full Ripe,54692,30,Potato Full Ripe,0.1,-1,,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+39040,Potato Full Unripe,52146,30,Potato Full Unripe,0.1,-1,,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+59662,Potato Half Burnt,59748,30,Potato Half Burnt,0.05,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+50526,Potato Half Cooked,50612,30,Potato Half Cooked,0.05,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+48048,Potato Half Ripe,48134,30,Potato Half Ripe,0.05,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+45736,Potato Half Unripe,45822,30,Potato Half Unripe,0.05,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+17268,Potato Sapling,50692,,Potato Sapling,1,-1,Common,Food,,,,Common Food,can be buried
+52126,Potion Hoops Side Attachment,31418,,Potion Hoops Side Tool Attachment,1.5,-1,Epic,Utility,All; Small,,"parts: Dais Leather, Iron",,
+37408,Potion Medium,23644,,Potion Medium,1,-1,Rare,Magical Resource,All; Small; Projectile,,,Utensil,snaps to hand
+61068,Potion Small,,,,1,-1,Rare,Resource,All; Small,,,,
+5800,Pouch,38942,,Pouch,1,-1,Common,,All; Small; Projectile,,,Baggage,snaps to hand
+57888,Pouch Training,57348,,Pouch Training,1,-1,Common,,Training Resource,,,,snaps to hand
+31498,Preset Trophy,,,,0,-1,,Utility,,,,,
+54236,Prongs,40460,,Prongs,1,-1,Rare,Utility,Back,,,,
+5454,Pumpkin Full Burnt,5532,,pumpkin full burnt,2,-1,,,All,,,Slow Pickup Decay,
+4932,Pumpkin Full Cooked,5010,,pumpkin full cooked,2,-1,,,All,,,Slow Pickup Decay,
+4410,Pumpkin Full Ripe,4488,,pumpkin full ripe,2,-1,,,All,,,Slow Pickup Decay,
+3888,Pumpkin Full Unripe,3966,,pumpkin full unripe,2,-1,,,All,,,Slow Pickup Decay,
+3398,Pumpkin Half Burnt,3444,30,pumpkin half burnt,0.05,-1,,,All; Small,,,Fast Pickup Decay,
+3036,Pumpkin Half Cooked,3082,30,pumpkin half cooked,0.05,-1,,,All; Small,,,Fast Pickup Decay,
+2674,Pumpkin Half Ripe,2720,30,pumpkin half ripe,0.05,-1,,,All; Small,,,Fast Pickup Decay,
+2312,Pumpkin Half Unripe,2358,30,pumpkin half unripe,0.05,-1,,,All; Small,,,Fast Pickup Decay,
+42180,Pumpkin Piece Burnt,42218,30,pumpkin piece burnt,0.02,-1,,,All; Small; Projectile,,,Fast Pickup Decay,cookable
+41892,Pumpkin Piece Cooked,41930,30,pumpkin piece cooked,0.02,-1,,,All; Cookable; Small; Projectile,,,Fast Pickup Decay,cookable
+41570,Pumpkin Piece Ripe,41608,30,pumpkin piece ripe,0.02,-1,,,All; Cookable; Small; Projectile,,,Fast Pickup Decay,cookable
+41248,Pumpkin Piece Unripe,41286,30,pumpkin piece unripe,0.02,-1,,,All; Small; Projectile,,,Fast Pickup Decay,cookable
+31606,Puzzle Orb 1,31620,,Puzzle Orb 1,1,-1,Legendary,Puzzle Components,Pedestal Placeable,,,Slow Pickup Decay,
+42270,Puzzle Orb 2,47150,,Puzzle Orb 2,1,-1,Legendary,Puzzle Components,Pedestal Placeable,,,Slow Pickup Decay,
+25002,Quiver,64640,,Quiver,0.5,4,Rare,Complete Tool,Back; Medium Tool; All; Physical,,"parts: Dais Leather, Dais Red Leather, Iron",Baggage,storage: Quiver Arrow Dock x0.75
+52282,Rapier Blade,11332,,Rapier Blade,0.3,4,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: Rapier Blade Mould
+30996,Red Iron Ingot,31034,30,Red Iron Ingot,1,-1,Rare,Resource,All; Small; Stackable; Ingot,,Red Iron Alloy,Crafted Resource,"ingot of Red Iron Alloy, cast factor 4"
+27972,Red Mushroom,,30,,1,-1,Common,Resource,All; Small,,,,
+59234,Red Mushroom Shield,49188,,Red Mushroom Shield,1,4,Legendary,Complete Tool,All; Back; Physical; Tool; Wall Hangable; Embeddable Surface,3 - Standard Durability,,Tool In One,shield: Aggro Impact Modifier Wood x1
+10670,Redwood Gotera Core,41402,30,Redwood Gotera Core,0.1,1,Epic,Resource,Small; All; Stackable; Projectile,,,Common Creature Drop,
+38624,Redwood Tree Seed,55054,15,Redwood Tree Seed,0.02,-1,Rare,Resource,Small; All; Stackable; Forage,,,Common Resource,
+11654,Respawn Orb,,,,0,-1,,,,,,,
+22868,Revive Orb,,,,0,-1,,,,,,,
+17986,Rod Long,44066,,Rod Long,1.6,10,Rare,Tool Part,All; Medium Tool; Tool Handle,4 - Strong Durability,Oak,Tool Handle,
+5812,Rod Medium,44204,,Rod Medium,0.75,4,Rare,Tool Part,All; Medium Tool; Tool Handle,4 - Strong Durability,Oak,Tool Handle,
+14166,Rod Slim 40cm,59588,,Rod Slim 40cm,0.35,2,Rare,Tool Part,All; Medium Tool; Tool Handle; Short,4 - Strong Durability,Oak,Tool Handle,
+61476,Rope Clump,43836,30,Rope Clump,0.05,-1,Rare,Resource,All; Small,,Rope,Common Resource,
+59446,Ruins Weight Orb 10KG 01,,,,10,-1,Legendary,Magical Resource,All; Back,,,,
+59422,Ruins Weight Orb 10KG 02,,,,10,-1,Legendary,Magical Resource,All; Back,,,,
+59440,Ruins Weight Orb 10KG 03,,,,10,-1,Legendary,Magical Resource,All; Back,,,,
+59434,Ruins Weight Orb 10KG 04,,,,10,-1,Legendary,Magical Resource,All; Back,,,,
+59428,Ruins Weight Orb 10KG 05,,,,10,-1,Legendary,Magical Resource,All; Back,,,,
+4350,Rusty Axe,4412,,Rusty Axe,5,4,Uncommon,Complete Tool,Medium Tool; All,3 - Standard Durability,,Rusty,
+40332,Rusty Chisel,40366,,Rusty Chisel,0.6,4,Uncommon,Complete Tool,Medium Tool; All; Physical; Short,3 - Standard Durability,,Rusty,
+29234,Rusty Greataxe,29296,,Rusty Greataxe,7,10,Uncommon,Complete Tool,Back; All; Medium Tool,3 - Standard Durability,,Rusty,
+63122,Rusty Greatsword,63156,,Rusty Greatsword,7,10,Uncommon,Complete Tool,Back; All; Medium Tool,3 - Standard Durability,,Rusty,
+36064,Rusty Hammer,36126,,Rusty Hammer,4,4,Uncommon,Complete Tool,Medium Tool; All; Medium Tool,3 - Standard Durability,,Rusty,
+46812,Rusty Pickaxe,46874,,Rusty Pickaxe,6,4,Uncommon,Complete Tool,Medium Tool; All,3 - Standard Durability,,Rusty,
+59404,Rusty Pitchfork,59586,,Rusty Pitchfork,8,4,Uncommon,Complete Tool,Medium Tool; All,3 - Standard Durability,,Rusty,
+20582,Rusty Shield,20684,,Rusty Shield,1,4,Uncommon,Complete Tool,All; Back; Physical; Tool; Wall Hangable; Embeddable Surface,2 - Weak Durability,,Rusty,shield: Aggro Impact Modifier x0.3
+44790,Rusty Short Sword,44824,,Rusty Short Sword,4,4,Common,Complete Tool,Medium Tool; All,3 - Standard Durability,,Rusty,
+33128,Rusty Spade,33230,,Rusty Spade,10,10,Uncommon,Complete Tool,Back; All; Medium Tool,3 - Standard Durability,,Rusty,
+42364,Sai,27038,,Sai,2,1,Epic,Complete Tool,All; Medium Tool; Short,2 - Weak Durability,,Tool In One,
+6840,Sai Blade Part Full,17266,,Hebios Katana Blade Part Full,0.4,4,Uncommon,Weapon End,All; Medium Tool; Weapon Part Hebios,2 - Weak Durability,parts: Iron,,mould: Hebios Sai Blade Mould
+1462,Salt,49578,30,Salt,0.1,-1,Epic,Food,All; Small; Cooking Garnish; Projectile,,,Common Resource,garnish
+19822,Sandstone Stone,55930,50,Sandstone Stone,0.07,1,Common,Resource,All; Small; Stackable; Projectile; Pedestal Placeable,,,Fast Pickup Decay,
+50490,Schmeechee Glowing,53576,,Schmeechee Glowing,0.35,-1,Common,,Projectile; Critter,,,,
+65300,Schmeechee Orange,63728,,Schmeechee Orange,0.35,-1,Common,,Projectile; Critter,,,,
+37070,Schmeechee Poisonous,31646,,Schmeechee Poisonous,0.35,-1,Common,,Projectile; Critter,,,,
+37062,Schmeechee Red,3532,,Schmeechee Red,0.35,-1,Common,,Projectile; Critter,,,,
+32210,Scythe Blade,26788,,Scythe Blade,0.4,4,Rare,Weapon End,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: Scythe Blade Mould
+21488,Select Server Orb,,,,0,-1,,,,,,,
+41410,Shield,61656,,Shield,10,-1,Uncommon,Complete Tool,All; Back; Physical; Wall Hangable; Embeddable Surface,3 - Standard Durability,,Tool In One,shield: Aggro Impact Modifier x1
+40502,Shield Core Bent Middle,7232,,Shield Core Bent Middle,0.6,1,Rare,Complete Tool,All; Small; Embeddable Surface,3 - Standard Durability,Oak,,shield: Aggro Impact Modifier Wood x0.6
+46078,Shield Core Circle Middle,52756,,Shield Core Circle Middle,0.6,1,Rare,Complete Tool,All; Small; Embeddable Surface,3 - Standard Durability,Oak,,shield: Aggro Impact Modifier Wood x1
+48112,Shield Core Handle,4530,,Shield Core Handle,1,1,Uncommon,Complete Tool,All; Back; Physical; Tool; Wall Hangable; Embeddable Surface,3 - Standard Durability,Oak,,
+46086,Shield Core Holed Middle,50602,,Shield Core Holed Middle,0.6,1,Rare,Complete Tool,All; Small; Embeddable Surface,3 - Standard Durability,Oak,,shield: Aggro Impact Modifier Wood x0.4
+49054,Shield Part Half Circle,50888,,Shield Part Half Circle,0.6,1,Rare,Tool Part,All; Small; Embeddable Surface,3 - Standard Durability,Oak,,shield: Aggro Impact Modifier Wood x1
+46100,Shield Part Half Circle Hole,44704,,Shield Part Half Circle Hole,0.6,1,Rare,Tool Part,All; Small; Embeddable Surface,3 - Standard Durability,Oak,,shield: Aggro Impact Modifier Wood x0.75
+46108,Shield Part Half Hole,12416,,Shield Part Half Hole,0.6,1,Rare,Tool Part,All; Small; Embeddable Surface,3 - Standard Durability,Oak,,shield: Aggro Impact Modifier Wood x0.6
+5428,Shield Part Half Point,59936,,Shield Part Half Point 01,0.6,1,Rare,Tool Part,All; Small; Embeddable Surface,3 - Standard Durability,Oak,,shield: Aggro Impact Modifier Wood x0.4
+5776,Shield Small,63498,,Small Shield,5,4,Uncommon,Complete Tool,All; Back; Physical; Tool; Wall Hangable; Embeddable Surface,3 - Standard Durability,,Tool In One,shield: Aggro Impact Modifier x0.75
+3564,Shield Small Training,63498,,Small Shield,3,4,Uncommon,Complete Tool,,,,,
+54952,Short Sword,38566,,Short Sword,5,4,Uncommon,Complete Tool,Medium Tool; All; Tool,2 - Weak Durability,,Tool Head,
+22888,Short Sword Blade,55310,,Short Sword Blade,0.4,4,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: Short Sword Blade Mould
+55424,Shotel Blade,36438,,Shotel Blade,0.8,4,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,Iron,Tool Head,mould: Shotel Blade Mould
+57718,Silver Ingot,23528,30,Silver Ingot,1,-1,Rare,Resource,All; Small; Stackable; Ingot,,Silver,Crafted Resource,"ingot of Silver, cast factor 3"
+5698,Silver Ore,9586,50,Silver Ore,0.05,-1,Rare,Resource,All; Small; Stackable; Ore; Projectile; Pedestal Placeable,,,Slow Pickup Decay,
+56828,Slingshot,13142,,Slingshot,0.75,4,Uncommon,Complete Tool,All; Medium Tool,3 - Standard Durability,Oak,Tool In One,
+19998,Smelter Gem 1,34986,,Smelter Gem 1,1,-1,Uncommon,,All; Small; Smelter Recipe Unlock; Pedestal Placeable,,,,
+21940,Smelter Gem 2,41638,,Smelter Gem 2,1,-1,Uncommon,,All; Small; Smelter Recipe Unlock; Pedestal Placeable,,,,
+31628,Smelter Gem 3,46508,,Smelter Gem 3,1,-1,Uncommon,,All; Small; Smelter Recipe Unlock; Pedestal Placeable,,,,
+4432,Snowball,52090,30,Snowball network Prefab,0.1,-1,,Toy,All; Small; Projectile,,,Christmas Snowballs,
+6310,Soft Fabric Large Roll,23206,,Soft Fabric Large Roll,6,-1,Rare,Resource,Large Roll; All,,rolled leather (Dais Leather),Crafted Resource,
+46760,Soft Fabric Medium Roll,47760,30,Soft Fabric Medium Roll,0.05,-1,Rare,Resource,All; Small,,rolled leather (Dais Leather),Common Resource,
+3296,Soft Fabric Medium Strips,63204,30,Soft Fabric Medium Strips,0.03,-1,Uncommon,Resource,All; Small,,Dais Leather,,
+1032,Spade Head,50548,,Spade Head,2,10,Uncommon,Utility,All; Medium Tool; Weapon Part Standard,3 - Standard Durability,rolled metal (Copper),Tool Head,mould: Spade Head Mould
+37842,Spear Head Pyramid,13554,,Spear Head Pyramid,1,1,Uncommon,Weapon End,All; Medium Tool,,Iron,Tool Head,
+40662,Spear Head Spiky,13680,,Spear Head Spiky,1,1,Uncommon,Weapon End,All; Medium Tool,,Iron,Tool Head,
+29050,Spear Head Standard,13816,,Spear Head Standard,1,1,Uncommon,Weapon End,All; Medium Tool,,Iron,Tool Head,
+31316,Spike Explosive,50412,30,Explosive Spike,0.75,0,Uncommon,Tool Part,All; Medium Tool; Stackable; Projectile,3 - Standard Durability,,Tool Deco,
+26290,Spike Fancy,12492,30,Spike Fancy,0.1,0,Uncommon,Tool Part,All; Medium Tool; Smelter Autodock; Weapon Part Standard,3 - Standard Durability,rolled metal (Copper),Tool Deco,mould: Spike Fancy Mould
+8446,Spike Short,6934,30,Spike Short,1,0,Uncommon,Tool Part,All; Medium Tool,,Iron,Tool Deco,
+53816,Spike Tall,3558,30,Spike Tall,1,0,Uncommon,Tool Part,All; Medium Tool; Stackable,3 - Standard Durability,rolled metal (Iron),Tool Deco,
+23140,Spriggull Feather Blue,7918,30,Spriggull Feather Blue,0.05,-1,Uncommon,Resource,All; Small; Forage,,,Fast Pickup Decay,
+39492,Spriggull Feather Green,25446,30,Spriggull Feather Green,0.05,-1,Uncommon,Resource,All; Small; Forage,,,Common Creature Drop,
+63734,Spriggull Feather Purple,36248,30,Spriggull Feather Purple,0.05,-1,Uncommon,Resource,All; Small; Forage,,,Common Creature Drop,
+51238,Spriggull Feather Red,18734,30,Spriggull Feather Red,0.05,-1,Uncommon,Resource,All; Small; Forage,,,Fast Pickup Decay,
+56216,Spriggull Fletching Blue,50608,30,Spriggull Fletching Blue,0.02,-1,Uncommon,Resource,All; Small; Forage,,,Fast Pickup Decay,
+29538,Spriggull Fletching Red,24072,30,Spriggull Fletching Red,0.02,-1,Uncommon,Resource,All; Small; Forage,,,Fast Pickup Decay,
+32140,SpriggullDrumstick Bone,24406,30,SpriggullDrumstick Bone,0.05,-1,Common,Resource,All; Small,,,Slow Pickup Decay,
+5284,SpriggullDrumstick Full Burnt,20570,30,SpriggullDrumstick Full Burnt,0.35,-1,,,Cookable; All; Small,,,Slow Pickup Decay,cookable
+5268,SpriggullDrumstick Full Cooked,33190,30,SpriggullDrumstick Full Cooked,0.35,-1,,,Cookable; All; Small,,,Slow Pickup Decay,cookable
+49918,SpriggullDrumstick Full Ripe,43430,30,SpriggullDrumstick Full Ripe,0.35,-1,,,Cookable; All; Small,,,Slow Pickup Decay,cookable
+10860,SpriggullDrumstick Half Burnt,10908,30,SpriggullDrumstick Half Burnt,0.2,-1,,,Cookable; All; Small; Projectile,,,Slow Pickup Decay,cookable
+8392,SpriggullDrumstick Half Cooked,8440,30,SpriggullDrumstick Half Cooked,0.2,-1,,,Cookable; All; Small; Projectile,,,Slow Pickup Decay,cookable
+5924,SpriggullDrumstick Half Ripe,5972,30,SpriggullDrumstick Half Ripe,0.2,-1,,,Cookable; All; Small; Projectile,,,Common Food,cookable
+17772,Spyglass,5170,,SpyGlass,0.8,0,Legendary,Utility,All; Small; Tool,,"parts: Dais Leather, Iron",Tool In One,off on simple servers
+984,Spyglass Long,64848,,SpyGlass Long,1,0,Legendary,Utility,All; Small; Tool,,,Tool In One,
+16780,Standard Side Pouch Attachment,7852,,Standard Side Pouch Attachment,1,-1,Epic,Utility,All; Small,,parts: Dais Red Leather,,
+11624,Standard Side Tool Attachment,59468,,Standard Side Tool Attachment,1,-1,Epic,Utility,All; Small,,"parts: Dais Leather, Iron",,
+10734,Steel Ingot,22222,30,Steel Alloy Ingot,1,-1,Rare,Resource,All; Small; Stackable; Ingot,,,Crafted Resource,"ingot, cast factor 3"
+10650,Stick,61674,50,Stick,0.05,1,Common,Resource,Small; All; Fuel; Torch,2 - Weak Durability,Oak,Common Resource,fuel 10 / 75
+21610,Stick Charred,20564,50,Stick Charred,0.05,1,Common,Resource,Small; All; Fuel; Torch,2 - Weak Durability,Oak,Used Fuel,fuel 1 / 75
+3188,Stick Training,61414,50,Stick Training,0.05,1,Common,Resource,Training Resource,,,,
+42568,Stone,61670,50,Stone,0.1,1,Common,Resource,All; Small; Stackable; Projectile; Pedestal Placeable,3 - Standard Durability,,Common Resource,
+45012,Stone Training,19490,30,Stone Training,0.1,1,Common,Resource,Training Resource,,,,
+14254,Table Placer,25418,30,Table Placer,1,1,,Resource,All; Small,,,,
+23312,Thick Great Sword Blade,25802,,Thick Great Sword Blade,2.5,4,Uncommon,Weapon End,All; Medium Tool; Weapon Part Standard,5 - Very Strong Durability,rolled metal (Iron),Tool Head,mould: Thick Great Sword Blade Mould
+57540,Thin Cloth Medium Square,34570,30,Thin Cloth Medium Square,0.05,-1,Rare,Resource,All; Small,,Canvas,Recipe,
+38366,Timber Bag,25122,,Timber Bag,0.75,4,Epic,Complete Tool,Back; Wall Hangable; Bag,,"parts: Dais Leather, Oak, Rope, Straw",Baggage,storage: Wooden Storage Dock x0.5
+19564,Timber Bag Side Pouch Attachment,7102,,Timber Side Pouch Attachment,1,-1,Epic,Utility,All; Small,,"parts: Oak, Rope",,storage: Wooden Storage Dock x0.5
+38636,Tomato Full Burnt,38742,30,Tomato Full Burnt,0.1,-1,Common,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+37992,Tomato Full Cooked,38098,30,Tomato Full Cooked,0.1,-1,Common,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+37348,Tomato Full Ripe,37454,30,Tomato Full Ripe,0.1,-1,Common,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+36704,Tomato Full Unripe,36810,30,Tomato Full Unripe,0.1,-1,Common,Food,All; Small; Cookable; Projectile,,,Slow Pickup Decay,cookable
+57640,Tomato Half Burnt,57698,30,Tomato Half Burnt,0.05,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+57236,Tomato Half Cooked,57294,30,Tomato Half Cooked,0.05,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+56832,Tomato Half Ripe,56890,30,Tomato Half Ripe,0.05,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+56428,Tomato Half Unripe,56486,30,Tomato Half Unripe,0.05,-1,Common,Food,All; Small; Cookable; Projectile,,,Fast Pickup Decay,cookable
+4784,Torch,56698,,Torch,1,4,Uncommon,Complete Tool,Medium Tool; All; Torch,,,,
+7822,Turabada Arm,15584,,Turabada Arm,3,10,Uncommon,Tool Part,All; Medium Tool,2 - Weak Durability,,,
+8264,Vacuum,8586,,Vacuum,6,-1,Rare,Utility,Back,,,,
+56464,Wakizashi,29856,,Wakizashi,3,4,Epic,Complete Tool,Medium Tool; All,3 - Standard Durability,,Tool In One,
+28548,Wakizashi Blade Part Full,17266,,Hebios Katana Blade Part Full,0.4,4,Uncommon,Weapon End,All; Medium Tool; Weapon Part Hebios,2 - Weak Durability,parts: Iron,,mould: Hebios Wakizashi Blade Mould
+38630,Walnut Tree Seed,44172,15,Walnut Tree Seed,0.02,-1,Rare,Resource,Small; All; Stackable; Forage,,,Common Resource,
+42968,War Hammer Head,9630,,WarHammer,2.5,10,Uncommon,Tool Part,All; Medium Tool; Weapon Part Standard,4 - Strong Durability,rolled metal (Iron),Tool Head,mould: War Hammer Head Mould
+33896,Water Potion Medium,23644,,Potion Medium,1,-1,Rare,Magical Resource,All; Small; Projectile,,,Utensil,
+2932,Wedge Training,53570,30,Wedge Training,2,1,Common,Resource,Training Resource,,,,
+18560,Wheel,,30,,1,-1,Common,,All; Small,,,,
+24016,White Gold Ingot,13158,30,White Gold Ingot,1,-1,Rare,Resource,All; Small; Stackable; Ingot,,White Gold Alloy,Crafted Resource,"ingot of White Gold Alloy, cast factor 6"
+65086,Woodcut Wedge,47118,50,Woodcut Wedge,0.075,1,Common,Resource,Small; All; Fuel,1 - Very Weak Durability,Oak,Common Resource,"fuel 10 / 75, burns into Woodcut Wedge Charred"
+49552,Woodcut Wedge Ashen,232,30,Woodcut Wedge Ashen,0.03,1,Common,Resource,Small; All; Fuel,1 - Very Weak Durability,Oak,Used Fuel,fuel 1 / 75
+32514,Woodcut Wedge Burnt,290,30,Woodcut Wedge Burnt,0.06,1,Common,Resource,Small; All; Fuel,1 - Very Weak Durability,Oak,Used Fuel,"fuel 200 / 75, burns into Woodcut Wedge Ashen"
+46842,Woodcut Wedge Charred,58068,30,Woodcut Wedge Charred,0.08,1,Common,Resource,Small; All; Fuel,1 - Very Weak Durability,Oak,Used Fuel,"fuel 350 / 75, burns into Woodcut Wedge Burnt"
+35364,Wooden Bag,30060,,Wooden Bag,0.4,4,Epic,Complete Tool,Back; Wall Hangable; Bag,,"parts: Oak, Straw",Equipment,
+49944,Wooden Bowl,25908,30,Wooden Bowl,0.3,-1,Common,Utility,All; Small,,,Utensil,
+1618,Wooden Bucket,63904,,Wooden Bucket,2,-1,Common,Utility,All; Hangable; Wall Hangable,,"parts: Iron, Oak",World Pickup,
+55230,Wooden Dice,45608,30,Wooden Dice,0.05,-1,Uncommon,Toy,All; Small; Stackable; Projectile,,Oak,Fast Pickup Decay,
+56890,Wooden Ladle,15274,,Wooden Ladle,0.5,-1,Common,Utility,All; Tool; Hangable; Wall Hangable; Cooking Utensil,,,Utensil,
+58350,Wooden Net,53540,,Wooden Net,2.5,4,Uncommon,Utility,Back; Medium Tool; All,,"parts: Oak, Rope, Straw",Equipment,
+37948,Wooden Short Sword,16448,,Wooden Short Sword,3,4,Common,Complete Tool,Medium Tool; All,3 - Standard Durability,Oak,Tool In One,
+38354,Wooden Stake,17262,30,Wooden Stake,0.1,-1,Common,Complete Tool,Small; All; Stackable,3 - Standard Durability,Oak,World Embed,stacks when crafted
+41010,Wooden Stirring Spoon,23950,,Wooden Stirring Spoon,0.1,-1,Common,Utility,All; Tool; Hangable; Wall Hangable,,,Utensil,
+25392,Wyrm Arm,46340,,Wyrm Arm,1,4,Rare,Complete Tool,Monster Part; All; Medium Tool,,,Tool In One,

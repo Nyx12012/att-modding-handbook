@@ -1314,7 +1314,7 @@ Save strings are read only when an entity is born, so a live object cannot be re
 ### What working with strings taught
 
 - Liquid colour in a string is a Unity float from 0 to 1 on all four channels. A 0 to 255 value spawns without error and clamps to 1, so the potion renders white. When a source value is over 1, divide the whole RGB triplet by 255 together, never one channel at a time.
-- A pouch holding 30 flint is one child prefab plus a `PickupDock` with `{dockedTypeHash, quantity, childIndex}`. `dockedTypeHash` is a runtime type hash, not the prefab hash (flint is prefab 39484, docked type 42570); for stackable items it equals the item registry hash.
+- A pouch holding 30 flint is one child prefab plus a `PickupDock` with `{dockedTypeHash, quantity, childIndex}`. `dockedTypeHash` is the hash of the docked item's `Item`, not the prefab hash (flint is prefab 39484, Item 42570); that holds for every item, stackable or not, and the item list (see `reference/item-list.md`) gives it for every item.
 - A live capture and a canonical re-encode of the same object both spawn. The canonical one is far shorter (a 2494-character capture re-encoded to 443 characters, its length field moving from 182 to 184).
 - In a liquid preset library, "recipe" is a bad name: logs about saved liquid presets, cooking recipes and crafting recipes then look alike.
 
@@ -3166,7 +3166,7 @@ A client menu of any kind meets three differences on the Quest build, verified l
 >
 > There is no managed Newtonsoft on the headset, so a Quest mod reads payloads with a small JSON reader of its own.
 >
-> `PrefabManager.AllPrefabs` filtered by `CanBeSpawnedThroughCommand` held 424 prefabs at first open on the headset, against 1,082 on PC. The cause is unknown.
+> A spawn list built from `PrefabManager.AllPrefabs`, filtered by `CanBeSpawnedThroughCommand` and with 36 prefabs left out by name, held 424 prefabs at first open on the headset, against 1,082 on PC. The PC figure is the 1,118 flagged prefabs on the prefab list (see `reference/prefab-list.md`) less those 36. The cause of the short headset list is unknown.
 
 The rules behind the first two are on the IL2CPP rules (see `quest/il2cpp-rules.md`).
 

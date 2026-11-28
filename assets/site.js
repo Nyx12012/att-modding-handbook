@@ -243,4 +243,41 @@
     });
     apply();
   }
+
+  var tableFilter = document.getElementById("table-filter");
+  if (tableFilter) {
+    var tableCount = document.getElementById("table-count");
+    var wraps = Array.prototype.filter.call(document.querySelectorAll(".table-wrap"), function (wrap) {
+      return (tableFilter.compareDocumentPosition(wrap) & 4) !== 0;
+    });
+    var groups = wraps.map(function (wrap) {
+      var head = wrap.previousElementSibling;
+      return {
+        wrap: wrap,
+        head: head && head.tagName === "H2" ? head : null,
+        rows: Array.prototype.map.call(wrap.querySelectorAll("tbody tr"), function (tr) {
+          return { tr: tr, text: tr.textContent.replace(/\s+/g, " ").toLowerCase() };
+        })
+      };
+    });
+    var total = groups.reduce(function (n, g) { return n + g.rows.length; }, 0);
+    var applyTable = function () {
+      var tokens = (tableFilter.value || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+      var shown = 0;
+      groups.forEach(function (g) {
+        var any = 0;
+        g.rows.forEach(function (row) {
+          var ok = tokens.every(function (t) { return row.text.indexOf(t) !== -1; });
+          row.tr.hidden = !ok;
+          if (ok) any++;
+        });
+        g.wrap.hidden = !any;
+        if (g.head) g.head.hidden = !any;
+        shown += any;
+      });
+      tableCount.textContent = tokens.length ? shown + " of " + total + " rows" : total + " rows";
+    };
+    tableFilter.addEventListener("input", applyTable);
+    applyTable();
+  }
 })();

@@ -1,0 +1,3549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Item list: every item hash · Reference · ATT Modding Handbook</title>
+<meta name="description" content="All 456 items of the PC build with their item hash, their item code and their stack size.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0782f' d='M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("att-docs-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="layout-doc" data-root="../">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html">
+    <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M5 9h17c2.8 0 5 1.6 6 4h-7.5c-.4 2.7-2 4.6-4.5 5.6V22h4v4H8v-4h4v-3.4C8.6 17.4 6 14.6 5 11z"/>
+    </svg>
+    <span class="brand-text">ATT Modding Handbook</span>
+  </a>
+  <div class="search">
+    <input id="search-input" type="search" placeholder="Search the handbook" aria-label="Search the handbook" autocomplete="off" spellcheck="false">
+    <kbd class="search-key">/</kbd>
+    <div class="search-results" id="search-results" hidden></div>
+  </div>
+  <button class="icon-btn" id="theme-btn" aria-label="Switch between light and dark">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 0 16V2z"/><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="Handbook sections">
+    <nav><ul class="nav-root"><li><a class="" href="../index.html">Home</a></li><li><details><summary><a class="sec" href="../start/index.html">Start here</a></summary><ul><li><a class="" href="../start/how-the-game-is-built.html">How the game is built</a></li><li><a class="" href="../start/pick-your-surface.html">Pick the right surface</a></li><li><a class="" href="../start/ecosystem.html">The modding ecosystem</a></li><li><a class="" href="../start/first-hour.html">Your first hour</a></li><li><a class="" href="../start/glossary.html">Glossary</a></li></ul></details></li><li><details><summary><a class="sec" href="../setup/index.html">Toolchain</a></summary><ul><li><a class="" href="../setup/pc-environment.html">Build environment for PC mods</a></li><li><a class="" href="../setup/reverse-engineering.html">Reverse engineering the game</a></li><li><a class="" href="../setup/runtime-probes.html">Runtime probes and a game reference index</a></li><li><a class="" href="../setup/project-layout.html">Project layout for one, two and three targets</a></li><li><a class="" href="../setup/packaging-and-release.html">Packaging and releasing a mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../server/index.html">Server mods</a></summary><ul><li><a class="" href="../server/tavernlib.html">TavernLib</a></li><li><a class="" href="../server/server-mod-anatomy.html">Anatomy of a server mod</a></li><li><a class="" href="../server/modules-and-commands.html">Modules and console commands</a></li><li><a class="" href="../server/console-binder.html">The console argument binder</a></li><li><a class="" href="../server/result-envelope.html">The result envelope and silent no-ops</a></li><li><a class="" href="../server/command-catalogue.html">Stock command catalogue</a></li><li><a class="" href="../server/players-and-identity.html">Players, connections and identity</a></li><li><a class="" href="../server/roles-and-permissions.html">Roles and permissions</a></li><li><a class="" href="../server/messaging-players.html">Messaging players from the server</a></li><li><a class="" href="../server/entities-and-prefabs.html">Entities, prefabs and hashes</a></li><li><a class="" href="../server/spawning.html">Spawning and save strings</a></li><li><a class="" href="../server/chunks.html">The chunk grid</a></li><li><a class="" href="../server/items-and-containers.html">Items, containers and inventory</a></li><li><a class="" href="../server/item-names.html">Item naming</a></li><li><a class="" href="../server/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../server/custom-messages.html">Custom network messages</a></li><li><a class="" href="../server/two-sided-mods.html">Designing a two-sided mod</a></li><li><a class="" href="../server/config-and-migration.html">Config and migration</a></li><li><a class="" href="../server/persistence-and-safety.html">Persistence, dry runs and undo</a></li><li><a class="" href="../server/large-mod-architecture.html">Organising a large server mod</a></li></ul></details></li><li><details><summary><a class="sec" href="../client/index.html">Client mods</a></summary><ul><li><a class="" href="../client/melonloader-on-att.html">MelonLoader on this game</a></li><li><a class="" href="../client/harmony-patterns.html">Harmony patterns that work</a></li><li><a class="" href="../client/vr-input-and-hands.html">VR input, hands and movement</a></li><li><a class="" href="../client/ui-surfaces.html">In-game UI surfaces</a></li><li><a class="" href="../client/quick-access-bubbles.html">Quick access bubbles</a></li><li><a class="" href="../client/tablet-pages.html">Tablet pages</a></li><li><a class="" href="../client/main-menu-and-boards.html">Main menu and boards</a></li><li><a class="" href="../client/social-and-chat.html">Friends, chat and cross-server identity</a></li><li><a class="" href="../client/hud-and-overlays.html">HUD, map overlays and nameplates</a></li><li><a class="" href="../client/graphics-and-performance.html">Graphics levers and performance</a></li><li><a class="" href="../client/lighting-post-recolour.html">Lighting, post-processing and recolour</a></li><li><a class="" href="../client/procedural-art-and-vfx.html">Procedural art and effects</a></li><li><a class="" href="../client/flatscreen-and-flycam.html">Flatscreen play and the flycam</a></li><li><a class="" href="../client/in-game-editors.html">In-game editors</a></li><li><a class="" href="../client/movement-experiments.html">Movement experiments: scale, swimming and solo play</a></li></ul></details></li><li><details><summary><a class="sec" href="../systems/index.html">Game systems</a></summary><ul><li><a class="" href="../systems/custom-content-limits.html">What a server can and cannot add</a></li><li><a class="" href="../systems/registry-injection.html">Registry injection</a></li><li><a class="" href="../systems/save-strings.html">Save strings</a></li><li><a class="" href="../systems/object-packs.html">Custom items from templates</a></li><li><a class="" href="../systems/models-from-blender.html">From a Blender model to an item</a></li><li><a class="" href="../systems/hats-and-cosmetics.html">Hats and cosmetics</a></li><li><a class="" href="../systems/cooking.html">Cooking internals</a></li><li><a class="" href="../systems/cooking-library.html">The cooking library</a></li><li><a class="" href="../systems/liquids-and-effects.html">Liquids, drinks and buff visuals</a></li><li><a class="" href="../systems/crafting-and-recipes.html">Crafting and recipes</a></li><li><a class="" href="../systems/smelting-and-metals.html">Smelting, moulds and metals</a></li><li><a class="" href="../systems/repair-and-durability.html">Repair and durability</a></li><li><a class="" href="../systems/containers-and-fixtures.html">Containers, fixtures and teleporters</a></li><li><a class="" href="../systems/books-and-boards.html">Books, pages and info boards</a></li><li><a class="" href="../systems/skills-and-progression.html">Skills and progression</a></li><li><a class="" href="../systems/worlds-and-scenes.html">Worlds and scenes</a></li><li><a class="" href="../systems/caves-domains-islands.html">Caves, domains and custom worlds</a></li><li><a class="" href="../systems/npcs-and-enemies.html">NPCs and enemies</a></li><li><a class="" href="../systems/weapons-and-projectiles.html">Weapons and projectiles</a></li><li><a class="" href="../systems/vehicles-and-physics.html">Vehicles and networked physics</a></li><li><a class="" href="../systems/fishing-food-survival.html">Fishing, food and survival</a></li><li><a class="" href="../systems/wave-modes.html">Building a wave survival mode</a></li><li><a class="" href="../systems/voice-and-audio.html">Voice and audio</a></li><li><a class="" href="../systems/proximity-voice.html">Case study: proximity voice</a></li><li><details><summary><a class="sec" href="../systems/magic/index.html">Magic and large systems</a></summary><ul><li><a class="" href="../systems/magic/circles-and-procedural-art.html">Circles and procedural art</a></li><li><a class="" href="../systems/magic/incantation-and-voice.html">Speech recognition input</a></li><li><a class="" href="../systems/magic/spells-and-effects.html">Server effects and custom stats</a></li><li><a class="" href="../systems/magic/skill-tree-and-shrine.html">Custom skill trees and shrines</a></li><li><a class="" href="../systems/magic/mixed-servers.html">Mixed servers</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../quest/index.html">Quest mods</a></summary><ul><li><a class="" href="../quest/the-quest-build.html">The Quest build</a></li><li><a class="" href="../quest/setup.html">Setting up for Quest modding</a></li><li><a class="" href="../quest/first-quest-mod.html">Your first Quest mod</a></li><li><a class="" href="../quest/il2cpp-rules.html">IL2CPP rules for this game</a></li><li><a class="" href="../quest/harmony-on-quest.html">Harmony on Quest</a></li><li><a class="" href="../quest/assets-on-quest.html">Assets on Quest</a></li><li><a class="" href="../quest/joining-community-servers.html">Joining community servers from Quest</a></li><li><a class="" href="../quest/mods-board.html">Delivering mods: the board and the catalog</a></li><li><a class="" href="../quest/headset-operations.html">Headset operations with adb</a></li><li><a class="" href="../quest/pc-content-on-quest.html">PC content on Quest</a></li><li><a class="" href="../quest/forest-and-overworld.html">Case study: the forest and the overworld on Quest</a></li><li><a class="" href="../quest/performance-on-quest.html">Performance on Quest</a></li><li><a class="" href="../quest/testing-quest-mods.html">Testing Quest mods</a></li><li><a class="" href="../quest/quest-traps.html">Quest trap list</a></li></ul></details></li><li><details><summary><a class="sec" href="../porting/index.html">Porting PC mods to Quest</a></summary><ul><li><a class="" href="../porting/step-by-step.html">A port, step by step</a></li><li><a class="" href="../porting/translation-table.html">Mono to IL2CPP translation table</a></li><li><a class="" href="../porting/toolkit.html">The porting toolkit</a></li><li><a class="" href="../porting/publishing-a-port.html">Publishing a port</a></li><li><a class="" href="../porting/checklist.html">Port review checklist</a></li><li><details><summary><a class="sec" href="../porting/case-studies/index.html">Port case studies</a></summary><ul><li><a class="" href="../porting/case-studies/customrecipesapi.html">Custom Recipes API</a></li><li><a class="" href="../porting/case-studies/metalhandlemoulds.html">Metal Handle Moulds</a></li><li><a class="" href="../porting/case-studies/stingerreadded.html">Stinger Readded</a></li><li><a class="" href="../porting/case-studies/customskillsapi-and-handonside.html">Custom Skills API and Hand On Side</a></li><li><a class="" href="../porting/case-studies/synclib.html">SyncLib</a></li><li><a class="" href="../porting/case-studies/skilltreepages.html">Skill Tree Pages</a></li><li><a class="" href="../porting/case-studies/repairshop.html">Repair Shop</a></li><li><a class="" href="../porting/case-studies/portalgun.html">Portal Gun</a></li><li><a class="" href="../porting/case-studies/satchel.html">Satchel</a></li><li><a class="" href="../porting/case-studies/gourdhoops.html">Gourd Hoops</a></li><li><a class="" href="../porting/case-studies/hydrateordierate.html">Hydrate or Dierate</a></li><li><a class="" href="../porting/case-studies/armor.html">Armor on Quest</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../launcher/index.html">Launcher and tools</a></summary><ul><li><a class="" href="../launcher/launcher-overview.html">TavernLauncher and TavernKeeper</a></li><li><a class="" href="../launcher/launcher-versions.html">Launcher versions and what broke</a></li><li><a class="" href="../launcher/writing-addons.html">Writing a launcher addon</a></li><li><a class="" href="../launcher/addon-traps.html">Addon traps</a></li><li><a class="" href="../launcher/addon-catalogue.html">Addon catalogue</a></li><li><a class="" href="../launcher/modpacks.html">Modpacks and profiles</a></li><li><a class="" href="../launcher/editor-tooling.html">Editor tooling</a></li></ul></details></li><li><details><summary><a class="sec" href="../integration/index.html">Outside the game</a></summary><ul><li><a class="" href="../integration/console-transports.html">Reaching the console</a></li><li><a class="" href="../integration/auth-and-tokens.html">Auth and tokens</a></li><li><a class="" href="../integration/event-feed.html">The event feed</a></li><li><a class="" href="../integration/game-channel.html">The game channel link</a></li><li><a class="" href="../integration/client-libraries.html">Client libraries</a></li><li><a class="" href="../integration/security-posture.html">Security posture</a></li><li><a class="" href="../integration/discord-bots.html">Discord bots</a></li><li><a class="" href="../integration/in-game-bots.html">In-game bots</a></li><li><a class="" href="../integration/admin-panels.html">Web admin panels</a></li><li><a class="" href="../integration/webhooks-from-the-server.html">Webhooks from inside the server</a></li></ul></details></li><li><details><summary><a class="sec" href="../hosting/index.html">Hosting and operations</a></summary><ul><li><a class="" href="../hosting/running-a-server.html">Running a community server</a></li><li><a class="" href="../hosting/join-path-and-config.html">The join path and server config</a></li><li><a class="" href="../hosting/join-triage.html">Join triage</a></li><li><a class="" href="../hosting/deploying-mods.html">Deploying mods to a live server</a></li><li><a class="" href="../hosting/server-performance.html">Server performance</a></li><li><a class="" href="../hosting/server-trust.html">Server trust</a></li><li><a class="" href="../hosting/version-compatibility.html">Version compatibility for server owners</a></li></ul></details></li><li><details><summary><a class="sec" href="../testing/index.html">Testing</a></summary><ul><li><a class="" href="../testing/offline-suites.html">Offline check suites</a></li></ul></details></li><li><details><summary><a class="sec" href="../traps/index.html">Traps</a></summary><ul><li><a class="" href="../traps/symptom-index.html">Symptom index</a></li><li><a class="" href="../traps/console.html">Console and commands</a></li><li><a class="" href="../traps/items-entities-world.html">Items, entities and the world</a></li><li><a class="" href="../traps/stats-health-buffs.html">Stats, health and buffs</a></li><li><a class="" href="../traps/progression-and-registries.html">Progression and registries</a></li><li><a class="" href="../traps/config-and-migration.html">Config and migration</a></li><li><a class="" href="../traps/client-mods-and-vr.html">Client mods and VR</a></li><li><a class="" href="../traps/build-and-reverse-engineering.html">Build, reverse engineering and file scanning</a></li><li><a class="" href="../traps/tests-and-verification.html">Tests and verification</a></li><li><a class="" href="../traps/deploy-and-hosting.html">Deploy, hosting and operations</a></li><li><a class="" href="../traps/launcher-addons.html">Launcher addons</a></li><li><a class="" href="../traps/networking-and-integration.html">Networking and integration</a></li><li><a class="" href="../traps/admin-surfaces.html">Two-step writes and admin surfaces</a></li><li><a class="" href="../traps/measurement-and-voice.html">Measurement, voice and client actions</a></li><li><details><summary><a class="sec" href="../traps/dead-ends/index.html">Dead ends</a></summary><ul><li><a class="" href="../traps/dead-ends/client.html">Client dead ends</a></li><li><a class="" href="../traps/dead-ends/server-and-content.html">Server and content dead ends</a></li><li><a class="" href="../traps/dead-ends/platform-and-networking.html">Platform and networking dead ends</a></li><li><a class="" href="../traps/dead-ends/progression-and-magic.html">Progression dead ends</a></li><li><a class="" href="../traps/dead-ends/tooling-and-process.html">Tooling and process dead ends</a></li></ul></details></li></ul></details></li><li><a class="sec" href="../mods/index.html">Mod catalog</a></li><li><details><summary><a class="sec" href="../history/index.html">Lessons and studies</a></summary><ul><li><a class="" href="../history/lessons.html">Working habits that paid off</a></li><li><details><summary><a class="sec" href="../history/studies/index.html">Feasibility studies</a></summary><ul><li><a class="" href="../history/studies/custom-models-and-textures.html">Custom models and textures</a></li><li><a class="" href="../history/studies/overhaul-modpack.html">A modpack-scale overhaul</a></li><li><a class="" href="../history/studies/server-multicore.html">A multicore server</a></li><li><a class="" href="../history/studies/mixed-and-any-connect.html">Mixed servers and any-connect crafting</a></li><li><a class="" href="../history/studies/client-apis-and-dev-links.html">Client libraries, shared channels and hot loading</a></li><li><a class="" href="../history/studies/ideas-backlog.html">Ideas backlog</a></li></ul></details></li></ul></details></li><li><details><summary><a class="sec" href="../ai/index.html">AI skill pack</a></summary><ul><li><a class="" href="../ai/using-the-skill.html">Using the AI skill pack</a></li><li><a class="" href="../ai/prompts.html">Prompts that work</a></li><li><a class="" href="../ai/volumes.html">Files and volumes</a></li></ul></details></li><li><details open><summary><a class="sec" href="index.html">Reference</a></summary><ul><li><a class="" href="runtime-and-versions.html">Runtime and version matrix</a></li><li><a class="" href="ports.html">Network ports</a></li><li><a class="" href="message-numbers.html">Message number registry</a></li><li><a class="" href="hash-ranges.html">Hash registry</a></li><li><a class="" href="prefab-data.html">Prefab and component data</a></li><li><a class="" href="item-numbers.html">Item codes and hashes</a></li><li><a class="" href="prefab-list.html">Prefab list</a></li><li><a class="" href="item-list.html" aria-current="page">Item list</a></li><li><a class="" href="item-details.html">Item details</a></li><li><a class="" href="item-classes.html">Durability and decay</a></li><li><a class="" href="physical-materials.html">Physical materials</a></li><li><a class="" href="site-map.html">Site map</a></li></ul></details></li></ul></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="content" class="content">
+    <div class="crumbs"><a href="../index.html">Home</a> <span class="sep">/</span> <a href="index.html">Reference</a></div>
+    <article class="doc">
+      <h1>Item list: every item hash</h1>
+      <p class="lead">All 456 items of the PC build with their item hash, their item code and their stack size.</p>
+      <p>Every entry in the <code>Item</code> registry of PC build 1.7.2.1.42203, read from the running game on a client and on a dedicated server, which agree row for row. What the two numbers are and which one a command or a field wants is on <a href="item-numbers.html">item codes and item hashes</a>.</p>
+<ul>
+<li><strong>Item hash</strong> is the number on the item's own <code>Item</code> asset: what a dock stores as <code>dockedTypeHash</code> for a docked pickup of this item and what <code>HashedGeneralValue&lt;Item&gt;.Get(uint)</code> takes.</li>
+<li><strong>Item code</strong> is the hash of the prefab the item names in <code>prefabHash</code>, the prefab the game spawns when it has only the item to go by, as loot does. It is never the same number as the item hash. <code>none</code> means the item names no prefab, and <code>not in the registry</code> in the last column means it names a prefab this build does not ship; together that is 33 items.</li>
+<li><strong>Stack</strong> is the item's <code>dockedStackSize</code>, how many of it make one stack. It is filled for the 259 stackable items.</li>
+<li><strong>Prefab name</strong> is filled for the 61 items whose prefab is spelt differently, such as the item <code>Coin</code> on the prefab <code>GoldCoin</code>. <code>spawn</code> goes by the prefab name.</li>
+</ul>
+<p>Weight, size, rarity, tags, durability, material and decay of every item are on <a href="item-details.html">item details</a>.</p>
+<p>The same table as a file: <a href="../downloads/att-items.csv">att-items.csv</a>. Everything in one file: <a href="../downloads/att-items.json">att-items.json</a>. Every prefab, with or without an item, is on the <a href="prefab-list.html">prefab list</a>.</p>
+<div class="catalog-tools"><input id="table-filter" type="search" placeholder="Type a name or a number" aria-label="Filter the tables on this page"></div><p class="muted" id="table-count"></p><h2 id="a">A<a class="anchor" href="#a" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple Core Burnt</td>
+<td>17642</td>
+<td>50484</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Apple Core Cooked</td>
+<td>17634</td>
+<td>15500</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Apple Core Ripe</td>
+<td>18406</td>
+<td>902</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Apple Core Unripe</td>
+<td>25584</td>
+<td>31614</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Apple Full Burnt</td>
+<td>14896</td>
+<td>62102</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Apple Full Cooked</td>
+<td>12286</td>
+<td>14844</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Apple Full Ripe</td>
+<td>9502</td>
+<td>40010</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Apple Full Unripe</td>
+<td>6606</td>
+<td>6740</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Apple Half Burnt</td>
+<td>3798</td>
+<td>65526</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Apple Half Cooked</td>
+<td>1342</td>
+<td>2000</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Apple Half Ripe</td>
+<td>64422</td>
+<td>7278</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Apple Half Unripe</td>
+<td>61966</td>
+<td>62012</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Arrow</td>
+<td>25064</td>
+<td>56460</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Arrow Dud Training</td>
+<td>4268</td>
+<td>8858</td>
+<td>30</td>
+<td>Arrow Training Dud</td>
+</tr>
+<tr>
+<td>Arrow Shaft</td>
+<td>39982</td>
+<td>29772</td>
+<td>30</td>
+<td>Arrow Shaft Wooden</td>
+</tr>
+<tr>
+<td>Arrow Shaft Training</td>
+<td>3016</td>
+<td>36772</td>
+<td>30</td>
+<td>Arrow Shaft Wooden Training</td>
+</tr>
+<tr>
+<td>Arrow Training</td>
+<td>4018</td>
+<td>56460</td>
+<td>30</td>
+<td>Arrow</td>
+</tr>
+<tr>
+<td>Ash Tree Seed</td>
+<td>38612</td>
+<td>35274</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr>
+<td>Axe Head Curve</td>
+<td>30918</td>
+<td>50322</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Axe Head Felling</td>
+<td>28524</td>
+<td>9918</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Axe Head GreatCurve</td>
+<td>4200</td>
+<td>10056</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Axe Head LShape</td>
+<td>34982</td>
+<td>17400</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="b">B<a class="anchor" href="#b" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Babu Leg Bone</td>
+<td>3636</td>
+<td>32526</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Babu Leg Full Burnt</td>
+<td>52634</td>
+<td>64844</td>
+<td>10</td>
+<td></td>
+</tr>
+<tr>
+<td>Babu Leg Full Cooked</td>
+<td>48126</td>
+<td>42916</td>
+<td>10</td>
+<td></td>
+</tr>
+<tr>
+<td>Babu Leg Full Ripe</td>
+<td>40732</td>
+<td>2562</td>
+<td>10</td>
+<td></td>
+</tr>
+<tr>
+<td>Babu Leg Half Burnt</td>
+<td>50224</td>
+<td>50328</td>
+<td>20</td>
+<td></td>
+</tr>
+<tr>
+<td>Babu Leg Half Cooked</td>
+<td>50232</td>
+<td>50326</td>
+<td>20</td>
+<td></td>
+</tr>
+<tr>
+<td>Babu Leg Half Ripe</td>
+<td>50240</td>
+<td>50252</td>
+<td>20</td>
+<td></td>
+</tr>
+<tr>
+<td>Bag</td>
+<td>52218</td>
+<td>35324</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Barrel Bag</td>
+<td>24794</td>
+<td>19354</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Birch Tree Seed</td>
+<td>38618</td>
+<td>55274</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr>
+<td>Blueberry Bite Burnt</td>
+<td>53602</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Blueberry Bite Cooked</td>
+<td>51290</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Blueberry Bite Ripe</td>
+<td>48944</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Blueberry Bite Unripe</td>
+<td>46598</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Blueberry Full Burnt</td>
+<td>49844</td>
+<td>49890</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Blueberry Full Cooked</td>
+<td>47422</td>
+<td>47468</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Blueberry Full Ripe</td>
+<td>44966</td>
+<td>45012</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Blueberry Full Unripe</td>
+<td>42510</td>
+<td>42556</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Bone Spike</td>
+<td>13970</td>
+<td>61488</td>
+<td>30</td>
+<td>Small Bone Spike</td>
+</tr>
+<tr>
+<td>Book</td>
+<td>15094</td>
+<td>44174</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bow</td>
+<td>15284</td>
+<td>56546</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bow Blade</td>
+<td>11760</td>
+<td>27416</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bow String</td>
+<td>52926</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bronze Ingot</td>
+<td>28640</td>
+<td>26316</td>
+<td>30</td>
+<td>Bronze Alloy Ingot</td>
+</tr>
+<tr>
+<td>Brown Mushroom Shield</td>
+<td>59166</td>
+<td>17258</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Bung</td>
+<td>20048</td>
+<td>8050</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>Buran Resin</td>
+<td>19046</td>
+<td>15570</td>
+<td>30</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="c">C<a class="anchor" href="#c" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camera</td>
+<td>35382</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Candy Cane</td>
+<td>27268</td>
+<td>27314</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Candy Cane Knife</td>
+<td>8088</td>
+<td>7676</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Carrot Full Burnt</td>
+<td>62276</td>
+<td>62634</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Carrot Full Cooked</td>
+<td>60384</td>
+<td>60742</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Carrot Full Ripe</td>
+<td>58480</td>
+<td>58838</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Carrot Full Unripe</td>
+<td>56576</td>
+<td>56934</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Carrot Half Burnt</td>
+<td>64088</td>
+<td>64146</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Carrot Half Cooked</td>
+<td>63700</td>
+<td>63758</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Carrot Half Ripe</td>
+<td>63296</td>
+<td>63354</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Carrot Half Unripe</td>
+<td>62892</td>
+<td>62950</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Carsi Ingot</td>
+<td>24084</td>
+<td>60868</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Carved Pumpkin Smelter</td>
+<td>41856</td>
+<td>27322</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Cauldron</td>
+<td>25660</td>
+<td>45082</td>
+<td></td>
+<td>Cauldron Medium</td>
+</tr>
+<tr>
+<td>Chisel</td>
+<td>3168</td>
+<td>44380</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Chocolate Easter Egg</td>
+<td>64118</td>
+<td>30164</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Clipboard</td>
+<td>39588</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Coal</td>
+<td>42618</td>
+<td>19658</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Coal Ash</td>
+<td>42736</td>
+<td>2792</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Coal Training</td>
+<td>45430</td>
+<td>51610</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Coin</td>
+<td>39398</td>
+<td>61648</td>
+<td>100</td>
+<td>GoldCoin</td>
+</tr>
+<tr>
+<td>Copper Ingot</td>
+<td>5802</td>
+<td>32850</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Copper Ore</td>
+<td>42614</td>
+<td>2484</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr>
+<td>Craft Piece Side 1Way Item</td>
+<td>29156</td>
+<td>1274</td>
+<td>15</td>
+<td>Craft Piece Side 1Way</td>
+</tr>
+<tr>
+<td>Craft Piece Side 2Way Item</td>
+<td>29164</td>
+<td>24046</td>
+<td>15</td>
+<td>Craft Piece Side 2Way</td>
+</tr>
+<tr>
+<td>Craft Piece Side 4Way Item</td>
+<td>29172</td>
+<td>32160</td>
+<td>15</td>
+<td>Craft Piece Side 4Way</td>
+</tr>
+<tr>
+<td>Craft Piece SideFlat 1Way Item</td>
+<td>29148</td>
+<td>38606</td>
+<td>15</td>
+<td>Craft Piece Side Flat 1Way</td>
+</tr>
+<tr>
+<td>Craft Piece SideFlat 2Way Item</td>
+<td>29122</td>
+<td>26748</td>
+<td>15</td>
+<td>Craft Piece SideFlat 2Way</td>
+</tr>
+<tr>
+<td>Crystal Gem Blue</td>
+<td>45754</td>
+<td>8002</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr>
+<td>Crystal Lance Blue</td>
+<td>45046</td>
+<td>23400</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Crystal Pick Blue</td>
+<td>8752</td>
+<td>2924</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Crystal Shard Blue</td>
+<td>7824</td>
+<td>7092</td>
+<td>90</td>
+<td></td>
+</tr>
+<tr>
+<td>Crystal Sword Blue</td>
+<td>21398</td>
+<td>56894</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Curled Wooden Handle</td>
+<td>16158</td>
+<td>64172</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="d">D<a class="anchor" href="#d" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dagger Blade Curved</td>
+<td>13684</td>
+<td>9704</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Dagger Blade Edgy</td>
+<td>59506</td>
+<td>49402</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Dagger Blade Round</td>
+<td>38432</td>
+<td>56720</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Dagger Blade Wide</td>
+<td>27432</td>
+<td>54482</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Dais Meat Full Burnt</td>
+<td>47254</td>
+<td>41870</td>
+<td>10</td>
+<td></td>
+</tr>
+<tr>
+<td>Dais Meat Full Cooked</td>
+<td>47262</td>
+<td>43452</td>
+<td>10</td>
+<td></td>
+</tr>
+<tr>
+<td>Dais Meat Full Ripe</td>
+<td>47270</td>
+<td>47394</td>
+<td>10</td>
+<td></td>
+</tr>
+<tr>
+<td>Dais Meat Half Burnt</td>
+<td>47278</td>
+<td>43674</td>
+<td>20</td>
+<td></td>
+</tr>
+<tr>
+<td>Dais Meat Half Cooked</td>
+<td>47286</td>
+<td>43502</td>
+<td>20</td>
+<td></td>
+</tr>
+<tr>
+<td>Dais Meat Half Ripe</td>
+<td>47294</td>
+<td>43294</td>
+<td>20</td>
+<td></td>
+</tr>
+<tr>
+<td>Darksteel Ingot</td>
+<td>50292</td>
+<td>57556</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Debug Net</td>
+<td>65102</td>
+<td>12632</td>
+<td></td>
+<td>not in the registry</td>
+</tr>
+<tr>
+<td>DebugArrow</td>
+<td>40108</td>
+<td>34892</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>DebugPlayerStone</td>
+<td>13618</td>
+<td>62120</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>DebugTool</td>
+<td>4248</td>
+<td>16078</td>
+<td></td>
+<td>not in the registry</td>
+</tr>
+<tr>
+<td>Dragonfly</td>
+<td>15142</td>
+<td>54404</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Dragonfly Corpse</td>
+<td>47362</td>
+<td>43552</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Duplicate Paper</td>
+<td>5490</td>
+<td>37066</td>
+<td></td>
+<td>Paper</td>
+</tr>
+<tr>
+<td>Dynamite</td>
+<td>6856</td>
+<td>31326</td>
+<td>5</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="e">E<a class="anchor" href="#e" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Easter Egg 01</td>
+<td>49422</td>
+<td>55462</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Easter Egg 02</td>
+<td>32876</td>
+<td>57998</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Easter Egg 03</td>
+<td>32884</td>
+<td>20128</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Easter Egg 04</td>
+<td>32892</td>
+<td>21558</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Edge Curved Blade</td>
+<td>27754</td>
+<td>11938</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Edge Long Curve Blade</td>
+<td>31890</td>
+<td>17478</td>
+<td></td>
+<td>Edge Blade Long Curve</td>
+</tr>
+<tr>
+<td>Edge Short Curve Blade</td>
+<td>37942</td>
+<td>20892</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Edge Straight Blade</td>
+<td>34578</td>
+<td>30124</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Eggplant Full Burnt</td>
+<td>54948</td>
+<td>55030</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Eggplant Full Cooked</td>
+<td>54424</td>
+<td>54506</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Eggplant Full Ripe</td>
+<td>53900</td>
+<td>53982</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Eggplant Full Unripe</td>
+<td>53376</td>
+<td>53458</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Eggplant Half Burnt</td>
+<td>62488</td>
+<td>62546</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Eggplant Half Cooked</td>
+<td>62084</td>
+<td>62142</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Eggplant Half Ripe</td>
+<td>61680</td>
+<td>61738</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Eggplant Half Unripe</td>
+<td>61276</td>
+<td>61334</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Evinon Steel Ingot</td>
+<td>32224</td>
+<td>32198</td>
+<td>30</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="f">F<a class="anchor" href="#f" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feather Red Training</td>
+<td>3900</td>
+<td>80</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Fingernails</td>
+<td>23374</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Firebug</td>
+<td>10252</td>
+<td>40478</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Firework</td>
+<td>44786</td>
+<td>40748</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed Light Bag Attachment</td>
+<td>52120</td>
+<td>1056</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Flashlight Lantern</td>
+<td>23926</td>
+<td>23642</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Flint</td>
+<td>42570</td>
+<td>39484</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Flint Training</td>
+<td>54560</td>
+<td>2356</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Flower Blue</td>
+<td>37312</td>
+<td>23514</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Flower Red</td>
+<td>59174</td>
+<td>61634</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Forage Bag Side Pouch Attachment</td>
+<td>19570</td>
+<td>32874</td>
+<td></td>
+<td>Forage Side Pouch Attachment</td>
+</tr>
+<tr>
+<td>Forage Basket Bag</td>
+<td>39858</td>
+<td>39880</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="g">G<a class="anchor" href="#g" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Garlic Full Burnt</td>
+<td>52876</td>
+<td>52934</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Garlic Full Cooked</td>
+<td>52472</td>
+<td>52530</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Garlic Full Ripe</td>
+<td>51556</td>
+<td>52126</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Garlic Full Unripe</td>
+<td>49096</td>
+<td>49162</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Garlic Half Burnt</td>
+<td>60872</td>
+<td>60930</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Garlic Half Cooked</td>
+<td>60468</td>
+<td>60526</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Garlic Half Ripe</td>
+<td>60064</td>
+<td>60122</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Garlic Half Unripe</td>
+<td>59660</td>
+<td>59718</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Geode Half 01</td>
+<td>26494</td>
+<td>29678</td>
+<td>5</td>
+<td>Geode Tier 1 Half 01</td>
+</tr>
+<tr>
+<td>Geode Half 02</td>
+<td>26236</td>
+<td>38512</td>
+<td>5</td>
+<td>Geode Tier 1 Half 02</td>
+</tr>
+<tr>
+<td>Geode Item</td>
+<td>45388</td>
+<td>59336</td>
+<td>30</td>
+<td>Geode Tier 1</td>
+</tr>
+<tr>
+<td>Gold Ingot</td>
+<td>17090</td>
+<td>30092</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Gold Ore</td>
+<td>5732</td>
+<td>61650</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr>
+<td>Gotera Seedling Orb</td>
+<td>904</td>
+<td>59342</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Gourd Canteen</td>
+<td>31744</td>
+<td>29032</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Grass Clump</td>
+<td>21722</td>
+<td>57872</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Great Sword Blade</td>
+<td>3666</td>
+<td>63886</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Guard</td>
+<td>6662</td>
+<td>51672</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Guard Fancy</td>
+<td>20860</td>
+<td>62140</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Guard Handle</td>
+<td>55222</td>
+<td>43186</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Guard Hemisphere</td>
+<td>45818</td>
+<td>34428</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Guard Pointy End</td>
+<td>50796</td>
+<td>28160</td>
+<td>30</td>
+<td>Guard Pointy Ends</td>
+</tr>
+<tr>
+<td>Guard Round End</td>
+<td>44282</td>
+<td>21776</td>
+<td>30</td>
+<td>Guard Round Ends</td>
+</tr>
+<tr>
+<td>Guard Straight End</td>
+<td>27204</td>
+<td>17348</td>
+<td>30</td>
+<td>Guard Straight Ends</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="h">H<a class="anchor" href="#h" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hammer</td>
+<td>4738</td>
+<td>61660</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hammer Head</td>
+<td>32966</td>
+<td>43146</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hammer Head Small</td>
+<td>14274</td>
+<td>15476</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Bow</td>
+<td>1058</td>
+<td>64410</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Fist</td>
+<td>46034</td>
+<td>22988</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Large Branch</td>
+<td>56114</td>
+<td>61098</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Large Cool</td>
+<td>40154</td>
+<td>25290</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Large Standard</td>
+<td>49052</td>
+<td>43252</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Long Straight</td>
+<td>61630</td>
+<td>20300</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Medium Branch</td>
+<td>56088</td>
+<td>61400</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Medium Cool</td>
+<td>25450</td>
+<td>61856</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Medium Curved</td>
+<td>22576</td>
+<td>19316</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Medium Ridged</td>
+<td>39038</td>
+<td>60598</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Medium Standard</td>
+<td>8410</td>
+<td>41438</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Medium Straight</td>
+<td>19768</td>
+<td>19180</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Round Fist</td>
+<td>53676</td>
+<td>3506</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Short</td>
+<td>34662</td>
+<td>42230</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Short C Curve</td>
+<td>36240</td>
+<td>34898</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Short Cool</td>
+<td>61562</td>
+<td>5920</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Short Pointy End</td>
+<td>19208</td>
+<td>28636</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Short S Curve</td>
+<td>32694</td>
+<td>27820</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Short Taper</td>
+<td>45036</td>
+<td>24198</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Spear</td>
+<td>2572</td>
+<td>20640</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Handle Tonfa</td>
+<td>61254</td>
+<td>57838</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hard Metal Small Bits</td>
+<td>22564</td>
+<td>62594</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Hard Plate Metal Medium Square</td>
+<td>52156</td>
+<td>50988</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Healing Pod</td>
+<td>45470</td>
+<td>44360</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr>
+<td>Heavy Machinery Handle</td>
+<td>10178</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Guard</td>
+<td>51718</td>
+<td>5144</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Handle Katana</td>
+<td>49826</td>
+<td>53200</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Handle Kunai</td>
+<td>26314</td>
+<td>18456</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Handle Naginata</td>
+<td>36724</td>
+<td>24220</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Handle Wakizashi</td>
+<td>60840</td>
+<td>47662</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Katana Blade</td>
+<td>43412</td>
+<td>17174</td>
+<td></td>
+<td>Metal Hebios Katana Blade</td>
+</tr>
+<tr>
+<td>Hebios Katana Blade Part 01</td>
+<td>17402</td>
+<td>12388</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Katana Blade Part 02</td>
+<td>17408</td>
+<td>12386</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Naginata Blade</td>
+<td>18356</td>
+<td>15124</td>
+<td></td>
+<td>Metal Hebios Naginata Blade</td>
+</tr>
+<tr>
+<td>Hebios Naginata Blade Part 01</td>
+<td>17338</td>
+<td>17238</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Naginata Blade Part 02</td>
+<td>17378</td>
+<td>42894</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Sai Blade</td>
+<td>11660</td>
+<td>53124</td>
+<td></td>
+<td>Metal Hebios Sai Blade</td>
+</tr>
+<tr>
+<td>Hebios Sai Blade Part 01</td>
+<td>62068</td>
+<td>57048</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Sai Blade Part 02</td>
+<td>1350</td>
+<td>56830</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Wakizashi Blade</td>
+<td>3414</td>
+<td>48902</td>
+<td></td>
+<td>Metal Hebios Wakizashi Blade</td>
+</tr>
+<tr>
+<td>Hebios Wakizashi Blade Part 01</td>
+<td>54988</td>
+<td>49774</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>Hebios Wakizashi Blade Part 02</td>
+<td>59494</td>
+<td>50184</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>Hoarder Bag</td>
+<td>5714</td>
+<td>54214</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="i">I<a class="anchor" href="#i" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Iron Ingot</td>
+<td>7204</td>
+<td>23012</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Iron Key</td>
+<td>49402</td>
+<td>39744</td>
+<td>30</td>
+<td>Key Standard</td>
+</tr>
+<tr>
+<td>Iron Ore</td>
+<td>42566</td>
+<td>61652</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr>
+<td>ItemShooter</td>
+<td>58148</td>
+<td>17048</td>
+<td></td>
+<td>not in the registry</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="k">K<a class="anchor" href="#k" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ka Karimata</td>
+<td>8422</td>
+<td>960</td>
+<td>30</td>
+<td>Ka Karimata Arrow</td>
+</tr>
+<tr>
+<td>Katana</td>
+<td>8488</td>
+<td>34994</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Katana Blade Part Full</td>
+<td>19994</td>
+<td>17266</td>
+<td></td>
+<td>Hebios Katana Blade Part Full</td>
+</tr>
+<tr>
+<td>Kunai</td>
+<td>8518</td>
+<td>32002</td>
+<td>30</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="l">L<a class="anchor" href="#l" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lantern</td>
+<td>25946</td>
+<td>41760</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Large Guard Rectangle</td>
+<td>45306</td>
+<td>9304</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Large Guard TShape</td>
+<td>48740</td>
+<td>23552</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Large Guard Wedge</td>
+<td>47906</td>
+<td>39010</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Large Longsword Blade</td>
+<td>31474</td>
+<td>56124</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Large Spiked Wooden Club</td>
+<td>38078</td>
+<td>55914</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Large Sword</td>
+<td>61520</td>
+<td>8374</td>
+<td></td>
+<td>not in the registry</td>
+</tr>
+<tr>
+<td>Light Pickup</td>
+<td>4318</td>
+<td>none</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Log Mallet</td>
+<td>11082</td>
+<td>42518</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Log Mallet v02</td>
+<td>23508</td>
+<td>42030</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="m">M<a class="anchor" href="#m" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menu Token</td>
+<td>38474</td>
+<td>none</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Metal Bow</td>
+<td>64508</td>
+<td>25100</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Metal Hammer Head</td>
+<td>35212</td>
+<td>22876</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Metal Tap</td>
+<td>15966</td>
+<td>17334</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Metal Wall Hook</td>
+<td>19156</td>
+<td>18972</td>
+<td>30</td>
+<td>UnplacedMetalWallHook</td>
+</tr>
+<tr>
+<td>Microphone</td>
+<td>47350</td>
+<td>none</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Modular Bag (Obsolete)</td>
+<td>19888</td>
+<td>12060</td>
+<td></td>
+<td>not in the registry</td>
+</tr>
+<tr>
+<td>Modular Hook</td>
+<td>60202</td>
+<td>60188</td>
+<td></td>
+<td>not in the registry</td>
+</tr>
+<tr>
+<td>Modular Sack</td>
+<td>33698</td>
+<td>8344</td>
+<td></td>
+<td>not in the registry</td>
+</tr>
+<tr>
+<td>Mould</td>
+<td>22870</td>
+<td>14826</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Mould Hebios</td>
+<td>10880</td>
+<td>22498</td>
+<td></td>
+<td>Hebios Crafted Mould</td>
+</tr>
+<tr>
+<td>Mould Standard</td>
+<td>44232</td>
+<td>38578</td>
+<td></td>
+<td>Standard Crafted Mould</td>
+</tr>
+<tr>
+<td>MRK Fuel Core</td>
+<td>35696</td>
+<td>65358</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MRK Molten Core</td>
+<td>36626</td>
+<td>51764</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MRK Puzzle Core 01</td>
+<td>18310</td>
+<td>14158</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>MRK Puzzle Core 02</td>
+<td>28544</td>
+<td>28416</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomBrown Full Burnt</td>
+<td>40370</td>
+<td>47126</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomBrown Full Cooked</td>
+<td>46528</td>
+<td>46510</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomBrown Full Ripe</td>
+<td>46150</td>
+<td>61666</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomBrown Half Burnt</td>
+<td>53326</td>
+<td>53372</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomBrown Half Cooked</td>
+<td>50870</td>
+<td>50916</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomBrown Half Ripe</td>
+<td>48414</td>
+<td>48460</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomCaveLarge Half Burnt</td>
+<td>64098</td>
+<td>60330</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomCaveLarge Half Cooked</td>
+<td>36450</td>
+<td>9414</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomCaveLarge Half Ripe</td>
+<td>26514</td>
+<td>54182</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomCaveSmall Full Burnt</td>
+<td>16332</td>
+<td>29148</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomCaveSmall Full Cooked</td>
+<td>16324</td>
+<td>40066</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomCaveSmall Full Ripe</td>
+<td>47116</td>
+<td>58270</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomCaveSmall Half Burnt</td>
+<td>47094</td>
+<td>47142</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomCaveSmall Half Cooked</td>
+<td>44440</td>
+<td>44488</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomCaveSmall Half Ripe</td>
+<td>41786</td>
+<td>41834</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomGlowing Full Burnt</td>
+<td>42542</td>
+<td>43856</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomGlowing Full Cooked</td>
+<td>42532</td>
+<td>41428</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomGlowing Full Ripe</td>
+<td>44960</td>
+<td>38966</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomGlowing Half Burnt</td>
+<td>57828</td>
+<td>36504</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomGlowing Half Cooked</td>
+<td>59670</td>
+<td>34042</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomGlowing Half Ripe</td>
+<td>24352</td>
+<td>31580</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomRed Full Burnt</td>
+<td>22246</td>
+<td>46660</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomRed Full Cooked</td>
+<td>46900</td>
+<td>46888</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomRed Full Ripe</td>
+<td>24192</td>
+<td>61658</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomRed Half Burnt</td>
+<td>43226</td>
+<td>43272</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomRed Half Cooked</td>
+<td>40770</td>
+<td>40816</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>MushroomRed Half Ripe</td>
+<td>38314</td>
+<td>38360</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Mythril Ingot</td>
+<td>60398</td>
+<td>24774</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Mythril Ore</td>
+<td>4758</td>
+<td>11702</td>
+<td>50</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="n">N<a class="anchor" href="#n" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Naginata</td>
+<td>37182</td>
+<td>41052</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Naginata Blade Part Full</td>
+<td>18190</td>
+<td>17420</td>
+<td></td>
+<td>Hebios Naginata Blade Part Full</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="o">O<a class="anchor" href="#o" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oak Tree Seed</td>
+<td>2386</td>
+<td>17302</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr>
+<td>OLD Arrow</td>
+<td>5344</td>
+<td>562</td>
+<td>30</td>
+<td>not in the registry</td>
+</tr>
+<tr>
+<td>OLD Ka Karimata</td>
+<td>60876</td>
+<td>49850</td>
+<td>30</td>
+<td>not in the registry</td>
+</tr>
+<tr>
+<td>Onion Full Burnt</td>
+<td>48640</td>
+<td>48718</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Onion Full Cooked</td>
+<td>48140</td>
+<td>48214</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Onion Full Ripe</td>
+<td>47000</td>
+<td>47730</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Onion Full Unripe</td>
+<td>43860</td>
+<td>43966</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Onion Half Burnt</td>
+<td>59256</td>
+<td>59314</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Onion Half Cooked</td>
+<td>58852</td>
+<td>58910</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Onion Half Ripe</td>
+<td>58448</td>
+<td>58506</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Onion Half Unripe</td>
+<td>58646</td>
+<td>58102</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Orchi Ingot</td>
+<td>16422</td>
+<td>16464</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Ore Bag</td>
+<td>47602</td>
+<td>64560</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ore Bag Side Attachment</td>
+<td>19558</td>
+<td>61020</td>
+<td></td>
+<td>Ore Side Pouch Attachment</td>
+</tr>
+<tr>
+<td>Ore Training</td>
+<td>57856</td>
+<td>56300</td>
+<td>50</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="p">P<a class="anchor" href="#p" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paper</td>
+<td>56198</td>
+<td>37066</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Phantom Guard</td>
+<td>2166</td>
+<td>6940</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Pick</td>
+<td>3686</td>
+<td>61654</td>
+<td></td>
+<td>Pick Axe</td>
+</tr>
+<tr>
+<td>Pickaxe Head</td>
+<td>50294</td>
+<td>35878</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pole Hugger Edgy</td>
+<td>41614</td>
+<td>17828</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pole Hugger Pointy Ends</td>
+<td>23256</td>
+<td>10962</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pole Hugger Short</td>
+<td>55590</td>
+<td>4920</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pole Hugger Tall</td>
+<td>59996</td>
+<td>62282</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pommel</td>
+<td>38888</td>
+<td>15658</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Pommel Circle</td>
+<td>41888</td>
+<td>57966</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Pommel Cone</td>
+<td>62918</td>
+<td>52360</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Pommel Diamond</td>
+<td>3942</td>
+<td>42764</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Pommel Large Square</td>
+<td>52748</td>
+<td>42138</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Pommel Squashed</td>
+<td>64894</td>
+<td>1736</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Potato Full Burnt</td>
+<td>40072</td>
+<td>1574</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Potato Full Cooked</td>
+<td>39728</td>
+<td>57840</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Potato Full Ripe</td>
+<td>39384</td>
+<td>54692</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Potato Full Unripe</td>
+<td>39040</td>
+<td>52146</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Potato Half Burnt</td>
+<td>59662</td>
+<td>59748</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Potato Half Cooked</td>
+<td>50526</td>
+<td>50612</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Potato Half Ripe</td>
+<td>48048</td>
+<td>48134</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Potato Half Unripe</td>
+<td>45736</td>
+<td>45822</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Potato Sapling</td>
+<td>17268</td>
+<td>50692</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Potion Hoops Side Attachment</td>
+<td>52126</td>
+<td>31418</td>
+<td></td>
+<td>Potion Hoops Side Tool Attachment</td>
+</tr>
+<tr>
+<td>Potion Medium</td>
+<td>37408</td>
+<td>23644</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Potion Small</td>
+<td>61068</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pouch</td>
+<td>5800</td>
+<td>38942</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pouch Training</td>
+<td>57888</td>
+<td>57348</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Preset Trophy</td>
+<td>31498</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Prongs</td>
+<td>54236</td>
+<td>40460</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pumpkin Full Burnt</td>
+<td>5454</td>
+<td>5532</td>
+<td></td>
+<td>pumpkin full burnt</td>
+</tr>
+<tr>
+<td>Pumpkin Full Cooked</td>
+<td>4932</td>
+<td>5010</td>
+<td></td>
+<td>pumpkin full cooked</td>
+</tr>
+<tr>
+<td>Pumpkin Full Ripe</td>
+<td>4410</td>
+<td>4488</td>
+<td></td>
+<td>pumpkin full ripe</td>
+</tr>
+<tr>
+<td>Pumpkin Full Unripe</td>
+<td>3888</td>
+<td>3966</td>
+<td></td>
+<td>pumpkin full unripe</td>
+</tr>
+<tr>
+<td>Pumpkin Half Burnt</td>
+<td>3398</td>
+<td>3444</td>
+<td>30</td>
+<td>pumpkin half burnt</td>
+</tr>
+<tr>
+<td>Pumpkin Half Cooked</td>
+<td>3036</td>
+<td>3082</td>
+<td>30</td>
+<td>pumpkin half cooked</td>
+</tr>
+<tr>
+<td>Pumpkin Half Ripe</td>
+<td>2674</td>
+<td>2720</td>
+<td>30</td>
+<td>pumpkin half ripe</td>
+</tr>
+<tr>
+<td>Pumpkin Half Unripe</td>
+<td>2312</td>
+<td>2358</td>
+<td>30</td>
+<td>pumpkin half unripe</td>
+</tr>
+<tr>
+<td>Pumpkin Piece Burnt</td>
+<td>42180</td>
+<td>42218</td>
+<td>30</td>
+<td>pumpkin piece burnt</td>
+</tr>
+<tr>
+<td>Pumpkin Piece Cooked</td>
+<td>41892</td>
+<td>41930</td>
+<td>30</td>
+<td>pumpkin piece cooked</td>
+</tr>
+<tr>
+<td>Pumpkin Piece Ripe</td>
+<td>41570</td>
+<td>41608</td>
+<td>30</td>
+<td>pumpkin piece ripe</td>
+</tr>
+<tr>
+<td>Pumpkin Piece Unripe</td>
+<td>41248</td>
+<td>41286</td>
+<td>30</td>
+<td>pumpkin piece unripe</td>
+</tr>
+<tr>
+<td>Puzzle Orb 1</td>
+<td>31606</td>
+<td>31620</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Puzzle Orb 2</td>
+<td>42270</td>
+<td>47150</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="q">Q<a class="anchor" href="#q" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quiver</td>
+<td>25002</td>
+<td>64640</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="r">R<a class="anchor" href="#r" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rapier Blade</td>
+<td>52282</td>
+<td>11332</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Red Iron Ingot</td>
+<td>30996</td>
+<td>31034</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Red Mushroom</td>
+<td>27972</td>
+<td>none</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Red Mushroom Shield</td>
+<td>59234</td>
+<td>49188</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Redwood Gotera Core</td>
+<td>10670</td>
+<td>41402</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Redwood Tree Seed</td>
+<td>38624</td>
+<td>55054</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr>
+<td>Respawn Orb</td>
+<td>11654</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Revive Orb</td>
+<td>22868</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rod Long</td>
+<td>17986</td>
+<td>44066</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rod Medium</td>
+<td>5812</td>
+<td>44204</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rod Slim 40cm</td>
+<td>14166</td>
+<td>59588</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rope Clump</td>
+<td>61476</td>
+<td>43836</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Ruins Weight Orb 10KG 01</td>
+<td>59446</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ruins Weight Orb 10KG 02</td>
+<td>59422</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ruins Weight Orb 10KG 03</td>
+<td>59440</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ruins Weight Orb 10KG 04</td>
+<td>59434</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Ruins Weight Orb 10KG 05</td>
+<td>59428</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Axe</td>
+<td>4350</td>
+<td>4412</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Chisel</td>
+<td>40332</td>
+<td>40366</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Greataxe</td>
+<td>29234</td>
+<td>29296</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Greatsword</td>
+<td>63122</td>
+<td>63156</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Hammer</td>
+<td>36064</td>
+<td>36126</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Pickaxe</td>
+<td>46812</td>
+<td>46874</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Pitchfork</td>
+<td>59404</td>
+<td>59586</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Shield</td>
+<td>20582</td>
+<td>20684</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Short Sword</td>
+<td>44790</td>
+<td>44824</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Rusty Spade</td>
+<td>33128</td>
+<td>33230</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s">S<a class="anchor" href="#s" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sai</td>
+<td>42364</td>
+<td>27038</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Sai Blade Part Full</td>
+<td>6840</td>
+<td>17266</td>
+<td></td>
+<td>Hebios Katana Blade Part Full</td>
+</tr>
+<tr>
+<td>Salt</td>
+<td>1462</td>
+<td>49578</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Sandstone Stone</td>
+<td>19822</td>
+<td>55930</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr>
+<td>Schmeechee Glowing</td>
+<td>50490</td>
+<td>53576</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Schmeechee Orange</td>
+<td>65300</td>
+<td>63728</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Schmeechee Poisonous</td>
+<td>37070</td>
+<td>31646</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Schmeechee Red</td>
+<td>37062</td>
+<td>3532</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Scythe Blade</td>
+<td>32210</td>
+<td>26788</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Select Server Orb</td>
+<td>21488</td>
+<td>none</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Shield</td>
+<td>41410</td>
+<td>61656</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Shield Core Bent Middle</td>
+<td>40502</td>
+<td>7232</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Shield Core Circle Middle</td>
+<td>46078</td>
+<td>52756</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Shield Core Handle</td>
+<td>48112</td>
+<td>4530</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Shield Core Holed Middle</td>
+<td>46086</td>
+<td>50602</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Shield Part Half Circle</td>
+<td>49054</td>
+<td>50888</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Shield Part Half Circle Hole</td>
+<td>46100</td>
+<td>44704</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Shield Part Half Hole</td>
+<td>46108</td>
+<td>12416</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Shield Part Half Point</td>
+<td>5428</td>
+<td>59936</td>
+<td></td>
+<td>Shield Part Half Point 01</td>
+</tr>
+<tr>
+<td>Shield Small</td>
+<td>5776</td>
+<td>63498</td>
+<td></td>
+<td>Small Shield</td>
+</tr>
+<tr>
+<td>Shield Small Training</td>
+<td>3564</td>
+<td>63498</td>
+<td></td>
+<td>Small Shield</td>
+</tr>
+<tr>
+<td>Short Sword</td>
+<td>54952</td>
+<td>38566</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Short Sword Blade</td>
+<td>22888</td>
+<td>55310</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Shotel Blade</td>
+<td>55424</td>
+<td>36438</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Silver Ingot</td>
+<td>57718</td>
+<td>23528</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Silver Ore</td>
+<td>5698</td>
+<td>9586</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr>
+<td>Slingshot</td>
+<td>56828</td>
+<td>13142</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Smelter Gem 1</td>
+<td>19998</td>
+<td>34986</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Smelter Gem 2</td>
+<td>21940</td>
+<td>41638</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Smelter Gem 3</td>
+<td>31628</td>
+<td>46508</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Snowball</td>
+<td>4432</td>
+<td>52090</td>
+<td>30</td>
+<td>Snowball network Prefab</td>
+</tr>
+<tr>
+<td>Soft Fabric Large Roll</td>
+<td>6310</td>
+<td>23206</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Soft Fabric Medium Roll</td>
+<td>46760</td>
+<td>47760</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Soft Fabric Medium Strips</td>
+<td>3296</td>
+<td>63204</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Spade Head</td>
+<td>1032</td>
+<td>50548</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Spear Head Pyramid</td>
+<td>37842</td>
+<td>13554</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Spear Head Spiky</td>
+<td>40662</td>
+<td>13680</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Spear Head Standard</td>
+<td>29050</td>
+<td>13816</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Spike Explosive</td>
+<td>31316</td>
+<td>50412</td>
+<td>30</td>
+<td>Explosive Spike</td>
+</tr>
+<tr>
+<td>Spike Fancy</td>
+<td>26290</td>
+<td>12492</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Spike Short</td>
+<td>8446</td>
+<td>6934</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Spike Tall</td>
+<td>53816</td>
+<td>3558</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Spriggull Feather Blue</td>
+<td>23140</td>
+<td>7918</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Spriggull Feather Green</td>
+<td>39492</td>
+<td>25446</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Spriggull Feather Purple</td>
+<td>63734</td>
+<td>36248</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Spriggull Feather Red</td>
+<td>51238</td>
+<td>18734</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Spriggull Fletching Blue</td>
+<td>56216</td>
+<td>50608</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Spriggull Fletching Red</td>
+<td>29538</td>
+<td>24072</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>SpriggullDrumstick Bone</td>
+<td>32140</td>
+<td>24406</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>SpriggullDrumstick Full Burnt</td>
+<td>5284</td>
+<td>20570</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>SpriggullDrumstick Full Cooked</td>
+<td>5268</td>
+<td>33190</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>SpriggullDrumstick Full Ripe</td>
+<td>49918</td>
+<td>43430</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>SpriggullDrumstick Half Burnt</td>
+<td>10860</td>
+<td>10908</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>SpriggullDrumstick Half Cooked</td>
+<td>8392</td>
+<td>8440</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>SpriggullDrumstick Half Ripe</td>
+<td>5924</td>
+<td>5972</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Spyglass</td>
+<td>17772</td>
+<td>5170</td>
+<td></td>
+<td>SpyGlass</td>
+</tr>
+<tr>
+<td>Spyglass Long</td>
+<td>984</td>
+<td>64848</td>
+<td></td>
+<td>SpyGlass Long</td>
+</tr>
+<tr>
+<td>Standard Side Pouch Attachment</td>
+<td>16780</td>
+<td>7852</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Standard Side Tool Attachment</td>
+<td>11624</td>
+<td>59468</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Steel Ingot</td>
+<td>10734</td>
+<td>22222</td>
+<td>30</td>
+<td>Steel Alloy Ingot</td>
+</tr>
+<tr>
+<td>Stick</td>
+<td>10650</td>
+<td>61674</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr>
+<td>Stick Charred</td>
+<td>21610</td>
+<td>20564</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr>
+<td>Stick Training</td>
+<td>3188</td>
+<td>61414</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr>
+<td>Stone</td>
+<td>42568</td>
+<td>61670</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr>
+<td>Stone Training</td>
+<td>45012</td>
+<td>19490</td>
+<td>30</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="t">T<a class="anchor" href="#t" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table Placer</td>
+<td>14254</td>
+<td>25418</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Thick Great Sword Blade</td>
+<td>23312</td>
+<td>25802</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Thin Cloth Medium Square</td>
+<td>57540</td>
+<td>34570</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Timber Bag</td>
+<td>38366</td>
+<td>25122</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Timber Bag Side Pouch Attachment</td>
+<td>19564</td>
+<td>7102</td>
+<td></td>
+<td>Timber Side Pouch Attachment</td>
+</tr>
+<tr>
+<td>Tomato Full Burnt</td>
+<td>38636</td>
+<td>38742</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Tomato Full Cooked</td>
+<td>37992</td>
+<td>38098</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Tomato Full Ripe</td>
+<td>37348</td>
+<td>37454</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Tomato Full Unripe</td>
+<td>36704</td>
+<td>36810</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Tomato Half Burnt</td>
+<td>57640</td>
+<td>57698</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Tomato Half Cooked</td>
+<td>57236</td>
+<td>57294</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Tomato Half Ripe</td>
+<td>56832</td>
+<td>56890</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Tomato Half Unripe</td>
+<td>56428</td>
+<td>56486</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Torch</td>
+<td>4784</td>
+<td>56698</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Turabada Arm</td>
+<td>7822</td>
+<td>15584</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="v">V<a class="anchor" href="#v" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vacuum</td>
+<td>8264</td>
+<td>8586</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="w">W<a class="anchor" href="#w" title="Permanent link">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Item hash</th>
+<th>Item code</th>
+<th>Stack</th>
+<th>Prefab name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wakizashi</td>
+<td>56464</td>
+<td>29856</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wakizashi Blade Part Full</td>
+<td>28548</td>
+<td>17266</td>
+<td></td>
+<td>Hebios Katana Blade Part Full</td>
+</tr>
+<tr>
+<td>Walnut Tree Seed</td>
+<td>38630</td>
+<td>44172</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr>
+<td>War Hammer Head</td>
+<td>42968</td>
+<td>9630</td>
+<td></td>
+<td>WarHammer</td>
+</tr>
+<tr>
+<td>Water Potion Medium</td>
+<td>33896</td>
+<td>23644</td>
+<td></td>
+<td>Potion Medium</td>
+</tr>
+<tr>
+<td>Wedge Training</td>
+<td>2932</td>
+<td>53570</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Wheel</td>
+<td>18560</td>
+<td>none</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>White Gold Ingot</td>
+<td>24016</td>
+<td>13158</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Woodcut Wedge</td>
+<td>65086</td>
+<td>47118</td>
+<td>50</td>
+<td></td>
+</tr>
+<tr>
+<td>Woodcut Wedge Ashen</td>
+<td>49552</td>
+<td>232</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Woodcut Wedge Burnt</td>
+<td>32514</td>
+<td>290</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Woodcut Wedge Charred</td>
+<td>46842</td>
+<td>58068</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Bag</td>
+<td>35364</td>
+<td>30060</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Bowl</td>
+<td>49944</td>
+<td>25908</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Bucket</td>
+<td>1618</td>
+<td>63904</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Dice</td>
+<td>55230</td>
+<td>45608</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Ladle</td>
+<td>56890</td>
+<td>15274</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Net</td>
+<td>58350</td>
+<td>53540</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Short Sword</td>
+<td>37948</td>
+<td>16448</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Stake</td>
+<td>38354</td>
+<td>17262</td>
+<td>30</td>
+<td></td>
+</tr>
+<tr>
+<td>Wooden Stirring Spoon</td>
+<td>41010</td>
+<td>23950</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Wyrm Arm</td>
+<td>25392</td>
+<td>46340</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+    </article>
+    <nav class="pager"><a class="prev" href="prefab-list.html"><span>Previous</span>Prefab list: every item code</a><a class="next" href="item-details.html"><span>Next</span>Item details: weight, stack, tags, durability, material and decay</a></nav>
+    <footer class="foot">
+      <span>Community documentation for A Township Tale modding. Not affiliated with Alta.</span>
+      <span>Source: <code>content/reference/item-list.md</code> · built 2026-11-27</span>
+    </footer>
+  </main>
+  <aside class="rail"><nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ul><li><a href="#a">A</a></li><li><a href="#b">B</a></li><li><a href="#c">C</a></li><li><a href="#d">D</a></li><li><a href="#e">E</a></li><li><a href="#f">F</a></li><li><a href="#g">G</a></li><li><a href="#h">H</a></li><li><a href="#i">I</a></li><li><a href="#k">K</a></li><li><a href="#l">L</a></li><li><a href="#m">M</a></li><li><a href="#n">N</a></li><li><a href="#o">O</a></li><li><a href="#p">P</a></li><li><a href="#q">Q</a></li><li><a href="#r">R</a></li><li><a href="#s">S</a></li><li><a href="#t">T</a></li><li><a href="#v">V</a></li><li><a href="#w">W</a></li></ul></nav></aside>
+</div>
+<script src="../assets/site.js"></script>
+</body>
+</html>
